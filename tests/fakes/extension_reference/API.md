@@ -1,0 +1,3 @@
+# Fake framework API
+
+class Hook: ...

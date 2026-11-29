@@ -12,6 +12,8 @@ __pycache__/
 
 # Build artifacts and caches
 dist/
+# Vendored Pi type declarations the overseer reads (hive/agents/pi/reference); tests need them in a clone
+!hive/agents/pi/reference/types/**/dist/
 build/
 .cache/
 .pytest_cache/
