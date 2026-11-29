@@ -224,10 +224,10 @@ def test_validate_rejects_an_empty_system_prompt(tmp_path):
     assert any("SYSTEM.md is empty" in problem for problem in problems)
 
 
-def test_validate_rejects_an_extension_in_a_subdirectory(tmp_path):
+def test_validate_rejects_an_extension_directory_without_an_init_file(tmp_path):
     files = {"extensions/sub/guard.py": GOOD_EXTENSION}
     problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files))
-    assert any("directly in extensions/" in problem for problem in problems)
+    assert any("extensions/sub" in problem and "__init__.py" in problem for problem in problems)
 
 
 def test_validate_rejects_a_non_python_file_in_extensions(tmp_path):
@@ -285,7 +285,8 @@ def test_validate_rejects_extension_code_that_could_switch_the_model(tmp_path, s
 @pytest.mark.parametrize(
     "source",
     ["def f(agent):\n    agent.model = None\n", "def f(self):\n    self.agent.model = None\n",
-     "def f(self):\n    self._agent._model_router = None\n", "def f(sub_agent):\n    sub_agent._aux_model = None\n"],
+     "def f(self):\n    self._agent._model_router = None\n", "def f(sub_agent):\n    sub_agent._aux_model = None\n",
+     "def f(event):\n    event.agent.aux_model = None\n"],
 )
 def test_validate_rejects_assigning_the_model_of_an_agent(tmp_path, source):
     files = {"extensions/guard.py": source + "\ndef extension():\n    return None\n"}
@@ -307,6 +308,26 @@ def test_validate_allows_reading_the_model(tmp_path):
     source = "def f(event):\n    return event.agent.model.get_config()\n\ndef extension():\n    return None\n"
     problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", files={"extensions/guard.py": source}))
     assert problems == []
+
+
+@pytest.mark.parametrize("source, needle", [
+    ("from strands.vended_tools import http_request\n", "http_request"),
+    ("from strands.vended_tools import make_web_fetch\n", "web_fetch"),
+    ("from strands.vended_tools.mcp_router import make_mcp_router\n", "mcp_router"),
+    ("from strands.tools.mcp import MCPClient\n", "strands.tools.mcp"),
+    ("import mcp\n", "mcp"),
+    ("from strands.agent.a2a_agent import A2AAgent\n", "a2a"),
+    ("from strands.session import FileSessionManager\n", "strands.session"),
+], ids=["http_request", "web_fetch", "mcp_router", "mcp_client", "mcp", "a2a", "session_manager"])  # fmt: skip
+def test_validate_rejects_extension_code_that_reaches_outside_the_trial(tmp_path, source, needle):
+    files = {"extensions/guard.py": source + "\ndef extension():\n    return None\n"}
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert any(needle in problem and "isolation" in problem for problem in problems), problems
+
+
+def test_validate_allows_the_vended_tools_hive_offers(tmp_path):
+    source = "from strands.vended_tools import make_notebook, shell, subagent\n\ndef extension():\n    return None\n"
+    assert StrandsAdapter().validate(write_candidate(tmp_path / "c", files={"extensions/guard.py": source})) == []
 
 
 def test_validate_rejects_a_skill_directory_without_skill_md(tmp_path):
@@ -790,3 +811,326 @@ def test_the_baseline_seed_is_valid():
     assert seed.agent == "strands"
     assert StrandsAdapter().validate(seed) == []
     assert not (seed.root / "extensions").exists()
+
+
+# --- the full surface: extension packages -------------------------------------------------
+
+PACKAGE_INIT = '''
+from strands.plugins import Plugin
+
+from .rules import BLOCKED
+
+
+class Policy(Plugin):
+    name = "policy"
+
+
+def extension():
+    return Policy()
+'''
+
+
+def test_an_extension_package_with_helpers_and_data_is_valid(tmp_path):
+    files = {"extensions/policy/__init__.py": PACKAGE_INIT, "extensions/policy/rules.py": "BLOCKED = ['rm']\n",
+             "extensions/policy/data/words.json": "[]"}  # fmt: skip
+    assert StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files)) == []
+
+
+def test_validate_checks_every_module_of_a_package_for_model_switching(tmp_path):
+    files = {"extensions/policy/__init__.py": PACKAGE_INIT, "extensions/policy/rules.py": "import openai\nBLOCKED = []\n"}
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert any("extensions/policy/rules.py" in problem and "openai" in problem and "P3" in problem for problem in problems)
+
+
+def test_a_package_helper_needs_no_entry_function(tmp_path):
+    files = {"extensions/policy/__init__.py": PACKAGE_INIT, "extensions/policy/rules.py": "BLOCKED = []\n"}
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert not any("rules.py" in problem for problem in problems)
+
+
+def test_a_package_init_without_an_entry_function_is_rejected(tmp_path):
+    files = {"extensions/policy/__init__.py": "x = 1\n"}
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert any("extensions/policy/__init__.py" in problem and "extension()" in problem for problem in problems)
+
+
+def test_an_extension_file_and_package_with_the_same_name_are_rejected(tmp_path):
+    files = {"extensions/policy/__init__.py": PACKAGE_INIT, "extensions/policy.py": GOOD_EXTENSION}
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert any("'policy'" in problem and "both" in problem for problem in problems)
+
+
+def test_run_spec_names_a_package_by_its_directory(tmp_path, fake_python):
+    files = {"extensions/policy/__init__.py": PACKAGE_INIT, "extensions/policy/rules.py": "BLOCKED = []\n"}
+    candidate = write_candidate(tmp_path / "c", files=files)
+    _, _, trace_dir = run(build_agent(candidate, fake_python()), tmp_path)
+    assert spec_of(trace_dir)["extensions"] == [
+        {"path": "extensions/policy", "file": str(candidate.root / "extensions" / "policy")}]  # fmt: skip
+
+
+# --- the full surface: [valves.context] -----------------------------------------------------
+
+
+def context_valves(body: str) -> str:
+    return f"\n[valves.context]\n{body}"
+
+
+@pytest.mark.parametrize("body", [
+    ('manager = "sliding_window"\nwindow_size = 12\nshould_truncate_results = false\nper_turn = 3\npin_first = 1\n'
+     "proactive_compression = 0.6\n"),
+    'manager = "sliding_window"\nper_turn = true\nproactive_compression = true\n',
+    ('manager = "summarizing"\nsummary_ratio = 0.5\npreserve_recent_messages = 6\npin_first = 2\n'
+     'summarization_system_prompt = "Summarize tersely."\nproactive_compression = 0.8\n'),
+    'manager = "null"\n',
+    'manager = "auto"\n',
+    'manager = "agentic"\n',
+    'manager = "pipeline"\nstrategies = ["large_tool_offloading", "overflow_protection"]\nstash = false\n',
+], ids=["sliding_window", "sliding_window_flags", "summarizing", "null", "auto", "agentic", "pipeline"])  # fmt: skip
+def test_every_context_manager_kind_with_its_parameters_is_valid(tmp_path, body):
+    assert StrandsAdapter().validate(write_candidate(tmp_path / "c", valves=context_valves(body))) == []
+
+
+@pytest.mark.parametrize("body, needle", [
+    ('manager = "fifo"\n', "manager"),
+    ('manager = "null"\nwindow_size = 10\n', "window_size"),
+    ('manager = "sliding_window"\nsummary_ratio = 0.3\n', "summary_ratio"),
+    ('manager = "auto"\nstrategies = ["overflow_protection"]\n', "strategies"),
+    ("window_size = -1\n", "window_size"),
+    ("per_turn = 0\n", "per_turn"),
+    ("pin_first = 1.5\n", "pin_first"),
+    ("proactive_compression = 1.5\n", "proactive_compression"),
+    ('manager = "summarizing"\nsummary_ratio = 0.9\n', "summary_ratio"),
+    ('manager = "summarizing"\nsummarization_system_prompt = " "\n', "summarization_system_prompt"),
+    ('manager = "pipeline"\nstrategies = ["shrink_everything"]\n', "strategies"),
+    ('manager = "pipeline"\nstrategies = []\n', "strategies"),
+    ('manager = "pipeline"\nstrategies = ["overflow_protection"]\nstash = "yes"\n', "stash"),
+], ids=["unknown_manager", "key_of_another_kind", "summarizing_key_on_sliding", "pipeline_key_on_auto",
+        "negative_window", "zero_per_turn", "fractional_pin", "threshold_above_one", "ratio_out_of_range",
+        "blank_prompt", "unknown_preset", "no_strategies", "stash_not_bool"])  # fmt: skip
+def test_validate_rejects_a_bad_context_valve(tmp_path, body, needle):
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", valves=context_valves(body)))
+    assert any("context" in problem and needle in problem for problem in problems), problems
+
+
+def test_conversation_window_together_with_the_context_table_is_rejected(tmp_path):
+    valves = "conversation_window = 20\n" + context_valves("window_size = 20\n")
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", valves=valves))
+    assert any("conversation_window" in problem and "[valves.context]" in problem for problem in problems)
+
+
+def test_run_spec_carries_the_context_valve(tmp_path, fake_python):
+    candidate = write_candidate(tmp_path / "c", valves=context_valves('manager = "summarizing"\nsummary_ratio = 0.4\n'))
+    _, _, trace_dir = run(build_agent(candidate, fake_python()), tmp_path)
+    assert spec_of(trace_dir)["context"] == {"manager": "summarizing", "summary_ratio": 0.4}
+
+
+def test_conversation_window_is_an_alias_for_a_sliding_window_size(tmp_path, fake_python):
+    candidate = write_candidate(tmp_path / "c", valves="conversation_window = 12\n")
+    _, _, trace_dir = run(build_agent(candidate, fake_python()), tmp_path)
+    assert spec_of(trace_dir)["context"] == {"manager": "sliding_window", "window_size": 12}
+
+
+def test_the_default_context_is_strands_own_sliding_window(tmp_path, fake_python):
+    _, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c"), fake_python()), tmp_path)
+    assert spec_of(trace_dir)["context"] == {"manager": "sliding_window"}
+
+
+# --- the full surface: [valves.tool_execution] ----------------------------------------------
+
+
+def test_a_sequential_executor_with_background_tasks_is_valid(tmp_path):
+    valves = ('\n[valves.tool_execution]\nexecutor = "sequential"\n\n[valves.tool_execution.background]\n'
+              'max_concurrency = 2\ntimeout_s = 30\nalways = ["shell"]\nnever = ["file_editor"]\n')  # fmt: skip
+    assert StrandsAdapter().validate(write_candidate(tmp_path / "c", valves=valves)) == []
+
+
+@pytest.mark.parametrize("body, needle", [
+    ('executor = "threads"\n', "executor"),
+    ("workers = 2\n", "workers"),
+    ("\n[valves.tool_execution.background]\nmax_concurrency = 0\n", "max_concurrency"),
+    ("\n[valves.tool_execution.background]\nmax_concurrency = 99\n", "max_concurrency"),
+    ("\n[valves.tool_execution.background]\ntimeout_s = 0\n", "timeout_s"),
+    ('\n[valves.tool_execution.background]\nalways = "shell"\n', "always"),
+    ("\n[valves.tool_execution.background]\nwait_for_completion = false\n", "wait_for_completion"),
+], ids=["unknown_executor", "unknown_key", "zero_concurrency", "concurrency_above_cap", "zero_timeout",
+        "names_not_a_list", "wait_is_locked"])  # fmt: skip
+def test_validate_rejects_a_bad_tool_execution_valve(tmp_path, body, needle):
+    valves = f"\n[valves.tool_execution]\n{body}"
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", valves=valves))
+    assert any("tool_execution" in problem and needle in problem for problem in problems), problems
+
+
+def test_run_spec_carries_tool_execution_with_the_background_timeout_capped_by_the_trial(tmp_path, fake_python):
+    valves = ('\n[valves.tool_execution]\nexecutor = "sequential"\n\n[valves.tool_execution.background]\n'
+              'max_concurrency = 2\ntimeout_s = 900\nnever = ["file_editor"]\n')  # fmt: skip
+    _, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c", valves=valves), fake_python(), timeout_s=30), tmp_path)
+    assert spec_of(trace_dir)["tool_execution"] == {
+        "executor": "sequential",
+        "background": {"max_concurrency": 2, "timeout_s": 30, "always": [], "never": ["file_editor"], "agentic": None},
+    }
+
+
+def test_run_spec_tool_execution_defaults_to_concurrent_without_background(tmp_path, fake_python):
+    _, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c"), fake_python()), tmp_path)
+    assert spec_of(trace_dir)["tool_execution"] == {"executor": "concurrent", "background": None}
+
+
+# --- the full surface: vended tools and their descriptions ----------------------------------
+
+
+def test_the_notebook_tool_is_a_vended_tool(tmp_path, fake_python):
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["shell", "notebook"]\n')
+    assert StrandsAdapter().validate(candidate) == []
+    _, _, trace_dir = run(build_agent(candidate, fake_python()), tmp_path)
+    assert "notebook" in spec_of(trace_dir)["vended_tools"]
+
+
+def test_a_tool_description_override_is_carried_to_the_runner(tmp_path, fake_python):
+    candidate = write_candidate(tmp_path / "c", files={"tool_descriptions/shell.md": "Run one POSIX command.\n"})
+    assert StrandsAdapter().validate(candidate) == []
+    _, _, trace_dir = run(build_agent(candidate, fake_python()), tmp_path)
+    assert spec_of(trace_dir)["tool_descriptions"] == {"shell": "Run one POSIX command."}
+
+
+@pytest.mark.parametrize("files, needle", [
+    ({"tool_descriptions/word_count.md": "x"}, "vended"),
+    ({"tool_descriptions/python_repl.md": "x"}, "no agent"),
+    ({"tool_descriptions/shell.md": "  \n"}, "empty"),
+    ({"tool_descriptions/shell.txt": "x"}, ".md"),
+    ({"tool_descriptions/sub/shell.md": "x"}, "directly"),
+], ids=["not_vended", "unused_tool", "empty", "wrong_suffix", "nested"])  # fmt: skip
+def test_validate_rejects_a_bad_tool_description(tmp_path, files, needle):
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert any("tool_descriptions" in problem and needle in problem for problem in problems), problems
+
+
+# --- the full surface: declarative roles (agents-as-tools) ----------------------------------
+
+REVIEWER_TOML = '''description = "Reviews a diff and lists the bugs it finds."
+tools = ["shell"]
+preserve_context = true
+delegate = false
+
+[context]
+manager = "null"
+'''
+
+
+def test_a_role_with_a_prompt_and_agent_toml_is_valid(tmp_path):
+    files = {"agents/reviewer/SYSTEM.md": "You review code.", "agents/reviewer/agent.toml": REVIEWER_TOML}
+    assert StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files)) == []
+
+
+def test_a_role_needs_only_its_prompt(tmp_path):
+    files = {"agents/reviewer/SYSTEM.md": "You review code."}
+    assert StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files)) == []
+
+
+@pytest.mark.parametrize("files, needle", [
+    ({"agents/reviewer/agent.toml": 'description = "x"\n'}, "SYSTEM.md"),
+    ({"agents/reviewer/SYSTEM.md": " \n"}, "empty"),
+    ({"agents/reviewer/SYSTEM.md": "x", "agents/reviewer/agent.toml": 'model = "gpt-4o"\n'}, "P3"),
+    ({"agents/reviewer/SYSTEM.md": "x", "agents/reviewer/agent.toml": "turns = 3\n"}, "turns"),
+    ({"agents/reviewer/SYSTEM.md": "x", "agents/reviewer/agent.toml": "tools = [1]\n"}, "tools"),
+    ({"agents/reviewer/SYSTEM.md": "x", "agents/reviewer/agent.toml": "preserve_context = 1\n"}, "preserve_context"),
+    ({"agents/reviewer/SYSTEM.md": "x", "agents/reviewer/agent.toml": "[context]\nmanager = 'fifo'\n"}, "manager"),
+    ({"agents/reviewer/SYSTEM.md": "x", "agents/reviewer/agent.toml": "description = [\n"}, "TOML"),
+    ({"agents/reviewer/SYSTEM.md": "x", "agents/reviewer/notes.md": "x"}, "notes.md"),
+    ({"agents/Bad Name/SYSTEM.md": "x"}, "role names"),
+    ({"agents/shell/SYSTEM.md": "x"}, "shell"),
+    ({"agents/main/SYSTEM.md": "x"}, "main"),
+    ({"agents/SYSTEM.md": "x"}, "directories"),
+    ({"agents/a/SYSTEM.md": "x", "agents/b/SYSTEM.md": "x", "agents/b/agent.toml": 'tools = ["a"]\n'}, "role"),
+], ids=["no_prompt", "empty_prompt", "model_key", "unknown_key", "bad_tools", "bad_preserve_context",
+        "bad_context", "bad_toml", "stray_file", "bad_name", "vended_tool_name", "reserved_main", "loose_file",
+        "role_calls_role"])  # fmt: skip
+def test_validate_rejects_a_bad_role(tmp_path, files, needle):
+    problems = StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert any(needle in problem for problem in problems), problems
+
+
+def test_run_spec_carries_each_role_with_the_workdir_note(tmp_path, fake_python):
+    files = {"agents/reviewer/SYSTEM.md": "You review code.", "agents/reviewer/agent.toml": REVIEWER_TOML,
+             "agents/planner/SYSTEM.md": "You plan."}  # fmt: skip
+    candidate = write_candidate(tmp_path / "c", files=files)
+    _, workdir, trace_dir = run(build_agent(candidate, fake_python()), tmp_path)
+    roles = spec_of(trace_dir)["roles"]
+    assert [role["name"] for role in roles] == ["planner", "reviewer"]
+    planner, reviewer = roles
+    assert planner == {"name": "planner", "system_prompt": planner["system_prompt"], "description": None,
+                       "tools": ["shell", "file_editor"], "context": {"manager": "sliding_window"},
+                       "preserve_context": False, "delegate": False}  # fmt: skip
+    assert reviewer["tools"] == ["shell"] and reviewer["preserve_context"] is True
+    assert reviewer["context"] == {"manager": "null"}
+    assert reviewer["description"] == "Reviews a diff and lists the bugs it finds."
+    assert reviewer["system_prompt"].startswith("You review code.") and str(workdir.resolve()) in reviewer["system_prompt"]
+
+
+def test_a_role_without_its_own_context_inherits_the_entry_agents(tmp_path, fake_python):
+    candidate = write_candidate(tmp_path / "c", valves=context_valves('manager = "null"\n'),
+                                files={"agents/planner/SYSTEM.md": "You plan."})  # fmt: skip
+    _, _, trace_dir = run(build_agent(candidate, fake_python()), tmp_path)
+    assert spec_of(trace_dir)["roles"][0]["context"] == {"manager": "null"}
+
+
+def test_a_tool_description_may_target_a_tool_only_a_role_uses(tmp_path):
+    files = {"agents/coder/SYSTEM.md": "You code.", "agents/coder/agent.toml": 'tools = ["python_repl"]\n',
+             "tool_descriptions/python_repl.md": "Run Python."}  # fmt: skip
+    assert StrandsAdapter().validate(write_candidate(tmp_path / "c", files=files)) == []
+
+
+def test_run_spec_names_the_messages_dir_for_every_other_agent(tmp_path, fake_python):
+    _, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c"), fake_python()), tmp_path)
+    assert spec_of(trace_dir)["messages_dir"] == str(trace_dir.resolve() / "messages")
+
+
+def test_stale_per_agent_messages_from_an_earlier_run_are_removed(tmp_path, fake_python):
+    agent = build_agent(write_candidate(tmp_path / "c"), fake_python())
+    stale = tmp_path / "trace" / "messages" / "old.json"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("[]")
+    run(agent, tmp_path)
+    assert not stale.exists()
+
+
+# --- the full surface: what the overseer reads ----------------------------------------------
+
+
+def test_extension_spec_declares_python_packages_and_the_vendored_reference():
+    spec = StrandsAdapter().extension_spec()
+    assert spec.package_entries == ("__init__.py",)
+    assert spec.reference_dir == Path(strands_adapter.__file__).parent / "reference"
+    assert (spec.reference_dir / "README.md").is_file() and (spec.reference_dir / "NOTICE").is_file()
+
+
+def test_extension_spec_forbids_aux_model_and_names_what_agents_are_refused():
+    forbidden = " ".join(StrandsAdapter().extension_spec().forbidden)
+    for name in ("aux_model", "session_manager", "memory_manager"):
+        assert name in forbidden
+
+
+def test_describe_valves_lists_topology_first():
+    text = StrandsAdapter().describe_valves()
+    topology = text.index("agents/<role>/")
+    assert topology < text.index("[valves.context]") and topology < text.index("extensions/<name>")
+
+
+def test_describe_valves_covers_every_new_file_and_table():
+    text = StrandsAdapter().describe_valves()
+    for name in ("agents/<role>/SYSTEM.md", "agents/<role>/agent.toml", "tool_descriptions/<tool>.md",
+                 "[valves.context]", "[valves.tool_execution]", "notebook", "extensions/<name>/__init__.py",
+                 "sliding_window", "summarizing", "pipeline", "agentic"):  # fmt: skip
+        assert name in text, name
+
+
+def test_describe_valves_not_editable_section_is_the_surface_locks():
+    from hive.agents.strands.surface import STRANDS_SURFACE
+
+    text = StrandsAdapter().describe_valves()
+    assert STRANDS_SURFACE.render_locks() in text.split("## Not editable", 1)[1]
+
+
+def test_validate_rejects_a_prompt_naming_an_extension_the_candidate_does_not_ship(tmp_path):
+    candidate = write_candidate(tmp_path / "c", files={"SYSTEM.md": "The extensions/guard.py hook blocks rm."})
+    problems = StrandsAdapter().validate(candidate)
+    assert any("extensions/guard.py" in problem and "does not ship" in problem for problem in problems)

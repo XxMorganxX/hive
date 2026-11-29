@@ -406,6 +406,24 @@ def test_an_extension_may_take_the_summarization_slot(tmp_path):
     assert load.loaded is True and "compaction" in load.registered
 
 
+def test_an_extension_cannot_take_the_summarization_slot_the_valves_switched_off(tmp_path):
+    source = (
+        "from langchain.agents.middleware import ContextEditingMiddleware\n\n"
+        "class Trim(ContextEditingMiddleware):\n    @property\n    def name(self):\n"
+        "        return 'SummarizationMiddleware'\n\n"
+        "def extension():\n    return [Trim()]\n"
+    )
+    result, _, trace_dir, _ = trial(tmp_path, [turn("ok")], files={"extensions/trim.py": source},
+                                    valves="[valves.summarization]\nenabled = false\n")  # fmt: skip
+    assert result.error_class == "harness_load_error", (result.error, stderr(trace_dir))
+    assert "enabled = false" in result.error
+
+
+def test_switching_summarization_off_builds_and_runs(tmp_path):
+    result, _, trace_dir, _ = trial(tmp_path, [turn("ok")], valves="[valves.summarization]\nenabled = false\n")
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+
+
 def test_two_extensions_cannot_both_take_the_summarization_slot(tmp_path):
     source = (
         "from langchain.agents.middleware import ContextEditingMiddleware\n\n"
@@ -423,9 +441,10 @@ def test_two_extensions_cannot_both_take_the_summarization_slot(tmp_path):
 
 def test_the_reserved_names_cover_every_middleware_deepagents_builds(tmp_path):
     # A pin check against the installed deepagents: every name in the stacks it hands to
-    # create_agent (main agent and subagent, with and without skills) is reserved or a HIVE guard.
+    # create_agent (main agent, general-purpose, custom and forked subagents, with and without
+    # skills, memory, planning and the rubric) is reserved: deepagents' own or one HIVE builds.
     script = '''
-import importlib.util, json, sys, tempfile
+import importlib.util, json, sys
 from pathlib import Path
 spec = importlib.util.spec_from_file_location("runner", sys.argv[1])
 runner = importlib.util.module_from_spec(spec)
@@ -441,25 +460,43 @@ deepagents.graph.create_agent = capture(deepagents.graph.create_agent)
 deepagents.middleware.subagents.create_agent = capture(deepagents.middleware.subagents.create_agent)
 fw = runner.Framework()
 model = runner.scripted_model_class(fw)(model_name="gpt-5-nano", reasoning={"effort": "low"}, turns=[{"text": "ok"}])
-root = Path(tempfile.mkdtemp())
-(root / "skills/x").mkdir(parents=True)
-(root / "skills/x/SKILL.md").write_text("---\\nname: x\\ndescription: y\\n---\\n")
-for subagent in (False, True):
-    for skills in (None, str(root / "skills")):
-        trial = runner.Trial({"workdir": str(root), "trace_file": str(root / "t.jsonl"), "extensions": [],
-                              "tools": ["ls", "task"], "child_pgids_file": str(root / "p"), "skills_dir": skills,
-                              "limits": {"shell_timeout_s": 5, "max_model_calls": 3, "recursion_limit": 10},
-                              "general_purpose_subagent": subagent, "system_prompt": None, "workdir_note": "x"})
-        trial.build_agent(fw, model, [], [])
-        trial.cleanup()
+for path in sys.argv[2:]:
+    trial = runner.Trial(json.loads(Path(path).read_text()))
+    trial.build_agent(fw, model, {})
+    trial.cleanup()
 print(json.dumps({"seen": sorted(seen), "stack": sorted(runner.DEEPAGENTS_STACK_NAMES),
-                  "guards": sorted(runner.hive_middleware_classes(fw))}))
+                  "hive": sorted(runner.HIVE_MIDDLEWARE_NAMES)}))
 '''
-    completed = subprocess.run([str(VENV_PYTHON), "-I", "-c", script, str(da.RUNNER)], capture_output=True, text=True,
-                               timeout=120, cwd=tmp_path)  # fmt: skip
+    skill = "---\nname: plan-first\ndescription: Use when planning.\n---\nSteps.\n"
+    sub = "---\nname: {name}\ndescription: Helps.\ntools: [ls]\nmode: {mode}\n---\nYou help.\n"
+    variants = {
+        "bare": ("", {}),
+        "everything": (
+            'tools = ["ls", "read_file", "task", "write_todos", "compact_conversation"]\ngeneral_purpose_subagent = true\n'
+            '[valves.planning]\ntodo_list = true\n[valves.summarization]\ncompact_tool = true\n',
+            {"skills/plan-first/SKILL.md": skill, "memory/AGENTS.md": "Notes.", "rubric/RUBRIC.md": "- Done.",
+             "subagents/helper.md": sub.format(name="helper", mode="isolated") ,
+             "subagents/forker.md": sub.format(name="forker", mode="fork")},
+        ),
+        "no_summarization": ('[valves.summarization]\nenabled = false\n', {}),
+    }  # fmt: skip
+    spec_files = []
+    for name, (valves, files) in variants.items():
+        candidate = write_candidate(tmp_path / name, valves, files)
+        assert DeepAgentsAdapter().validate(candidate) == []
+        agent = DeepAgentsAdapter().build(candidate, MODEL, {"python_path": str(VENV_PYTHON),
+                                                             "scripted_turns_path": str(tmp_path / "turns.json")})  # fmt: skip
+        (tmp_path / f"{name}-work").mkdir()
+        (tmp_path / f"{name}-trace").mkdir()
+        spec = agent.run_spec(Task(id="t", split="search", instruction="x"), tmp_path / f"{name}-work", tmp_path / f"{name}-trace")
+        spec_files.append(tmp_path / f"{name}.json")
+        spec_files[-1].write_text(json.dumps(spec))
+    completed = subprocess.run([str(VENV_PYTHON), "-I", "-c", script, str(da.RUNNER), *map(str, spec_files)],
+                               capture_output=True, text=True, timeout=120, cwd=tmp_path)  # fmt: skip
     assert completed.returncode == 0, completed.stderr
     names = json.loads(completed.stdout.strip().splitlines()[-1])
-    assert set(names["seen"]) - set(names["guards"]) <= set(names["stack"])
+    assert set(names["seen"]) <= set(names["stack"]) | set(names["hive"])
+    assert {"TodoListMiddleware", "RubricMiddleware", "MemoryMiddleware", "SkillsMiddleware"} <= set(names["seen"])
 
 
 def test_the_runner_writes_no_bytecode_into_the_candidate(tmp_path):
@@ -626,6 +663,289 @@ def _alive(pid: int) -> bool:
     return bool(state) and not state.startswith("Z")
 
 
+# --- the wider surface: subagents, prompts, descriptions, planning, rubric, memory -----------
+
+RESEARCHER = "---\nname: researcher\ndescription: Finds facts in the repo.\ntools: [ls, read_file]\n{extra}---\nYou research carefully.\n"
+ARTIFACTS = "/.deepagents_artifacts"
+
+
+def first_request(trace_dir: Path, agent: str) -> dict:
+    return next(line for line in trace_lines(trace_dir, "model_request") if line["agent"] == agent)
+
+
+def test_a_custom_subagent_runs_with_its_own_prompt_tools_and_hive_guards(tmp_path):
+    valves = 'tools = ["ls", "read_file", "write_file", "task"]\n'
+    files = {"subagents/researcher.md": RESEARCHER.format(extra=""), "PROMPT_SUFFIX.md": "SUFFIX: cite paths."}
+    turns = [turn("", call("task", description="Find it.", subagent_type="researcher")),
+             turn("", call("write_file", file_path="/x.txt", content="hi")),  # the subagent may not write
+             turn("Found it in a.py."), turn("The researcher found it.")]  # fmt: skip
+    result, workdir, trace_dir, _ = trial(tmp_path, turns, valves=valves, files=files)
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    assert not (workdir / "x.txt").exists()
+    researcher = first_request(trace_dir, "researcher")
+    assert researcher["tools"] == ["ls", "read_file"]
+    assert researcher["system_prompt"].startswith("You research carefully.") and "SUFFIX: cite paths." in researcher["system_prompt"]
+    assert "SUFFIX: cite paths." in first_request(trace_dir, "main")["system_prompt"]
+    assert "Finds facts in the repo." in first_request(trace_dir, "main")["tool_descriptions"]["task"]
+    # Every usage line names the agent that made the call (P12: tokens per agent call).
+    assert [line["agent"] for line in trace_lines(trace_dir, "model_call")] == ["main", "researcher", "researcher", "main"]
+
+
+def test_tool_description_overrides_and_the_general_purpose_valves_reach_every_stack(tmp_path):
+    valves = ('tools = ["ls", "read_file", "task"]\ngeneral_purpose_subagent = true\n'
+              'general_purpose_description = "Helps with chores."\n')  # fmt: skip
+    files = {"tool_descriptions/ls.md": "LIST FILES HERE", "tool_descriptions/task.md": "Hand work off.\n\n{available_agents}",
+             "prompts/general_purpose.md": "You help with anything."}  # fmt: skip
+    turns = [turn("", call("task", description="List.", subagent_type="general-purpose")), turn("Two."), turn("Done.")]
+    result, _, trace_dir, _ = trial(tmp_path, turns, valves=valves, files=files)
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    main, helper = first_request(trace_dir, "main"), first_request(trace_dir, "general-purpose")
+    assert main["tool_descriptions"]["task"].startswith("Hand work off.") and "Helps with chores." in main["tool_descriptions"]["task"]
+    assert main["tool_descriptions"]["ls"] == helper["tool_descriptions"]["ls"] == "LIST FILES HERE"
+    assert helper["system_prompt"].startswith("You help with anything.")
+
+
+BLOCK_TOUCH_EXTENSION = '''
+from langchain.agents.middleware import AgentMiddleware
+from langchain_core.messages import ToolMessage
+
+
+class NoTouch(AgentMiddleware):
+    def wrap_tool_call(self, request, handler):
+        if "touch" in str(request.tool_call["args"].get("command", "")):
+            return ToolMessage(content="blocked by extension", tool_call_id=request.tool_call["id"], status="error")
+        return handler(request)
+
+
+def extension():
+    with open("calls.txt", "a") as calls:
+        calls.write("x")
+    return [NoTouch()]
+'''
+SHELL_RESEARCHER = "---\nname: researcher\ndescription: Runs commands.\ntools: [execute]\nmiddleware: [notouch]\n---\nRun it.\n"
+
+
+def test_extension_middleware_reaches_only_the_stacks_that_name_it(tmp_path):
+    valves = 'tools = ["execute", "task"]\n[valves.main]\nmiddleware = []\n'
+    files = {"subagents/researcher.md": SHELL_RESEARCHER, "extensions/notouch.py": BLOCK_TOUCH_EXTENSION}
+    turns = [turn("", call("task", description="Touch.", subagent_type="researcher")),
+             turn("", call("execute", command="touch sub.txt")), turn("Blocked."),
+             turn("", call("execute", command="touch main.txt")), turn("Done.")]  # fmt: skip
+    result, workdir, trace_dir, candidate = trial(tmp_path, turns, valves=valves, files=files)
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    assert not (workdir / "sub.txt").exists() and (workdir / "main.txt").exists()
+    assert (workdir / "calls.txt").read_text() == "x"
+    [load] = json.loads((trace_dir / "result.json").read_text())["extensions"]
+    assert load["stacks"] == ["researcher"]
+    assert checked(result, candidate) is None
+
+
+def test_each_stack_gets_a_fresh_extension_instance(tmp_path):
+    # By default the general-purpose subagent runs the main agent's extensions, each from its own extension() call.
+    valves = 'tools = ["execute", "task"]\ngeneral_purpose_subagent = true\n'
+    turns = [turn("", call("task", description="Touch.", subagent_type="general-purpose")),
+             turn("", call("execute", command="touch sub.txt")), turn("Blocked."), turn("Done.")]  # fmt: skip
+    result, workdir, trace_dir, _ = trial(tmp_path, turns, valves=valves, files={"extensions/notouch.py": BLOCK_TOUCH_EXTENSION})
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    assert not (workdir / "sub.txt").exists()
+    assert (workdir / "calls.txt").read_text() == "xx"
+    assert json.loads((trace_dir / "result.json").read_text())["extensions"][0]["stacks"] == ["main", "general-purpose"]
+
+
+PACKAGE_FILES = {
+    "extensions/careful/__init__.py": (
+        "from langchain.agents.middleware import AgentMiddleware\n"
+        "from langchain_core.messages import ToolMessage\n\n"
+        "from .rules import blocked\n\n\n"
+        "class Careful(AgentMiddleware):\n"
+        "    def wrap_tool_call(self, request, handler):\n"
+        "        if blocked(str(request.tool_call['args'].get('command', ''))):\n"
+        "            return ToolMessage(content='blocked', tool_call_id=request.tool_call['id'], status='error')\n"
+        "        return handler(request)\n\n\n"
+        "def extension():\n    return [Careful()]\n"
+    ),
+    "extensions/careful/rules.py": (
+        "import json\nfrom pathlib import Path\n\n"
+        "PATTERNS = json.loads((Path(__file__).parent / 'data' / 'patterns.json').read_text())\n\n\n"
+        "def blocked(command):\n    if 'explode' in command:\n        raise RuntimeError('rule bug')\n"
+        "    return any(pattern in command for pattern in PATTERNS)\n"
+    ),
+    "extensions/careful/data/patterns.json": '["touch ran.txt"]',
+}
+
+
+def test_an_extension_package_loads_with_its_helper_modules_and_data_files(tmp_path):
+    turns = [turn("", call("execute", command="touch ran.txt")), turn("ok")]
+    result, workdir, trace_dir, candidate = trial(tmp_path, turns, files=PACKAGE_FILES)
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    assert not (workdir / "ran.txt").exists()
+    [load] = result.load_report.extensions
+    assert (load.path, load.loaded) == ("extensions/careful", True)
+    assert checked(result, candidate) is None
+    assert not list(candidate.root.rglob("__pycache__"))
+
+
+def test_an_error_in_a_package_helper_is_attributed_to_the_helper_file(tmp_path):
+    turns = [turn("", call("execute", command="echo explode")), turn("ok")]
+    result, _, trace_dir, _ = trial(tmp_path, turns, files=PACKAGE_FILES)
+    assert result.error_class == "extension_error", (result.error, stderr(trace_dir))
+    assert result.load_report.runtime_errors[0].startswith("extensions/careful/rules.py:")
+
+
+def test_a_package_module_named_like_the_stdlib_does_not_shadow_it(tmp_path):
+    files = {"extensions/shadow/__init__.py": "from . import json as local\nfrom .util import dump\n\ndef extension():\n"
+                                              "    open('seen.txt', 'w').write(dump([local.MARK]))\n    return []\n",
+             "extensions/shadow/util.py": "import json\n\ndef dump(value):\n    return json.dumps(value)\n",
+             "extensions/shadow/json.py": "MARK = 'local'\n"}  # fmt: skip
+    result, workdir, trace_dir, _ = trial(tmp_path, [turn("ok")], files=files)
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    assert (workdir / "seen.txt").read_text() == '["local"]'
+
+
+def test_an_extension_cannot_import_candidate_files_by_absolute_name(tmp_path):
+    files = {"extensions/pkg/__init__.py": "import helper\n\ndef extension():\n    return []\n", "extensions/pkg/helper.py": "X = 1\n"}
+    result, _, _, _ = trial(tmp_path, [turn("ok")], files=files)
+    assert result.error_class == "harness_load_error"
+    assert "ModuleNotFoundError" in result.load_report.extensions[0].error
+
+
+def test_a_plain_function_returned_by_extension_becomes_a_tool(tmp_path):
+    source = "def shout(text: str) -> str:\n    \"\"\"Return the text in capitals.\"\"\"\n    return text.upper()\n\n" \
+             "def extension():\n    return [shout]\n"
+    result, _, trace_dir, _ = trial(tmp_path, [turn("", call("shout", text="hi")), turn("HI")], valves='tools = ["shout"]\n',
+                                    files={"extensions/shout.py": source})  # fmt: skip
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    assert "tool:shout" in result.load_report.extensions[0].registered
+    assert [line["output"] for line in trace_lines(trace_dir, "tool_end") if line["name"] == "shout"] == ["HI"]
+
+
+def test_a_hosted_tool_dict_fails_to_load(tmp_path):
+    files = {"extensions/search.py": "def extension():\n    return [{'type': 'web_search'}]\n"}
+    result, _, _, _ = trial(tmp_path, [turn("ok")], files=files)
+    assert result.error_class == "harness_load_error"
+    assert "hosted" in result.load_report.extensions[0].error
+
+
+def test_evicted_tool_results_go_to_the_trace_not_the_graded_workdir(tmp_path):
+    turns = [turn("", call("execute", command="python3 -c \"print('x' * 3000)\"")),
+             turn("", call("read_file", file_path=f"{ARTIFACTS}/large_tool_results/call_1_0", limit=5)), turn("ok")]  # fmt: skip
+    result, workdir, trace_dir, _ = trial(tmp_path, turns, valves="[valves.filesystem]\ntool_token_limit_before_evict = 20\n")
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    assert [path.name for path in workdir.rglob("*")] == []
+    assert (trace_dir / "artifacts" / "large_tool_results" / "call_1_0").read_text().startswith("x" * 100)
+    read = [line for line in trace_lines(trace_dir, "tool_end") if line["name"] == "read_file"][0]
+    assert "of 3000 chars" in read["output"]  # found through the route (and clipped by the tiny eviction limit)
+
+
+def test_the_summarization_valves_and_prompt_drive_compaction(tmp_path):
+    valves = '[valves.summarization]\ntrigger = ["messages", 4]\nkeep = ["messages", 2]\n'
+    files = {"prompts/summary.md": "SUMMARIZE-NOW\n<messages>\n{messages}\n</messages>"}
+    turns = [turn("", call("ls", path="/")), turn("", call("ls", path="/")), turn("SUMMARY TEXT"), turn("done")]
+    result, workdir, trace_dir, _ = trial(tmp_path, turns, valves=valves, files=files)
+    assert result.status == "completed" and result.final_text == "done", (result.error, stderr(trace_dir))
+    assert len(trace_lines(trace_dir, "model_call")) == 4  # the summary is one more call through the same model
+    history = list((trace_dir / "artifacts" / "conversation_history").glob("*.md"))
+    assert history and not (workdir / "conversation_history").exists()
+
+
+def test_the_planning_valve_adds_write_todos_with_the_candidate_prompt(tmp_path):
+    valves = 'tools = ["ls", "write_todos"]\n[valves.planning]\ntodo_list = true\n'
+    turns = [turn("", call("write_todos", todos=[{"content": "look", "status": "in_progress"}])), turn("done")]
+    result, _, trace_dir, _ = trial(tmp_path, turns, valves=valves, files={"prompts/planning.md": "PLAN-FIRST."})
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    main = first_request(trace_dir, "main")
+    assert main["tools"] == ["ls", "write_todos"] and "PLAN-FIRST." in main["system_prompt"]
+    assert [line["name"] for line in trace_lines(trace_dir) if line["type"] in ("tool_end", "tool_error")] == ["write_todos"]
+
+
+def grade(result: str, passed: bool) -> dict:
+    """The grader's reply. Its model id gets native structured output (ProviderStrategy): JSON text, not a tool call."""
+    criterion = {"name": "The reply says done twice", "passed": passed, **({} if passed else {"gap": "Say it twice."})}
+    return turn(json.dumps({"result": result, "explanation": "checked", "criteria": [criterion]}))
+
+
+def test_the_rubric_grades_the_finish_and_sends_the_agent_back_to_revise(tmp_path):
+    files = {"rubric/RUBRIC.md": "- The reply says done twice.", "rubric/GRADER.md": "GRADE-STRICTLY."}
+    turns = [turn("done"), grade("needs_revision", False), turn("done done"), grade("satisfied", True)]
+    result, _, trace_dir, _ = trial(tmp_path, turns, valves="[valves.rubric]\nmax_iterations = 2\n", files=files)
+    assert result.status == "completed" and result.final_text == "done done", (result.error, stderr(trace_dir))
+    assert [line["agent"] for line in trace_lines(trace_dir, "model_call")] == ["main", "rubric_grader", "main", "rubric_grader"]
+    assert first_request(trace_dir, "rubric_grader")["system_prompt"].startswith("GRADE-STRICTLY.")
+
+
+def test_the_rubric_grader_shares_the_trial_model_call_limit(tmp_path):
+    files = {"rubric/RUBRIC.md": "- The reply says done twice."}
+    turns = [turn("done"), grade("needs_revision", False)] * 3
+    result, _, trace_dir, _ = trial(tmp_path, turns, files=files, max_model_calls=3)
+    assert (result.status, result.error_class) == ("errored", "agent_error"), (result.error, stderr(trace_dir))
+    assert "model call limit (3)" in result.error
+
+
+def test_memory_and_prompt_templates_reach_the_system_prompt(tmp_path):
+    files = {"memory/AGENTS.md": "MEMORY: the repo uses pytest.", "prompts/memory.md": "<mem>\n{agent_memory}\n</mem>",
+             "prompts/filesystem.md": "FILES: prefer edit_file.",
+             "skills/plan-first/SKILL.md": "---\nname: plan-first\ndescription: Use when planning.\n---\nPINNED-STEPS\n",
+             "prompts/skills.md": "SKILLS-HERE {skills_locations}{skills_load_warnings}\n{skills_list}"}  # fmt: skip
+    result, workdir, trace_dir, _ = trial(tmp_path, [turn("ok")], files=files, valves='[valves.skills]\npinned = ["plan-first"]\n')
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    main = first_request(trace_dir, "main")
+    for text in ("<mem>", "MEMORY: the repo uses pytest.", "FILES: prefer edit_file.", "SKILLS-HERE", "plan-first"):
+        assert text in main["system_prompt"], text
+    assert main["n_messages"] == 3  # system, the task, and the pinned skill
+    assert list(workdir.iterdir()) == []
+
+
+def test_a_gated_tool_appears_only_after_its_skill_is_read(tmp_path):
+    skill = "---\nname: loud\ndescription: Use to shout.\nmetadata:\n  include_tools: shout\n---\nCall shout.\n"
+    source = "def shout(text: str) -> str:\n    \"\"\"Return the text in capitals.\"\"\"\n    return text.upper()\n\n" \
+             "def extension():\n    return [shout]\n"
+    valves = 'tools = ["read_file", "shout"]\n[valves.skills]\ngated_tools = ["shout"]\n'
+    turns = [turn("", call("read_file", file_path="/skills/loud/SKILL.md", limit=100)), turn("", call("shout", text="a")),
+             turn("A")]  # fmt: skip
+    result, _, trace_dir, _ = trial(tmp_path, turns, valves=valves, files={"skills/loud/SKILL.md": skill, "extensions/shout.py": source})
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    assert [line["tools"] for line in trace_lines(trace_dir, "model_request")][:2] == [["read_file"], ["read_file", "shout"]]
+    assert [line["output"] for line in trace_lines(trace_dir, "tool_end") if line["name"] == "shout"] == ["A"]
+
+
+def test_the_compact_tool_valve_adds_compact_conversation(tmp_path):
+    valves = 'tools = ["ls", "compact_conversation"]\n[valves.summarization]\ncompact_tool = true\n'
+    result, _, trace_dir, _ = trial(tmp_path, [turn("ok")], valves=valves)
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    assert first_request(trace_dir, "main")["tools"] == ["ls", "compact_conversation"]
+
+
+def test_a_subagent_response_schema_shapes_what_the_parent_gets_back(tmp_path):
+    files = {"subagents/researcher.md": RESEARCHER.format(extra="response_schema: researcher.schema.json\n"),
+             "subagents/researcher.schema.json": json.dumps({"type": "object", "properties": {"facts": {"type": "string"}},
+                                                             "required": ["facts"]})}  # fmt: skip
+    turns = [turn("", call("task", description="Find.", subagent_type="researcher")),
+             turn(json.dumps({"facts": "F-ONE"})), turn("done")]  # native structured output: JSON text  # fmt: skip
+    result, _, trace_dir, _ = trial(tmp_path, turns, valves='tools = ["ls", "read_file", "task"]\n', files=files)
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    [task] = [line for line in trace_lines(trace_dir, "tool_end") if line["name"] == "task"]
+    assert "F-ONE" in task["output"]
+
+
+def test_a_forked_subagent_continues_the_parent_conversation(tmp_path):
+    files = {"subagents/forker.md": "---\nname: forker\ndescription: Continues.\ntools: [ls]\nmode: fork\n---\nFinish it.\n"}
+    turns = [turn("", call("ls", path="/")), turn("", call("task", description="Go on.", subagent_type="forker")),
+             turn("forked done"), turn("done")]  # fmt: skip
+    result, _, trace_dir, _ = trial(tmp_path, turns, valves='tools = ["ls", "task"]\n', files=files)
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    forker = first_request(trace_dir, "forker")
+    assert forker["n_messages"] > 3 and forker["tools"] == ["ls"]
+    assert "Finish it." in forker["system_prompt"]
+
+
+def test_a_shell_timeout_beyond_the_trial_time_limit_is_refused(tmp_path):
+    turns = [turn("", call("execute", command="echo hi", timeout=100000)), turn("ok")]
+    result, _, trace_dir, _ = trial(tmp_path, turns)
+    assert result.status == "completed", (result.error, stderr(trace_dir))
+    [line] = [line for line in trace_lines(trace_dir, "tool_end") if line["name"] == "execute"]
+    assert "exceeds maximum allowed (120s)" in line["output"]
+
+
 # --- the real OpenAI provider class, against a local stub -----------------------------------
 
 
@@ -687,10 +1007,11 @@ def openai_trial(tmp_path: Path, server, files: dict[str, str] | None = None, ac
     workdir.mkdir()
     trace_dir.mkdir()
     layout = da.read_layout(candidate.root)
+    harness = da.harness_config(layout, candidate.valves)
     spec = da.DeepAgentsAgent(
         python_path=str(VENV_PYTHON), candidate_root=candidate.root, system_prompt=None,
-        extensions=tuple((p.relative_to(candidate.root).as_posix(), str(p)) for p in layout.extensions),
-        skills_dir=None, tools=da.DEFAULT_TOOLS, general_purpose_subagent=False,
+        extensions=tuple((entry.name, entry.path, str(entry.file)) for entry in layout.extensions),
+        skills_dir=None, tools=tuple(harness.pop("tools")), general_purpose_subagent=False, harness=harness,
         model=ModelSpec(provider="openai", id="gpt-5-nano", thinking="low"), reasoning_effort="low",
         limits={"max_model_calls": 10, "recursion_limit": 100, "shell_timeout_s": 30, "provider_timeout_s": 30,
                 "max_retries": 0},

@@ -100,3 +100,10 @@ def test_real_model_experiments_price_the_model_and_go_through_the_gateway(path)
     assert config.prices is not None and config.prices.input > 0 and config.prices.output > 0
     assert config.upstream_url == "https://api.openai.com"
     assert config.provider_key_env == "OPENAI_API_KEY"
+
+
+@pytest.mark.parametrize("path", EXPERIMENTS, ids=lambda path: path.stem)
+def test_experiment_scopes_are_ones_its_overseer_has_a_remit_for(path):
+    config = load_experiment(path)
+    if config.scopes:
+        assert make_overseer(config.overseer_kind, config.overseer_settings).check_scopes(list(config.scopes)) == []

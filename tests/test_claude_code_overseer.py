@@ -1,3 +1,4 @@
+import dataclasses
 import json
 import os
 import shlex
@@ -7,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from hive.candidate import Candidate
-from hive.contracts import MetricSpec, Overseer, OverseerBrief, Proposal
+from hive.contracts import AttemptEvidence, MetricSpec, Overseer, OverseerBrief, Proposal
 from hive.overseers.claude_code import ClaudeCodeOverseer
 from hive.overseers.claude_code.overseer import build_workspace
 
@@ -167,6 +168,18 @@ def test_context_has_no_extension_guide_when_the_framework_has_none(brief, tmp_p
     assert not (context / "extensions.md").exists()
 
 
+def test_context_holds_a_copy_of_the_reference_sources(brief, tmp_path):
+    reference = tmp_path / "reference"
+    (reference / "types").mkdir(parents=True)
+    (reference / "types" / "api.d.ts").write_text("export interface Hook {}\n")
+    context = built_context(OverseerBrief(**{**brief.__dict__, "reference_dir": reference}), tmp_path)
+    assert (context / "reference" / "types" / "api.d.ts").read_text() == "export interface Hook {}\n"
+
+
+def test_context_has_no_reference_sources_when_the_adapter_vendors_none(brief, tmp_path):
+    assert not (built_context(brief, tmp_path) / "reference").exists()
+
+
 def test_missing_evidence_dir_is_skipped_without_error(monkeypatch, fake_claude_bin, brief, tmp_path):
     brief_without_evidence = OverseerBrief(**{**brief.__dict__, "evidence_dir": tmp_path / "does-not-exist"})
     proposal, workspace = run(monkeypatch, fake_claude_bin, brief_without_evidence, tmp_path)
@@ -309,6 +322,108 @@ def test_history_paths_are_redacted(run_tree_brief, tmp_path):
     assert json.loads((context / "history.json").read_text())[0]["error"] == (
         "could not read <outside the workspace>/report.json"
     )
+
+
+# --- earlier attempts (tasks/harness2-adoptions.md §1) ------------------------------------------
+
+ATTEMPT_DIFF = '--- a/SYSTEM.md\n+++ b/SYSTEM.md\n@@ -1 +1 @@\n-You are careful.\n+You are very careful.\n'
+
+
+def write_attempt(bundle: Path, run_dir: Path, name: str = "gen-001", with_evidence: bool = True) -> AttemptEvidence:
+    """An attempt shaped like the loop's: copies in the bundle, recorded under run_dir/evals/<name>."""
+    origin = run_dir / "evals" / name / "trials"
+    target = bundle / "attempts" / name
+    target.mkdir(parents=True)
+    (target / "diff.patch").write_text(ATTEMPT_DIFF)
+    trial = {"task_id": "q1", "trial": 1, "status": "scored", "trial_dir": "trials/q1/1"}
+    report = {"split": "search", "tasks": [{"task_id": "q1", "trials": [trial]}]}
+    (target / "report.json").write_text(json.dumps(report))
+    (target / "parent_report.json").write_text(json.dumps(report))
+    evidence_dir = None
+    if with_evidence:
+        evidence_dir = target / "trials"
+        trial_copy = evidence_dir / "q1" / "1"
+        (trial_copy / "trace").mkdir(parents=True)
+        (trial_copy / "outcome.json").write_text(json.dumps(trial))
+        incumbent_trial = run_dir / "evals" / "gen-000" / "trials" / "q1" / "1"
+        (trial_copy / "trace" / "session.jsonl").write_text(
+            json.dumps({"cwd": str(origin / "q1" / "1" / "workdir"), "saw": str(incumbent_trial / "x.txt")},
+                       ensure_ascii=False) + "\n"  # fmt: skip
+        )
+    return AttemptEvidence(
+        name=name, generation=1, scope=None, candidate_id="child1", parent_id="abc123", promoted=False,
+        reason="rejected (child does not beat the incumbent by more than the margin): ...",
+        diff=target / "diff.patch", report=target / "report.json", parent_report=target / "parent_report.json",
+        evidence_dir=evidence_dir, evidence_origin=origin,
+        note="" if with_evidence else "traces left out: capped",
+    )  # fmt: skip
+
+
+@pytest.fixture
+def attempt_brief(run_tree_brief, tmp_path) -> tuple[OverseerBrief, Path]:
+    brief, run_dir = run_tree_brief
+    attempt = dataclasses.replace(write_attempt(tmp_path / "bundle", run_dir), parent_id=brief.incumbent.id)
+    return OverseerBrief(**{**brief.__dict__, "attempts": (attempt,)}), run_dir
+
+
+def test_context_holds_each_attempt_with_its_diff_and_reports(attempt_brief, tmp_path):
+    brief, _ = attempt_brief
+    attempt = built_context(brief, tmp_path) / "attempts" / "gen-001"
+    assert (attempt / "diff.patch").read_text() == ATTEMPT_DIFF
+    assert json.loads((attempt / "report.json").read_text())["split"] == "search"
+    assert json.loads((attempt / "parent_report.json").read_text())["split"] == "search"
+    assert (attempt / "evidence" / "q1" / "1" / "outcome.json").is_file()
+
+
+def test_attempt_json_records_the_decision_and_the_parent(attempt_brief, tmp_path):
+    brief, _ = attempt_brief
+    record = json.loads((built_context(brief, tmp_path) / "attempts" / "gen-001" / "attempt.json").read_text())
+    assert record["candidate_id"] == "child1"
+    assert record["parent_id"] == brief.incumbent.id
+    assert record["promoted"] is False
+    assert record["reason"].startswith("rejected")
+    # The parent is the incumbent here, so its traces are the "before" side in context/evidence/.
+    assert record["parent_is_the_incumbent"] is True
+
+
+def test_attempt_trial_dirs_are_relative_to_the_attempts_own_evidence(attempt_brief, tmp_path):
+    brief, _ = attempt_brief
+    attempt = built_context(brief, tmp_path) / "attempts" / "gen-001"
+    report = json.loads((attempt / "report.json").read_text())
+    trial_dir = report["tasks"][0]["trials"][0]["trial_dir"]
+    assert trial_dir == "q1/1"
+    assert (attempt / "evidence" / trial_dir / "outcome.json").is_file()
+
+
+def test_attempt_trace_paths_into_its_own_trials_become_relative(attempt_brief, tmp_path):
+    brief, _ = attempt_brief
+    trace = built_context(brief, tmp_path) / "attempts" / "gen-001" / "evidence" / "q1" / "1" / "trace" / "session.jsonl"
+    line = json.loads(trace.read_text().splitlines()[0])
+    assert line["cwd"] == "q1/1/workdir"
+    assert line["saw"] == "<outside the workspace>/x.txt"
+
+
+def test_no_attempt_file_names_a_location_outside_the_workspace(attempt_brief, tmp_path):
+    brief, run_dir = attempt_brief
+    attempts = built_context(brief, tmp_path) / "attempts"
+    forbidden = {str(tmp_path), str(tmp_path.resolve()), json.dumps(str(run_dir))[1:-1], "café"}
+    for path in attempts.rglob("*"):
+        if path.is_file() and not path.is_symlink():
+            for spelling in forbidden:
+                assert spelling not in path.read_text(), f"{spelling!r} in {path}"
+
+
+def test_an_attempt_without_traces_says_why(run_tree_brief, tmp_path):
+    brief, run_dir = run_tree_brief
+    attempt = write_attempt(tmp_path / "bundle", run_dir, with_evidence=False)
+    context = built_context(OverseerBrief(**{**brief.__dict__, "attempts": (attempt,)}), tmp_path)
+    copied = context / "attempts" / "gen-001"
+    assert not (copied / "evidence").exists()
+    assert json.loads((copied / "attempt.json").read_text())["note"] == "traces left out: capped"
+
+
+def test_context_has_no_attempts_dir_without_attempts(brief, tmp_path):
+    assert not (built_context(brief, tmp_path) / "attempts").exists()
 
 
 # --- prompt ---------------------------------------------------------------------------------
@@ -560,3 +675,80 @@ def test_existing_workspace_candidate_yields_error_instead_of_raising(monkeypatc
     proposal, _ = run(monkeypatch, fake_claude_bin, brief, tmp_path)
     assert proposal.candidate_dir is None
     assert "workspace" in proposal.error
+
+
+def test_prompt_describes_earlier_attempts_when_there_are_some(monkeypatch, fake_claude_bin, attempt_brief, tmp_path,
+                                                               record_path):  # fmt: skip
+    brief, _ = attempt_brief
+    run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    prompt = flag_value(recorded_argv(record_path), "-p")
+    assert "context/attempts/" in prompt
+    assert "compare" in prompt.lower() and "parent" in prompt.lower()
+
+
+def test_prompt_does_not_mention_attempts_when_there_are_none(monkeypatch, fake_claude_bin, brief, tmp_path, record_path):
+    run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    assert "context/attempts" not in flag_value(recorded_argv(record_path), "-p")
+
+
+def test_prompt_says_to_weigh_a_tasks_trials_as_one_distribution(monkeypatch, fake_claude_bin, brief, tmp_path,
+                                                                 record_path):  # fmt: skip
+    run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    prompt = flag_value(recorded_argv(record_path), "-p").lower()
+    assert "one distribution" in prompt
+    assert "not a pattern" in prompt
+
+
+def test_prompt_asks_the_observed_part_to_cite_evidence_paths(monkeypatch, fake_claude_bin, brief, tmp_path, record_path):
+    run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    prompt = flag_value(recorded_argv(record_path), "-p")
+    observed = prompt[prompt.index("## Observed"):prompt.index("## Changed")]
+    assert "context/evidence/" in observed
+    assert "cite" in observed.lower()
+
+
+# --- scopes (tasks/harness2-adoptions.md §2) ----------------------------------------------------
+
+SCOPES_DIR = Path(__file__).resolve().parents[1] / "hive" / "overseers" / "claude_code" / "scopes"
+
+
+def scoped(brief: OverseerBrief, scope: str | None) -> OverseerBrief:
+    return OverseerBrief(**{**brief.__dict__, "scope": scope})
+
+
+def test_the_suggested_scopes_ship_with_the_overseer():
+    assert ClaudeCodeOverseer().check_scopes(["topology", "single_agent"]) == []
+
+
+def test_an_unknown_scope_is_a_problem():
+    [problem] = ClaudeCodeOverseer().check_scopes(["topology", "no-such-scope"])
+    assert "no-such-scope" in problem
+
+
+def test_a_scoped_workspace_holds_its_remit(brief, tmp_path):
+    context = built_context(scoped(brief, "topology"), tmp_path)
+    assert (context / "remit.md").read_text() == (SCOPES_DIR / "topology.md").read_text()
+
+
+def test_an_unscoped_workspace_has_no_remit(brief, tmp_path):
+    assert not (built_context(brief, tmp_path) / "remit.md").exists()
+
+
+def test_a_scoped_prompt_states_the_remit(monkeypatch, fake_claude_bin, brief, tmp_path, record_path):
+    run(monkeypatch, fake_claude_bin, scoped(brief, "single_agent"), tmp_path)
+    prompt = flag_value(recorded_argv(record_path), "-p")
+    assert "## Your remit" in prompt
+    assert (SCOPES_DIR / "single_agent.md").read_text().strip() in prompt
+
+
+def test_an_unscoped_prompt_has_no_remit(monkeypatch, fake_claude_bin, brief, tmp_path, record_path):
+    run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    assert "remit" not in flag_value(recorded_argv(record_path), "-p").lower()
+
+
+def test_an_unknown_scope_in_a_brief_is_a_failed_proposal_that_costs_nothing(monkeypatch, fake_claude_bin, brief,
+                                                                             tmp_path):  # fmt: skip
+    proposal, _ = run(monkeypatch, fake_claude_bin, scoped(brief, "no-such-scope"), tmp_path)
+    assert proposal.candidate_dir is None
+    assert "no-such-scope" in proposal.error
+    assert proposal.cost_usd == 0.0

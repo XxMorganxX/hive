@@ -1202,6 +1202,34 @@ def test_a_provider_reporting_another_model_is_model_mismatch(candidate, tmp_pat
     assert trial.usage == CHAT_BILL  # the mismatched call was still billed
 
 
+def test_a_completed_run_with_no_model_call_through_the_gateway_is_model_mismatch(candidate, tmp_path, upstream):
+    # Candidate code can answer from an in-process fake provider (Pi's registerProvider plus pi-ai's
+    # faux provider does), and the gateway never sees it. A finished run that never got a reply
+    # from the frozen model did not run on it (P3).
+    suite = FakeSuite([search_task("t1")])
+    trial = only_trial(gateway_eval(candidate, lambda task, workdir, trace_dir, endpoint: completed(), tmp_path,
+                                    upstream=upstream, suite=suite))  # fmt: skip
+    assert (trial.status, trial.error_class) == ("errored", "model_mismatch")
+    assert "no model call" in trial.detail
+    assert suite.grade_calls == []
+
+
+def test_a_completed_run_whose_every_call_failed_upstream_is_model_mismatch(candidate, tmp_path, upstream):
+    statuses: list[int] = []
+    trial = only_trial(gateway_eval(candidate, calls_then(statuses, ["server_error"]), tmp_path, upstream=upstream))
+    assert statuses and all(status >= 400 for status in statuses)
+    assert trial.error_class == "model_mismatch"
+
+
+def test_an_errored_run_with_no_model_call_keeps_its_own_error(candidate, tmp_path, upstream):
+    # A run that crashed before its first call is the agent's failure, not a model bypass.
+    errored_run = AgentResult(status="errored", final_text="", usage=Usage(), wall_clock_s=1.0, error="boom",
+                              error_class="agent_error")  # fmt: skip
+    trial = only_trial(gateway_eval(candidate, lambda task, workdir, trace_dir, endpoint: errored_run, tmp_path,
+                                    upstream=upstream))  # fmt: skip
+    assert (trial.error_class, trial.detail) == ("agent_error", "boom")
+
+
 def test_model_mismatch_outranks_the_agents_own_error_class(candidate, tmp_path, upstream):
     statuses: list[int] = []
     errored_run = AgentResult(status="errored", final_text="", usage=Usage(), wall_clock_s=1.0, error="boom",
@@ -1264,9 +1292,10 @@ def test_a_call_without_usage_keeps_the_result_but_marks_spend_as_a_lower_bound(
 
 def test_a_call_still_running_at_close_marks_spend_as_a_lower_bound(candidate, tmp_path):
     def leave_a_call_running(task, workdir, trace_dir, endpoint):
+        model_call(endpoint)  # one answered call: a run with none is model_mismatch
         threading.Thread(target=model_call, args=(endpoint,), kwargs={"scenario": "hang"}, daemon=True).start()
         deadline = time.monotonic() + 5
-        while not slow.requests and time.monotonic() < deadline:
+        while len(slow.requests) < 2 and time.monotonic() < deadline:
             time.sleep(0.01)
         return completed()
 

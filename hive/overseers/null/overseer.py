@@ -7,7 +7,7 @@ evaluation noise alone, which is the baseline every real overseer must beat.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +26,11 @@ class NullOverseer:
     def __init__(self, settings: Mapping[str, Any] | None = None) -> None:
         # Nothing to configure: the null control is the same in every experiment.
         self.settings = dict(settings or {})
+
+    def check_scopes(self, scopes: Sequence[str]) -> list[str]:
+        # The null control ignores remits, and must run with the same scopes as the arm it
+        # controls for (P9): N unchanged copies per generation, which the loop scores once.
+        return []
 
     def propose(self, brief: OverseerBrief, workspace: Path) -> Proposal:
         destination = Path(workspace) / CANDIDATE_DIR

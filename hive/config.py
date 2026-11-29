@@ -10,7 +10,10 @@ keys are errors. Every problem is collected and reported at once, so fixing a
 config takes one round trip rather than one per mistake.
 
 Plug-in sections ([agent], [suite], [overseer]) are open: their extra keys belong
-to the plug-in, which validates them itself. One convention applies to all of them:
+to the plug-in, which validates them itself. [overseer] also holds a few keys that belong to
+the controller, because they shape what every overseer is given and asked for
+(OVERSEER_CONTROLLER_KEYS); the loader takes those out, as it does `kind`, so the plug-in
+never sees them. One convention applies to all of them:
 a key ending in `_file`, `_dir` or `_path` is a path, and a relative one resolves against the
 config file's directory, like `seed_candidate` and `output_dir` do.
 
@@ -19,6 +22,9 @@ tokens, required for every provider but the offline `scripted` one, because the 
 computes each trial's cost from it, P12) and `upstream_url` (defaulted by provider). The
 environment variable holding the provider's key is fixed here by provider, not configured:
 the key is read once by the controller and never written to any file.
+
+[execution] has one key, `backend`: "host" (the default; trials are host processes) or "docker"
+(each trial in its own container whose only network path is the gateway; hive/sandbox).
 """
 
 from __future__ import annotations
@@ -38,7 +44,7 @@ from urllib.parse import urlsplit
 from hive.contracts import ModelSpec
 from hive.pricing import Prices, parse_prices
 
-KNOWN_SECTIONS = ("experiment", "model", "agent", "suite", "evaluation", "loop", "overseer")
+KNOWN_SECTIONS = ("experiment", "model", "agent", "suite", "evaluation", "loop", "overseer", "execution")
 
 # Sections whose keys are all HIVE's own; any other key in them is a typo.
 STRICT_SECTION_KEYS: dict[str, tuple[str, ...]] = {
@@ -46,6 +52,7 @@ STRICT_SECTION_KEYS: dict[str, tuple[str, ...]] = {
     "model": ("provider", "id", "thinking", "prices", "upstream_url"),
     "evaluation": ("trials_per_task", "concurrency", "max_model_calls_per_trial"),
     "loop": ("generations", "promotion_margin", "max_usd"),
+    "execution": ("backend",),
 }
 
 DEFAULT_OUTPUT_DIR = "experience"
@@ -54,6 +61,19 @@ DEFAULT_CONCURRENCY = 1
 DEFAULT_GENERATIONS = 1
 DEFAULT_PROMOTION_MARGIN = 0.0
 DEFAULT_MAX_MODEL_CALLS_PER_TRIAL = 50
+# The overseer brief carries the evaluated children of this many recent generations, with their
+# diffs and traces (tasks/harness2-adoptions.md §1); 0 gives the incumbent's evidence alone.
+DEFAULT_ATTEMPT_EVIDENCE_GENERATIONS = 2
+# A ceiling on the attempt traces copied into one brief. Reports and diffs always go in.
+DEFAULT_ATTEMPT_EVIDENCE_MAX_BYTES = 50_000_000
+
+# [overseer] keys the controller reads; every other key is the overseer plug-in's.
+OVERSEER_CONTROLLER_KEYS = ("kind", "attempt_evidence_generations", "attempt_evidence_max_bytes", "require_citations",
+                            "scopes")  # fmt: skip
+# [execution] backend: where trials run (hive/sandbox). "host" keeps scripted dry runs and the
+# offline test suite free of Docker; real-run experiments set "docker" (P7).
+EXECUTION_BACKENDS = ("host", "docker")
+DEFAULT_EXECUTION_BACKEND = "host"
 
 # The offline provider: the scripted agent calls no model, so it gets no gateway, prices or key.
 OFFLINE_PROVIDER = "scripted"
@@ -65,6 +85,8 @@ KNOWN_PROVIDERS = tuple(sorted({OFFLINE_PROVIDER, *PROVIDER_KEY_ENV}))
 
 # The name becomes a directory under output_dir, so it must not be able to climb out of it.
 _SAFE_NAME = re.compile(r"[A-Za-z0-9._-]+")
+# A scope names a remit file and becomes part of directory names (gen-001-<scope>).
+_SAFE_SCOPE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 
 
 class ConfigError(Exception):
@@ -99,6 +121,15 @@ class ExperimentConfig:
     prices: Prices | None = None  # [model] prices; None only for the scripted provider
     upstream_url: str | None = None  # [model] upstream_url or the provider's default; None for scripted
     max_model_calls_per_trial: int = DEFAULT_MAX_MODEL_CALLS_PER_TRIAL
+    # The controller's [overseer] keys (OVERSEER_CONTROLLER_KEYS besides kind).
+    attempt_evidence_generations: int = DEFAULT_ATTEMPT_EVIDENCE_GENERATIONS
+    attempt_evidence_max_bytes: int = DEFAULT_ATTEMPT_EVIDENCE_MAX_BYTES
+    # Reject a changed child whose rationale cites no existing evidence, before it is scored (§3).
+    require_citations: bool = True
+    # One proposal per scope per generation, each with its own remit (§2); () is one unscoped proposal.
+    scopes: tuple[str, ...] = ()
+    # [execution] backend: "host" (trials are host processes, unisolated) or "docker" (hive/sandbox).
+    execution_backend: str = DEFAULT_EXECUTION_BACKEND
 
     @property
     def uses_gateway(self) -> bool:
@@ -180,6 +211,34 @@ class _Section:
             return None
         return float(value)
 
+    def boolean(self, key: str, default: bool) -> bool | None:
+        value = self._get(key, required=False)
+        if value is None:
+            return default
+        if not isinstance(value, bool):
+            self.problem(f"{key} must be true or false, got {value!r}")
+            return None
+        return value
+
+    def names(self, key: str, pattern: re.Pattern[str]) -> tuple[str, ...] | None:
+        """A list of distinct strings that each match `pattern`; () when the key is absent."""
+        value = self._get(key, required=False)
+        if value is None:
+            return ()
+        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+            self.problem(f"{key} must be a list of names, got {value!r}")
+            return None
+        bad = [item for item in value if not pattern.fullmatch(item)]
+        if bad:
+            self.problem(
+                f"{key}: each name must be letters, digits, '_' or '-', starting with a letter or digit; got {bad!r}"
+            )
+            return None
+        if len(set(value)) != len(value):
+            self.problem(f"{key} must not repeat a name, got {value!r}")
+            return None
+        return tuple(value)
+
     def reject_unknown_keys(self) -> None:
         if self.table is None:
             return
@@ -188,10 +247,11 @@ class _Section:
             if key not in allowed:
                 self.problem(f"unknown key {key!r}")
 
-    def settings(self, excluding: str | None = None) -> dict[str, Any]:
+    def settings(self, excluding: str | tuple[str, ...] = ()) -> dict[str, Any]:
         if self.table is None:
             return {}
-        return {key: value for key, value in self.table.items() if key != excluding}
+        excluded = (excluding,) if isinstance(excluding, str) else excluding
+        return {key: value for key, value in self.table.items() if key not in excluded}
 
 
 def _read_toml(config_path: Path) -> dict[str, Any]:
@@ -302,13 +362,26 @@ def load_experiment(path: Path | str) -> ExperimentConfig:
 
     overseer = sections["overseer"]
     overseer_kind = overseer.string("kind")
+    attempt_evidence_generations = overseer.integer(
+        "attempt_evidence_generations", DEFAULT_ATTEMPT_EVIDENCE_GENERATIONS, minimum=0
+    )
+    attempt_evidence_max_bytes = overseer.integer("attempt_evidence_max_bytes", DEFAULT_ATTEMPT_EVIDENCE_MAX_BYTES, minimum=0)
+    require_citations = overseer.boolean("require_citations", default=True)
+    scopes = overseer.names("scopes", _SAFE_SCOPE)
+
+    execution = sections["execution"]
+    execution_backend = execution.string("backend", default=DEFAULT_EXECUTION_BACKEND)
+    if execution_backend is not None and execution_backend not in EXECUTION_BACKENDS:
+        execution.problem(f"backend {execution_backend!r} is not supported; use one of {list(EXECUTION_BACKENDS)}")
 
     base = config_path.parent
     agent_settings = _resolve_path_settings("agent", sections["agent"].settings(), base, problems)
     if "prices" in agent_settings:
         problems.append("[agent] prices moved to [model] prices: cost is a property of the model, computed by the gateway")
     suite_settings = _resolve_path_settings("suite", suite.settings(excluding="name"), base, problems)
-    overseer_settings = _resolve_path_settings("overseer", overseer.settings(excluding="kind"), base, problems)
+    overseer_settings = _resolve_path_settings(
+        "overseer", overseer.settings(excluding=OVERSEER_CONTROLLER_KEYS), base, problems
+    )
 
     if problems:
         raise ConfigError(config_path, problems)
@@ -332,6 +405,11 @@ def load_experiment(path: Path | str) -> ExperimentConfig:
         prices=prices,
         upstream_url=upstream_url,
         max_model_calls_per_trial=max_model_calls_per_trial,
+        attempt_evidence_generations=attempt_evidence_generations,
+        attempt_evidence_max_bytes=attempt_evidence_max_bytes,
+        require_citations=require_citations,
+        scopes=scopes,
+        execution_backend=execution_backend,
     )
 
 

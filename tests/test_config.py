@@ -577,3 +577,70 @@ def test_thinking_must_be_a_level_every_framework_and_the_gateway_share(tmp_path
 @pytest.mark.parametrize("level", ["minimal", "low", "medium", "high"])
 def test_shared_thinking_levels_load(tmp_path, level):
     assert load_experiment(write_config(tmp_path, {"model": {"thinking": f'"{level}"'}})).model.thinking == level
+
+
+# --- the controller's [overseer] keys ----------------------------------------------------------
+
+
+def test_attempt_evidence_defaults_to_the_last_two_generations(tmp_path):
+    config = load_experiment(write_config(tmp_path))
+    assert config.attempt_evidence_generations == 2
+    assert config.attempt_evidence_max_bytes == 50_000_000
+
+
+def test_attempt_evidence_settings_are_read_from_the_overseer_section(tmp_path):
+    overrides = {"overseer": {"attempt_evidence_generations": "0", "attempt_evidence_max_bytes": "1_000"}}
+    config = load_experiment(write_config(tmp_path, overrides))
+    assert (config.attempt_evidence_generations, config.attempt_evidence_max_bytes) == (0, 1000)
+
+
+def test_controller_keys_are_not_passed_to_the_overseer_plugin(tmp_path):
+    overrides = {"overseer": {"kind": '"claude_code"', "model": '"sonnet"', "attempt_evidence_generations": "3"}}
+    config = load_experiment(write_config(tmp_path, overrides))
+    assert config.overseer_settings == {"model": "sonnet"}
+
+
+@pytest.mark.parametrize(
+    "key, value", [("attempt_evidence_generations", "-1"), ("attempt_evidence_generations", "true"),
+                   ("attempt_evidence_max_bytes", "-5"), ("attempt_evidence_max_bytes", "1.5")],
+)  # fmt: skip
+def test_invalid_attempt_evidence_settings_are_problems(tmp_path, key, value):
+    problems = problems_for(write_config(tmp_path, {"overseer": {key: value}}))
+    assert any(key in problem for problem in problems)
+
+
+def test_snapshot_records_the_attempt_evidence_settings(tmp_path):
+    data = snapshot(load_experiment(write_config(tmp_path)))
+    assert (data["attempt_evidence_generations"], data["attempt_evidence_max_bytes"]) == (2, 50_000_000)
+
+
+def test_citations_are_required_by_default(tmp_path):
+    assert load_experiment(write_config(tmp_path)).require_citations is True
+
+
+def test_citations_can_be_turned_off(tmp_path):
+    config = load_experiment(write_config(tmp_path, {"overseer": {"require_citations": "false"}}))
+    assert config.require_citations is False
+    assert "require_citations" not in config.overseer_settings
+
+
+def test_require_citations_must_be_a_boolean(tmp_path):
+    problems = problems_for(write_config(tmp_path, {"overseer": {"require_citations": '"yes"'}}))
+    assert any("require_citations" in problem for problem in problems)
+
+
+def test_scopes_default_to_none_for_one_unscoped_proposal(tmp_path):
+    assert load_experiment(write_config(tmp_path)).scopes == ()
+
+
+def test_scopes_are_read_in_order(tmp_path):
+    config = load_experiment(write_config(tmp_path, {"overseer": {"scopes": '["topology", "single_agent"]'}}))
+    assert config.scopes == ("topology", "single_agent")
+    assert "scopes" not in config.overseer_settings
+    assert snapshot(config)["scopes"] == ["topology", "single_agent"]
+
+
+@pytest.mark.parametrize("value", ['"topology"', '["topology", "topology"]', '["../escape"]', '[""]', "[1]"])
+def test_invalid_scopes_are_problems(tmp_path, value):
+    problems = problems_for(write_config(tmp_path, {"overseer": {"scopes": value}}))
+    assert any("scopes" in problem for problem in problems)

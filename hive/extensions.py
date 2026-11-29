@@ -16,14 +16,25 @@ from hive.contracts import EXTENSIONS_DIR, LIFECYCLE_POINTS, ExtensionSpec, Load
 
 
 def expected_extension_files(candidate: Candidate, spec: ExtensionSpec | None) -> list[str]:
-    """Candidate-relative paths of every file that must load as an extension, sorted."""
+    """Candidate-relative paths of every extension that must load, sorted.
+
+    A file directly in `extensions/` with a declared suffix is one extension. A directory
+    `extensions/<name>/` holding one of the spec's `package_entries` is one extension, named by
+    the directory; everything else inside it is a helper. Anything else is not expected to load:
+    the adapter's validate decides whether it is allowed at all.
+    """
     if spec is None:
         return []
-    return [
-        relative.as_posix()
-        for relative in content_files(candidate.root)
-        if relative.parts[0] == EXTENSIONS_DIR and relative.suffix in spec.suffixes
-    ]
+    expected = set()
+    for relative in content_files(candidate.root):
+        parts = relative.parts
+        if parts[0] != EXTENSIONS_DIR:
+            continue
+        if len(parts) == 2 and relative.suffix in spec.suffixes:
+            expected.add(relative.as_posix())
+        elif len(parts) == 3 and parts[2] in spec.package_entries:
+            expected.add(f"{EXTENSIONS_DIR}/{parts[1]}")
+    return sorted(expected)
 
 
 def load_problem(
@@ -73,6 +84,18 @@ def render_extension_guide(spec: ExtensionSpec | None) -> str:
         f"- **Each file must:** {spec.entry_convention}",
         f"- **Framework version:** {spec.framework_version} (pinned; write against this version's API)",
     ]
+    if spec.package_entries:
+        entries = " or ".join(f"`{EXTENSIONS_DIR}/<name>/{entry}`" for entry in spec.package_entries)
+        lines.append(
+            f"- **Packages:** a directory with {entries} is one extension, and its entry file follows the "
+            "rule above. Other files in the directory are helper modules or data files it can import or read."
+        )
+    if spec.reference_dir is not None:
+        lines.append(
+            "- **Full API:** the framework's own source and docs at the pinned version are in "
+            "`context/reference/` (read-only). The excerpt below is a starting point; read the reference "
+            "for anything it leaves out."
+        )
     lines += [
         "- **Checked by the controller:** every extension file must load. One that fails to load makes the "
         "trial `harness_load_error`; extension code that throws during the run makes it `extension_error`. "

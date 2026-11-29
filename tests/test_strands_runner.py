@@ -359,7 +359,7 @@ def test_an_extension_that_swaps_the_model_is_model_mismatch(tmp_path):
     assert result.error_class == "model_mismatch"
 
 
-def test_bedrock_can_never_be_constructed(tmp_path):
+def test_a_sub_agent_given_a_model_id_string_is_model_mismatch_and_never_builds_bedrock(tmp_path):
     source = '''
 from strands import Agent
 from strands.plugins import Plugin
@@ -369,16 +369,17 @@ class Sub(Plugin):
     name = "sub"
 
     def init_agent(self, agent):
-        Agent()  # no model: Strands would default to Bedrock
+        Agent(model="us.amazon.nova-pro-v1:0")  # a model id: Strands would build a BedrockModel
 
 
 def extension():
     return Sub()
 '''
     candidate = write_candidate(tmp_path / "candidate", files={"extensions/sub.py": source})
-    result, _, _ = run_script(tmp_path, [[text("done")]], candidate=candidate)
-    assert result.status == "errored"
-    assert "Bedrock" in result.load_report.extensions[0].error
+    result, _, trace_dir = run_script(tmp_path, [[text("done")]], candidate=candidate)
+    assert result.error_class == "model_mismatch"
+    assert "BedrockModel" in result.error
+    assert trace_lines(trace_dir, "bedrock_blocked") == []  # refused before Strands could build one
 
 
 # --- skills -----------------------------------------------------------------------------

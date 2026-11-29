@@ -10,12 +10,31 @@ dist/core/sdk.js, dist/core/skills.js, dist/modes/print-mode.js, pi-agent-core a
   APPEND_SYSTEM.md in `<cwd>/.pi/` and the user's global agent dir; an empty value stops
   that discovery and still gives the stock preamble, so we always pass one.
 - `--no-extensions` / `--no-skills` drop discovered resources but keep explicit `-e` / `--skill`.
+- `--prompt-template` / `--skill` load explicit files even under `--no-prompt-templates` /
+  `--no-skills` (resource-loader.js reload). A single-file skill is named by its frontmatter
+  `name`, else by its parent directory (skills.js loadSkillFromFile): "skills" for every file
+  in skills/, so validation requires the name. A template is named by its file stem and runs
+  only when the prompt, after `input` handlers, starts with `/<name>` (agent-session.js prompt).
+- `-e <dir>` loads a package: its package.json `pi` manifest if any, else whatever sits in its
+  `extensions/`, `skills/`, `prompts/` and `themes/` directories, else its index.ts / index.js
+  (package-manager.js collectPackageResources, loader.js). Pi names the package by the
+  directory in its diagnostics (checked with the real binary). Validation allows only the
+  index form, so nothing in a package loads unvalidated.
 - The flags don't stop Pi reading settings.json (retry, compaction, shell, thinking budgets)
   and models.json (base URLs, costs) from its agent dir. Pi takes that dir from
   $PI_CODING_AGENT_DIR (config.js getAgentDir), so every run gets a fresh one: a link to the
-  user's fd/rg binaries, a pinned settings.json, and then either (offline, no endpoint) a
-  link to the user's credentials and no models.json, or (a model gateway endpoint) no
-  credentials and a models.json that sends all traffic to the gateway (gateway_models_json).
+  user's fd/rg binaries, a settings.json (a locked block plus the candidate's allowlisted keys,
+  pi_settings), and then either (offline, no endpoint) a link to the user's credentials and no
+  models.json, or (a model gateway endpoint) no credentials and a models.json that sends all
+  traffic to the gateway (gateway_models_json).
+- Pi also reads `<cwd>/.pi/settings.json` over the agent dir's (settings-manager.js
+  FileSettingsStorage), and no flag turns that off. A task workdir carrying one would replace
+  the experiment's settings, so the run refuses to start (see PiAgent.run).
+- Child agents (P6): a `pi` process started without `--session-dir` writes its session into
+  $PI_CODING_AGENT_SESSION_DIR (main.js; checked with the real binary), which each run points
+  at `<trace dir>/children`. An in-process child session (createAgentSession) writes into
+  `<agent dir>/sessions/` (session-manager.js getDefaultSessionDir), which is copied into the
+  trace before the agent dir is removed. The model check reads every one of these sessions.
 - models.json can override a built-in provider without redefining its models
   (core/model-registry.js): `{"providers": {"<provider>": {"baseUrl": ..., "apiKey": ...}}}`
   passes ProviderConfigSchema and validateConfig ("override-only" needs just a baseUrl), and
@@ -43,14 +62,20 @@ dist/core/sdk.js, dist/core/skills.js, dist/modes/print-mode.js, pi-agent-core a
   arrives on stderr.
 - JSON mode exits 0 on provider errors, so the exit code is not a verdict (P8). What is:
   a normal run always ends its stream with `agent_end`, after the last assistant message.
-  A run killed by a signal, or one whose stream stops early, crashed.
+  A run killed by a signal, or one whose stream stops early, crashed. A run also ends
+  normally when every tool result of the last batch says `terminate: true` (pi-agent-core
+  agent-loop.js): its last message then stops on "toolUse", the flag rides on each
+  `tool_execution_end` event's `result`, and `agent_end` follows (checked with the real
+  binary). The answer is then the tool results' text.
 - Every assistant message carries a `provider` and `model`, filled in from the model Pi was
   configured with, never from the provider's response (pi-ai openai-responses.js). Extensions
   can call setModel / setThinkingLevel, and Pi's model resolver fuzzy-matches ids without a
-  warning, so the adapter checks those fields, and the session file's model and thinking
+  warning, so the adapter checks those fields, and the session files' model and thinking
   entries, against the experiment's ModelSpec (P3). A rewrite of the request payload itself
-  (`before_provider_request`) would not show in those fields, so validation rejects any
-  extension that hooks it.
+  (`before_provider_request`) would not show in those fields; the model gateway sees the
+  payload and refuses another model, effort or sampling parameter on every real run, so the
+  hook is allowed. Calls to setModel, setThinkingLevel and (un)registerProvider are rejected
+  statically, best effort: registerProvider can route a run past the gateway altogether.
 - Usage comes from each assistant message's `usage`. Compaction's summary call is the
   exception: it emits no message and Pi keeps no usage for it, only a `compaction` entry in
   the session file, so the adapter adds an upper-bound estimate per entry (compaction_usage).
@@ -71,6 +96,26 @@ dist/core/sdk.js, dist/core/skills.js, dist/modes/print-mode.js, pi-agent-core a
   SIGKILL, so a timeout sends SIGTERM first. A command that daemonizes, or a process an
   extension starts, can outlive even that, so every run carries a trial marker and what it
   left behind is killed afterwards (hive.agents.process.TrialProcesses).
+
+In a container (`[execution] backend = "docker"`, hive/sandbox). `build(..., sandbox=backend)`
+checks the pinned image (hive.sandbox.images.PI_IMAGE: present, built from the repo's current
+docker/pi/ inputs) and runs the same `pi --version` check inside it, so `[agent] pi_version`
+pins the image exactly as it pins the host binary. `run(..., sandbox=trial)` then runs the same
+argv in the image's `pi`, with these differences from the host path, each forced by the
+container:
+
+- mounts, each at its host path: the workdir and trace dir (read-write), the per-run agent
+  dir (read-write: Pi writes lock files and in-process child sessions there) and the
+  candidate root (read-only). Nothing else of the host is visible;
+- the agent dir links nothing: the user's fd/rg binaries are host binaries, and the image has
+  its own on PATH. A gateway run's models.json is written as on the host, with the endpoint
+  the controller gave (the egress relay, same per-trial token);
+- the environment is built from nothing (LANG and the two Pi dirs; the backend adds HOME on
+  the container's tmpfs and the proxy variables), not the controller's minus credentials;
+- Pi's stdout and stderr go to files outside every mount, then into the trace as on the host;
+- a timeout stops the container itself (TERM, then KILL), which ends every process it holds,
+  so no trial marker is needed. A process killed by a signal reports exit code 128+N there,
+  not -N, and is then classified by the missing `agent_end` like any other crash.
 """
 
 from __future__ import annotations
@@ -83,13 +128,16 @@ import signal
 import subprocess
 import tempfile
 import time
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from hive.agents.pi.surface import PI_SURFACE, SETTINGS_FILE_KEYS
+from hive.agents.pi.vendor_reference import REFERENCE_DIR
 from hive.agents.process import TRIAL_MARKER_ENV, TrialProcesses, new_trial_marker
+from hive.agents.references import missing_reference_problems
 from hive.candidate import MANIFEST, Candidate, content_files
 from hive.contracts import (
     EXTENSIONS_DIR,
@@ -104,6 +152,8 @@ from hive.contracts import (
     Usage,
 )
 from hive.extensions import load_problem
+from hive.sandbox.docker import ContainerRun, DockerBackend, DockerTrial, Mount
+from hive.sandbox.images import PI_IMAGE, ImageSpec
 
 THINKING_LEVELS = ("off", "minimal", "low", "medium", "high", "xhigh")
 # Used when the experiment's ModelSpec leaves `thinking` unset.
@@ -113,10 +163,26 @@ VALVE_NAMES = ("tools",)
 
 SYSTEM_PROMPT_FILE = "SYSTEM.md"
 APPEND_SYSTEM_PROMPT_FILE = "APPEND_SYSTEM.md"
+SETTINGS_FILE = "settings.json"
 SKILLS_DIR = "skills"
 SKILL_FILE = "SKILL.md"
+PROMPTS_DIR = "prompts"
+MARKDOWN_SUFFIX = ".md"
 EXTENSION_SUFFIXES = (".ts", ".js")
-ALLOWED_TOP_LEVEL = {MANIFEST, "README.md", SYSTEM_PROMPT_FILE, APPEND_SYSTEM_PROMPT_FILE, EXTENSIONS_DIR, SKILLS_DIR}
+# Every file a package can import as code, all read by the static checks.
+MODULE_SUFFIXES = (".ts", ".js", ".mts", ".cts", ".mjs", ".cjs", ".tsx", ".jsx")
+# The files that make extensions/<name>/ one package, in the order Pi tries them (loader.js).
+PACKAGE_ENTRIES = ("index.ts", "index.js")
+PACKAGE_MANIFEST = "package.json"
+# Directories Pi collects from a package's root besides, or instead of, its index file
+# (package-manager.js RESOURCE_TYPES); they would load files validation never saw.
+PACKAGE_RESOURCE_DIRS = ("extensions", "skills", "prompts", "themes")
+DIRECTORIES = (EXTENSIONS_DIR, SKILLS_DIR, PROMPTS_DIR)
+ALLOWED_TOP_LEVEL = {
+    MANIFEST, "README.md", SYSTEM_PROMPT_FILE, APPEND_SYSTEM_PROMPT_FILE, SETTINGS_FILE, *DIRECTORIES,
+}  # fmt: skip
+# A template runs as `/<name> args`: no whitespace, and no ':' (skills run as `/skill:<name>`).
+PROMPT_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
 
 DEFAULT_SETTINGS: Mapping[str, Any] = {"pi_bin": "pi", "pi_version": None, "timeout_s": 600, "offline": True}
 
@@ -124,27 +190,37 @@ DEFAULT_SETTINGS: Mapping[str, Any] = {"pi_bin": "pi", "pi_version": None, "time
 ISOLATION_FLAGS = ("--no-extensions", "--no-skills", "--no-prompt-templates", "--no-context-files")
 
 ENV_AGENT_DIR = "PI_CODING_AGENT_DIR"
+ENV_SESSION_DIR = "PI_CODING_AGENT_SESSION_DIR"
+# Pi's project settings, read from the working directory over the agent dir's.
+PROJECT_SETTINGS = Path(".pi") / SETTINGS_FILE
+# In the trace dir: the run's own session, and every child agent's (see module doc).
+SESSION_TRACE_DIR = "session"
+CHILDREN_TRACE_DIR = "children"
+AGENT_DIR_SESSIONS = "sessions"
+AGENT_DIR_SESSIONS_COPY = "agent-dir-sessions"
 # Linked, never copied, from the user's real agent dir: credentials are secrets, and bin/
 # holds the fd/rg binaries Pi's grep/find tools need when it can't download them offline.
 LINKED_AGENT_ENTRIES = ("auth.json", "bin")
 # A gateway run links no credentials: the per-trial token in models.json is Pi's only key.
 GATEWAY_LINKED_AGENT_ENTRIES = ("bin",)
+# A container links nothing: the links would name host paths, and the image has fd and rg.
+CONTAINER_LINKED_AGENT_ENTRIES: tuple[str, ...] = ()
+# Pi's whole environment in a container (the backend adds HOME and the proxy variables).
+CONTAINER_ENV = {"LANG": "C.UTF-8"}
 MODELS_FILE = "models.json"
 # Environment variables a gateway run never passes to Pi: every provider key pi-ai reads
 # (env-api-keys.js: OPENAI_API_KEY, ANTHROPIC_OAUTH_TOKEN, HF_TOKEN, AWS_BEARER_TOKEN_BEDROCK,
 # ...), and any other secret-looking variable, since candidate code runs in that process.
 CREDENTIAL_ENV_NAME = re.compile(r"API_KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|^AWS_", re.IGNORECASE)
-# The settings.json every run gets: Pi's own defaults for the pinned version, whatever the
-# user's settings say, so retry, compaction, shell and thinking-budget settings can't drift.
-PINNED_SETTINGS: Mapping[str, Any] = {}
-
-# Compaction's summary call, under those pinned defaults (Pi 0.75.3 settings-manager.js:
-# compaction.reserveTokens = 16384; compaction.js caps the history summary at 0.8 of it and a
-# split turn's prefix summary at 0.5). Pi records no usage for the call, so these caps are
-# what the adapter charges for its output: an upper bound, so the budget errs high (P12).
+# Compaction's summary call (Pi 0.75.3: compaction.js caps the history summary at 0.8 of
+# compaction.reserveTokens and a split turn's prefix summary at 0.5; settings-manager.js
+# defaults reserveTokens to 16384). Pi records no usage for the call, so these caps are what
+# the adapter charges for its output: an upper bound, so the budget errs high (P12).
 COMPACTION_RESERVE_TOKENS = 16384
-COMPACTION_SUMMARY_MAX_OUTPUT_TOKENS = int(0.8 * COMPACTION_RESERVE_TOKENS)
-COMPACTION_TURN_PREFIX_MAX_OUTPUT_TOKENS = int(0.5 * COMPACTION_RESERVE_TOKENS)
+COMPACTION_SUMMARY_SHARE = 0.8
+COMPACTION_TURN_PREFIX_SHARE = 0.5
+COMPACTION_SUMMARY_MAX_OUTPUT_TOKENS = int(COMPACTION_SUMMARY_SHARE * COMPACTION_RESERVE_TOKENS)
+COMPACTION_TURN_PREFIX_MAX_OUTPUT_TOKENS = int(COMPACTION_TURN_PREFIX_SHARE * COMPACTION_RESERVE_TOKENS)
 # compaction.js joins a split turn's two summaries with this heading.
 SPLIT_TURN_SUMMARY_MARKER = "**Turn Context (split turn):**"
 
@@ -156,6 +232,7 @@ RUNTIME_ERROR_LINE = re.compile(r"^Extension error \((.+?)\): ?(.*)$")
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
 QUOTA_PATTERN = re.compile(r"\b429\b|rate[ _-]?limit|too many requests|quota|billing", re.IGNORECASE)
 COMPLETED_STOP_REASONS = ("stop", "length")
+TOOL_USE_STOP_REASON = "toolUse"
 
 VERSION_CHECK_TIMEOUT_S = 30
 # How long Pi gets after SIGTERM to kill its detached bash commands before the SIGKILL.
@@ -173,43 +250,75 @@ class PiVersionMismatch(RuntimeError):
 
 
 @dataclass(frozen=True)
+class ExtensionUnit:
+    """One extension as Pi loads it: a file, or a package directory, plus every module in it."""
+
+    path: Path  # absolute, as passed with -e
+    sources: tuple[Path, ...]  # every .ts / .js file it is made of, for the static checks
+
+
+@dataclass(frozen=True)
 class PiLayout:
     """The Pi-native files of a candidate, as absolute paths, plus anything that doesn't fit."""
 
     system_prompt: Path | None
     append_system_prompt: Path | None
-    extensions: tuple[Path, ...]
-    skills: tuple[Path, ...]
+    extensions: tuple[ExtensionUnit, ...]
+    skills: tuple[Path, ...]  # skill directories and single-file skills, as passed with --skill
+    prompts: tuple[Path, ...]
+    settings: Mapping[str, Any]  # the candidate's settings.json; {} when absent or invalid
     problems: tuple[str, ...]
 
 
 def read_layout(root: Path) -> PiLayout:
     """Classify every content file. Uses the candidate's own file list, so hashed == checked."""
     problems: list[str] = []
-    extensions: list[Path] = []
+    single_extensions: list[Path] = []
+    packages: dict[str, list[PurePosixPath]] = {}  # name -> files, relative to the package
     skill_files: dict[str, set[str]] = {}
+    file_skills: list[Path] = []
+    prompts: list[Path] = []
 
     for relative in content_files(root):
         parts = PurePosixPath(relative.as_posix()).parts
         top = parts[0]
         if top not in ALLOWED_TOP_LEVEL:
             problems.append(f"unknown top-level entry '{top}' (allowed: {', '.join(sorted(ALLOWED_TOP_LEVEL))})")
-        elif top in (EXTENSIONS_DIR, SKILLS_DIR) and len(parts) == 1:
+        elif top in DIRECTORIES and len(parts) == 1:
             problems.append(f"'{top}' must be a directory")
-        elif top not in (EXTENSIONS_DIR, SKILLS_DIR) and len(parts) > 1:
+        elif top not in DIRECTORIES and len(parts) > 1:
             problems.append(f"'{top}' must be a file, not a directory")
         elif top == EXTENSIONS_DIR:
             if len(parts) > 2:
-                problems.append(f"'{relative.as_posix()}': extensions must be single files directly in extensions/")
+                packages.setdefault(parts[1], []).append(PurePosixPath(*parts[2:]))
             elif relative.suffix not in EXTENSION_SUFFIXES:
                 problems.append(f"'{relative.as_posix()}': extensions must end in .ts or .js")
             else:
-                extensions.append(root / relative)
+                single_extensions.append(root / relative)
         elif top == SKILLS_DIR:
-            if len(parts) == 2:
-                problems.append(f"'{relative.as_posix()}': skills/ may only contain skill directories")
-            else:
+            if len(parts) > 2:
                 skill_files.setdefault(parts[1], set()).add("/".join(parts[2:]))
+            elif relative.suffix == MARKDOWN_SUFFIX:
+                file_skills.append(root / relative)
+            else:
+                problems.append(
+                    f"'{relative.as_posix()}': skills/ may only contain skill directories and single-file "
+                    "skills (<name>.md)"
+                )
+        elif top == PROMPTS_DIR:
+            if len(parts) > 2 or relative.suffix != MARKDOWN_SUFFIX:
+                problems.append(f"'{relative.as_posix()}': prompt templates must be .md files directly in prompts/")
+            else:
+                prompts.append(root / relative)
+
+    extensions = [ExtensionUnit(path, (path,)) for path in single_extensions]
+    for name in sorted(packages):
+        package_dir = root / EXTENSIONS_DIR / name
+        package_issues = package_problems(f"{EXTENSIONS_DIR}/{name}", packages[name])
+        problems.extend(package_issues)
+        if not package_issues:
+            sources = sorted(package_dir / file for file in packages[name] if file.suffix in MODULE_SUFFIXES)
+            extensions.append(ExtensionUnit(package_dir, tuple(sources)))
 
     # Empty skill directories hold no content files, so look for them directly.
     skills_root = root / SKILLS_DIR
@@ -219,13 +328,21 @@ def read_layout(root: Path) -> PiLayout:
                 skill_files[entry.name] = set()
 
     skills: list[Path] = []
-    skill_names: dict[str, str] = {}  # the name Pi will use -> the directory that claimed it first
     for name in sorted(skill_files):
         if SKILL_FILE not in skill_files[name]:
             problems.append(f"'skills/{name}' has no {SKILL_FILE}")
-            continue
-        skills.append(skills_root / name)
-        problems.extend(skill_problems(skills_root / name, skill_names))
+        else:
+            skills.append(skills_root / name)
+    skills = sorted([*skills, *file_skills], key=lambda path: path.name)
+    skill_names: dict[str, str] = {}  # the name Pi will use -> the skill that claimed it first
+    for skill in skills:
+        problems.extend(skill_problems(skill, skill_names))
+
+    for prompt in sorted(prompts):
+        problems.extend(prompt_problems(prompt))
+
+    settings, settings_issues = read_candidate_settings(root / SETTINGS_FILE)
+    problems.extend(settings_issues)
 
     system_prompt = root / SYSTEM_PROMPT_FILE
     append_prompt = root / APPEND_SYSTEM_PROMPT_FILE
@@ -235,28 +352,193 @@ def read_layout(root: Path) -> PiLayout:
     return PiLayout(
         system_prompt=system_prompt if system_prompt.is_file() else None,
         append_system_prompt=append_prompt if append_prompt.is_file() else None,
-        extensions=tuple(sorted(extensions)),
+        extensions=tuple(sorted(extensions, key=lambda unit: unit.path)),
         skills=tuple(skills),
+        prompts=tuple(sorted(prompts)),
+        settings=settings,
         problems=tuple(problems),
     )
 
 
-def skill_problems(skill_dir: Path, names_seen: dict[str, str]) -> list[str]:
+def package_problems(where: str, files: Sequence[PurePosixPath]) -> list[str]:
+    """Why Pi would not load the package at `where` as exactly its index file plus helpers."""
+    problems = []
+    entries = [entry for entry in PACKAGE_ENTRIES if PurePosixPath(entry) in files]
+    if not entries:
+        problems.append(
+            f"'{where}' is an extension package without index.ts or index.js; Pi loads a package from its index file"
+        )
+    elif len(entries) > 1:
+        problems.append(f"'{where}' has both index.ts and index.js; Pi loads only index.ts, so delete index.js")
+    for file in files:
+        if file.name == PACKAGE_MANIFEST:
+            problems.append(
+                f"'{where}/{file}': no package.json in an extension package: Pi would follow its \"pi\" manifest "
+                "instead of index.ts, and its dependencies can't be installed"
+            )
+    for directory in sorted({file.parts[0] for file in files if len(file.parts) > 1} & set(PACKAGE_RESOURCE_DIRS)):
+        problems.append(
+            f"'{where}/{directory}/': Pi loads a package's {directory}/ directory on its own, unvalidated (an "
+            "extensions/ directory even replaces index.ts); rename it"
+        )
+    return problems
+
+
+def skill_problems(skill: Path, names_seen: dict[str, str]) -> list[str]:
     """Pi silently drops a skill with no frontmatter description, or whose name is taken
-    (core/skills.js), and print mode never reports it. Catch both before paying for a run."""
-    where = f"skills/{skill_dir.name}"
-    frontmatter = parse_frontmatter((skill_dir / SKILL_FILE).read_text(encoding="utf-8", errors="replace"))
+    (core/skills.js), and print mode never reports it. Catch both before paying for a run.
+    `skill` is a skill directory (its SKILL.md) or a single-file skill."""
+    is_file = skill.suffix == MARKDOWN_SUFFIX and skill.is_file()
+    where = f"skills/{skill.name}"
+    skill_md = skill if is_file else skill / SKILL_FILE
+    shown = where if is_file else f"{where}/{SKILL_FILE}"
+    frontmatter = parse_frontmatter(skill_md.read_text(encoding="utf-8", errors="replace"))
     problems = []
     if not frontmatter.get("description", "").strip():
+        problems.append(f"'{shown}' has no 'description' in its frontmatter; Pi skips a skill without one")
+    name = frontmatter.get("name", "").strip()
+    if is_file and not name:
         problems.append(
-            f"'{where}/{SKILL_FILE}' has no 'description' in its frontmatter; Pi skips a skill without one"
+            f"'{where}' has no 'name' in its frontmatter; Pi names a single-file skill after its directory, "
+            f"so every unnamed one would be called '{SKILLS_DIR}'"
         )
-    name = frontmatter.get("name", "").strip() or skill_dir.name
+        return problems
+    name = name or skill.name
     if name in names_seen:
         problems.append(f"'{where}': skill name '{name}' is already used by '{names_seen[name]}'; Pi loads only the first")
     else:
         names_seen[name] = where
     return problems
+
+
+def prompt_problems(prompt: Path) -> list[str]:
+    where = f"{PROMPTS_DIR}/{prompt.name}"
+    if not PROMPT_NAME.match(prompt.stem):
+        return [
+            f"'{where}': a template runs as /{prompt.stem}, so its name may hold only letters, digits, '.', '_' "
+            "and '-' (and must not start with '.' or '-')"
+        ]
+    if not frontmatter_body(prompt.read_text(encoding="utf-8", errors="replace")).strip():
+        return [f"'{where}' is empty; a template expands to its text"]
+    return []
+
+
+# --- settings.json ---------------------------------------------------------------------------
+#
+# A candidate's settings.json uses Pi's own key names (P4) and may set only SETTINGS_FILE_KEYS.
+# Every other key is classified in surface.PI_SURFACE, and a rejection quotes its reason.
+
+
+def _is_bool(value: Any) -> bool:
+    return isinstance(value, bool)
+
+
+def _int_between(low: int, high: int) -> Callable[[Any], bool]:
+    return lambda value: isinstance(value, int) and not isinstance(value, bool) and low <= value <= high
+
+
+def _one_of(*choices: str) -> Callable[[Any], bool]:
+    return lambda value: isinstance(value, str) and value in choices
+
+
+SHELL_COMMAND_PREFIX_MAX_CHARS = 4096
+# What each settable key accepts: (described for the overseer, check). Same keys as
+# SETTINGS_FILE_KEYS (tests/test_pi_adapter.py checks it).
+SETTING_RULES: Mapping[str, tuple[str, Callable[[Any], bool]]] = {
+    "compaction.enabled": ("true or false", _is_bool),
+    "compaction.reserveTokens": ("an integer from 1024 to 200000", _int_between(1024, 200_000)),
+    "compaction.keepRecentTokens": ("an integer from 1000 to 1000000", _int_between(1000, 1_000_000)),
+    "steeringMode": ('"all" or "one-at-a-time"', _one_of("all", "one-at-a-time")),
+    "followUpMode": ('"all" or "one-at-a-time"', _one_of("all", "one-at-a-time")),
+    "shellCommandPrefix": (
+        f"a string of at most {SHELL_COMMAND_PREFIX_MAX_CHARS} characters with no NUL",
+        lambda value: isinstance(value, str) and "\x00" not in value and len(value) <= SHELL_COMMAND_PREFIX_MAX_CHARS,
+    ),
+    "shellPath": ('"/bin/bash" or "/bin/sh"', _one_of("/bin/bash", "/bin/sh")),
+    "images.autoResize": ("true or false", _is_bool),
+    "images.blockImages": ("true or false", _is_bool),
+}
+# Objects that hold settable keys ("compaction", "images").
+SETTING_PARENTS = frozenset(key.rsplit(".", 1)[0] for key in SETTINGS_FILE_KEYS if "." in key)
+
+
+def read_candidate_settings(path: Path) -> tuple[dict[str, Any], list[str]]:
+    """(the settings, what is wrong with them). The settings are {} unless the file is valid."""
+    if not path.is_file():
+        return {}, []
+    try:
+        settings = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeDecodeError) as error:
+        return {}, [f"{SETTINGS_FILE} must be a JSON object; it is not valid JSON: {error}"]
+    if not isinstance(settings, dict):
+        return {}, [f"{SETTINGS_FILE} must be a JSON object of Pi settings; got {type(settings).__name__}"]
+    problems = list(setting_problems(settings, ""))
+    return (settings if not problems else {}), problems
+
+
+def setting_problems(settings: Mapping[str, Any], prefix: str) -> Iterator[str]:
+    for key, value in settings.items():
+        dotted = f"{prefix}{key}"
+        if dotted in SETTING_RULES:
+            accepted, check = SETTING_RULES[dotted]
+            if not check(value):
+                yield f"{SETTINGS_FILE}: '{dotted}' must be {accepted}; got {value!r}"
+        elif dotted in SETTING_PARENTS:
+            if isinstance(value, dict):
+                yield from setting_problems(value, f"{dotted}.")
+            else:
+                yield f"{SETTINGS_FILE}: '{dotted}' must be an object; got {value!r}"
+        else:
+            yield f"{SETTINGS_FILE}: '{dotted}' can't be set: {why_not_settable(dotted)}"
+
+
+def why_not_settable(dotted: str) -> str:
+    """The classification of a key outside the allowlist, from PI_SURFACE: its lock, or why it
+    has no effect, or that Pi has no such setting."""
+    entries = [entry for entry in PI_SURFACE.entries if entry.name == dotted or entry.name.startswith(f"{dotted}.")]
+    lock = next((entry for entry in entries if entry.status == "lock"), None)
+    if lock is not None:
+        return f"locked ({lock.reason})"
+    if entries:
+        return f"it has no effect in a HIVE run ({entries[0].reason})"
+    return f"Pi {PI_VERSION} has no such setting (settable: {', '.join(SETTINGS_FILE_KEYS)})"
+
+
+def locked_settings(model: ModelSpec, thinking: str) -> dict[str, Any]:
+    """The settings.json block no candidate can change, written explicitly so a Pi default can't
+    move under the experiment (settings-manager.js getters, Pi 0.75.3). Unset in Pi and here:
+    retry.provider.timeoutMs and .maxRetries (the provider SDK's defaults) and sessionDir (HIVE
+    passes --session-dir). The default model and level are the experiment's, so a child agent
+    that names no model runs on it too. See surface.PI_SURFACE for each key's reason."""
+    return {
+        "defaultProvider": model.provider,
+        "defaultModel": model.id,
+        "defaultThinkingLevel": thinking,
+        "enabledModels": [],
+        "thinkingBudgets": {"minimal": 1024, "low": 2048, "medium": 8192, "high": 16384},  # pi-ai's defaults
+        "retry": {"enabled": True, "maxRetries": 3, "baseDelayMs": 2000, "provider": {"maxRetryDelayMs": 60000}},
+        # Pi's default is "auto", which only changes anything for providers that speak websockets;
+        # the gateway is plain HTTP.
+        "transport": "sse",
+        "packages": [],
+        "extensions": [],
+        "skills": [],
+        "prompts": [],
+        "themes": [],
+        "enableInstallTelemetry": False,
+    }
+
+
+def pi_settings(model: ModelSpec, thinking: str, candidate_settings: Mapping[str, Any]) -> dict[str, Any]:
+    """What a run's settings.json holds: the candidate's keys over the locked block. The two
+    never share a top-level key (tests/test_pi_adapter.py), so a plain merge is exact."""
+    return {**locked_settings(model, thinking), **candidate_settings}
+
+
+def compaction_reserve_tokens(settings: Mapping[str, Any]) -> int:
+    compaction = settings.get("compaction")
+    reserve = compaction.get("reserveTokens") if isinstance(compaction, Mapping) else None
+    return reserve if isinstance(reserve, int) and not isinstance(reserve, bool) else COMPACTION_RESERVE_TOKENS
 
 
 FRONTMATTER_KEY = re.compile(r"^([^\s#:][^:]*):(?:\s+(.*))?$")
@@ -298,6 +580,15 @@ def parse_frontmatter(text: str) -> dict[str, str]:
             plain = " ".join([re.sub(r"\s+#.*$", "", value), *continuation]).strip()
             fields[key] = "" if plain in YAML_NULLS else plain
     return fields
+
+
+def frontmatter_body(text: str) -> str:
+    """The text after a leading `---` frontmatter block, located as parse_frontmatter does."""
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    if not normalized.startswith("---"):
+        return normalized
+    end = normalized.find("\n---", 3)
+    return normalized if end == -1 else normalized[end + 4 :]
 
 
 def valve_problems(valves: Mapping[str, Any]) -> list[str]:
@@ -356,19 +647,23 @@ PI_LIFECYCLE = (
         id="after_model_call",
         support="partial",
         native_api='pi.on("message_end"), pi.on("after_provider_response")',
-        can_modify="message_end returns {message} to replace the finished message (same role only); "
-        "after_provider_response observes the HTTP status and headers",
+        can_modify="message_end returns {message} to replace the finished message (same role only), in place, "
+        "before its tool calls run, so it can repair them; after_provider_response observes the HTTP status "
+        "and headers",
         caveats="There is no retry hook: an extension cannot have a model call redone. message_end fires for "
-        "user, assistant and tool-result messages alike; check event.message.role.",
+        "user, assistant and tool-result messages alike; check event.message.role. The replacement is what Pi "
+        "prints and saves, and what HIVE judges the run by, so keep its stopReason, usage, provider and model.",
     ),
     LifecyclePoint(
         id="wrap_model_call",
-        support="unsupported",
+        support="partial",
         native_api='pi.on("before_provider_request")',
-        can_modify="nothing: validation rejects an extension that hooks before_provider_request",
-        caveats="There is no wrapper that receives the model call itself. before_provider_request can replace "
-        "the serialized payload, model included, and Pi would still report the configured model (P3), so "
-        "HIVE forbids it. Use context (before_model_call) to change the messages a call sends.",
+        can_modify="return a replacement for the serialized request payload, e.g. tool_choice, "
+        "parallel_tool_calls, truncation, max_output_tokens or prompt-cache keys",
+        caveats="Not a wrapper: the handler sees the payload but never the response, and can't redo a call. "
+        "The model gateway refuses a payload whose model, reasoning effort or sampling parameters (temperature, "
+        "top_p, seed, verbosity, ...) differ from the experiment's, and the trial becomes model_mismatch (P3). "
+        "To change the messages a call sends, context (before_model_call) is simpler.",
     ),
     LifecyclePoint(
         id="before_tool_call",
@@ -394,7 +689,9 @@ PI_LIFECYCLE = (
         can_modify="add a tool: name, label, description, TypeBox parameters and execute()",
         caveats="The tool is active only if its name is also in [valves].tools; validation rejects a "
         'registerTool({ name: "..." }) string literal missing from it. A tool named like a built-in '
-        "replaces the built-in. A throw in execute() becomes an error tool result the model sees.",
+        "replaces the built-in. A throw in execute() becomes an error tool result the model sees. A result "
+        "with terminate: true ends the run once every result of its batch says so; HIVE then counts the run "
+        "completed with those results' text as the answer.",
     ),
     LifecyclePoint(
         id="compaction",
@@ -402,10 +699,12 @@ PI_LIFECYCLE = (
         native_api='pi.on("session_before_compact"), pi.on("session_compact"), ctx.compact()',
         can_modify="session_before_compact returns {cancel: true}, or {compaction: {summary, firstKeptEntryId, "
         "tokensBefore}} to supply your own summary; session_compact observes the result",
-        caveats="Fires only when the context grows past Pi's threshold (Pi's defaults; the experiment pins them), "
-        "or when an extension calls ctx.compact(). Pi's own summary is a model call with no usage record, so "
-        "HIVE charges an upper-bound estimate for it; supplying {compaction} from session_before_compact "
-        "makes no call and costs nothing.",
+        caveats="Pi checks its threshold (compaction.* in settings.json) only when a run ends, so in a HIVE run "
+        "threshold compaction happens after the final answer and helps nothing; compaction.enabled = false "
+        "skips it. ctx.compact() aborts the run in progress first. To shrink the context mid-run, use context "
+        "(before_model_call). Pi's own summary is a model call with no usage record, so HIVE charges an "
+        "upper-bound estimate for it; supplying {compaction} from session_before_compact makes no call and "
+        "costs nothing.",
     ),
     LifecyclePoint(
         id="after_run",
@@ -418,22 +717,27 @@ PI_LIFECYCLE = (
     ),
 )
 
+# Methods that change the model, its reasoning effort or its provider (P3). Validation rejects a
+# call to any of them, on any object, statically and best effort (forbidden_call_problems).
+FORBIDDEN_METHODS = ("setModel", "setThinkingLevel", "registerProvider", "unregisterProvider")
+FORBIDDEN_MEMBER_CALL = re.compile(r"\.\s*(" + "|".join(FORBIDDEN_METHODS) + r")\s*\(")
+
 # Markdown: each entry carries its own code spans (hive.extensions renders them as bullets).
 PI_FORBIDDEN = (
     "`pi.setModel`",
     "`pi.setThinkingLevel`",
     "`pi.registerProvider`",
     "`pi.unregisterProvider`",
-    '`pi.on("before_provider_request")`: validation rejects any extension that hooks it, since a payload '
-    "rewrite can change the model unseen (P3)",
+    "Calling any of these four on any object (`ctx.modelRegistry.registerProvider(...)`, a child "
+    "session's `setModel(...)`) is rejected by validation. `registerProvider` can route a run past the "
+    "model gateway altogether, so it stays forbidden even though the gateway polices every request it sees (P3).",
 )
-FORBIDDEN_EVENTS = ("before_provider_request",)
 
 PI_ENTRY_CONVENTION = (
     "default export the factory `(pi: ExtensionAPI) => void | Promise<void>`. Pi calls it once at "
     "startup, before the run, to register handlers and tools. The file is loaded with jiti: TypeScript "
-    "is transpiled but never type-checked, and only Node built-ins, Pi's own packages and `typebox` "
-    "can be imported."
+    "is transpiled but never type-checked. It can import Node built-ins, Pi's own packages, `typebox`, "
+    "and (relative imports) the other files of its own package."
 )
 
 # Pi events -> the neutral points they serve, for the static `registered` list. An event that
@@ -472,7 +776,17 @@ def pi_extension_spec() -> ExtensionSpec:
         lifecycle=PI_LIFECYCLE,
         forbidden=PI_FORBIDDEN,
         api_reference=EXTENSIONS_API_DOC.read_text(encoding="utf-8"),
+        package_entries=PACKAGE_ENTRIES,
+        reference_dir=REFERENCE_DIR,
     )
+
+
+def unit_registered(unit: ExtensionUnit) -> tuple[str, ...]:
+    """What an extension hooks: for a package, what any of its modules hooks."""
+    registered: set[str] = set()
+    for path in unit.sources:
+        registered.update(registered_by(path.read_text(encoding="utf-8", errors="replace")))
+    return tuple(sorted(registered))
 
 
 def registered_by(source: str) -> tuple[str, ...]:
@@ -611,32 +925,35 @@ def string_literals(source: str) -> Iterator[str]:
             index += 1
 
 
-def forbidden_hook_problems(extensions: Sequence[Path], root: Path) -> list[str]:
-    """Extensions that hook an event HIVE forbids (P3). Static: an `.on("<event>")` call, or the
-    event name as a whole string literal (so a constant passed to `.on` is caught too). A name
-    assembled at runtime is not caught; the guide forbids it all the same."""
+def forbidden_call_problems(extensions: Sequence[ExtensionUnit], root: Path) -> list[str]:
+    """Extension code that calls a method HIVE forbids (P3), in any module of a package. Static:
+    a `.<method>(` call outside comments and strings, or the method name as a whole string
+    literal (so `pi["setModel"](...)` is caught too). A name assembled at runtime, or a method
+    reached by destructuring, is not caught; the guide forbids it all the same."""
     problems = []
-    for path in extensions:
+    for path in (source for unit in extensions for source in unit.sources):
         source = path.read_text(encoding="utf-8", errors="replace")
-        named = set(hooked_events(source)) | set(string_literals(source))
-        for event in FORBIDDEN_EVENTS:
-            if event in named:
-                problems.append(
-                    f"'{path.relative_to(root).as_posix()}' hooks {event}, which is forbidden: it can rewrite the "
-                    "request payload's model, and Pi would still report the configured model (P3)"
-                )
+        _, skeleton = code_views(source)
+        called = {match.group(1) for match in FORBIDDEN_MEMBER_CALL.finditer(skeleton)}
+        called |= set(string_literals(source)) & set(FORBIDDEN_METHODS)
+        for method in (method for method in FORBIDDEN_METHODS if method in called):
+            problems.append(
+                f"'{path.relative_to(root).as_posix()}' calls {method}, which is forbidden: it changes the model, "
+                "its reasoning effort or its provider, which the experiment fixes (P3)"
+            )
     return problems
 
 
-def extension_tool_problems(extensions: Sequence[Path], root: Path, valves: Mapping[str, Any]) -> list[str]:
+def extension_tool_problems(extensions: Sequence[ExtensionUnit], root: Path, valves: Mapping[str, Any]) -> list[str]:
     """Pi silently leaves out an extension tool whose name is not in --tools; catch the cases
-    where the name is a string literal. A name built at runtime can't be checked (VALVES.md)."""
+    where the name is a string literal, in any module of a package. A name built at runtime
+    can't be checked (VALVES.md)."""
     tools = valves.get("tools", list(DEFAULT_TOOLS))
     if not isinstance(tools, list):
         return []  # valve_problems already reports it
     allowed = {tool for tool in tools if isinstance(tool, str)}
     problems = []
-    for path in extensions:
+    for path in (source for unit in extensions for source in unit.sources):
         for name in literal_tool_names(path.read_text(encoding="utf-8", errors="replace")):
             if name not in allowed:
                 problems.append(
@@ -687,6 +1004,14 @@ def check_pi_version(pi_bin: str, pinned: str) -> None:
         raise PiVersionMismatch(f"Pi version {installed or '(none reported)'} is installed but {pinned} is pinned")
 
 
+def check_pi_image_version(sandbox: DockerBackend, image: ImageSpec, pinned: str) -> None:
+    """The host check, inside the image: `pi --version` must report the pin (P13)."""
+    completed = sandbox.image_output(image, [image.executable or "pi", "--version"], VERSION_CHECK_TIMEOUT_S)
+    installed = reported_version(completed.stdout, completed.stderr)
+    if installed != pinned:
+        raise PiVersionMismatch(f"image {image.tag} has Pi {installed or '(none reported)'} but {pinned} is pinned")
+
+
 def reported_version(stdout: str, stderr: str) -> str:
     # Pi prints the version to stdout on a TTY and to stderr otherwise (see module doc).
     for stream in (stdout, stderr):
@@ -706,6 +1031,7 @@ def user_agent_dir() -> Path:
 
 class PiAdapter:
     name = "pi"
+    supports_sandbox = True  # build(..., sandbox=) and run(..., sandbox=): see the module doc
 
     def __init__(self, settings: Mapping[str, Any] | None = None):
         self._settings = dict(settings or {})
@@ -719,19 +1045,32 @@ class PiAdapter:
             layout = read_layout(candidate.root)
             problems.extend(layout.problems)
             problems.extend(extension_tool_problems(layout.extensions, candidate.root, candidate.valves))
-            problems.extend(forbidden_hook_problems(layout.extensions, candidate.root))
+            problems.extend(forbidden_call_problems(layout.extensions, candidate.root))
+            problems.extend(missing_reference_problems(candidate.root, (EXTENSIONS_DIR, SKILLS_DIR)))
             return problems
         except Exception as error:  # validate must never raise; an unreadable candidate is a problem
             return [f"could not inspect candidate at {candidate.root}: {error}"]
 
-    def build(self, candidate: Candidate, model: ModelSpec, settings: Mapping[str, Any]) -> PiAgent:
+    def build(self, candidate: Candidate, model: ModelSpec, settings: Mapping[str, Any],
+              sandbox: DockerBackend | None = None) -> PiAgent:  # fmt: skip
         problems = self.validate(candidate)
         if problems:
             raise ValueError(f"candidate {candidate.id} is not a valid Pi candidate: " + "; ".join(problems))
         thinking = thinking_level(model)
         resolved = resolve_settings(self._settings, settings)
-        if resolved["pi_version"] is not None:
-            check_pi_version(resolved["pi_bin"], resolved["pi_version"])
+        image = None
+        if sandbox is None:
+            if resolved["pi_version"] is not None:
+                check_pi_version(resolved["pi_bin"], resolved["pi_version"])
+        else:
+            # pi_bin names a host binary; in a container it is the image's own Pi.
+            image = PI_IMAGE
+            pinned = resolved["pi_version"] or image.framework_version
+            if pinned != image.framework_version:
+                raise PiVersionMismatch(f"pi_version {pinned} is pinned but the container image {image.tag} "
+                                        f"provides {image.framework_version}")  # fmt: skip
+            sandbox.check_image(image)
+            check_pi_image_version(sandbox, image, pinned)
 
         layout = read_layout(candidate.root)
         tools = candidate.valves.get("tools", list(DEFAULT_TOOLS))
@@ -748,24 +1087,30 @@ class PiAdapter:
         ]  # fmt: skip
         extensions = tuple(
             ExtensionFile(
-                relative=path.relative_to(candidate.root).as_posix(),
-                path=path,
-                registered=registered_by(path.read_text(encoding="utf-8", errors="replace")),
+                relative=unit.path.relative_to(candidate.root).as_posix(),
+                path=unit.path,
+                registered=unit_registered(unit),
+                is_package=unit.path.is_dir(),
             )
-            for path in layout.extensions
+            for unit in layout.extensions
         )
         for extension in extensions:
             options += ["-e", str(extension.path)]
         for skill in layout.skills:
             options += ["--skill", str(skill)]
+        for prompt in layout.prompts:
+            options += ["--prompt-template", str(prompt)]
         return PiAgent(
-            pi_bin=resolved["pi_bin"],
+            pi_bin=resolved["pi_bin"] if image is None else (image.executable or "pi"),
             options=tuple(options),
             timeout_s=float(resolved["timeout_s"]),
             model=model,
             extensions=extensions,
             # Read now, from the environment HIVE started in, not from whatever a run changes.
             user_agent_dir=user_agent_dir(),
+            settings=pi_settings(model, thinking, layout.settings),
+            image=image,
+            candidate_root=candidate.root.resolve() if image is not None else None,
         )
 
     def describe_valves(self) -> str:
@@ -777,11 +1122,12 @@ class PiAdapter:
 
 @dataclass(frozen=True)
 class ExtensionFile:
-    """One candidate extension as a run needs it."""
+    """One candidate extension (a file or a package) as a run needs it."""
 
-    relative: str  # candidate-relative, as the load report names it: "extensions/guard.ts"
+    relative: str  # candidate-relative, as the load report names it: "extensions/guard.ts", "extensions/kit"
     path: Path  # absolute, as passed with -e and as Pi names it on stderr
-    registered: tuple[str, ...]  # static, from registered_by(); read once at build time
+    registered: tuple[str, ...]  # static, from unit_registered(); read once at build time
+    is_package: bool = False  # a directory: a stack trace names one of its modules, not the directory
 
 
 @dataclass(frozen=True)
@@ -790,10 +1136,11 @@ class RawRun:
 
     stdout: str
     stderr: str
-    session_entries: tuple[dict[str, Any], ...]  # from the session file(s) in the trace dir
+    session_entries: tuple[dict[str, Any], ...]  # from the run's own session file(s) in the trace dir
     returncode: int | None  # None when the process never started or was killed on timeout
     timed_out: bool
     wall_clock_s: float
+    child_sessions: tuple[tuple[dict[str, Any], ...], ...] = ()  # one per child agent's session file
 
 
 @dataclass(frozen=True)
@@ -813,16 +1160,42 @@ class PiAgent:
     model: ModelSpec  # what every assistant message must report (P3)
     extensions: tuple[ExtensionFile, ...]  # the candidate's extension files, for the load report
     user_agent_dir: Path  # the user's real Pi agent dir, source of the credential links
+    settings: Mapping[str, Any]  # the run's settings.json (pi_settings)
+    # Set only when built for containers: the image every run uses, and the candidate to mount.
+    image: ImageSpec | None = None
+    candidate_root: Path | None = None
 
-    def run(self, task: Task, workdir: Path, trace_dir: Path, endpoint: ModelEndpoint | None = None) -> AgentResult:
+    def run(self, task: Task, workdir: Path, trace_dir: Path, endpoint: ModelEndpoint | None = None,
+            sandbox: DockerTrial | None = None) -> AgentResult:  # fmt: skip
         """With `endpoint`, Pi sends every request to the gateway with the per-trial token, and
-        sees neither the user's credentials nor provider keys in its environment."""
+        sees neither the user's credentials nor provider keys in its environment. With
+        `sandbox` (an agent built for containers), Pi runs in the trial's container."""
         trace_dir.mkdir(parents=True, exist_ok=True)
+        if (sandbox is None) != (self.image is None):
+            # Never fall back to the host silently, and never half-isolate a host build.
+            built = "for containers" if self.image is not None else "for the host"
+            message = f"this Pi agent was built {built} but run {'without' if sandbox is None else 'with'} a trial sandbox"
+            return errored("agent_error", message, Usage(), 0.0, None)
+        if sandbox is not None:
+            # Mounts appear at their resolved host paths (/var -> /private/var on macOS), so every
+            # path Pi is given must be resolved too.
+            workdir, trace_dir = workdir.resolve(), trace_dir.resolve()
         if endpoint is not None and endpoint.api_key.startswith("!"):
             # Pi would run it as a shell command (see module doc); a gateway token never is one.
             message = "the model endpoint's token starts with '!', which Pi would run as a command"
             return errored("agent_error", message, Usage(), 0.0, None)
-        session_dir = trace_dir / "session"
+        if (workdir / PROJECT_SETTINGS).exists():
+            # Refused, not moved aside: the workspace is the suite's and is graded after the run,
+            # so HIVE never edits it, and a file restored late (or never, if HIVE dies mid-run)
+            # would change what the grader sees. The class should be workspace_error, which an
+            # adapter can't report (AGENT_ERROR_CLASSES); every candidate fails it alike.
+            message = (
+                f"the task's working directory has {PROJECT_SETTINGS.as_posix()}, which Pi would read over the "
+                "experiment's settings (no flag turns it off); the suite's workspace must not ship one"
+            )
+            return errored("agent_error", message, Usage(), 0.0, None)
+        session_dir = trace_dir / SESSION_TRACE_DIR
+        children_dir = trace_dir / CHILDREN_TRACE_DIR
         argv = [self.pi_bin, *self.options, "--session-dir", str(session_dir)]
         stdin_text: str | None = None
         if task.instruction.startswith(("-", "@")):
@@ -832,9 +1205,19 @@ class PiAgent:
 
         started = time.monotonic()
         try:
-            with isolated_agent_dir(self.user_agent_dir, self.model, endpoint) as agent_dir:
-                env = {**trial_environment(os.environ, endpoint), ENV_AGENT_DIR: str(agent_dir)}
-                outcome = self._execute(argv, workdir, stdin_text, env)
+            linked = None if sandbox is None else CONTAINER_LINKED_AGENT_ENTRIES
+            with isolated_agent_dir(self.user_agent_dir, self.model, endpoint, self.settings, linked) as agent_dir:
+                if sandbox is None:
+                    env = {
+                        **trial_environment(os.environ, endpoint),
+                        ENV_AGENT_DIR: str(agent_dir),
+                        ENV_SESSION_DIR: str(children_dir),
+                    }
+                    outcome = self._execute(argv, workdir, stdin_text, env)
+                else:
+                    env = {**CONTAINER_ENV, ENV_AGENT_DIR: str(agent_dir.resolve()), ENV_SESSION_DIR: str(children_dir)}
+                    outcome = self._execute_in_container(sandbox, argv, workdir, trace_dir, agent_dir, stdin_text, env)
+                keep_agent_dir_sessions(agent_dir, children_dir)
         except OSError as error:  # the temp agent dir could not be made; Pi never ran
             outcome = ProcessOutcome(b"", b"", None, False, error)
         wall_clock_s = time.monotonic() - started
@@ -853,8 +1236,15 @@ class PiAgent:
             returncode=outcome.returncode,
             timed_out=outcome.timed_out,
             wall_clock_s=wall_clock_s,
+            child_sessions=read_sessions(children_dir),
         )
-        return interpret_run(raw, model=self.model, extensions=self.extensions, timeout_s=self.timeout_s)
+        return interpret_run(
+            raw,
+            model=self.model,
+            extensions=self.extensions,
+            timeout_s=self.timeout_s,
+            compaction_reserve_tokens=compaction_reserve_tokens(self.settings),
+        )
 
     def _execute(self, argv: list[str], workdir: Path, stdin_text: str | None, env: Mapping[str, str]) -> ProcessOutcome:
         marker = new_trial_marker()
@@ -897,6 +1287,26 @@ class PiAgent:
             tracked.kill_all()
 
 
+    def _execute_in_container(self, sandbox: DockerTrial, argv: list[str], workdir: Path, trace_dir: Path,
+                              agent_dir: Path, stdin_text: str | None, env: Mapping[str, str]) -> ProcessOutcome:  # fmt: skip
+        assert self.image is not None and self.candidate_root is not None
+        mounts = (
+            Mount(workdir.resolve(), writable=True),
+            Mount(trace_dir.resolve(), writable=True),
+            Mount(agent_dir.resolve(), writable=True),
+            Mount(self.candidate_root),
+        )
+        # Pi's streams go outside every mount, so nothing in the container can rewrite them.
+        with tempfile.TemporaryDirectory(prefix="hive-pi-streams-") as streams:
+            run = ContainerRun(image=self.image, argv=tuple(argv), cwd=workdir.resolve(), mounts=mounts,
+                               stdout_path=Path(streams) / "stdout", stderr_path=Path(streams) / "stderr",
+                               timeout_s=self.timeout_s, env=env, stdin_text=stdin_text,
+                               term_grace_s=TERM_GRACE_S)  # fmt: skip
+            outcome = sandbox.run(run)
+        return ProcessOutcome(outcome.stdout, outcome.stderr, outcome.returncode, outcome.timed_out,
+                              outcome.launch_error)  # fmt: skip
+
+
 def gateway_models_json(model: ModelSpec, endpoint: ModelEndpoint) -> dict[str, Any]:
     """An override-only models.json entry for the experiment's built-in provider: the same
     models (ids, api type) at the gateway's base URL, with the per-trial token as the key."""
@@ -912,18 +1322,24 @@ def trial_environment(environ: Mapping[str, str], endpoint: ModelEndpoint | None
 
 
 @contextmanager
-def isolated_agent_dir(real_agent_dir: Path, model: ModelSpec, endpoint: ModelEndpoint | None) -> Iterator[Path]:
+def isolated_agent_dir(
+    real_agent_dir: Path, model: ModelSpec, endpoint: ModelEndpoint | None, settings: Mapping[str, Any],
+    linked: Sequence[str] | None = None,
+) -> Iterator[Path]:
     """A fresh Pi agent dir outside the repo, removed afterwards. One per run, because Pi
-    writes into it (lock files, settings it changes) and runs happen concurrently. With an
-    endpoint it holds the gateway's models.json and no link to the user's credentials."""
+    writes into it (lock files, settings it changes, child sessions) and runs happen
+    concurrently. With an endpoint it holds the gateway's models.json and no link to the
+    user's credentials. `linked` overrides which entries of the real dir are linked (a
+    container links none)."""
     agent_dir = Path(tempfile.mkdtemp(prefix="hive-pi-agent-"))
     try:
-        linked = LINKED_AGENT_ENTRIES if endpoint is None else GATEWAY_LINKED_AGENT_ENTRIES
+        if linked is None:
+            linked = LINKED_AGENT_ENTRIES if endpoint is None else GATEWAY_LINKED_AGENT_ENTRIES
         for name in linked:
             source = real_agent_dir / name
             if source.exists():
                 (agent_dir / name).symlink_to(source)
-        (agent_dir / "settings.json").write_text(json.dumps(PINNED_SETTINGS), encoding="utf-8")
+        (agent_dir / SETTINGS_FILE).write_text(json.dumps(settings), encoding="utf-8")
         if endpoint is not None:
             models_path = agent_dir / MODELS_FILE
             # Owner-only: it holds the trial's token (mkdtemp already makes the dir 0700).
@@ -955,11 +1371,37 @@ def signal_group(process: subprocess.Popen, signum: signal.Signals) -> None:
         pass
 
 
+def keep_agent_dir_sessions(agent_dir: Path, children_dir: Path) -> None:
+    """Copy the sessions in-process child agents wrote into the agent dir (see module doc) into
+    the trace, before the agent dir is removed. Links are copied as links, never followed.
+    Never raises: a copy that fails leaves a .MISSING marker saying why (P6), and the run's
+    own outcome stands."""
+    sessions = agent_dir / AGENT_DIR_SESSIONS
+    if not sessions.is_dir() or sessions.is_symlink():
+        return
+    try:
+        shutil.copytree(sessions, children_dir / AGENT_DIR_SESSIONS_COPY, symlinks=True, dirs_exist_ok=True)
+    except OSError as error:
+        try:
+            children_dir.mkdir(parents=True, exist_ok=True)
+            marker = children_dir / f"{AGENT_DIR_SESSIONS_COPY}.MISSING"
+            marker.write_text(f"could not copy the in-process child sessions from the agent dir: {error}\n")
+        except OSError:
+            pass
+
+
 def read_session_entries(session_dir: Path) -> tuple[dict[str, Any], ...]:
-    entries: list[dict[str, Any]] = []
-    for path in sorted(session_dir.glob("*.jsonl")) if session_dir.is_dir() else ():
-        entries.extend(parse_events(path.read_text(encoding="utf-8", errors="replace")))
-    return tuple(entries)
+    """Every entry of every session file under `session_dir`, nested directories included."""
+    return tuple(entry for session in read_sessions(session_dir) for entry in session)
+
+
+def read_sessions(directory: Path) -> tuple[tuple[dict[str, Any], ...], ...]:
+    """One tuple of entries per session file under `directory`, at any depth, in path order."""
+    paths = []
+    for parent, _, names in os.walk(directory):  # never follows a linked directory
+        paths += [Path(parent) / name for name in names if name.endswith(".jsonl")]
+    sessions = (path for path in sorted(paths) if path.is_file() and not path.is_symlink())
+    return tuple(tuple(parse_events(path.read_text(encoding="utf-8", errors="replace"))) for path in sessions)
 
 
 def errored(
@@ -977,7 +1419,12 @@ def errored(
 
 
 def interpret_run(
-    raw: RawRun, *, model: ModelSpec, extensions: Sequence[ExtensionFile], timeout_s: float
+    raw: RawRun,
+    *,
+    model: ModelSpec,
+    extensions: Sequence[ExtensionFile],
+    timeout_s: float,
+    compaction_reserve_tokens: int = COMPACTION_RESERVE_TOKENS,
 ) -> AgentResult:
     """Turn Pi's event stream, session file and stderr into one result.
 
@@ -996,7 +1443,9 @@ def interpret_run(
     assistant_messages = [events[index]["message"] for index in assistant_indexes]
     usage = sum((usage_of(message) for message in assistant_messages), Usage())
     input_rate, output_rate = token_rates(assistant_messages)
-    usage += compaction_usage(raw.session_entries, input_rate=input_rate, output_rate=output_rate)
+    usage += compaction_usage(
+        raw.session_entries, input_rate=input_rate, output_rate=output_rate, reserve_tokens=compaction_reserve_tokens
+    )
     wall_clock_s = raw.wall_clock_s
     tail = raw.stderr.strip()[-STDERR_TAIL_CHARS:] or "(no stderr)"
     report, report_is_evidence = load_report_of(raw, events, extensions)
@@ -1004,7 +1453,7 @@ def interpret_run(
     def failed(error_class: str, error: str) -> AgentResult:
         return errored(error_class, error, usage, wall_clock_s, report)
 
-    mismatch = model_mismatch(events, assistant_messages, raw.session_entries, model)
+    mismatch = model_mismatch(events, assistant_messages, raw.session_entries, model, raw.child_sessions)
     if mismatch is not None:
         return failed("model_mismatch", mismatch)
 
@@ -1036,12 +1485,55 @@ def interpret_run(
         message = f"Pi exited (code {raw.returncode}) with no agent_end after its last message. stderr: {tail}"
         return failed("agent_error", message)
 
-    if stop_reason not in COMPLETED_STOP_REASONS:
-        return failed("agent_error", f"Pi's run ended on stopReason={stop_reason!r}, not on the model's final reply")
+    if stop_reason in COMPLETED_STOP_REASONS:
+        final_text = text_of(last)
+    else:
+        # A tool may end the run instead of the model (terminate: true); then it gives the answer.
+        tool_answer = terminating_tools_text(events, assistant_indexes[-1]) if stop_reason == TOOL_USE_STOP_REASON else None
+        if tool_answer is None:
+            message = f"Pi's run ended on stopReason={stop_reason!r}, not on the model's final reply or a terminating tool"
+            return failed("agent_error", message)
+        final_text = tool_answer
 
     return AgentResult(
-        status="completed", final_text=text_of(last), usage=usage, wall_clock_s=wall_clock_s, load_report=report
+        status="completed", final_text=final_text, usage=usage, wall_clock_s=wall_clock_s, load_report=report
     )
+
+
+def terminating_tools_text(events: Sequence[Mapping[str, Any]], last_assistant_index: int) -> str | None:
+    """The answer of a run a tool ended (`terminate: true`), or None if no tool ended it.
+
+    Pi stops after a tool batch only when every result in it says terminate (pi-agent-core
+    agent-loop.js shouldTerminateToolBatch), and only `tool_execution_end.result` carries the
+    flag. So every tool call of the last assistant message must have such an event. The answer
+    is the text of the batch's tool-result messages, in order: what Pi saved, after any
+    message_end rewrite.
+    """
+    message = events[last_assistant_index]["message"]
+    content = message.get("content")
+    call_ids = [
+        block.get("id") for block in (content if isinstance(content, list) else []) if isinstance(block, dict)
+        and block.get("type") == "toolCall"
+    ]  # fmt: skip
+    later = events[last_assistant_index + 1 :]
+    terminating = {
+        event.get("toolCallId")
+        for event in later
+        if event.get("type") == "tool_execution_end"
+        and isinstance(event.get("result"), dict)
+        and event["result"].get("terminate") is True
+    }
+    if not call_ids or not set(call_ids) <= terminating:
+        return None
+    results = [
+        event["message"]
+        for event in later
+        if event.get("type") == "message_end"
+        and isinstance(event.get("message"), dict)
+        and event["message"].get("role") == "toolResult"
+        and event["message"].get("toolCallId") in call_ids
+    ]
+    return "\n".join(text_of(result) for result in results)
 
 
 def model_mismatch(
@@ -1049,8 +1541,10 @@ def model_mismatch(
     assistant_messages: Sequence[Mapping[str, Any]],
     session_entries: Sequence[Mapping[str, Any]],
     model: ModelSpec,
+    child_sessions: Sequence[Sequence[Mapping[str, Any]]] = (),
 ) -> str | None:
-    """Why this run did not use the experiment's model and thinking level, or None (P3)."""
+    """Why this run, or any child agent it started, did not use the experiment's model and
+    thinking level, or None (P3)."""
     expected = (model.provider, model.id)
     for message in assistant_messages:
         used = (message.get("provider"), message.get("model"))
@@ -1071,6 +1565,35 @@ def model_mismatch(
     if len(thinking_entries) > 1 or changed_events:
         level = changed_events[-1].get("level") if changed_events else thinking_entries[-1].get("thinkingLevel")
         return f"the thinking level was changed mid-run to {level!r}; the experiment fixes it"
+    # A child records the level it started at too; the same model clamps the same request the
+    # same way, so every child's level must be the one this run started at.
+    started_at = thinking_entries[0].get("thinkingLevel") if thinking_entries else None
+    for child in child_sessions:
+        problem = child_session_mismatch(child, model, started_at)
+        if problem is not None:
+            return problem
+    return None
+
+
+def child_session_mismatch(
+    entries: Sequence[Mapping[str, Any]], model: ModelSpec, started_at: str | None
+) -> str | None:
+    expected = (model.provider, model.id)
+    for entry in entries:
+        message = entry.get("message")
+        if entry.get("type") == "model_change" and (entry.get("provider"), entry.get("modelId")) != expected:
+            return (
+                f"a child agent's session ran on {entry.get('provider')}/{entry.get('modelId')} "
+                f"but the experiment fixed {model.qualified}"
+            )
+        if entry.get("type") == "message" and isinstance(message, dict) and message.get("role") == "assistant":
+            used = (message.get("provider"), message.get("model"))
+            if used != expected:
+                return f"a child agent answered with {used[0]}/{used[1]} but the experiment fixed {model.qualified}"
+    levels = [entry.get("thinkingLevel") for entry in entries if entry.get("type") == "thinking_level_change"]
+    changed = next((level for level in levels if level != (started_at or levels[0])), None)
+    if changed is not None:
+        return f"a child agent ran at thinking level {changed!r}; the experiment fixes it"
     return None
 
 
@@ -1177,7 +1700,14 @@ def crash_named_files(
         return []
     # Pi's own extension-error lines name the file too, but they are handled throws, not crashes.
     trace = "\n".join(line for line in stderr.splitlines() if not line.startswith(RUNTIME_ERROR_PREFIX))
-    return [e for e in extensions if str(e.path) in trace or str(e.path.resolve()) in trace]
+    return [e for e in extensions if any(form in trace for form in crash_forms(e))]
+
+
+def crash_forms(extension: ExtensionFile) -> tuple[str, ...]:
+    """How a stack trace names code of this extension: a file by its path, a package by any
+    path inside it (so `extensions/guard/` never matches `extensions/guard2.ts`)."""
+    paths = (str(extension.path), str(extension.path.resolve()))
+    return tuple(f"{path}{os.sep}" for path in paths) if extension.is_package else paths
 
 
 def signal_name(signum: int) -> str:
@@ -1249,23 +1779,30 @@ def token_rates(assistant_messages: Sequence[Mapping[str, Any]]) -> tuple[float,
 
 
 def compaction_usage(
-    session_entries: Sequence[Mapping[str, Any]], *, input_rate: float, output_rate: float
+    session_entries: Sequence[Mapping[str, Any]],
+    *,
+    input_rate: float,
+    output_rate: float,
+    reserve_tokens: int = COMPACTION_RESERVE_TOKENS,
 ) -> Usage:
     """An upper-bound estimate of compaction's summary calls, which Pi makes but never reports.
 
     Each `compaction` entry in the session file is one compaction. Unless an extension supplied
     the summary (`fromHook`), Pi made one summary call, or two for a split turn, over at most
     the context it recorded (`tokensBefore`), each capped at its maximum output. A compaction
-    cut short (a timeout mid-summary) writes no entry, so its call is not counted.
+    cut short (a timeout mid-summary) writes no entry, so its call is not counted. The caps
+    scale with the run's compaction.reserveTokens.
     """
+    summary_max_output = int(COMPACTION_SUMMARY_SHARE * reserve_tokens)
+    turn_prefix_max_output = int(COMPACTION_TURN_PREFIX_SHARE * reserve_tokens)
     total = Usage()
     for entry in session_entries:
         if entry.get("type") != "compaction" or entry.get("fromHook") is True:
             continue
         input_tokens = int(number(entry.get("tokensBefore")))
-        output_tokens = COMPACTION_SUMMARY_MAX_OUTPUT_TOKENS
+        output_tokens = summary_max_output
         if SPLIT_TURN_SUMMARY_MARKER in str(entry.get("summary", "")):
-            output_tokens += COMPACTION_TURN_PREFIX_MAX_OUTPUT_TOKENS
+            output_tokens += turn_prefix_max_output
         total += Usage(
             input_tokens=input_tokens,
             output_tokens=output_tokens,

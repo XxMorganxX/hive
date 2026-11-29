@@ -9,8 +9,11 @@ installed, and candidate code must never share a process with the controller. Wh
 the controller is the runner protocol (hive/agents/runner_protocol.py):
 
 - trace.jsonl, appended as the run goes: one "model_call" line per provider response, with
-  the model the provider reported and the usage (input_tokens excluding cache reads), plus
-  HIVE's own event lines (hooks, tools, messages) as evidence for the overseer;
+  the model the provider reported, the usage (input_tokens excluding cache reads) and the
+  label of the agent that made the call, plus HIVE's own event lines (hooks, tools, messages,
+  each naming its agent) as evidence for the overseer;
+- messages.json (the entry agent's conversation) and messages/<label>.json (every other
+  agent's, after each of its invocations), written when the run ends (P6);
 - result.json, written once at the end: status, final text, error class, a load record for
   every extension file, and extension code that threw during the run;
 - child_pgids.txt: the process group of every shell the tools start, which Strands puts in
@@ -33,23 +36,34 @@ child process nor `ps eww` of the runner shows it. Extension code shares this pr
 could dig the token out of the client object, but the token only reaches the gateway, which
 polices and bills whatever is sent with it, and it is revoked when the trial ends.
 
-Tools. Tool names are unique: an extension tool named like a vended tool or another
-extension's tool is harness_load_error, never a silent replacement. Once the agent is built its
-tool set is fixed, so a tool registered (or replaced) during the run is refused, and the run
-ends as extension_error.
+Agents. The entry agent is built from the run spec: its prompt, tools, [valves.context] and
+[valves.tool_execution], the extensions' plugins and intervention handlers. Each declarative
+role (agents/<role>/) is built next, with its own prompt, tools and context, and given to the
+entry agent as a tool named after it. Any other agent comes from candidate code or the SDK.
+Every Agent built in this process goes through AgentGuard (Agent.__init__ is patched): the
+experiment's model, HIVE's retry and sandbox, HIVE's hooks with the agent's label and a turn
+cap, locked options refused, and its messages kept for the end of the run.
+
+Tools. Tool names are unique: an extension tool named like a vended tool, a role or another
+extension's tool is harness_load_error, never a silent replacement. Once the entry agent is
+built its tool set is fixed, so a tool registered (or replaced) during the run is refused, and
+the run ends as extension_error.
 
 Model integrity (P3). The gateway is the boundary; what follows is the in-process second line,
-detection rather than a sandbox. Strands builds a BedrockModel whenever no model is given, and
-merely constructing one probes AWS, so BedrockModel is disabled outright. The OpenAI provider
-never reports which model answered (it ignores chunk.model), so the OpenAI client is wrapped to
-record it, with its usage, in trace.jsonl. Extensions run in this process and can replace
-agent.model, so a guard hook checks the model object and its config around every model call.
+detection rather than a sandbox. Strands builds a BedrockModel for a model id string, and
+merely constructing one probes AWS, so BedrockModel is disabled outright, and AgentGuard
+refuses a model id before Strands gets that far. The OpenAI provider never reports which model
+answered (it ignores chunk.model), so the OpenAI client is wrapped to record it, with its
+usage, in trace.jsonl. Extensions run in this process and can replace any agent's model or
+aux_model, so HIVE's hooks check every agent's model objects and the model's config around
+every model call, and the aux_model setter refuses any other model.
 
-Extensions. Each extensions/<name>.py defines `extension()` returning a strands Plugin named
-<name>. Every hook callback an extension registers (via @hook, agent.add_hook or a
-HookProvider in init_agent) is wrapped so a throw is recorded with the file's path before it
-aborts the run, and every hook and tool is attributed to the file that registered it, which
-is what the load report's `registered` lists.
+Extensions. Each extensions/<name>.py, or package extensions/<name>/__init__.py, defines
+`extension()` returning a strands Plugin named <name>, or a list of Plugins and intervention
+handlers named <name> or <name>:<anything>. Every hook callback an extension registers (via
+@hook, agent.add_hook or a HookProvider in init_agent) is wrapped so a throw is recorded with
+the extension's path before it aborts the run, and every hook and tool is attributed to the
+extension that registered it, which is what the load report's `registered` lists.
 
 The test-only "scripted" provider replays model turns from run_spec["script_file"]:
     {"turns": [turn, ...]}, where a turn is
@@ -70,6 +84,7 @@ import sys
 sys.dont_write_bytecode = True
 
 import asyncio  # noqa: E402
+import contextvars  # noqa: E402
 import functools  # noqa: E402
 import importlib.util  # noqa: E402
 import inspect  # noqa: E402
@@ -80,7 +95,8 @@ import re  # noqa: E402
 import shlex  # noqa: E402
 import threading  # noqa: E402
 import traceback  # noqa: E402
-from collections.abc import AsyncGenerator  # noqa: E402
+from collections.abc import AsyncGenerator, Iterator  # noqa: E402
+from contextlib import contextmanager  # noqa: E402
 from dataclasses import dataclass, field  # noqa: E402
 from pathlib import Path  # noqa: E402
 from typing import Any  # noqa: E402
@@ -90,7 +106,11 @@ ERROR_TEXT_LIMIT = 2000
 COMPLETED_STOP_REASONS = ("end_turn", "stop_sequence")
 # The whole environment of every shell command. HIVE_TRIAL_ID is the process helper's trial
 # marker (hive/agents/process.py): a command that daemonizes is still found and killed by it.
-SHELL_ENV_VARIABLES = ("PATH", "HOME", "LANG", "HIVE_TRIAL_ID")
+# The proxy variables are set only in a container (hive/sandbox), where they point at the
+# deny-and-log egress proxy, so a shell command's denied request is recorded on the trial.
+PROXY_ENV_VARIABLES = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "all_proxy",
+                       "no_proxy")  # fmt: skip
+SHELL_ENV_VARIABLES = ("PATH", "HOME", "LANG", "HIVE_TRIAL_ID", *PROXY_ENV_VARIABLES)
 
 # The neutral lifecycle ids (hive.contracts.LIFECYCLE_POINTS, copied: this file can't import
 # hive), in the contract's order, and the Strands events that hook each one.
@@ -108,6 +128,23 @@ EVENT_POINTS = {
 }
 
 
+# The label of the agent whose loop is running in this context ("main" for the entry agent, a
+# role's name, or a derived label for any other agent). Set by HIVE's hooks before every model
+# call, so each model_call line names the agent that spent it (P12: tokens per agent call).
+# Child agents run in a copy of their parent's context, so a child never relabels its parent.
+CURRENT_AGENT: contextvars.ContextVar[str | None] = contextvars.ContextVar("hive_agent", default=None)
+ANONYMOUS_AGENT_LABEL = "agent"
+STRANDS_DEFAULT_AGENT_NAME = "Strands Agents"  # strands.agent.agent._DEFAULT_AGENT_NAME
+# A handler's overridden InterventionHandler method -> the lifecycle point it hooks.
+INTERVENTION_POINTS = {
+    "before_invocation": "before_run",
+    "before_model_call": "before_model_call",
+    "after_model_call": "after_model_call",
+    "before_tool_call": "before_tool_call",
+    "after_tool_call": "after_tool_call",
+}
+
+
 class RunnerError(Exception):
     """A failure this runner classifies itself, with one of the contract's error classes."""
 
@@ -122,6 +159,10 @@ class BedrockDisabled(RuntimeError):
 
 class ModelSwitched(RuntimeError):
     """Raised by HIVE's model guard when the agent's model is not the experiment's (P3)."""
+
+
+class AgentRefused(RuntimeError):
+    """Raised by HIVE's Agent guard for an option the experiment locks (isolation, spend)."""
 
 
 class ScriptExhausted(RuntimeError):
@@ -160,7 +201,7 @@ class Trace:
             "cache_read_tokens": cache_read_tokens,
             "cache_write_tokens": 0,
         }
-        self.write("model_call", model=model, requested=requested, usage=usage)
+        self.write("model_call", model=model, requested=requested, usage=usage, agent=CURRENT_AGENT.get())
 
 
 def clip(value: Any, limit: int = TEXT_LIMIT) -> str:
@@ -177,13 +218,29 @@ def describe(error: BaseException) -> str:
 
 @dataclass
 class ExtensionRecord:
-    path: str  # candidate-relative, e.g. "extensions/guard.py"
-    file: str  # absolute
+    path: str  # candidate-relative: "extensions/guard.py", or "extensions/policy" for a package
+    file: str  # absolute: the file, or the package directory
     loaded: bool = False
     error: str | None = None
-    plugin: Any = None
+    plugins: list[Any] = field(default_factory=list)
+    handlers: list[Any] = field(default_factory=list)  # InterventionHandlers, given to the entry agent
     points: set[str] = field(default_factory=set)
     tools: list[str] = field(default_factory=list)
+
+    @property
+    def name(self) -> str:
+        """What every plugin and handler it returns is named after: the file's stem or the package's directory."""
+        path = Path(self.file)
+        return path.name if self.is_package else path.stem
+
+    @property
+    def is_package(self) -> bool:
+        return Path(self.file).is_dir()
+
+    def owns(self, filename: str) -> bool:
+        """Whether code in `filename` is this extension's: the file itself, or any file in the package."""
+        real, own = os.path.realpath(filename), os.path.realpath(self.file)
+        return real == own or (self.is_package and real.startswith(own + os.sep))
 
     def registered(self, active_tools: set[str]) -> list[str]:
         tools = [name for name in self.tools if name in active_tools]
@@ -209,17 +266,22 @@ class Attribution:
         self.current: ExtensionRecord | None = None
         self.runtime_errors: list[str] = []
         self.recorded: list[BaseException] = []  # each throw once, however many wrappers it passes
-        self.by_file = {os.path.realpath(record.file): record for record in records}
         # (id(registry), tool name) -> the extension that registered it, per registry, so a
         # sub-agent's own registry never clashes with the agent's.
         self.tool_owners: dict[tuple[int, str], ExtensionRecord] = {}
         self.agent_registry: Any = None  # the built agent's ToolRegistry; set once the tools are fixed
         self.allowed_tools: set[str] = set()
 
+    def record_for(self, filename: str | None) -> ExtensionRecord | None:
+        """The extension whose code lives in `filename`, if any."""
+        if not filename:
+            return None
+        return next((record for record in self.records if record.owns(filename)), None)
+
     def owner_of(self, callback: Any) -> ExtensionRecord | None:
         if self.current is not None:
             return self.current
-        return self.by_file.get(os.path.realpath(code_file(callback) or ""))
+        return self.record_for(code_file(callback))
 
     def record_throw(self, record: ExtensionRecord, where: str, error: BaseException) -> None:
         if any(error is seen for seen in self.recorded):
@@ -236,14 +298,14 @@ class Attribution:
         with that extension: the extension's own error, not whatever it was handling."""
         for error in errors:
             for frame in reversed(traceback.extract_tb(error.__traceback__)):
-                record = self.by_file.get(os.path.realpath(frame.filename))
+                record = self.record_for(frame.filename)
                 if record is not None:
                     return record, error
         return None
 
     def extension_running_now(self) -> ExtensionRecord | None:
         for frame in reversed(traceback.extract_stack()):
-            record = self.by_file.get(os.path.realpath(frame.filename))
+            record = self.record_for(frame.filename)
             if record is not None:
                 return record
         return None
@@ -272,8 +334,9 @@ def code_file(callback: Any) -> str | None:
     return code.co_filename if code is not None else None
 
 
-def install_guards(attribution: Attribution) -> None:
+def install_guards(attribution: Attribution, guard: AgentGuard) -> None:
     """Patch Strands before any candidate code is imported. Each patch says why in place."""
+    from strands import Agent
     from strands.hooks import HookRegistry
     from strands.hooks._type_inference import infer_event_types
     from strands.interrupt import InterruptException
@@ -372,18 +435,68 @@ def install_guards(attribution: Attribution) -> None:
     ToolRegistry.register_tool = register_tool
     ToolRegistry.replace = replace
 
+    # Every Agent the process builds goes through AgentGuard.prepare: the entry agent and roles
+    # (this runner), sub-agents, Swarm and Graph nodes (extension code), and the agents Strands
+    # builds itself (the subagent tool's children, GoalLoop's judge, the LLM steering agent,
+    # Swarm's placeholder node). Patching the class reaches them all, wherever they are built.
+    original_init = Agent.__init__
+    signature = inspect.signature(original_init)
+
+    @functools.wraps(original_init)
+    def guarded_init(self: Any, *args: Any, **kwargs: Any) -> None:
+        arguments = dict(signature.bind(self, *args, **kwargs).arguments)
+        del arguments["self"]
+        label, parent = guard.prepare(arguments)
+        # Building an agent inside an extension's init_agent must not attribute the new agent's
+        # own hooks and tools (HIVE's, the SDK's) to that extension: its code is found by file.
+        # Without an open window (the entry agent opens them itself), there is nothing to restore,
+        # and a failing build must leave the window its extension opened, so the load report blames it.
+        window = attribution.current
+        if window is not None:
+            attribution.current = None
+        try:
+            original_init(self, **arguments)
+        finally:
+            if window is not None:
+                attribution.current = window
+        guard.agents.append(BuiltAgent(label=label, parent=parent, agent=self))
+
+    Agent.__init__ = guarded_init
+
+    # aux_model has a public setter; any model but the experiment's would make side calls
+    # (summaries, judges, steering) on another model (P3).
+    aux_model = Agent.aux_model
+
+    def set_aux_model(self: Any, value: Any) -> None:
+        guard.check_model_object(value, "agent.aux_model")
+        aux_model.fset(self, value)
+
+    Agent.aux_model = property(aux_model.fget, set_aux_model, doc=aux_model.__doc__)
+
 
 # --- loading ---------------------------------------------------------------------------------
 
 
 def load_extension(record: ExtensionRecord, index: int) -> None:
-    """Import one extension file on its own and call its entry point. Never raises."""
+    """Import one extension on its own and call its entry point. Never raises.
+
+    A package (extensions/<name>/__init__.py) is imported as a package under a private module
+    name, so its helpers import relatively (`from .rules import x`). Its directory is never put
+    on sys.path: a candidate file named like a real module (json.py) can't shadow it.
+
+    extension() returns one item or a list: strands Plugins and InterventionHandlers, each
+    named after the extension (`<name>`, or `<name>:<anything>`), so every hook and tool they
+    register is attributed to it and the load report stays true."""
+    from strands.interventions import InterventionHandler
     from strands.plugins import Plugin
 
-    stem = Path(record.file).stem
-    module_name = f"hive_candidate_extension_{index}_{re.sub(r'[^0-9A-Za-z_]', '_', stem)}"
+    module_name = f"hive_candidate_extension_{index}_{re.sub(r'[^0-9A-Za-z_]', '_', record.name)}"
     try:
-        spec = importlib.util.spec_from_file_location(module_name, record.file)
+        if record.is_package:
+            spec = importlib.util.spec_from_file_location(module_name, Path(record.file) / "__init__.py",
+                                                          submodule_search_locations=[record.file])  # fmt: skip
+        else:
+            spec = importlib.util.spec_from_file_location(module_name, record.file)
         if spec is None or spec.loader is None:
             raise ImportError(f"cannot import {record.file}")
         module = importlib.util.module_from_spec(spec)
@@ -391,18 +504,32 @@ def load_extension(record: ExtensionRecord, index: int) -> None:
         spec.loader.exec_module(module)
         entry = getattr(module, "extension", None)
         if not callable(entry):
-            raise TypeError("the file defines no callable extension()")
-        plugin = entry()
-        if not isinstance(plugin, Plugin):
-            raise TypeError(f"extension() returned {type(plugin).__name__}, not an instance of a strands.plugins.Plugin subclass")
-        if plugin.name != stem:
-            raise ValueError(f"the plugin is named {plugin.name!r}; it must be named {stem!r}, after its file")
+            raise TypeError("the extension defines no callable extension()")
+        returned = entry()
+        items = list(returned) if isinstance(returned, list | tuple) else [returned]
+        if not items:
+            raise TypeError("extension() returned no Plugin or InterventionHandler")
+        names: set[str] = set()
+        for item in items:
+            if not isinstance(item, Plugin | InterventionHandler):
+                raise TypeError(f"extension() returned {type(item).__name__}, not an instance of a "
+                                "strands.plugins.Plugin or strands.interventions.InterventionHandler subclass")  # fmt: skip
+            if item.name != record.name and not item.name.startswith(f"{record.name}:"):
+                raise ValueError(f"{type(item).__name__} is named {item.name!r}; name it {record.name!r} or "
+                                 f"'{record.name}:<anything>', after its extension")  # fmt: skip
+            if item.name in names:
+                raise ValueError(f"extension() returned two items named {item.name!r}")
+            names.add(item.name)
     except BaseException as error:  # noqa: BLE001 - a candidate file failing in any way is a load failure
         if isinstance(error, KeyboardInterrupt):
             raise
         record.error = describe(error)
         return
-    record.plugin = plugin
+    record.plugins = [item for item in items if isinstance(item, Plugin)]
+    record.handlers = [item for item in items if isinstance(item, InterventionHandler)]
+    for handler in record.handlers:  # InterventionRegistry hooks only the methods a handler overrides
+        record.points.update(point for method, point in INTERVENTION_POINTS.items()
+                             if getattr(type(handler), method) is not getattr(InterventionHandler, method))  # fmt: skip
     record.loaded = True
 
 
@@ -500,19 +627,30 @@ class RecordingOpenAIClient:
 
     Strands' OpenAIModel reads only `choices` and `usage` from the stream and drops
     `chunk.model`, so without this the run could not show which model actually answered (P3).
+    Both of Strands' request paths are wrapped: `chat.completions.create` (the agent loop and
+    every summary) and `beta.chat.completions.parse` (Agent.structured_output).
     """
 
     def __init__(self, client: Any, trace: Trace):
         self._client = client
-        self.chat = _Namespace(completions=RecordingCompletions(client.chat.completions, trace))
+        self.chat = _Namespace(client.chat, completions=RecordingCompletions(client.chat.completions, trace))
+        beta_chat = client.beta.chat
+        self.beta = _Namespace(client.beta, chat=_Namespace(beta_chat, completions=RecordingCompletions(
+            beta_chat.completions, trace)))  # fmt: skip
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self._client, name)
 
 
 class _Namespace:
-    def __init__(self, **attributes: Any):
+    """The recording replacements for some attributes of `inner`; every other attribute is inner's."""
+
+    def __init__(self, inner: Any, **attributes: Any):
+        self._inner = inner
         self.__dict__.update(attributes)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._inner, name)
 
 
 class RecordingCompletions:
@@ -528,6 +666,13 @@ class RecordingCompletions:
             recorder.finish()
             return response
         return RecordingStream(response, UsageRecorder(self._trace, request.get("model")))
+
+    async def parse(self, **request: Any) -> Any:
+        response = await self._completions.parse(**request)
+        recorder = UsageRecorder(self._trace, request.get("model"))
+        recorder.see(response)
+        recorder.finish()
+        return response
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self._completions, name)
@@ -681,7 +826,8 @@ def scripted_error(error: dict[str, Any]) -> Exception:
     return RuntimeError(message)
 
 
-def make_retry_strategy(retry: dict[str, Any]) -> Any:
+def make_retry_factory(retry: dict[str, Any]) -> Any:
+    """A function returning a fresh HiveRetry per agent (a retry strategy keeps per-agent state)."""
     import openai
     from strands import ModelRetryStrategy
     from strands.types.exceptions import ModelThrottledException
@@ -697,68 +843,228 @@ def make_retry_strategy(retry: dict[str, Any]) -> Any:
                 return True
             return isinstance(exception, openai.APIConnectionError | openai.InternalServerError)
 
-    return HiveRetry(max_attempts=retry["max_attempts"], initial_delay=retry["initial_delay_s"],
-                     max_delay=retry["max_delay_s"])  # fmt: skip
+    def make() -> HiveRetry:
+        return HiveRetry(max_attempts=retry["max_attempts"], initial_delay=retry["initial_delay_s"],
+                         max_delay=retry["max_delay_s"])  # fmt: skip
+
+    make.retry_class = HiveRetry  # type: ignore[attr-defined]
+    return make
 
 
-# --- HIVE's own hooks ------------------------------------------------------------------------
+# --- every agent -------------------------------------------------------------------------------
 
 
-def make_hive_hooks(trace: Trace, guard_state: dict[str, Any]) -> Any:
-    from strands.hooks import (
-        AfterInvocationEvent,
-        AfterModelCallEvent,
-        AfterToolCallEvent,
-        BeforeInvocationEvent,
-        BeforeModelCallEvent,
-        BeforeToolCallEvent,
-        HookProvider,
-        MessageAddedEvent,
-    )
+@dataclass
+class BuiltAgent:
+    label: str
+    parent: str | None  # the agent whose code built it; None for one built while loading
+    agent: Any
+    invocations: list[Any] = field(default_factory=list)  # its messages after each invocation
 
-    def check_model(event: Any) -> None:
-        expected = guard_state.get("model")
-        if expected is None:
+
+class AgentGuard:
+    """What every Agent in the trial process gets, and the record of every Agent built.
+
+    `prepare` sees each Agent's constructor arguments (install_guards patches Agent.__init__):
+    - the model (P3): none given means the experiment's model object; any other model object, a
+      model id string (Strands would build a BedrockModel) or an aux_model other than the
+      experiment's is a model problem: recorded, so the run ends model_mismatch, and raised;
+    - options the experiment locks are refused (AgentRefused): a session or memory manager or
+      storage (state kept outside the trial), loading tools from the working directory, another
+      sandbox (commands must run where a timeout can stop them), another retry strategy (spend);
+    - unless given: HIVE's retry, the shared recording sandbox, and no printing callback;
+    - HiveHooks with the agent's label: its trace lines, the model guard around every model call,
+      and, for any agent but the entry agent (whose run has Strands' own turn limit), a turn cap
+      at the experiment's max_turns, since a sub-agent is usually invoked with no limit at all.
+    Every built agent is kept, so its messages are saved when the run ends (P6).
+    """
+
+    def __init__(self, trace: Trace):
+        self.trace = trace
+        self.model: Any = None
+        self.config: Any = None  # the model's config when it was built, as JSON
+        self.problems: list[str] = []
+        self.max_turns: int | None = None
+        self.make_retry: Any = None
+        self.sandbox: Any = None
+        self.entry_label: str | None = None
+        self.agents: list[BuiltAgent] = []
+        self.labels: set[str] = set()
+        self.pending_label: str | None = None
+        self.lock = threading.Lock()  # sync tools run in worker threads, and may build agents there
+
+    @contextmanager
+    def labelled(self, label: str) -> Iterator[None]:
+        """The next Agent built is labelled `label` (the entry agent, a role)."""
+        self.pending_label = label
+        try:
+            yield
+        finally:
+            self.pending_label = None
+
+    def prepare(self, arguments: dict[str, Any]) -> tuple[str, str | None]:
+        """Check and complete one Agent's constructor arguments; returns its label and parent."""
+        label = self.claim_label(arguments.get("name"))
+        parent = CURRENT_AGENT.get()
+        self.check_model_object(arguments.get("model"), f"Agent '{label}'")
+        self.check_model_object(arguments.get("aux_model"), f"Agent '{label}' aux_model")
+        refusal = self.refusal(arguments)
+        if refusal is not None:
+            self.trace.write("agent_refused", label=label, parent=parent, reason=refusal)
+            raise AgentRefused(f"HIVE refused to build Agent '{label}': {refusal}")
+        self.trace.write("agent_built", label=label, parent=parent, name=arguments.get("name"))
+        if arguments.get("model") is None:
+            arguments["model"] = self.model
+        if "retry_strategy" not in arguments:
+            arguments["retry_strategy"] = self.make_retry()
+        if arguments.get("sandbox") is None:
+            arguments["sandbox"] = self.sandbox
+        arguments.setdefault("callback_handler", None)
+        turn_cap = None if label == self.entry_label else self.max_turns
+        arguments["hooks"] = [*(arguments.get("hooks") or []), HiveHooks(self, label, turn_cap)]
+        return label, parent
+
+    def claim_label(self, name: Any) -> str:
+        """A label unique in the run, so every agent has its own messages file."""
+        with self.lock:
+            if self.pending_label is not None:
+                base, self.pending_label = self.pending_label, None
+            elif isinstance(name, str) and name and name != STRANDS_DEFAULT_AGENT_NAME:
+                base = re.sub(r"[^A-Za-z0-9_.-]+", "_", name).strip("._")[:64] or ANONYMOUS_AGENT_LABEL
+            else:
+                base = ANONYMOUS_AGENT_LABEL
+            label, number = base, 1
+            while label in self.labels:
+                number += 1
+                label = f"{base}-{number}"
+            self.labels.add(label)
+            return label
+
+    def refusal(self, arguments: dict[str, Any]) -> str | None:
+        for name, reason in (
+            ("session_manager", "it persists the conversation outside the trial (isolation)"),
+            ("memory_manager", "it keeps memories across runs and makes extraction calls (isolation, P12)"),
+            ("storage", "it persists agent state outside the trial (isolation)"),
+        ):
+            if arguments.get(name) is not None:
+                return f"{name}: {reason}"
+        if arguments.get("load_tools_from_directory"):
+            return "load_tools_from_directory: it would import code from the task's working directory (isolation)"
+        sandbox = arguments.get("sandbox")
+        if sandbox is not None and sandbox is not self.sandbox:
+            return ("sandbox: commands run only in HIVE's host sandbox, which records every shell so a timeout "
+                    "can stop it (isolation); leave sandbox unset")  # fmt: skip
+        retry = arguments.get("retry_strategy")
+        if retry is not None and not isinstance(retry, self.make_retry.retry_class):
+            return ("retry_strategy: retries are the experiment's (P12); leave it unset for HIVE's, or pass None "
+                    "for no retries")  # fmt: skip
+        return None
+
+    def check_model_object(self, value: Any, what: str) -> None:
+        """Raise ModelSwitched (and record it) for any model but the experiment's object (P3)."""
+        if value is None or value is self.model:
             return
-        problem = None
-        if event.agent.model is not expected:
-            problem = f"agent.model was replaced by {type(event.agent.model).__name__}"
-        elif expected.get_config() != guard_state["config"]:
-            problem = f"the model config changed to {clip(expected.get_config(), 500)}"
-        if problem is not None:
-            guard_state["problems"].append(problem)
-            trace.write("model_guard", problem=problem)
-            raise ModelSwitched(f"{problem}; the experiment fixes the model (P3)")
+        if isinstance(value, str):
+            detail = f"the model id {value!r} (Strands would build a BedrockModel from it)"
+        else:
+            detail = f"a {type(value).__name__} that is not the experiment's model object"
+        self.model_problem(f"{what} was given {detail}")
 
-    class HiveHooks(HookProvider):
-        """The trace and the model guard. Registered before any extension, so never attributed to one."""
+    def check_agent(self, agent: Any, label: str) -> None:
+        """Around every model call: the agent still uses the experiment's model, unchanged (P3)."""
+        if self.model is None:
+            return
+        aux = getattr(agent, "_aux_model", None)
+        if agent.model is not self.model:
+            self.model_problem(f"agent.model of '{label}' was replaced by {type(agent.model).__name__}")
+        elif aux is not None and aux is not self.model:
+            self.model_problem(f"agent.aux_model of '{label}' was replaced by {type(aux).__name__}")
+        elif json.loads(json.dumps(self.model.get_config(), default=str)) != self.config:
+            self.model_problem(f"the model config changed to {clip(self.model.get_config(), 500)}")
 
-        def register_hooks(self, registry: Any, **kwargs: Any) -> None:
-            registry.add_callback(BeforeInvocationEvent, lambda event: trace.write("before_invocation"))
-            # Last among BeforeModelCall hooks, so it sees what every extension hook did.
-            registry.add_callback(BeforeModelCallEvent, self.before_model, order=math.inf)
-            registry.add_callback(AfterModelCallEvent, self.after_model)
-            registry.add_callback(BeforeToolCallEvent, lambda event: trace.write(
-                "tool_call", name=event.tool_use.get("name"), input=clip(event.tool_use.get("input"))))
-            registry.add_callback(AfterToolCallEvent, lambda event: trace.write(
-                "tool_result", name=event.tool_use.get("name"), status=event.result.get("status"),
-                content=clip(event.result.get("content"))))  # fmt: skip
-            registry.add_callback(MessageAddedEvent, lambda event: trace.write(
-                "message", role=event.message.get("role"), content=clip(event.message.get("content"))))
-            registry.add_callback(AfterInvocationEvent, lambda event: trace.write(
-                "after_invocation", stop_reason=getattr(event.result, "stop_reason", None)))
+    def model_problem(self, problem: str) -> None:
+        self.problems.append(problem)
+        self.trace.write("model_guard", problem=problem, agent=CURRENT_AGENT.get())
+        raise ModelSwitched(f"{problem}; the experiment fixes the model (P3)")
 
-        def before_model(self, event: Any) -> None:
-            check_model(event)
-            trace.write("before_model_call", model_class=type(event.agent.model).__name__,
-                        model_id=event.agent.model.get_config().get("model_id"))  # fmt: skip
+    def snapshot(self, agent: Any) -> None:
+        for built in self.agents:
+            if built.agent is agent:
+                built.invocations.append(json.loads(json.dumps(agent.messages, default=str)))
+                return
 
-        def after_model(self, event: Any) -> None:
-            stop = event.stop_response.stop_reason if event.stop_response else None
-            trace.write("after_model_call", stop_reason=stop, error=describe(event.exception) if event.exception else None)
-            check_model(event)
 
-    return HiveHooks()
+class HiveHooks:
+    """HIVE's trace, model guard and turn cap for one agent (a strands HookProvider).
+
+    AgentGuard adds it to every agent's `hooks`, which Strands registers before any plugin, so
+    an extension never owns it. Every trace line names the agent it came from."""
+
+    def __init__(self, guard: AgentGuard, label: str, turn_cap: int | None):
+        self.guard = guard
+        self.label = label
+        self.turn_cap = turn_cap
+        self.calls = 0  # model calls in the current invocation
+
+    def register_hooks(self, registry: Any, **kwargs: Any) -> None:
+        from strands.hooks import (
+            AfterInvocationEvent,
+            AfterModelCallEvent,
+            AfterToolCallEvent,
+            BeforeInvocationEvent,
+            BeforeModelCallEvent,
+            BeforeToolCallEvent,
+            MessageAddedEvent,
+        )
+
+        registry.add_callback(BeforeInvocationEvent, self.before_invocation)
+        # First among BeforeModelCall hooks: a conversation manager may call the model from its
+        # own hook (proactive summarizing), and that call is this agent's.
+        registry.add_callback(BeforeModelCallEvent, self.set_label, order=-math.inf)
+        # Last among BeforeModelCall hooks, so it sees what every extension hook did.
+        registry.add_callback(BeforeModelCallEvent, self.before_model, order=math.inf)
+        registry.add_callback(AfterModelCallEvent, self.after_model)
+        registry.add_callback(BeforeToolCallEvent, lambda event: self.write(
+            "tool_call", name=event.tool_use.get("name"), input=clip(event.tool_use.get("input"))))
+        registry.add_callback(AfterToolCallEvent, lambda event: self.write(
+            "tool_result", name=event.tool_use.get("name"), status=event.result.get("status"),
+            content=clip(event.result.get("content"))))  # fmt: skip
+        registry.add_callback(MessageAddedEvent, lambda event: self.write(
+            "message", role=event.message.get("role"), content=clip(event.message.get("content"))))
+        registry.add_callback(AfterInvocationEvent, self.after_invocation)
+
+    def write(self, kind: str, **fields: Any) -> None:
+        self.guard.trace.write(kind, agent=self.label, **fields)
+
+    def set_label(self, event: Any) -> None:
+        CURRENT_AGENT.set(self.label)
+
+    def before_invocation(self, event: Any) -> None:
+        CURRENT_AGENT.set(self.label)
+        self.calls = 0
+        self.write("before_invocation")
+
+    def before_model(self, event: Any) -> None:
+        CURRENT_AGENT.set(self.label)
+        self.guard.check_agent(event.agent, self.label)
+        self.calls += 1
+        if self.turn_cap is not None and self.calls > self.turn_cap:
+            event.cancel = (f"HIVE stopped agent '{self.label}': it reached the experiment's turn limit "
+                            f"(max_turns={self.turn_cap}) without a final answer")  # fmt: skip
+            self.write("turn_cap", max_turns=self.turn_cap)
+            return
+        self.write("before_model_call", model_class=type(event.agent.model).__name__,
+                   model_id=event.agent.model.get_config().get("model_id"))  # fmt: skip
+
+    def after_model(self, event: Any) -> None:
+        stop = event.stop_response.stop_reason if event.stop_response else None
+        self.write("after_model_call", stop_reason=stop, error=describe(event.exception) if event.exception else None)
+        self.guard.check_agent(event.agent, self.label)
+
+    def after_invocation(self, event: Any) -> None:
+        self.write("after_invocation", stop_reason=getattr(event.result, "stop_reason", None))
+        if self.label != self.guard.entry_label:
+            self.guard.snapshot(event.agent)
 
 
 def make_sandbox(pgids_file: Path) -> Any:
@@ -791,10 +1097,56 @@ def make_sandbox(pgids_file: Path) -> Any:
     return PgidRecordingSandbox()
 
 
-def vended_tools(names: list[str]) -> dict[str, Any]:
+def vended_tools(names: list[str], descriptions: dict[str, str]) -> dict[str, Any]:
+    """The SDK's vended tools by name; one with a tool_descriptions/ override is rebuilt by its
+    factory (make_<name>), which reads the agent's sandbox at call time, like the default."""
     from strands import vended_tools as vended
 
-    return {name: getattr(vended, name) for name in names}
+    return {name: getattr(vended, f"make_{name}")(description=descriptions[name]) if name in descriptions
+            else getattr(vended, name) for name in names}  # fmt: skip
+
+
+def context_arguments(context: dict[str, Any]) -> dict[str, Any]:
+    """Agent(...) keyword arguments for one normalized [valves.context] (or a role's [context])."""
+    from strands.agent.conversation_manager import (
+        NullConversationManager,
+        SlidingWindowConversationManager,
+        SummarizingConversationManager,
+    )
+
+    manager = context["manager"]
+    params = {key: value for key, value in context.items() if key != "manager"}
+    if isinstance(params.get("proactive_compression"), int | float) and not isinstance(params["proactive_compression"], bool):
+        params["proactive_compression"] = {"compression_threshold": params["proactive_compression"]}
+    if manager == "sliding_window":
+        return {"conversation_manager": SlidingWindowConversationManager(**params)}
+    if manager == "summarizing":
+        return {"conversation_manager": SummarizingConversationManager(**params)}
+    if manager == "null":
+        return {"conversation_manager": NullConversationManager()}
+    if manager in ("auto", "agentic"):
+        return {"context_manager": manager}
+    if manager == "pipeline":  # a ContextManagerConfig: preset strategy names and the stash switch
+        return {"context_manager": {key: params[key] for key in ("strategies", "stash") if key in params}}
+    raise RunnerError("harness_load_error", f"unknown context manager {manager!r}")
+
+
+def tool_execution_arguments(tool_execution: dict[str, Any]) -> dict[str, Any]:
+    """Agent(...) keyword arguments for [valves.tool_execution]. A run never returns while a
+    background task still runs (wait_for_completion), and no task outlives the trial."""
+    from strands.tools.executors import ConcurrentToolExecutor, SequentialToolExecutor
+
+    executor = SequentialToolExecutor() if tool_execution["executor"] == "sequential" else ConcurrentToolExecutor()
+    arguments: dict[str, Any] = {"tool_executor": executor}
+    background = tool_execution.get("background")
+    if background is not None:
+        config = {"wait_for_completion": True, "max_concurrency": background["max_concurrency"],
+                  "timeout": float(background["timeout_s"]), "always": background["always"],
+                  "never": background["never"]}  # fmt: skip
+        if background.get("agentic") is not None:
+            config["agentic"] = background["agentic"]
+        arguments["background_tasks"] = config
+    return arguments
 
 
 def load_skills(skill_dirs: list[str]) -> Any:
@@ -834,14 +1186,14 @@ def quota_exhausted(error: BaseException) -> bool:
     return any(error_code(item) == "insufficient_quota" for item in exception_chain(error))
 
 
-def classify(error: BaseException, attribution: Attribution, guard_state: dict[str, Any]) -> tuple[str, str]:
+def classify(error: BaseException, attribution: Attribution, guard: AgentGuard) -> tuple[str, str]:
     """(error_class, message) for an exception that ended the run, worst breach first."""
     import openai
     from strands.types.exceptions import ContextWindowOverflowException, EventLoopException, ModelThrottledException
 
     chain = exception_chain(error)
     root = next((item for item in reversed(chain) if not isinstance(item, EventLoopException)), error)
-    if guard_state["problems"] or any(isinstance(item, ModelSwitched | BedrockDisabled) for item in chain):
+    if guard.problems or any(isinstance(item, ModelSwitched | BedrockDisabled) for item in chain):
         cause = next((item for item in chain if isinstance(item, ModelSwitched | BedrockDisabled)), root)
         return "model_mismatch", describe(cause)
     runner_error = next((item for item in chain if isinstance(item, RunnerError)), None)
@@ -886,15 +1238,22 @@ def run(spec: dict[str, Any], trace: Trace, records: list[ExtensionRecord], outc
         state: dict[str, Any], stdin_text: str) -> None:  # fmt: skip
     attribution = Attribution(records, trace)
     state["attribution"] = attribution
+    guard: AgentGuard = state["guard"]
     endpoint = parse_endpoint(stdin_text)
-    install_guards(attribution)
+    install_guards(attribution, guard)
 
     from strands import Agent
-    from strands.agent.conversation_manager import SlidingWindowConversationManager
 
     # The model is built before any candidate code runs, so a missing endpoint fails before the load phase.
     model = make_model(spec, trace, endpoint)
     del endpoint
+    # From here on, every Agent built in this process gets this model and HIVE's guards.
+    guard.model = model
+    guard.config = json.loads(json.dumps(model.get_config(), default=str))
+    guard.max_turns = spec["max_turns"]
+    guard.make_retry = make_retry_factory(spec["retry"])
+    guard.sandbox = make_sandbox(Path(spec["child_pgids_file"]))
+    guard.entry_label = spec["entry_label"]
 
     # Load phase: anything failing here means the candidate did not run as written.
     for index, record in enumerate(records):
@@ -903,29 +1262,28 @@ def run(spec: dict[str, Any], trace: Trace, records: list[ExtensionRecord], outc
     state["load_phase_ran"] = True
     plugins = []
     for record in records:
-        if record.loaded:
-            attach_window(record.plugin, record, attribution)
-            plugins.append(record.plugin)
+        for plugin in record.plugins if record.loaded else []:
+            attach_window(plugin, record, attribution)
+            plugins.append(plugin)
     closing = end_of_extensions_plugin()
     attach_window(closing, None, attribution)
     plugins.append(closing)
 
-    guard_state = state["guard"]
+    used_tools = {*spec["tools"], *(tool for role in spec["roles"] for tool in role["tools"])}
+    vended = vended_tools([name for name in spec["vended_tools"] if name in used_tools], spec["tool_descriptions"])
     try:
         skills = load_skills(spec["skills"])
-        tools = vended_tools([name for name in spec["tools"] if name in spec["vended_tools"]])
-        agent = Agent(
-            model=model,
-            system_prompt=spec["system_prompt"],
-            tools=list(tools.values()),
-            plugins=[*plugins, *([skills] if skills else [])],
-            hooks=[make_hive_hooks(trace, guard_state)],
-            callback_handler=None,
-            conversation_manager=SlidingWindowConversationManager(window_size=spec["conversation_window"]),
-            retry_strategy=make_retry_strategy(spec["retry"]),
-            load_tools_from_directory=False,
-            sandbox=make_sandbox(Path(spec["child_pgids_file"])),
-        )
+        with guard.labelled(spec["entry_label"]):
+            agent = Agent(
+                model=model,
+                system_prompt=spec["system_prompt"],
+                tools=[vended[name] for name in spec["tools"] if name in vended],
+                plugins=[*plugins, *([skills] if skills else [])],
+                interventions=[handler for record in records if record.loaded for handler in record.handlers],
+                load_tools_from_directory=False,
+                **context_arguments(spec["context"]),
+                **tool_execution_arguments(spec["tool_execution"]),
+            )
     except BaseException as error:  # noqa: BLE001 - init_agent may raise anything, SystemExit included
         if isinstance(error, KeyboardInterrupt):
             raise
@@ -935,44 +1293,53 @@ def run(spec: dict[str, Any], trace: Trace, records: list[ExtensionRecord], outc
         failed = attribution.current or (refused.record if refused is not None else None)
         attribution.current = None
         if failed is not None:
-            failed.loaded, failed.error, failed.plugin = False, describe(error), None
+            failed.loaded, failed.error, failed.plugins, failed.handlers = False, describe(error), [], []
         raise RunnerError("harness_load_error", f"the agent could not be built from the candidate: {describe(error)}") from error
     attribution.current = None
 
-    # Pi-like allowlist: a tool is offered only if the tools valve lists it.
+    problems = [f"{record.path}: {record.error}" for record in records if not record.loaded]
+    # Roles come after the entry agent, so the tools its extensions registered can be shared with them.
+    extension_tools = {name: agent.tool_registry.registry[name] for record in records for name in record.tools
+                       if name in agent.tool_registry.registry}  # fmt: skip
+    roles = build_roles(spec["roles"], agent, vended, extension_tools, guard, attribution, problems)
+
+    # Pi-like allowlist: an extension's tool is offered to the entry agent only if the tools valve lists it.
     allowed = set(spec["tools"])
-    extension_tools = {name for record in records for name in record.tools}
-    for name in sorted(extension_tools - allowed):
+    for name in sorted(set(extension_tools) - allowed):
         agent.tool_registry.registry.pop(name, None)
         agent.tool_registry.dynamic_tools.pop(name, None)
     active = set(agent.tool_registry.registry)
     state["active_tools"] = active
     attribution.allowed_tools = active
     attribution.agent_registry = agent.tool_registry  # from here on, any registration is refused
+    manager_file = class_file(type(agent.conversation_manager))
     for record in records:
-        if record.loaded and type(agent.conversation_manager).__module__ == getattr(record.plugin, "__module__", None):
+        if record.loaded and manager_file is not None and record.owns(manager_file):
             record.points.add("compaction")
     unknown = sorted(allowed - active)
-    trace.write("harness", tools=sorted(active), extensions=[record.as_json(active) for record in records])
+    trace.write("harness", tools=sorted(active), extensions=[record.as_json(active) for record in records],
+                agents={label: agent_summary(built) for label, built in {spec["entry_label"]: agent, **roles}.items()})  # fmt: skip
 
-    problems = [f"{record.path}: {record.error}" for record in records if not record.loaded]
     if unknown:
         problems.append(f"the tools valve lists {unknown}, which no vended tool or extension provides")
+    background = spec["tool_execution"].get("background") or {}
+    named = {name for key in ("always", "never", "agentic") for name in background.get(key) or []} - {"*"}
+    if named - active:
+        problems.append(f"[valves.tool_execution.background] names {sorted(named - active)}, which are not tools "
+                        "of the entry agent")  # fmt: skip
     if agent.model is not model:
-        guard_state["problems"].append(f"agent.model was replaced by {type(agent.model).__name__} while loading")
-        raise RunnerError("model_mismatch", guard_state["problems"][-1])
+        guard.problems.append(f"agent.model was replaced by {type(agent.model).__name__} while loading")
+        raise RunnerError("model_mismatch", guard.problems[-1])
     if problems:
         raise RunnerError("harness_load_error", "; ".join(problems))
 
     # Run phase.
-    guard_state["model"] = model
-    guard_state["config"] = json.loads(json.dumps(model.get_config(), default=str))
     try:
         result = agent(spec["instruction"], limits={"turns": spec["max_turns"]})
     finally:
-        dump_messages(agent, Path(spec["messages_file"]))
-    if guard_state["problems"]:
-        raise RunnerError("model_mismatch", "; ".join(guard_state["problems"]))
+        dump_messages(guard, Path(spec["messages_file"]), Path(spec["messages_dir"]))
+    if guard.problems:
+        raise RunnerError("model_mismatch", "; ".join(guard.problems))
     if attribution.runtime_errors:  # a throw Strands swallowed is still the candidate's code failing
         raise RunnerError("extension_error", "extension code threw during the run: " + "; ".join(attribution.runtime_errors))
     stop_reason = result.stop_reason
@@ -987,11 +1354,78 @@ def run(spec: dict[str, Any], trace: Trace, records: list[ExtensionRecord], outc
         outcome.error = f"the run ended on stop_reason {stop_reason!r}, not on a final answer"
 
 
-def dump_messages(agent: Any, path: Path) -> None:
+def build_roles(roles: list[dict[str, Any]], entry: Any, vended: dict[str, Any], extension_tools: dict[str, Any],
+                guard: AgentGuard, attribution: Attribution, problems: list[str]) -> dict[str, Any]:  # fmt: skip
+    """Build each declarative role (agents/<role>/) and give it to the entry agent as a tool.
+
+    A role gets its own prompt, tools (vended, or any extension's) and context; the model is
+    always the experiment's, and AgentGuard gives it HIVE's hooks and a turn cap like any agent."""
+    from strands import Agent
+
+    built = {}
+    for role in roles:
+        name = role["name"]
+        missing = [tool for tool in role["tools"] if tool not in vended and tool not in extension_tools]
+        if missing:
+            problems.append(f"role '{name}' lists tools {missing}, which no vended tool or extension provides")
+            continue
+        if name in entry.tool_registry.registry:
+            owner = attribution.tool_owners.get((id(entry.tool_registry), name))
+            holder = owner.path if owner is not None else "a tool of the entry agent"
+            problems.append(f"role '{name}': its tool name is already taken by {holder}")
+            continue
+        try:
+            with guard.labelled(name):
+                role_agent = Agent(name=name, description=role["description"], system_prompt=role["system_prompt"],
+                                   tools=[vended.get(tool) or extension_tools[tool] for tool in role["tools"]],
+                                   **context_arguments(role["context"]))  # fmt: skip
+            entry.tool_registry.register_tool(role_agent.as_tool(
+                name=name, description=role["description"], preserve_context=role["preserve_context"],
+                delegate=role["delegate"]))  # fmt: skip
+        except Exception as error:  # noqa: BLE001 - a role Strands refuses is the candidate not loading as written
+            problems.append(f"role '{name}' could not be built: {describe(error)}")
+            continue
+        built[name] = role_agent
+    return built
+
+
+def agent_summary(agent: Any) -> dict[str, Any]:
+    """How an agent was built, for the trace's harness line."""
+    return {
+        "tools": sorted(agent.tool_registry.registry),
+        "conversation_manager": type(agent.conversation_manager).__name__,
+        "context_manager": agent.context_manager is not None,
+        "tool_executor": type(agent.tool_executor).__name__,
+        "background_tasks": getattr(agent, "_background_tasks", None) is not None,
+    }
+
+
+def class_file(cls: type) -> str | None:
     try:
-        path.write_text(json.dumps(agent.messages, indent=2, default=str), encoding="utf-8")
-    except Exception:  # evidence only; never let it mask the run's own outcome
-        pass
+        return inspect.getfile(cls)
+    except (TypeError, OSError):
+        return None
+
+
+def dump_messages(guard: AgentGuard, messages_file: Path, messages_dir: Path) -> None:
+    """The entry agent's conversation to messages.json; every other agent's to messages/<label>.json,
+    as the messages after each of its invocations (an agent-as-tool resets between calls) (P6)."""
+    for built in guard.agents:
+        try:
+            if built.label == guard.entry_label:
+                messages_file.write_text(json.dumps(built.agent.messages, indent=2, default=str), encoding="utf-8")
+                continue
+            invocations = list(built.invocations)
+            final = json.loads(json.dumps(built.agent.messages, default=str))
+            if final and (not invocations or invocations[-1] != final):
+                invocations.append(final)  # an invocation that never finished
+            if not invocations:
+                continue  # built, never run (Swarm's placeholder node, an unused role)
+            messages_dir.mkdir(exist_ok=True)
+            record = {"label": built.label, "parent": built.parent, "invocations": invocations}
+            (messages_dir / f"{built.label}.json").write_text(json.dumps(record, indent=2, default=str), encoding="utf-8")
+        except Exception:  # evidence only; never let it mask the run's own outcome
+            pass
 
 
 def write_result(path: Path, outcome: Outcome, records: list[ExtensionRecord], state: dict[str, Any]) -> None:
@@ -1018,7 +1452,7 @@ def main(argv: list[str]) -> int:
     trace = Trace(Path(spec["trace_file"]))
     records = [ExtensionRecord(path=entry["path"], file=entry["file"]) for entry in spec["extensions"]]
     outcome = Outcome()
-    state: dict[str, Any] = {"guard": {"model": None, "config": None, "problems": []}}
+    state: dict[str, Any] = {"guard": AgentGuard(trace)}
     try:
         run(spec, trace, records, outcome, state, stdin_text)
     except BaseException as error:  # noqa: BLE001 - extension code may raise anything; the result is still written

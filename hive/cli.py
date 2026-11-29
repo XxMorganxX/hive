@@ -14,6 +14,10 @@ and the flags only override where outputs go or which candidate and split to sco
 For a real provider, `run` and `eval` read the provider's key from its environment variable
 (OPENAI_API_KEY for openai) and route every trial through one model gateway; a missing key
 is a user error, reported before any output directory is created.
+
+Both run trials where `[execution] backend` says (hive/sandbox): `eval` writes the backend's
+record to execution.json next to report.json, and both print it. Docker being unavailable or an
+image missing is a user error, reported before anything runs.
 """
 
 from __future__ import annotations
@@ -21,6 +25,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import datetime
+import json
 import logging
 import sys
 from collections.abc import Sequence
@@ -32,8 +37,10 @@ from hive.contracts import SPLITS
 from hive.evaluate import REPORT_FILE, EvalReport, EvaluationError, evaluate
 from hive.loop import LOGGER, RUN_ID_FORMAT, ExperimentSummary, LoopError, model_gateway, provider_key, run_experiment
 from hive.registry import RegistryError, make_agent_adapter, make_suite
+from hive.sandbox import SandboxError, execution_record, open_backend, unisolated_warning
 
-USER_ERRORS = (ConfigError, LoopError, RegistryError, CandidateError, EvaluationError)
+USER_ERRORS = (ConfigError, LoopError, RegistryError, CandidateError, EvaluationError, SandboxError)
+EXECUTION_FILE = "execution.json"
 
 EXIT_OK = 0
 EXIT_PROBLEMS = 1
@@ -111,16 +118,30 @@ def _run_command(args: argparse.Namespace) -> int:
 
 def _format_summary(summary: ExperimentSummary) -> str:
     promotions = sum(1 for row in summary.generations if row["promoted"])
+    # One row per proposal: with [overseer] scopes a generation has several.
+    generations = len({row["generation"] for row in summary.generations})
+    proposals = f"{len(summary.generations)} proposals: " if len(summary.generations) != generations else ""
     lines = [
         f"search: seed {summary.seed_search_score:.4f} ({summary.seed_id}) -> "
         f"final {summary.final_search_score:.4f} ({summary.final_id})",
         f"held-out: {_format_heldout(summary.heldout)}",
-        f"promotions: {promotions} of {len(summary.generations)} generations"
-        + (f" ({_format_statuses(summary)})" if summary.generations else ""),
+        f"promotions: {promotions} of {generations} generations"
+        + (f" ({proposals}{_format_statuses(summary)})" if summary.generations else ""),
         f"cost: ${summary.total_cost_usd:.2f} (stopped: {summary.stopped_reason})",
+        f"execution: {_format_execution(summary.execution or {})}",
         f"run dir: {summary.run_dir}",
     ]
     return "\n".join(lines)
+
+
+def _format_execution(execution) -> str:
+    if not execution.get("isolated"):
+        return f"{execution.get('backend', 'host')} (unisolated)"
+    text = f"{execution['backend']} (isolated)"
+    if "trials_with_denied_egress" in execution:
+        text += (f", {execution['trials_with_denied_egress']} trial(s) with denied egress "
+                 f"({execution['egress_denied_attempts']} attempt(s))")  # fmt: skip
+    return text
 
 
 def _format_heldout(heldout) -> str:
@@ -154,12 +175,14 @@ def _eval_command(args: argparse.Namespace) -> int:
         raise CandidateError(f"{candidate.root} is not a valid {candidate.agent!r} candidate: " + "; ".join(problems))
     suite = make_suite(config.suite_name, config.suite_settings)
     key = provider_key(config)  # a missing key is a user error, before anything is written
+    if config.execution_backend == "host" and (warning := unisolated_warning(adapter)) is not None:
+        LOGGER.warning(warning)
 
     timestamp = datetime.datetime.now(datetime.UTC).strftime(RUN_ID_FORMAT)
     out_dir = config.output_dir / config.name / f"{EVAL_DIR_PREFIX}{timestamp}"
     if out_dir.exists():
         raise EvaluationError(f"{out_dir} already exists; wait a second and run again")
-    with model_gateway(config, key) as gateway:
+    with model_gateway(config, key) as gateway, open_backend(config.execution_backend, gateway) as sandbox:
         del key  # only the gateway holds it from here on
         report = evaluate(
             candidate,
@@ -172,8 +195,14 @@ def _eval_command(args: argparse.Namespace) -> int:
             out_dir=out_dir,
             concurrency=config.concurrency,
             gateway=gateway,
+            sandbox=sandbox,
         )
+        execution = execution_record(config.execution_backend, sandbox)
+    (out_dir / EXECUTION_FILE).write_text(json.dumps(execution, indent=2) + "\n")
     print(_format_report(report, out_dir / REPORT_FILE))
+    print(f"execution: {_format_execution(execution)}")
+    if report.n_trials_with_denied_egress:
+        print(f"denied egress: {report.n_trials_with_denied_egress} trial(s), {report.egress_denied_attempts} attempt(s)")
     return EXIT_OK
 
 

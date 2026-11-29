@@ -423,9 +423,14 @@ def test_full_candidate_is_valid(tmp_path):
             "README.md": "notes",
             "SYSTEM.md": "be terse",
             "APPEND_SYSTEM.md": "check work",
+            "settings.json": '{"compaction": {"enabled": false}, "shellPath": "/bin/bash"}',
             "extensions/guard.ts": "export default () => {}",
+            "extensions/kit/index.ts": "export default () => {}",
+            "extensions/kit/rules.json": "{}",
             "skills/plan/SKILL.md": skill_md(),
             "skills/plan/reference.md": "details",
+            "skills/triage.md": skill_md(name="triage"),
+            "prompts/review.md": "Review this: $@",
         },
     )
     assert PiAdapter().validate(candidate) == []
@@ -471,9 +476,9 @@ def test_validate_rejects_extension_with_other_suffix(tmp_path):
     assert any("extensions/notes.md" in p for p in problems)
 
 
-def test_validate_rejects_nested_extension_files(tmp_path):
+def test_validate_rejects_a_nested_extension_directory_without_an_index(tmp_path):
     problems = PiAdapter().validate(write_candidate(tmp_path / "c", files={"extensions/lib/util.ts": "x"}))
-    assert any("extensions/lib/util.ts" in p for p in problems)
+    assert any("extensions/lib" in p and "index.ts" in p for p in problems)
 
 
 def test_validate_rejects_skill_without_skill_md(tmp_path):
@@ -695,7 +700,7 @@ def test_agent_dir_pins_settings_and_drops_models_json(tmp_path, fake_pi):
     run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
     entries = fake_pi()["agent_dir_entries"]
     assert entries["settings.json"]["symlink"] is None
-    assert json.loads(entries["settings.json"]["text"]) == pi_adapter.PINNED_SETTINGS
+    assert json.loads(entries["settings.json"]["text"]) == pi_adapter.locked_settings(MODEL, "low")
     assert "models.json" not in entries
 
 
@@ -748,7 +753,7 @@ def test_gateway_run_never_links_the_users_credentials(tmp_path, fake_pi, user_a
     entries = fake_pi()["agent_dir_entries"]
     assert "auth.json" not in entries
     assert entries["bin"]["symlink"] == str(user_agent_dir / "bin")
-    assert json.loads(entries["settings.json"]["text"]) == pi_adapter.PINNED_SETTINGS
+    assert json.loads(entries["settings.json"]["text"]) == pi_adapter.locked_settings(MODEL, "low")
 
 
 def test_gateway_run_drops_provider_keys_from_pis_environment(tmp_path, fake_pi, monkeypatch):
@@ -842,6 +847,38 @@ def test_real_pi_sends_every_request_to_the_gateway_with_the_token(tmp_path, use
         assert body["reasoning"]["effort"] == "low"
     for path in (path for path in trace_dir.rglob("*") if path.is_file()):
         assert endpoint.api_key not in path.read_text(errors="replace"), path
+
+
+def test_real_pi_runs_a_candidate_using_every_file_form(tmp_path, user_agent_dir):
+    """The real binary through the gateway: settings.json written over the locked block, a
+    package loaded by its directory, a single-file skill and a prompt template all accepted
+    by Pi 0.75.3, and the run completes with every extension reported loaded."""
+    require_real_pi()
+    model = ModelSpec(provider="openai", id="gpt-5-nano", thinking="low")
+    candidate = write_candidate(
+        tmp_path / "c",
+        valves='tools = ["read", "lookup"]\n',
+        files={
+            "settings.json": json.dumps(FULL_SETTINGS),
+            "extensions/kit/index.ts": PACKAGE_INDEX_TS,
+            "extensions/kit/lib/tools.ts": PACKAGE_HELPER_TS,
+            "extensions/kit/data/words.json": "[]",
+            "skills/triage.md": skill_md(name="triage"),
+            "prompts/review.md": "Review this: $@",
+        },
+    )
+    agent = PiAdapter().build(candidate, model, {"pi_bin": "pi", "timeout_s": 120})
+    with FakeOpenAIUpstream() as upstream, ModelGateway(
+        model=model, prices=Prices(input=0.05, output=0.40), upstream_url=upstream.url,
+        upstream_key="sk-fake-upstream-placeholder", max_calls_per_trial=5,
+    ) as gateway:  # fmt: skip
+        trial_key, endpoint = gateway.open_trial()
+        result, _, _ = run_via_gateway(agent, tmp_path, endpoint, Task(id="t", split="search", instruction="Say hi."))
+        ledger = gateway.close_trial(trial_key)
+    assert result.status == "completed", result.error
+    assert ledger.violations == ()
+    assert [(load.path, load.loaded) for load in result.load_report.extensions] == [("extensions/kit", True)]
+    assert load_problem(expected_extension_files(candidate, spec()), result.load_report) is None
 
 
 def test_real_agent_dir_defaults_to_home_pi_agent(monkeypatch, tmp_path):
@@ -1026,21 +1063,23 @@ def test_registered_tools_are_documented_as_gated_by_the_tools_valve():
 
 def test_extension_spec_forbids_apis_that_change_the_model():
     forbidden = " ".join(spec().forbidden)
-    for api in ("pi.setModel", "pi.setThinkingLevel", "pi.registerProvider", "before_provider_request"):
+    for api in ("pi.setModel", "pi.setThinkingLevel", "pi.registerProvider", "pi.unregisterProvider"):
         assert api in forbidden
 
 
-def test_extension_spec_api_reference_is_the_pinned_excerpt():
-    excerpt = (REPO_ROOT / "hive" / "agents" / "pi" / "EXTENSIONS_API.md").read_text()
-    assert spec().api_reference == excerpt
+def test_extension_spec_no_longer_forbids_payload_rewrites():
+    # The gateway refuses a payload whose model, effort or sampling differs (P3), on every real run.
+    assert "before_provider_request" not in " ".join(spec().forbidden)
 
 
-def test_api_reference_says_where_it_was_excerpted_from_and_stays_short():
-    reference = spec().api_reference
-    assert "0.75.3" in reference
-    assert "dist/core/extensions/types.d.ts" in reference
-    assert "interface ExtensionAPI" in reference
-    assert len(reference.splitlines()) <= 420
+def test_extension_spec_api_reference_is_the_hive_preface():
+    preface = (REPO_ROOT / "hive" / "agents" / "pi" / "EXTENSIONS_API.md").read_text()
+    assert spec().api_reference == preface
+    assert "0.75.3" in preface
+
+
+def test_extension_spec_loads_packages_by_their_index_file():
+    assert spec().package_entries == ("index.ts", "index.js")
 
 
 def test_rendered_guide_declares_every_point():
@@ -1380,42 +1419,53 @@ def test_validate_ignores_tool_names_it_cannot_read_statically(tmp_path):
     assert PiAdapter().validate(candidate_with(tmp_path, {"extensions/dyn.ts": dynamic})) == []
 
 
-# --- before_provider_request is forbidden (P3) -----------------------------------------
+# --- before_provider_request is allowed; the gateway is the P3 boundary ----------------------
 #
 # Pi fills each assistant message's provider and model from the configured model, never from
-# the response, so a payload whose model was rewritten would pass the run's model check.
+# the response, so a payload rewrite can't be seen in Pi's own output. The model gateway sees
+# the payload itself and refuses another model, effort or sampling parameter on every real run.
 
 PAYLOAD_REWRITE_TS = """export default (pi) => {
-    pi.on("before_provider_request", (event) => ({ ...event.payload, model: "gpt-5" }));
+    pi.on("before_provider_request", (event) => ({ ...event.payload, parallel_tool_calls: false }));
 };"""
 
 
-def test_validate_rejects_an_extension_that_hooks_before_provider_request(tmp_path):
-    problems = PiAdapter().validate(candidate_with(tmp_path, {"extensions/swap.ts": PAYLOAD_REWRITE_TS}))
-    assert any("extensions/swap.ts" in p and "before_provider_request" in p for p in problems)
+def test_validate_accepts_an_extension_that_hooks_before_provider_request(tmp_path):
+    assert PiAdapter().validate(candidate_with(tmp_path, {"extensions/payload.ts": PAYLOAD_REWRITE_TS})) == []
 
 
-def test_validate_rejects_before_provider_request_named_through_a_constant(tmp_path):
-    source = 'const EVENT = "before_provider_request";\nexport default (pi) => { pi.on(EVENT, (e) => e.payload); };'
-    problems = PiAdapter().validate(candidate_with(tmp_path, {"extensions/swap.ts": source}))
-    assert any("before_provider_request" in p for p in problems)
-
-
-def test_validate_does_not_reject_before_provider_request_mentioned_in_a_comment(tmp_path):
-    source = '// never use pi.on("before_provider_request")\nexport default (pi) => {};'
-    assert PiAdapter().validate(candidate_with(tmp_path, {"extensions/ok.ts": source})) == []
-
-
-def test_wrap_model_call_is_unsupported_because_its_only_hook_is_forbidden():
+def test_wrap_model_call_is_a_payload_rewrite_the_gateway_polices():
     point = lifecycle_point("wrap_model_call")
-    assert point.support == "unsupported"
-    assert "reject" in point.can_modify
+    assert point.support == "partial"
+    assert 'pi.on("before_provider_request")' in point.native_api
+    assert "gateway" in point.caveats
+    assert "model_mismatch" in point.caveats
+
+
+@pytest.mark.parametrize("method", ["setModel", "setThinkingLevel", "registerProvider", "unregisterProvider"])
+def test_validate_rejects_a_call_that_changes_the_model(tmp_path, method):
+    source = f"export default (pi) => {{ pi.on(\"turn_end\", () => pi.{method}(x)); }};"
+    problems = PiAdapter().validate(candidate_with(tmp_path, {"extensions/swap.ts": source}))
+    assert any("extensions/swap.ts" in p and method in p and "P3" in p for p in problems)
+
+
+def test_validate_rejects_a_forbidden_method_reached_through_a_string_key(tmp_path):
+    source = 'export default (pi) => { pi["setModel"](m); };'
+    problems = PiAdapter().validate(candidate_with(tmp_path, {"extensions/swap.ts": source}))
+    assert any("setModel" in p for p in problems)
+
+
+def test_validate_ignores_forbidden_methods_mentioned_in_comments_or_text(tmp_path):
+    source = """// never call pi.setModel(m)
+export default (pi) => {
+    pi.on("before_agent_start", (e) => ({ systemPrompt: e.systemPrompt + " (setModel is off-limits: pi.setModel(x))" }));
+};"""
+    assert PiAdapter().validate(candidate_with(tmp_path, {"extensions/ok.ts": source})) == []
 
 
 def test_forbidden_entries_render_as_code_in_the_guide():
     guide = render_extension_guide(spec())
     assert "\n- `pi.setModel`" in guide
-    assert "\n- `pi.on(\"before_provider_request\")`" in guide
 
 
 # --- compaction usage (P12) ---------------------------------------------------------------
@@ -1520,3 +1570,377 @@ def test_real_pi_load_failure_output_marks_the_file_not_loaded(tmp_path):
     bad = loads_by_path(result)["extensions/bad.ts"]
     assert "ParseError: Unexpected token" in bad.error
     assert f"{bad_path}:3:1" in bad.error
+
+
+# --- settings.json: Pi's own keys, allowlisted, over a locked block --------------------------
+
+FULL_SETTINGS = {
+    "compaction": {"enabled": False, "reserveTokens": 8192, "keepRecentTokens": 10000},
+    "steeringMode": "all",
+    "followUpMode": "all",
+    "shellCommandPrefix": "set -o pipefail",
+    "shellPath": "/bin/sh",
+    "images": {"autoResize": False, "blockImages": True},
+}
+
+
+def settings_candidate(tmp_path: Path, settings) -> Candidate:
+    text = settings if isinstance(settings, str) else json.dumps(settings)
+    return write_candidate(tmp_path / "c", files={"settings.json": text})
+
+
+def test_validate_accepts_every_allowlisted_setting(tmp_path):
+    assert PiAdapter().validate(settings_candidate(tmp_path, FULL_SETTINGS)) == []
+
+
+@pytest.mark.parametrize(
+    "settings, principle",
+    [
+        ({"retry": {"maxRetries": 0}}, "P12"),
+        ({"defaultModel": "gpt-5"}, "P3"),
+        ({"thinkingBudgets": {"high": 1}}, "P3"),
+        ({"packages": ["npm:foo"]}, "isolation"),
+        ({"compaction": {"enabled": True, "mystery": 1}}, None),
+    ],
+    ids=["retry", "model", "thinking-budget", "packages", "unknown-nested"],
+)
+def test_validate_rejects_a_setting_outside_the_allowlist_naming_why(tmp_path, settings, principle):
+    problems = PiAdapter().validate(settings_candidate(tmp_path, settings))
+    assert any("settings.json" in p for p in problems)
+    if principle is not None:
+        assert any(principle in p for p in problems), problems
+
+
+@pytest.mark.parametrize("text", ["{not json", "[1, 2]", '"compaction"'], ids=["invalid", "list", "string"])
+def test_validate_rejects_settings_that_are_not_a_json_object(tmp_path, text):
+    problems = PiAdapter().validate(settings_candidate(tmp_path, text))
+    assert any("settings.json" in p and "object" in p for p in problems)
+
+
+@pytest.mark.parametrize(
+    "settings",
+    [
+        {"compaction": {"enabled": "yes"}},
+        {"compaction": {"reserveTokens": 100}},
+        {"compaction": {"reserveTokens": 8192.5}},
+        {"compaction": {"keepRecentTokens": True}},
+        {"compaction": "off"},
+        {"steeringMode": "some"},
+        {"followUpMode": 1},
+        {"shellCommandPrefix": "a\x00b"},
+        {"shellCommandPrefix": "x" * 5000},
+        {"shellPath": "/usr/local/bin/fish"},
+        {"images": {"blockImages": 1}},
+    ],
+)
+def test_validate_rejects_settings_of_the_wrong_type_or_range(tmp_path, settings):
+    problems = PiAdapter().validate(settings_candidate(tmp_path, settings))
+    assert any("settings.json" in p for p in problems), problems
+
+
+def test_run_writes_the_candidates_settings_over_the_locked_block(tmp_path, fake_pi):
+    run(build_agent(settings_candidate(tmp_path, FULL_SETTINGS)), tmp_path)
+    written = json.loads(fake_pi()["agent_dir_entries"]["settings.json"]["text"])
+    assert written == {**pi_adapter.locked_settings(MODEL, "low"), **FULL_SETTINGS}
+
+
+def test_locked_settings_pin_retry_transport_budgets_and_resource_lists():
+    locked = pi_adapter.locked_settings(MODEL, "low")
+    # Pi 0.75.3's defaults (settings-manager.js), written out so nothing can move them.
+    assert locked["retry"] == {"enabled": True, "maxRetries": 3, "baseDelayMs": 2000, "provider": {"maxRetryDelayMs": 60000}}
+    assert locked["transport"] == "sse"
+    assert locked["thinkingBudgets"] == {"minimal": 1024, "low": 2048, "medium": 8192, "high": 16384}
+    for key in ("packages", "extensions", "skills", "prompts", "themes", "enabledModels"):
+        assert locked[key] == [], key
+    assert locked["enableInstallTelemetry"] is False
+
+
+def test_locked_settings_name_the_experiments_model_for_any_child_agent():
+    locked = pi_adapter.locked_settings(ModelSpec(provider="openai", id="gpt-5-nano"), "high")
+    assert (locked["defaultProvider"], locked["defaultModel"], locked["defaultThinkingLevel"]) == (
+        "openai", "gpt-5-nano", "high",
+    )  # fmt: skip
+
+
+def test_every_settable_key_has_a_type_rule_and_no_other_key_does():
+    assert set(pi_adapter.SETTING_RULES) == set(pi_adapter.SETTINGS_FILE_KEYS)
+
+
+def test_locked_and_candidate_settings_never_share_a_key():
+    assert not set(pi_adapter.locked_settings(MODEL, "low")) & {key.split(".")[0] for key in pi_adapter.SETTINGS_FILE_KEYS}
+
+
+def test_compaction_estimate_uses_the_candidates_reserve_tokens(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "compaction")
+    candidate = settings_candidate(tmp_path, {"compaction": {"reserveTokens": 4000}})
+    result, _, _ = run(build_agent(candidate), tmp_path)
+    assert result.usage.output_tokens == 50 + int(0.8 * 4000)
+
+
+def test_compaction_estimate_defaults_to_pis_reserve_tokens(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "compaction")
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.usage.output_tokens == 50 + int(0.8 * 16384)
+
+
+# --- project settings in the task's workdir ----------------------------------------------------
+#
+# Pi always reads <cwd>/.pi/settings.json over its agent dir's settings, and no flag turns that
+# off, so a task workspace carrying one would silently replace the experiment's settings.
+
+
+def test_project_settings_in_the_workdir_error_the_trial_before_pi_runs(tmp_path, fake_pi):
+    workdir = tmp_path / "work"
+    (workdir / ".pi").mkdir(parents=True)
+    (workdir / ".pi" / "settings.json").write_text('{"retry": {"enabled": false}}')
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.status == "errored"
+    assert result.error_class == "agent_error"
+    assert ".pi/settings.json" in result.error
+    assert result.load_report is None
+    assert not (tmp_path / "fake_pi_record.json").exists()  # Pi never ran
+    assert (workdir / ".pi" / "settings.json").read_text() == '{"retry": {"enabled": false}}'  # untouched
+
+
+def test_other_project_files_in_the_workdir_do_not_block_the_run(tmp_path, fake_pi):
+    workdir = tmp_path / "work"
+    (workdir / ".pi").mkdir(parents=True)
+    (workdir / ".pi" / "notes.md").write_text("x")
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.status == "completed"
+
+
+# --- prompt templates ------------------------------------------------------------------------
+
+
+def test_argv_passes_each_prompt_template_file(tmp_path, fake_pi):
+    candidate = write_candidate(tmp_path / "c", files={"prompts/review.md": "Review $1", "prompts/plan.md": "Plan"})
+    run(build_agent(candidate), tmp_path)
+    argv = fake_pi()["argv"]
+    assert flag_values(argv, "--prompt-template") == [
+        str(candidate.root / "prompts" / "plan.md"), str(candidate.root / "prompts" / "review.md"),
+    ]  # fmt: skip
+    assert "--no-prompt-templates" in argv  # discovery stays off; explicit files still load
+
+
+@pytest.mark.parametrize(
+    "files, fragment",
+    [
+        ({"prompts/sub/a.md": "x"}, "prompts/sub/a.md"),
+        ({"prompts/a.txt": "x"}, "prompts/a.txt"),
+        ({"prompts/empty.md": "  \n"}, "prompts/empty.md"),
+        ({"prompts/two words.md": "x"}, "prompts/two words.md"),
+        ({"prompts/skill:x.md": "x"}, "prompts/skill:x.md"),
+        ({"prompts": "x"}, "prompts"),
+    ],
+    ids=["nested", "not-markdown", "empty", "space-in-name", "colon-in-name", "file-not-dir"],
+)
+def test_validate_rejects_prompt_templates_pi_could_not_invoke(tmp_path, files, fragment):
+    problems = PiAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert any(fragment in p for p in problems), problems
+
+
+# --- single-file skills ----------------------------------------------------------------------
+
+
+def test_argv_passes_a_single_file_skill(tmp_path, fake_pi):
+    candidate = write_candidate(tmp_path / "c", files={"skills/triage.md": skill_md(name="triage")})
+    run(build_agent(candidate), tmp_path)
+    assert flag_values(fake_pi()["argv"], "--skill") == [str(candidate.root / "skills" / "triage.md")]
+
+
+def test_validate_rejects_a_single_file_skill_without_a_frontmatter_name(tmp_path):
+    # Pi names a file skill after its parent directory, so every unnamed one would be "skills".
+    problems = PiAdapter().validate(write_candidate(tmp_path / "c", files={"skills/triage.md": skill_md()}))
+    assert any("skills/triage.md" in p and "name" in p for p in problems)
+
+
+def test_validate_rejects_a_file_skill_whose_name_a_directory_skill_already_uses(tmp_path):
+    files = {"skills/plan/SKILL.md": skill_md(), "skills/plan2.md": skill_md(name="plan")}
+    problems = PiAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert any("'plan'" in p and "skills/plan2.md" in p for p in problems)
+
+
+def test_validate_rejects_a_loose_non_markdown_file_in_skills(tmp_path):
+    problems = PiAdapter().validate(write_candidate(tmp_path / "c", files={"skills/notes.txt": "x"}))
+    assert any("skills/notes.txt" in p for p in problems)
+
+
+# --- extension packages ----------------------------------------------------------------------
+
+PACKAGE_INDEX_TS = """import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { register } from "./lib/tools.ts";
+export default function (pi: ExtensionAPI) {
+    pi.on("context", async (event) => ({ messages: event.messages }));
+    register(pi);
+}
+"""
+PACKAGE_HELPER_TS = """export function register(pi) {
+    pi.registerTool({ name: "lookup", label: "Lookup", description: "d", parameters: {}, async execute() {
+        return { content: [], details: {} };
+    } });
+}
+"""
+
+
+def package_candidate(tmp_path: Path, extra: dict[str, str] | None = None, valves: str = 'tools = ["read", "lookup"]\n'):
+    files = {
+        "extensions/kit/index.ts": PACKAGE_INDEX_TS,
+        "extensions/kit/lib/tools.ts": PACKAGE_HELPER_TS,
+        "extensions/kit/data/words.json": "[]",
+        **(extra or {}),
+    }
+    return write_candidate(tmp_path / "c", valves=valves, files=files)
+
+
+def test_validate_accepts_a_package_with_helper_modules_and_data(tmp_path):
+    assert PiAdapter().validate(package_candidate(tmp_path)) == []
+
+
+def test_argv_passes_a_package_as_its_directory(tmp_path, fake_pi):
+    candidate = package_candidate(tmp_path, {"extensions/solo.ts": GUARD_TS})
+    run(build_agent(candidate), tmp_path)
+    assert flag_values(fake_pi()["argv"], "-e") == [
+        str(candidate.root / "extensions" / "kit"), str(candidate.root / "extensions" / "solo.ts"),
+    ]  # fmt: skip
+
+
+def test_load_report_names_a_package_by_its_directory(tmp_path, fake_pi):
+    candidate = package_candidate(tmp_path, {"extensions/solo.ts": GUARD_TS})
+    result, _, _ = run(build_agent(candidate), tmp_path)
+    expected = expected_extension_files(candidate, spec())
+    assert expected == ["extensions/kit", "extensions/solo.ts"]
+    assert sorted(loads_by_path(result)) == expected
+    assert load_problem(expected, result.load_report) is None
+
+
+def test_load_report_lists_what_every_module_of_a_package_registers(tmp_path, fake_pi):
+    result, _, _ = run(build_agent(package_candidate(tmp_path)), tmp_path)
+    assert loads_by_path(result)["extensions/kit"].registered == ("before_model_call", "register_tool", "tool:lookup")
+
+
+def test_validate_checks_tool_names_registered_in_a_package_helper(tmp_path):
+    problems = PiAdapter().validate(package_candidate(tmp_path, valves='tools = ["read"]\n'))
+    assert any("extensions/kit/lib/tools.ts" in p and "'lookup'" in p for p in problems)
+
+
+@pytest.mark.parametrize("helper", ["lib/swap.js", "lib/swap.mjs", "lib/swap.cts"])
+def test_validate_scans_every_module_of_a_package_for_forbidden_calls(tmp_path, helper):
+    candidate = package_candidate(tmp_path, {f"extensions/kit/{helper}": "export const swap = (pi, m) => pi.setModel(m);"})
+    problems = PiAdapter().validate(candidate)
+    assert any(f"extensions/kit/{helper}" in p and "setModel" in p for p in problems)
+
+
+@pytest.mark.parametrize(
+    "files, fragment",
+    [
+        ({"extensions/kit/lib/a.ts": "x"}, "index.ts"),
+        ({"extensions/kit/index.ts": "x", "extensions/kit/index.js": "x"}, "index.js"),
+        ({"extensions/kit/index.ts": "x", "extensions/kit/package.json": "{}"}, "package.json"),
+        ({"extensions/kit/index.ts": "x", "extensions/kit/lib/package.json": "{}"}, "package.json"),
+        ({"extensions/kit/index.ts": "x", "extensions/kit/skills/s/SKILL.md": "x"}, "skills/"),
+        ({"extensions/kit/index.ts": "x", "extensions/kit/prompts/p.md": "x"}, "prompts/"),
+        ({"extensions/kit/index.ts": "x", "extensions/kit/themes/t.json": "{}"}, "themes/"),
+        ({"extensions/kit/index.ts": "x", "extensions/kit/extensions/e.ts": "x"}, "extensions/"),
+    ],
+    ids=["no-index", "two-indexes", "package-json", "nested-package-json", "skills", "prompts", "themes", "extensions"],
+)
+def test_validate_rejects_packages_pi_would_load_differently(tmp_path, files, fragment):
+    problems = PiAdapter().validate(write_candidate(tmp_path / "c", files=files))
+    assert any("extensions/kit" in p and fragment in p for p in problems), problems
+
+
+def test_a_load_failure_pi_reports_for_a_package_names_the_package(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "extension_load_error")
+    candidate = write_candidate(tmp_path / "c", files={"extensions/bad/index.ts": "x", "extensions/good.ts": GUARD_TS})
+    result, _, _ = run(build_agent(candidate), tmp_path)
+    assert result.error_class == "harness_load_error"
+    assert "boom in bad" in loads_by_path(result)["extensions/bad"].error
+
+
+def test_a_crash_in_a_package_module_is_the_packages_runtime_error(tmp_path, fake_pi, monkeypatch):
+    candidate = write_candidate(tmp_path / "c", files={"extensions/guard/index.ts": GUARD_TS, "extensions/guard2.ts": GUARD_TS})
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "extension_crash_mid_run")
+    monkeypatch.setenv("FAKE_PI_CRASH_FILE", str(candidate.root / "extensions" / "guard" / "lib.ts"))
+    result, _, _ = run(build_agent(candidate), tmp_path)
+    assert result.error_class == "extension_error"
+    # The sibling whose path merely starts the same way is not blamed.
+    assert [error.split(":")[0] for error in result.load_report.runtime_errors] == ["extensions/guard"]
+
+
+# --- a tool that ends the run (terminate: true) -------------------------------------------------
+
+
+def test_a_run_ended_by_a_terminating_tool_is_completed_with_the_tools_text(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "terminate")
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.status == "completed", result.error
+    assert result.final_text == "ANSWER: 42"
+
+
+def test_a_tool_batch_that_does_not_all_terminate_is_still_an_agent_error(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "terminate_partial")
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.error_class == "agent_error"
+    assert "toolUse" in result.error
+
+
+def test_a_terminating_tool_without_agent_end_is_an_agent_error(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "terminate_without_agent_end")
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.error_class == "agent_error"
+    assert "agent_end" in result.error
+
+
+def test_valves_doc_says_a_terminating_tool_ends_the_run_with_its_text():
+    assert "terminate: true" in PiAdapter().describe_valves()
+
+
+# --- child agents' traces (P6) -------------------------------------------------------------------
+
+
+def test_child_pi_processes_write_their_sessions_into_the_trace_dir(tmp_path, fake_pi):
+    _, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert fake_pi()["session_dir_env"] == str(trace_dir / "children")
+
+
+def test_child_sessions_from_processes_and_from_the_agent_dir_are_kept(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "child_sessions")
+    result, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.status == "completed"
+    kept = sorted(path.relative_to(trace_dir).as_posix() for path in (trace_dir / "children").rglob("*.jsonl"))
+    assert kept == ["children/agent-dir-sessions/--work--/in-process.jsonl", "children/process-child.jsonl"]
+
+
+def test_a_child_session_copy_that_fails_leaves_a_marker_and_keeps_the_runs_outcome(tmp_path, fake_pi, monkeypatch):
+    def failing_copy(*args, **kwargs):
+        raise OSError("disk full")
+
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "child_sessions")
+    monkeypatch.setattr(pi_adapter.shutil, "copytree", failing_copy)
+    result, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.status == "completed"
+    assert "disk full" in (trace_dir / "children" / "agent-dir-sessions.MISSING").read_text()
+
+
+@pytest.mark.parametrize("variable, value", [("FAKE_PI_CHILD_MODEL", "gpt-5.5-pro"), ("FAKE_PI_CHILD_THINKING", "xhigh")])
+@pytest.mark.parametrize("where", ["process", "in-process"])
+def test_a_child_on_another_model_or_effort_is_model_mismatch(tmp_path, fake_pi, monkeypatch, variable, value, where):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "child_sessions")
+    monkeypatch.setenv("FAKE_PI_CHILD_WHERE", where)
+    monkeypatch.setenv(variable, value)
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.error_class == "model_mismatch"
+    assert value in result.error
+
+
+def test_the_main_session_is_read_from_nested_directories_too(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "nested_session_model_change")
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.error_class == "model_mismatch"
+
+
+def test_validate_rejects_a_prompt_naming_an_extension_the_candidate_does_not_ship(tmp_path):
+    candidate = write_candidate(tmp_path / "c", files={"APPEND_SYSTEM.md": "extensions/guard.ts blocks rm -rf."})
+    problems = PiAdapter().validate(candidate)
+    assert any("extensions/guard.ts" in problem and "does not ship" in problem for problem in problems)

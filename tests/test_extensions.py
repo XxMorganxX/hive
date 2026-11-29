@@ -38,6 +38,30 @@ def test_expected_files_are_the_extension_files_with_the_declared_suffixes(tmp_p
     assert expected_extension_files(candidate, SPEC) == ["extensions/a.py", "extensions/b.py"]
 
 
+PACKAGED = ExtensionSpec(**{**SPEC.__dict__, "package_entries": ("__init__.py",)})
+
+
+def test_a_directory_with_an_entry_file_is_one_extension_named_by_the_directory(tmp_path):
+    candidate = candidate_with(
+        tmp_path,
+        {"extensions/guard/__init__.py": "", "extensions/guard/rules.py": "", "extensions/guard/data.json": "",
+         "extensions/solo.py": ""},
+    )  # fmt: skip
+    # Helper modules and data files inside a package are not extensions of their own.
+    assert expected_extension_files(candidate, PACKAGED) == ["extensions/guard", "extensions/solo.py"]
+
+
+def test_a_directory_without_an_entry_file_is_not_an_extension(tmp_path):
+    # The adapter's validate reports it; the controller doesn't expect it to load.
+    candidate = candidate_with(tmp_path, {"extensions/loose/helper.py": ""})
+    assert expected_extension_files(candidate, PACKAGED) == []
+
+
+def test_without_package_entries_nested_files_are_not_expected(tmp_path):
+    candidate = candidate_with(tmp_path, {"extensions/guard/__init__.py": "", "extensions/a.py": ""})
+    assert expected_extension_files(candidate, SPEC) == ["extensions/a.py"]
+
+
 def test_no_spec_means_no_expected_files(tmp_path):
     candidate = candidate_with(tmp_path, {"extensions/a.py": ""})
     assert expected_extension_files(candidate, None) == []
@@ -160,6 +184,18 @@ def test_guide_renders_forbidden_entries_as_plain_bullets_so_their_own_markdown_
     guide = render_extension_guide(spec)
     assert "\n- assigning `agent.model`\n" in guide
     assert "\n- `pi.setModel`\n" in guide
+
+
+def test_guide_explains_packages_when_the_framework_supports_them():
+    guide = render_extension_guide(PACKAGED)
+    assert "extensions/<name>/__init__.py" in guide
+    assert "extensions/<name>/" not in render_extension_guide(SPEC)
+
+
+def test_guide_points_to_the_reference_sources_when_there_are_any(tmp_path):
+    spec = ExtensionSpec(**{**SPEC.__dict__, "reference_dir": tmp_path})
+    assert "context/reference/" in render_extension_guide(spec)
+    assert "context/reference/" not in render_extension_guide(SPEC)
 
 
 def test_no_spec_gives_an_empty_guide():

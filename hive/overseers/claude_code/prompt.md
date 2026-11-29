@@ -25,7 +25,7 @@ $metric_description
 
 $suite_description
 
-## How your proposal will be judged
+${remit_section}## How your proposal will be judged
 
 $selection_rule
 
@@ -42,19 +42,21 @@ Everything under `context/` is read-only evidence. Read what you need:
   Each trial's `trial_dir` in the report is a path relative to `context/evidence/`. Paths that
   led outside this workspace are shown as `<outside the workspace>/<file name>`.
 - `context/history.json`: earlier generations: what was tried, how it scored, and whether it was kept.
-- `context/suite.md`, `context/metric.md`, `context/selection_rule.md`: the sections above, as files.
+$attempts_context- `context/suite.md`, `context/metric.md`, `context/selection_rule.md`: the sections above, as files.
 $extensions_section
 ## What to do
 
 1. Read `context/report.json` and find the tasks that failed or errored.
 2. For those tasks, read the raw traces and working directories in `context/evidence/` and
    diagnose the root cause. Look for a pattern shared across tasks, not a one-off.
-3. Check `context/history.json` so you do not repeat a change that was already tried and rejected.
+${attempts_step}3. Check `context/history.json` so you do not repeat a change that was already tried and rejected.
 4. Make ONE isolated change to files under `candidate/` that fixes that root cause and should
    generalize to unseen tasks of the same kind.
 
 Rules:
 
+- Weigh the trials of one task as one distribution, not as separate examples. A defect seen
+  in 1 of a task's trials is not a pattern; a change aimed at it is fitting to one sample.
 - Never hard-code task ids, questions, answers or test inputs into the harness.
 - Never edit anything outside `candidate/`, apart from writing `RATIONALE.md` below.
   Any other edit is refused.
@@ -68,7 +70,10 @@ these three headed parts:
 
 ```markdown
 ## Observed
-What the evidence showed, with the failure pattern and how many tasks it affected.
+What the evidence showed, with the failure pattern and how many tasks it affected. Cite the
+evidence for each pattern: the path of a trace, outcome or working-directory file that shows
+it, written from the workspace root, optionally with a line range, for example
+`context/evidence/<task>/<n>/trace/<file>:40-52`.
 
 ## Changed
 The one change you made, and which files it touched.

@@ -1,5 +1,7 @@
 import json
+import shlex
 import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -47,6 +49,8 @@ def make_config(tmp_path: Path, **overrides: Any) -> ExperimentConfig:
         max_usd=1.0,
         overseer_kind="null",
         overseer_settings={},
+        # The fixture overseers' rationales cite nothing; the citation tests turn the check on.
+        require_citations=False,
     )
     values.update(overrides)
     return ExperimentConfig(**values)
@@ -381,9 +385,9 @@ def test_generation_rows_have_every_field_and_are_appended_in_order(tmp_path):
     written = rows(summary)
     assert written == list(summary.generations)
     expected_fields = {
-        "generation", "overseer", "status", "child_id", "child_selection_score", "child_measured_mean",
+        "generation", "scope", "overseer", "status", "child_id", "child_selection_score", "child_measured_mean",
         "incumbent_before", "incumbent_score_before", "promoted", "reason", "rationale", "error",
-        "overseer_cost_usd", "eval_cost_usd", "spent_usd",
+        "overseer_cost_usd", "eval_cost_usd", "spent_usd", "citations", "cited_task_ids",
     }  # fmt: skip
     for number, row in enumerate(written, start=1):
         assert set(row) == expected_fields
@@ -712,6 +716,19 @@ def test_overseer_workspace_holds_the_extension_guide(tmp_path):
     assert archived.read_text() == render_extension_guide(loop_fixtures.EXTENSION_SPEC)
 
 
+def test_brief_carries_the_adapters_reference_sources(tmp_path):
+    seed_with_agent(tmp_path, fixture("ExtensionScriptedAdapter"))
+    run(tmp_path, overseer_kind=fixture("RecordingOverseer"))
+    [brief] = loop_fixtures.RecordingOverseer.briefs
+    assert brief.reference_dir == loop_fixtures.EXTENSION_SPEC.reference_dir
+
+
+def test_brief_has_no_reference_sources_for_an_adapter_without_extensions(tmp_path):
+    run(tmp_path, overseer_kind=fixture("RecordingOverseer"))
+    [brief] = loop_fixtures.RecordingOverseer.briefs
+    assert brief.reference_dir is None
+
+
 def test_a_seed_whose_extensions_the_agent_never_loaded_scores_zero_with_harness_load_errors(tmp_path):
     seed_with_agent(tmp_path, fixture("ExtensionScriptedAdapter"))
     (tmp_path / "seed" / "extensions").mkdir()
@@ -808,3 +825,383 @@ def test_a_scripted_run_uses_no_gateway(tmp_path, monkeypatch):
     meta = json.loads((summary.run_dir / "run_meta.json").read_text())
     assert meta["model_gateway"] is None
     assert not list(summary.run_dir.rglob("gateway.json"))
+
+
+# --- attempt evidence: what earlier children did (tasks/harness2-adoptions.md §1) --------------
+
+
+def editing(tmp_path: Path, edit: str = "improve", **overrides: Any) -> ExperimentSummary:
+    return run(tmp_path, overseer_kind=fixture("EditingRecordingOverseer"), overseer_settings={"edit": edit},
+               **overrides)  # fmt: skip
+
+
+def test_brief_carries_the_children_of_the_last_n_generations(tmp_path):
+    editing(tmp_path, generations=3, attempt_evidence_generations=2)
+    seen = [[attempt["name"] for attempt in brief] for brief in loop_fixtures.RecordingOverseer.attempts]
+    assert seen == [[], ["gen-001"], ["gen-001", "gen-002"]]
+
+
+def test_older_generations_drop_out_of_the_brief(tmp_path):
+    summary = editing(tmp_path, generations=3, attempt_evidence_generations=1)
+    seen = [[attempt["name"] for attempt in brief] for brief in loop_fixtures.RecordingOverseer.attempts]
+    assert seen == [[], ["gen-001"], ["gen-002"]]
+    [third] = loop_fixtures.RecordingOverseer.attempts[2]
+    second_row = summary.generations[1]
+    assert (third["candidate_id"], third["parent_id"]) == (second_row["child_id"], second_row["incumbent_before"])
+
+
+def test_each_attempt_carries_the_childs_diff_against_its_parent(tmp_path):
+    editing(tmp_path, generations=2)
+    [attempt] = loop_fixtures.RecordingOverseer.attempts[1]
+    assert "responses.toml" in attempt["diff"]
+    assert '+"count-letter-e" = "ANSWER: ' in attempt["diff"]
+    assert '-"count-letter-e" = "ANSWER: 7"' in attempt["diff"]
+    assert "lineage.json" not in attempt["diff"]
+
+
+def test_each_attempt_carries_the_childs_report_and_traces_and_its_parents_report(tmp_path):
+    summary = editing(tmp_path, generations=2)
+    [attempt] = loop_fixtures.RecordingOverseer.attempts[1]
+    assert attempt["report"] == json.loads((summary.run_dir / "evals" / "gen-001" / "report.json").read_text())
+    assert attempt["parent_report"] == json.loads((summary.run_dir / "evals" / "gen-000" / "report.json").read_text())
+    assert "count-letter-e/1/outcome.json" in attempt["evidence_files"]
+
+
+def test_rejected_children_are_attempts_too(tmp_path):
+    editing(tmp_path, edit="worsen", generations=2)
+    [attempt] = loop_fixtures.RecordingOverseer.attempts[1]
+    assert attempt["promoted"] is False
+    assert '"ANSWER: definitely wrong"' in attempt["diff"]
+
+
+def test_promoted_children_are_attempts_with_their_parents_report_as_the_before_side(tmp_path):
+    summary = editing(tmp_path, generations=2)
+    [attempt] = loop_fixtures.RecordingOverseer.attempts[1]
+    assert attempt["promoted"] is True
+    assert attempt["parent_report"]["candidate_id"] == summary.seed_id
+
+
+def test_children_that_were_not_evaluated_are_not_attempts(tmp_path):
+    # The worsening edit repeats while the incumbent stays put, so generations 2 and 3 are duplicates.
+    summary = editing(tmp_path, edit="worsen", generations=3)
+    assert [row["status"] for row in summary.generations] == ["evaluated", "duplicate", "duplicate"]
+    assert [attempt["name"] for attempt in loop_fixtures.RecordingOverseer.attempts[2]] == ["gen-001"]
+
+
+def test_zero_attempt_generations_gives_todays_brief(tmp_path):
+    summary = editing(tmp_path, generations=2, attempt_evidence_generations=0)
+    assert [list(brief.attempts) for brief in loop_fixtures.RecordingOverseer.briefs] == [[], []]
+    context = summary.run_dir / "overseer" / "gen-002" / "workspace" / "context"
+    assert sorted(path.name for path in context.iterdir()) == [
+        "evidence", "history.json", "metric.md", "report.json", "selection_rule.md", "suite.md", "valves.md",
+    ]  # fmt: skip
+
+
+def test_the_overseer_workspace_holds_the_attempts(tmp_path):
+    summary = editing(tmp_path, generations=2)
+    attempt = summary.run_dir / "overseer" / "gen-002" / "workspace" / "context" / "attempts" / "gen-001"
+    for name in ("diff.patch", "report.json", "parent_report.json", "attempt.json"):
+        assert (attempt / name).is_file(), name
+    assert (attempt / "evidence" / "count-letter-e" / "1" / "outcome.json").is_file()
+
+
+def test_attempt_evidence_never_comes_from_held_out(tmp_path):
+    summary = editing(tmp_path, generations=3)
+    for brief in loop_fixtures.RecordingOverseer.attempts:
+        for attempt in brief:
+            assert attempt["report"]["split"] == attempt["parent_report"]["split"] == "search"
+            for path in attempt["paths"]:
+                assert "heldout" not in Path(path).parts
+    for workspace in (summary.run_dir / "overseer").glob("gen-*/workspace"):
+        for path in (workspace / "context" / "attempts").rglob("*"):
+            if path.is_file():
+                content = path.read_text(errors="replace")
+                for task_id in EXACT_HELDOUT_IDS:
+                    assert task_id not in content, f"{task_id} leaked into {path}"
+
+
+def test_an_attempt_from_a_held_out_evaluation_is_refused(tmp_path):
+    from hive.loop import _check_search_evidence
+
+    summary = run(tmp_path, overseer_kind=fixture("ImprovingOverseer"))
+    with pytest.raises(LoopError, match="held-out|search"):
+        _check_search_evidence(summary.run_dir / "heldout" / "seed", summary.run_dir)
+
+
+def test_a_held_out_report_under_evals_is_refused_too(tmp_path):
+    from hive.loop import _check_search_evidence
+
+    summary = run(tmp_path, overseer_kind=fixture("ImprovingOverseer"))
+    forged = summary.run_dir / "evals" / "gen-099"
+    shutil.copytree(summary.run_dir / "heldout" / "seed", forged)
+    with pytest.raises(LoopError, match="heldout"):
+        _check_search_evidence(forged, summary.run_dir)
+    _check_search_evidence(summary.run_dir / "evals" / "gen-001", summary.run_dir)  # the real one passes
+
+
+def test_attempt_traces_over_the_byte_cap_are_left_out_with_a_note(tmp_path):
+    summary = editing(tmp_path, generations=2, attempt_evidence_max_bytes=0)
+    [attempt] = loop_fixtures.RecordingOverseer.attempts[1]
+    assert attempt["evidence_files"] is None
+    assert attempt["diff"] and attempt["report"]
+    copied = summary.run_dir / "overseer" / "gen-002" / "workspace" / "context" / "attempts" / "gen-001"
+    assert not (copied / "evidence").exists()
+    assert "attempt_evidence_max_bytes" in (copied / "attempt.json").read_text()
+
+
+def test_the_byte_cap_keeps_the_most_recent_attempts_traces(tmp_path):
+    # Trial files vary by a few bytes between runs (timings), so the cap is one and a half
+    # attempts' worth: room for the newest, not for both.
+    measured = editing(tmp_path / "run-a", generations=3)
+    newest = sum(path.stat().st_size for path in (measured.run_dir / "evals" / "gen-002" / "trials").rglob("*")
+                 if path.is_file())  # fmt: skip
+    loop_fixtures.RecordingOverseer.reset()
+    editing(tmp_path / "run-b", generations=3, attempt_evidence_max_bytes=newest * 3 // 2)
+    older, newer = loop_fixtures.RecordingOverseer.attempts[2]
+    assert older["evidence_files"] is None
+    assert newer["evidence_files"]
+
+
+def test_attempts_in_the_workspace_name_no_path_outside_it(tmp_path):
+    summary = editing(tmp_path, generations=3)
+    workspace = summary.run_dir / "overseer" / "gen-003" / "workspace"
+    assert (workspace / "context" / "attempts" / "gen-002" / "evidence").is_dir()
+    for path in workspace.rglob("*"):
+        if path.is_file():
+            assert str(tmp_path) not in path.read_text(errors="replace"), path
+
+
+# --- evidence citations (tasks/harness2-adoptions.md §3) --------------------------------------
+
+CITED_TRACE = "context/evidence/count-letter-e/1/outcome.json"
+
+
+def citing(tmp_path: Path, observed: str, **overrides: Any) -> ExperimentSummary:
+    settings = {"observed": observed, **overrides.pop("overseer_settings", {})}
+    return run(tmp_path, overseer_kind=fixture("CitingOverseer"), overseer_settings=settings, require_citations=True,
+               **overrides)  # fmt: skip
+
+
+def test_a_rationale_that_cites_no_evidence_is_unjustified_and_never_evaluated(tmp_path):
+    summary = citing(tmp_path, "The count was wrong.")
+    [row] = summary.generations
+    assert row["status"] == "unjustified"
+    assert "cites no evidence" in row["reason"]
+    assert row["eval_cost_usd"] == 0.0
+    assert not (summary.run_dir / "evals" / "gen-001").exists()
+    assert summary.final_id == summary.seed_id
+
+
+def test_a_citation_to_a_path_that_does_not_exist_is_unjustified(tmp_path):
+    summary = citing(tmp_path, f"See {CITED_TRACE} and context/evidence/no-such-task/1/outcome.json.")
+    [row] = summary.generations
+    assert row["status"] == "unjustified"
+    assert "context/evidence/no-such-task/1/outcome.json does not exist" in row["reason"]
+
+
+def test_a_citation_outside_context_is_unjustified(tmp_path):
+    summary = citing(tmp_path, "See context/evidence/../../candidate/responses.toml")
+    assert summary.generations[0]["status"] == "unjustified"
+    assert "outside" in summary.generations[0]["reason"]
+
+
+def test_a_citation_through_a_link_out_of_context_is_unjustified(tmp_path):
+    summary = citing(tmp_path, "See context/evidence/escape/responses.toml", overseer_settings={"plant_link": True})
+    assert summary.generations[0]["status"] == "unjustified"
+    assert "outside context/ through a link" in summary.generations[0]["reason"]
+
+
+def test_valid_citations_are_evaluated_and_recorded_in_the_generation_row(tmp_path):
+    summary = citing(tmp_path, f"Wrong count in {CITED_TRACE}:1-3; no answer in context/evidence/weekday-offset/1.")
+    [row] = summary.generations
+    assert row["status"] == "evaluated"
+    assert row["citations"] == [f"{CITED_TRACE}:1-3", "context/evidence/weekday-offset/1"]
+    assert row["cited_task_ids"] == ["count-letter-e", "weekday-offset"]
+
+
+def test_citations_into_earlier_attempts_count(tmp_path):
+    attempt_trace = "context/attempts/gen-001/evidence/weekday-offset/1/outcome.json"
+    summary = citing(tmp_path, [f"See {CITED_TRACE}", f"Before and after: {attempt_trace}"], generations=2)
+    first, second = summary.generations
+    assert first["status"] == second["status"] == "evaluated"
+    assert second["citations"] == [attempt_trace]
+    assert second["cited_task_ids"] == ["weekday-offset"]
+
+
+def test_the_null_control_needs_no_citations(tmp_path):
+    summary = run(tmp_path, overseer_kind="null", require_citations=True)
+    assert summary.generations[0]["status"] == "evaluated"
+    assert summary.generations[0]["citations"] == []
+
+
+def test_the_brief_states_the_citation_rule_when_it_applies(tmp_path):
+    citing(tmp_path, f"See {CITED_TRACE}")
+    [brief] = loop_fixtures.RecordingOverseer.briefs
+    assert "context/evidence/" in brief.selection_rule and "rejected before it is scored" in brief.selection_rule
+
+
+def test_the_brief_leaves_out_the_citation_rule_when_it_is_off(tmp_path):
+    editing(tmp_path)
+    [brief] = loop_fixtures.RecordingOverseer.briefs
+    assert "citation" not in brief.selection_rule.lower()
+
+
+@pytest.fixture
+def fake_claude_bin(tmp_path) -> str:
+    fake = REPO_ROOT / "tests" / "fakes" / "fake_claude.py"
+    wrapper = tmp_path / "bin" / "claude"
+    wrapper.parent.mkdir()
+    wrapper.write_text(f"#!/bin/sh\nexec {shlex.quote(sys.executable)} {shlex.quote(str(fake))} \"$@\"\n")
+    wrapper.chmod(0o755)
+    return str(wrapper)
+
+
+@pytest.mark.parametrize("mode, status", [("edit", "unjustified"), ("edit_citing", "evaluated")])
+def test_the_claude_code_overseers_rationale_is_checked_for_citations(tmp_path, monkeypatch, fake_claude_bin, mode,
+                                                                      status):  # fmt: skip
+    monkeypatch.setenv("FAKE_CLAUDE_MODE", mode)
+    summary = run(tmp_path, overseer_kind="claude_code", overseer_settings={"claude_bin": fake_claude_bin},
+                  require_citations=True)  # fmt: skip
+    [row] = summary.generations
+    assert row["status"] == status, row["reason"]
+    assert row["overseer_cost_usd"] == pytest.approx(0.42)
+
+
+# --- scoped multi-proposal generations (tasks/harness2-adoptions.md §2) ------------------------
+
+TWO_SCOPES = ("topology", "single_agent")
+REMITS = REPO_ROOT / "hive" / "overseers" / "claude_code" / "scopes"
+
+
+def scoped(tmp_path: Path, edits: dict[str, str] | None = None, **overrides: Any) -> ExperimentSummary:
+    settings = {"edit_by_scope": edits or {}, **overrides.pop("overseer_settings", {})}
+    overrides.setdefault("overseer_kind", fixture("EditingRecordingOverseer"))
+    return run(tmp_path, overseer_settings=settings, scopes=overrides.pop("scopes", TWO_SCOPES), **overrides)
+
+
+def test_no_scopes_is_one_unscoped_proposal_per_generation(tmp_path):
+    summary = editing(tmp_path, generations=2)
+    assert [(row["generation"], row["scope"]) for row in summary.generations] == [(1, None), (2, None)]
+    assert [brief.scope for brief in loop_fixtures.RecordingOverseer.briefs] == [None, None]
+    assert sorted(path.name for path in (summary.run_dir / "overseer").iterdir()) == ["gen-001", "gen-002"]
+    assert sorted(path.name for path in (summary.run_dir / "evals").iterdir()) == ["gen-000", "gen-001", "gen-002"]
+
+
+def test_each_scope_gets_its_own_proposal_workspace_and_remit(tmp_path):
+    summary = scoped(tmp_path, {"topology": "improve", "single_agent": "improve_second"})
+    assert [brief.scope for brief in loop_fixtures.RecordingOverseer.briefs] == list(TWO_SCOPES)
+    workspaces = loop_fixtures.RecordingOverseer.workspaces
+    assert len(set(workspaces)) == 2
+    remits = {}
+    for scope in TWO_SCOPES:
+        remit = summary.run_dir / "overseer" / f"gen-001-{scope}" / "workspace" / "context" / "remit.md"
+        remits[scope] = remit.read_text()
+        assert remits[scope] == (REMITS / f"{scope}.md").read_text()
+    assert remits["topology"] != remits["single_agent"]
+    assert [(row["generation"], row["scope"]) for row in summary.generations] == [(1, "topology"), (1, "single_agent")]
+
+
+def test_proposals_in_one_generation_do_not_see_each_other(tmp_path):
+    scoped(tmp_path, {"topology": "improve", "single_agent": "improve_second"}, generations=2)
+    first, second, third, fourth = loop_fixtures.RecordingOverseer.briefs
+    assert list(first.history) == list(second.history) == []
+    assert [row["scope"] for row in third.history] == [row["scope"] for row in fourth.history] == list(TWO_SCOPES)
+    assert first.incumbent.root != second.incumbent.root  # separate bundles
+
+
+def test_each_distinct_child_is_evaluated_in_its_own_directory(tmp_path):
+    summary = scoped(tmp_path, {"topology": "improve", "single_agent": "improve_second"})
+    assert [row["status"] for row in summary.generations] == ["evaluated", "evaluated"]
+    for row in summary.generations:
+        report = json.loads((summary.run_dir / "evals" / f"gen-001-{row['scope']}" / "report.json").read_text())
+        assert report["candidate_id"] == row["child_id"]
+
+
+def test_identical_children_in_one_generation_are_evaluated_once(tmp_path):
+    summary = scoped(tmp_path, {"topology": "improve", "single_agent": "improve"})
+    first, second = summary.generations
+    assert (first["status"], second["status"]) == ("evaluated", "duplicate")
+    assert first["child_id"] == second["child_id"]
+    assert second["child_selection_score"] == first["child_selection_score"]
+    assert "topology" in second["reason"]
+    assert second["eval_cost_usd"] == 0.0
+    assert not (summary.run_dir / "evals" / "gen-001-single_agent").exists()
+
+
+def test_the_null_control_with_scopes_scores_its_unchanged_copies_once_per_generation(tmp_path):
+    summary = run(tmp_path, overseer_kind="null", scopes=TWO_SCOPES, generations=2)
+    assert [row["status"] for row in summary.generations] == ["evaluated", "duplicate"] * 2
+    assert {row["child_id"] for row in summary.generations} == {summary.seed_id}
+    assert sorted(path.name for path in (summary.run_dir / "evals").iterdir()) == [
+        "gen-000", "gen-001-topology", "gen-002-topology",
+    ]  # fmt: skip
+
+
+def test_the_best_eligible_child_of_a_generation_is_promoted(tmp_path):
+    summary = scoped(tmp_path, {"topology": "improve", "single_agent": "improve_two"})
+    topology, single_agent = summary.generations
+    assert topology["child_selection_score"] == pytest.approx(4 / 6)
+    assert single_agent["child_selection_score"] == pytest.approx(5 / 6)
+    assert (topology["promoted"], single_agent["promoted"]) == (False, True)
+    assert "single_agent" in topology["reason"] and "higher" in topology["reason"]
+    assert summary.final_id == single_agent["child_id"]
+
+
+def test_a_tie_between_eligible_children_goes_to_the_earlier_scope(tmp_path):
+    summary = scoped(tmp_path, {"topology": "improve", "single_agent": "improve_second"})
+    topology, single_agent = summary.generations
+    assert topology["child_selection_score"] == single_agent["child_selection_score"]
+    assert (topology["promoted"], single_agent["promoted"]) == (True, False)
+    assert summary.final_id == topology["child_id"]
+
+
+def test_the_brief_says_how_several_proposals_are_judged(tmp_path):
+    scoped(tmp_path, {"topology": "improve", "single_agent": "improve_second"})
+    for brief in loop_fixtures.RecordingOverseer.briefs:
+        assert "2 proposals" in brief.selection_rule
+
+
+def test_next_generation_sees_every_child_of_the_last_as_an_attempt(tmp_path):
+    scoped(tmp_path, {"topology": "improve", "single_agent": "improve_second"}, generations=2)
+    third = loop_fixtures.RecordingOverseer.attempts[2]
+    assert [attempt["name"] for attempt in third] == ["gen-001-topology", "gen-001-single_agent"]
+
+
+def test_only_as_many_scopes_are_proposed_as_their_evaluations_fit(tmp_path):
+    config = costly_config(tmp_path, max_usd=SEARCH_EVAL_COST * 2 + 0.001, overseer_kind=fixture("EditingRecordingOverseer"),
+                           overseer_settings={"edit_by_scope": {"single_agent": "improve_second"}}, scopes=TWO_SCOPES)  # fmt: skip
+    summary = run_experiment(config, run_id="r1")
+    topology, single_agent = summary.generations
+    assert topology["status"] == "evaluated"
+    assert single_agent["status"] == "over_budget"
+    assert "not proposed" in single_agent["reason"]
+    assert single_agent["child_id"] is None
+    assert len(loop_fixtures.RecordingOverseer.briefs) == 1
+    assert summary.stopped_reason == "budget"
+    assert summary.total_cost_usd <= config.max_usd
+
+
+def test_a_child_that_no_longer_fits_after_the_proposals_is_not_evaluated(tmp_path):
+    # Both evaluations fit before proposing, but the two proposals' own cost leaves room for one.
+    config = costly_config(tmp_path, max_usd=SEARCH_EVAL_COST * 3 + 0.001, overseer_kind=fixture("EditingRecordingOverseer"),
+                           overseer_settings={"edit_by_scope": {"single_agent": "improve_second"}, "cost": 0.03},
+                           scopes=TWO_SCOPES)  # fmt: skip
+    summary = run_experiment(config, run_id="r1")
+    topology, single_agent = summary.generations
+    assert (topology["status"], single_agent["status"]) == ("evaluated", "over_budget")
+    assert single_agent["child_id"] is not None
+    assert not (summary.run_dir / "evals" / "gen-001-single_agent").exists()
+    assert summary.stopped_reason == "budget"
+    assert summary.total_cost_usd <= config.max_usd
+
+
+def test_scopes_for_an_overseer_that_cannot_take_them_are_refused_before_any_spend(tmp_path):
+    with pytest.raises(LoopError, match="scopes"):
+        run(tmp_path, overseer_kind=fixture("ImprovingOverseer"), scopes=TWO_SCOPES)
+    assert not (tmp_path / "out").exists()
+
+
+def test_a_scope_the_overseer_has_no_remit_for_is_refused_before_any_spend(tmp_path):
+    with pytest.raises(LoopError, match="no-such-scope"):
+        run(tmp_path, overseer_kind=fixture("RecordingOverseer"), scopes=("topology", "no-such-scope"))
+    assert not (tmp_path / "out").exists()

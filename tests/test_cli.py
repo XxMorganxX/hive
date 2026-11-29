@@ -39,6 +39,16 @@ def test_run_dry_run_returns_0_and_prints_a_summary(tmp_path, capsys):
     assert "$0.00" in out
 
 
+def test_run_summary_counts_generations_not_proposals_with_scopes(tmp_path, capsys):
+    config = tmp_path / "scoped.toml"
+    text = DRYRUN_EXACT.read_text().replace('kind = "null"', 'kind = "null"\nscopes = ["topology", "single_agent"]')
+    config.write_text(text.replace('"../harnesses/', f'"{REPO_ROOT}/harnesses/'))
+    code = main(["run", str(config), "--output-dir", str(tmp_path / "out"), "--run-id", "t"])
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "promotions: 0 of 2 generations (4 proposals: evaluated 2, duplicate 2)" in out
+
+
 def test_run_python_functions_dry_run(tmp_path, capsys):
     code = main(["run", str(DRYRUN_PYTHON), "--output-dir", str(tmp_path), "--run-id", "t"])
     assert code == 0

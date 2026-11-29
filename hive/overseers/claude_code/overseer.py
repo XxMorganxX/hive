@@ -12,14 +12,25 @@ read or a write that escapes the workspace could leak answers or rig the grader.
 `build_command` for the flags and why each one is there (checked against Claude Code
 2.1.303's installed bundle).
 
+With [overseer] scopes, each proposal of a generation has a remit: `scopes/<scope>.md` is
+written to `context/remit.md` and stated in the prompt (remit_prompt.md), so the scope texts
+live in one place and every proposal in a generation looks at a different part of the harness.
+
 When the agent's framework runs extensions, the controller's extension guide is written to
 `context/extensions.md` and the prompt gains a section (extensions_prompt.md) inviting one:
 extensions are a primary lever (§5.2), and an overseer that never hears of them would only
 ever edit prompts. Without extensions, neither appears, so the prompt names no missing file.
 
+Recent children the controller already evaluated (brief.attempts) go to
+`context/attempts/<name>/`: the child's diff against its parent, both reports, the child's
+traces and an `attempt.json` with the decision. The prompt then asks for a before/after
+comparison on the same tasks (tasks/harness2-adoptions.md §1); without attempts, neither
+the directory nor that part of the prompt appears.
+
 The copied evidence is rewritten so that no file in the workspace names a location
 outside it: paths into the incumbent's trials become relative to `context/evidence/`,
-and any other path into the run, the repo or the brief's temp dirs is redacted.
+paths into an attempt's trials become relative to that attempt's `evidence/`, and any
+other path into the run, the repo or the brief's temp dirs is redacted.
 
 Every overseer-side failure (missing binary, timeout, bad output, a broken candidate)
 comes back as a Proposal with candidate_dir=None and an error, never as an exception.
@@ -36,23 +47,37 @@ import re
 import shutil
 import stat
 import subprocess
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from string import Template
 from typing import Any
 
 from hive.candidate import MANIFEST, Candidate, CandidateError
-from hive.contracts import OverseerBrief, Proposal
+from hive.contracts import AttemptEvidence, OverseerBrief, Proposal
 
 PROMPT_TEMPLATE_PATH = Path(__file__).with_name("prompt.md")
 EXTENSIONS_PROMPT_PATH = Path(__file__).with_name("extensions_prompt.md")
+ATTEMPTS_CONTEXT_PATH = Path(__file__).with_name("attempts_prompt.md")
+ATTEMPTS_STEP_PATH = Path(__file__).with_name("attempts_step.md")
+REMIT_PROMPT_PATH = Path(__file__).with_name("remit_prompt.md")
+# One remit per scope, <name>.md, for [overseer] scopes (tasks/harness2-adoptions.md §2).
+SCOPES_DIR = Path(__file__).with_name("scopes")
 
 CANDIDATE_DIR = "candidate"
 CONTEXT_DIR = "context"
 EVIDENCE_DIR = "evidence"
 RATIONALE_FILE = "RATIONALE.md"
 EXTENSION_GUIDE_FILE = "extensions.md"
+REFERENCE_DIR = "reference"
+ATTEMPTS_DIR = "attempts"
+ATTEMPT_FILE = "attempt.json"
+PARENT_REPORT_FILE = "parent_report.json"
+REMIT_FILE = "remit.md"
+# An attempt's name becomes a directory under context/attempts/, so it must be one plain segment.
+_SAFE_ATTEMPT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+# A scope names a file in SCOPES_DIR, so it must not be able to name anything else.
+_SAFE_SCOPE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 STDOUT_FILE = "overseer_output.json"
 STDERR_FILE = "overseer_stderr.txt"
 
@@ -145,6 +170,16 @@ class ClaudeCodeOverseer:
         _save_output(workspace, completed.stdout, completed.stderr)
         return harvest(brief, workspace, completed, unknown_cost_usd=self.settings.max_usd_per_proposal)
 
+    def check_scopes(self, scopes: Sequence[str]) -> list[str]:
+        """One problem per scope without a remit file in SCOPES_DIR."""
+        problems = []
+        for scope in scopes:
+            try:
+                scope_remit(scope)
+            except ValueError as error:
+                problems.append(str(error))
+        return problems
+
     def build_command(self, prompt: str) -> list[str]:
         """The exact argv `propose` runs, with the workspace as the working directory.
 
@@ -193,8 +228,19 @@ class ClaudeCodeOverseer:
         ]
 
 
+def scope_remit(scope: str) -> str:
+    """The remit text for `scope`; ValueError when this overseer has none."""
+    path = SCOPES_DIR / f"{scope}.md"
+    if not isinstance(scope, str) or not _SAFE_SCOPE.fullmatch(scope) or not path.is_file():
+        known = sorted(entry.stem for entry in SCOPES_DIR.glob("*.md"))
+        raise ValueError(f"unknown scope {scope!r}: the claude_code overseer has remits for {', '.join(known)} "
+                         f"(one file per scope in {SCOPES_DIR.name}/)")  # fmt: skip
+    return path.read_text()
+
+
 def build_workspace(brief: OverseerBrief, workspace: Path) -> None:
     """Lay out candidate/ (editable copy) and context/ (evidence) under `workspace`."""
+    remit = scope_remit(brief.scope) if brief.scope is not None else None  # before anything is written
     workspace.mkdir(parents=True, exist_ok=True)
     brief.incumbent.copy_to(workspace / CANDIDATE_DIR)
 
@@ -206,6 +252,8 @@ def build_workspace(brief: OverseerBrief, workspace: Path) -> None:
     (context / "selection_rule.md").write_text(brief.selection_rule.rstrip() + "\n")
     if brief.extension_guide:
         (context / EXTENSION_GUIDE_FILE).write_text(brief.extension_guide.rstrip() + "\n")
+    if remit is not None:
+        (context / REMIT_FILE).write_text(remit)
     history = [dict(row) for row in brief.history]
     (context / "history.json").write_text(json.dumps(history, indent=2, default=str) + "\n")
 
@@ -217,20 +265,72 @@ def build_workspace(brief: OverseerBrief, workspace: Path) -> None:
         # symlinks=True copies links as links, so a link an agent left in its workdir
         # can't pull outside files into the copy or fail the copy when it dangles.
         shutil.copytree(brief.evidence_dir, context / EVIDENCE_DIR, symlinks=True)
+    attempt_dirs = [_copy_attempt(attempt, context / ATTEMPTS_DIR, brief.incumbent.id) for attempt in brief.attempts]
 
     # The evaluator records absolute paths (every trial_dir, and whatever the agent's trace
     # mentions), and with the shipped configs those lead into the HIVE repo, a few steps
     # from the held-out answers. Claude Code would refuse to read there anyway; this keeps
-    # the brief from even naming such places (P7).
-    rewriter = _PathRewriter.for_brief(brief)
+    # the brief from even naming such places (P7). Each evidence tree gets its own rewriter,
+    # so a path into its own trials becomes relative and a path into another tree is redacted.
     _replace_outside_links(context / EVIDENCE_DIR)
+    rewriters = {directory: _PathRewriter.for_attempt(brief, attempt)
+                 for directory, attempt in zip(attempt_dirs, brief.attempts, strict=True)}  # fmt: skip
+    incumbent_rewriter = _PathRewriter.for_brief(brief)
+    for directory in attempt_dirs:
+        _replace_outside_links(directory / EVIDENCE_DIR)
     for path in _text_files(context):
-        rewriter.rewrite_file(path)
+        owner = next((directory for directory in attempt_dirs if path.is_relative_to(directory)), None)
+        (rewriters[owner] if owner is not None else incumbent_rewriter).rewrite_file(path)
     # The evaluator writes trial_dir relative to its evaluation directory ("trials/<task>/<n>"),
     # and context/evidence/ holds the contents of that trials directory, so drop the first part.
     trials_dir_name = Path(brief.evidence_dir).name
     for path in [context / "report.json", *(context / EVIDENCE_DIR).glob("*/*/outcome.json")]:
         _relativize_trial_dirs(path, trials_dir_name)
+    for directory, attempt in zip(attempt_dirs, brief.attempts, strict=True):
+        trials_name = _attempt_trials_name(attempt)
+        for path in [directory / "report.json", directory / PARENT_REPORT_FILE,
+                     *(directory / EVIDENCE_DIR).glob("*/*/outcome.json")]:  # fmt: skip
+            _relativize_trial_dirs(path, trials_name)
+
+    # Copied after the rewriting above: it is the framework's own pinned source, vendored in the
+    # repo, and names no run path. Edit rules cover only candidate/, so it stays read-only.
+    if brief.reference_dir is not None:
+        shutil.copytree(brief.reference_dir, context / REFERENCE_DIR)
+
+
+def _copy_attempt(attempt: AttemptEvidence, attempts_root: Path, incumbent_id: str) -> Path:
+    """Lay out one earlier attempt under context/attempts/<name>/; returns that directory."""
+    if not _SAFE_ATTEMPT_NAME.fullmatch(attempt.name):
+        raise ValueError(f"attempt name {attempt.name!r} is not a single safe path segment")
+    directory = attempts_root / attempt.name
+    directory.mkdir(parents=True)
+    shutil.copyfile(attempt.diff, directory / "diff.patch")
+    shutil.copyfile(attempt.report, directory / "report.json")
+    shutil.copyfile(attempt.parent_report, directory / PARENT_REPORT_FILE)
+    if attempt.evidence_dir is not None and Path(attempt.evidence_dir).is_dir():
+        shutil.copytree(attempt.evidence_dir, directory / EVIDENCE_DIR, symlinks=True)
+    record = {
+        "name": attempt.name,
+        "generation": attempt.generation,
+        "scope": attempt.scope,
+        "candidate_id": attempt.candidate_id,
+        "parent_id": attempt.parent_id,
+        # When true, the parent's traces (the "before" side) are the ones in context/evidence/.
+        "parent_is_the_incumbent": attempt.parent_id == incumbent_id,
+        "promoted": attempt.promoted,
+        "reason": attempt.reason,
+        "note": attempt.note,
+    }
+    (directory / ATTEMPT_FILE).write_text(json.dumps(record, indent=2) + "\n")
+    return directory
+
+
+def _attempt_trials_name(attempt: AttemptEvidence) -> str:
+    """The first part of the attempt's relative trial_dirs: the name of the dir its trials were in."""
+    for path in (attempt.evidence_dir, attempt.evidence_origin):
+        if path is not None:
+            return Path(path).name
+    return "trials"
 
 
 class _PathRewriter:
@@ -248,16 +348,35 @@ class _PathRewriter:
 
     @classmethod
     def for_brief(cls, brief: OverseerBrief) -> _PathRewriter:
+        """For the incumbent's files: its trials become relative to context/evidence/."""
         # Native traces name paths where the trials were recorded (evidence_origin); the
         # brief's evidence_dir is a copy of that same tree.
         evidence_roots = {str(brief.evidence_dir)}
         if brief.evidence_origin is not None:
             evidence_roots.add(str(brief.evidence_origin))
-        # Everything above those roots is outside the workspace too: the run dir, the
-        # experience store, the repo, the brief's temp dir.
-        brief_paths = {str(brief.incumbent_report), str(brief.incumbent.root), *evidence_roots}
+        return cls._for_tree(brief, evidence_roots)
+
+    @classmethod
+    def for_attempt(cls, brief: OverseerBrief, attempt: AttemptEvidence) -> _PathRewriter:
+        """For one attempt's files: its own trials become relative to its evidence/."""
+        roots = {str(path) for path in (attempt.evidence_dir, attempt.evidence_origin) if path is not None}
+        return cls._for_tree(brief, roots)
+
+    @classmethod
+    def _for_tree(cls, brief: OverseerBrief, evidence_roots: set[str]) -> _PathRewriter:
+        # Everything else the brief came from is outside the workspace, and so is everything
+        # above it: the run dir, the experience store, the repo, the brief's temp dir. That
+        # includes the other evidence trees, so no file names a trial it can't be resolved in.
+        brief_paths = {str(brief.incumbent_report), str(brief.incumbent.root), str(brief.evidence_dir)}
+        if brief.evidence_origin is not None:
+            brief_paths.add(str(brief.evidence_origin))
+        for attempt in brief.attempts:
+            paths = (attempt.diff, attempt.report, attempt.parent_report, attempt.evidence_dir, attempt.evidence_origin)
+            brief_paths |= {str(path) for path in paths if path is not None}
+        brief_paths |= evidence_roots
         outside_roots = {str(parent) for path in brief_paths for parent in PurePosixPath(path).parents}
         outside_roots |= brief_paths - evidence_roots
+        outside_roots -= evidence_roots
         outside_roots.discard("/")
         return cls(_spellings(evidence_roots), _spellings(outside_roots))
 
@@ -372,7 +491,19 @@ def render_prompt(brief: OverseerBrief) -> str:
         selection_rule=brief.selection_rule.rstrip(),
         # Blank lines either way, so the sections around it stay separate in the markdown.
         extensions_section=f"\n{EXTENSIONS_PROMPT_PATH.read_text().rstrip()}\n" if brief.extension_guide else "",
+        # A list item and a paragraph inside step 2, so each ends with exactly one newline.
+        attempts_context=f"{ATTEMPTS_CONTEXT_PATH.read_text().rstrip()}\n" if brief.attempts else "",
+        attempts_step=f"{ATTEMPTS_STEP_PATH.read_text().rstrip()}\n" if brief.attempts else "",
+        # A whole section, ending in a blank line before the next heading.
+        remit_section=_remit_section(brief.scope),
     )
+
+
+def _remit_section(scope: str | None) -> str:
+    if scope is None:
+        return ""
+    section = Template(REMIT_PROMPT_PATH.read_text()).substitute(remit=scope_remit(scope).rstrip())
+    return f"{section.rstrip()}\n\n"
 
 
 def harvest(

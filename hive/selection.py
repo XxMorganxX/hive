@@ -4,11 +4,19 @@ Bare-bones version: compare `selection_score` (errored trials count as 0) on the
 search split with a fixed margin, and never promote below the seed. The overseer is
 told this rule in plain words by `describe_rule`, whose text lives in
 `selection_rule.md`; when `decide` changes, that file changes in the same commit.
+
+With several proposals per generation ([overseer] scopes), each child is decided on its own
+against the same incumbent and seed, and `best_eligible` keeps only the highest-scoring one
+that cleared the bar. The margin stays fixed for now, so taking the best of N inflates the
+winner (the winner's curse); the null control runs with the same N to measure that inflation
+(tasks/harness2-adoptions.md, Decisions, 2026-10-20). `selection_rule_scoped.md` says so to
+the overseer.
 """
 
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from string import Template
@@ -19,6 +27,7 @@ from hive.evaluate import EvalReport
 SELECTION_SPLIT = "search"
 
 _RULE_TEMPLATE = Path(__file__).with_name("selection_rule.md")
+_SCOPED_RULE_TEMPLATE = Path(__file__).with_name("selection_rule_scoped.md")
 
 # Scores are float means, so `incumbent + margin` can round below its decimal value
 # (0.7 + 0.1 == 0.7999999999999999) and let a gain of exactly the margin promote. The
@@ -60,10 +69,27 @@ def decide(child: EvalReport, incumbent: EvalReport, seed: EvalReport, margin: f
     return Decision(promoted=False, reason=f"rejected (child {' and '.join(failed)}): {comparison}")
 
 
-def describe_rule(margin: float) -> str:
+def best_eligible(children: Sequence[EvalReport], decisions: Sequence[Decision]) -> int | None:
+    """Index of the child to promote among one generation's: the highest selection_score among
+    those whose own decision promoted them, the earliest on a tie; None if none cleared the bar."""
+    if len(children) != len(decisions):
+        raise ValueError(f"{len(children)} children but {len(decisions)} decisions")
+    winner: int | None = None
+    for index, (child, decision) in enumerate(zip(children, decisions, strict=True)):
+        if not decision.promoted:
+            continue
+        if winner is None or child.selection_score - children[winner].selection_score > _TIE_TOLERANCE:
+            winner = index
+    return winner
+
+
+def describe_rule(margin: float, proposals_per_generation: int = 1) -> str:
     """The promotion rule in plain language, for the overseer brief."""
     _check_margin(margin)
-    return Template(_RULE_TEMPLATE.read_text()).substitute(margin=f"{margin:.4f}")
+    text = Template(_RULE_TEMPLATE.read_text()).substitute(margin=f"{margin:.4f}")
+    if proposals_per_generation > 1:
+        text += Template(_SCOPED_RULE_TEMPLATE.read_text()).substitute(proposals=proposals_per_generation)
+    return text
 
 
 def _check_margin(margin: float) -> None:

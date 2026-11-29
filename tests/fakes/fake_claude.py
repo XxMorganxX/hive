@@ -41,6 +41,13 @@ def write_rationale(workspace: Path) -> None:
     (workspace / "RATIONALE.md").write_text(RATIONALE)
 
 
+def write_citing_rationale(workspace: Path) -> None:
+    """RATIONALE.md whose Observed part cites the first trial outcome in the evidence, as the prompt asks."""
+    outcomes = sorted((workspace / "context" / "evidence").glob("*/*/outcome.json"))
+    cited = outcomes[0].relative_to(workspace).as_posix() if outcomes else "context/evidence/none"
+    (workspace / "RATIONALE.md").write_text(RATIONALE.replace("final marker.", f"final marker ({cited}:1-5)."))
+
+
 def main() -> int:
     workspace = Path.cwd()
     record_path = os.environ.get("FAKE_CLAUDE_RECORD")
@@ -53,6 +60,10 @@ def main() -> int:
     if mode == "edit":
         edit_candidate(workspace)
         write_rationale(workspace)
+        print(json.dumps(result_object()))
+    elif mode == "edit_citing":
+        edit_candidate(workspace)
+        write_citing_rationale(workspace)
         print(json.dumps(result_object()))
     elif mode == "noop":
         print(json.dumps(result_object()))

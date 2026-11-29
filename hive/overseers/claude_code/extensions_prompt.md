@@ -4,7 +4,9 @@ This agent's framework runs extensions: files under `candidate/extensions/` that
 inside the agent loop. They are one of the strongest levers you have. A prompt can only ask
 the model to behave; an extension can make the loop enforce it. Read `context/extensions.md`
 before writing one. It says what each file must define, where an extension can hook in and
-what it can change there, which APIs are forbidden, and the pinned API reference.
+what it can change there, which APIs are forbidden, and the pinned API reference. When
+`context/reference/` exists, it holds the framework's own source and docs at the pinned
+version: the guide is a starting point, and the reference is the whole API.
 
 Consider an extension when the traces show a behavioural failure that the loop itself could
 catch or correct, for example:

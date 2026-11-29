@@ -22,3 +22,7 @@ packages = ["hive"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Docker tests need a running Docker and the images from scripts/build-images.sh, so the default
+# run leaves them out; `uv run pytest -m docker` runs only them.
+markers = ["docker: needs Docker and the images built by scripts/build-images.sh"]
+addopts = "-m 'not docker'"

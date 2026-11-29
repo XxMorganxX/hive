@@ -10,7 +10,10 @@
 # [suite]       which evaluation suite to score on
 # [evaluation]  trials per task (k) and how many trials run at once
 # [loop]        generations to search, the promotion margin, and the hard dollar cap for the whole run (P12)
-# [overseer]    the improvement strategy and its settings, including its own per-proposal dollar cap
+# [overseer]    the improvement strategy and its settings, including its own per-proposal dollar cap,
+#               plus the controller's brief, citation and scope settings
+# [execution]   where trials run: "docker" puts each trial in its own container whose only network
+#               path is the model gateway (build the images first: scripts/build-images.sh)
 
 [experiment]
 name = "deepagents-exact-answer"
@@ -45,3 +48,16 @@ kind = "claude_code"
 model = "sonnet"
 max_usd_per_proposal = 1.0
 timeout_s = 900
+
+# The controller's own [overseer] keys (the plug-in never sees them): the children of the last
+# N generations go into the brief with their diffs and traces, capped in bytes; a changed child
+# whose RATIONALE.md cites no existing evidence is rejected unscored; and scopes = [] keeps one
+# unscoped proposal per generation (list scopes, e.g. ["topology", "single_agent"], for one
+# proposal each; the null control must then run with the same list).
+attempt_evidence_generations = 2
+attempt_evidence_max_bytes = 50_000_000
+require_citations = true
+scopes = []
+
+[execution]
+backend = "docker"

@@ -13,6 +13,12 @@ Its behaviour mirrors Pi 0.75.3 where the adapter depends on it:
   `thinking_level_change` entry recording the model and level the run started with.
 - Bash tool commands run detached (their own session); on SIGTERM Pi kills those groups
   and exits 143 (print-mode.js), while SIGKILL leaves them running.
+- A tool result with `terminate: true` ends the run after its batch (pi-agent-core
+  agent-loop.js): the stream carries it on `tool_execution_end.result`, then the tool-result
+  message, then `agent_end`, and no further assistant message.
+- A child `pi` process writes its session into $PI_CODING_AGENT_SESSION_DIR (main.js); an
+  in-process child session (createAgentSession) writes into <agent dir>/sessions/<cwd>/
+  (session-manager.js getDefaultSessionDir).
 """
 
 from __future__ import annotations
@@ -107,27 +113,71 @@ def final_answer(stop_reason: str = "stop", **model_fields: str) -> dict:
 SUCCESS_EVENTS = [HEADER, AGENT_START, USER, TOOL_USE, TOOL_RESULT, final_answer(), AGENT_END]
 
 
+def submit_batch(*calls: tuple[str, str, bool]) -> list[dict]:
+    """An assistant message calling (id, text, terminates) tools, and each call's execution and
+    result as Pi streams them; a terminating result carries `terminate: true` on its result."""
+    tool_calls = [{"type": "toolCall", "id": call_id, "name": "submit", "arguments": {}} for call_id, _, _ in calls]
+    events = [assistant(tool_calls, "toolUse", usage(50, 10, 0, 0, 0.005))]
+    for call_id, text, terminates in calls:
+        result = {"content": [{"type": "text", "text": text}], "details": {}, **({"terminate": True} if terminates else {})}
+        events += [
+            {"type": "tool_execution_start", "toolCallId": call_id, "toolName": "submit", "args": {}},
+            {"type": "tool_execution_end", "toolCallId": call_id, "toolName": "submit", "result": result, "isError": False},
+        ]
+    for call_id, text, _ in calls:
+        message = {"role": "toolResult", "toolCallId": call_id, "toolName": "submit",
+                   "content": [{"type": "text", "text": text}], "details": {}, "isError": False}  # fmt: skip
+        events.append({"type": "message_end", "message": message})
+    return events
+
+
 def emit(events: list) -> None:
     for event in events:
         sys.stdout.write(json.dumps(event) + "\n")
     sys.stdout.flush()
 
 
-def write_session(extra_entries: list[dict] | None = None) -> None:
+def write_session(extra_entries: list[dict] | None = None, subdir: str = "") -> None:
     """The session file a fresh Pi session writes, plus any entries an extension caused."""
     session_dir = flag_value("--session-dir")
     if not session_dir:
         return
-    Path(session_dir).mkdir(parents=True, exist_ok=True)
+    write_session_file(
+        Path(session_dir) / subdir / "2026-01-01T00-00-00_fake-session.jsonl", PROVIDER, MODEL_ID, THINKING,
+        extra_entries,
+    )  # fmt: skip
+
+
+def write_session_file(
+    path: Path, provider: str, model_id: str, thinking: str, extra_entries: list[dict] | None = None
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     entries = [
         HEADER,
-        {"type": "model_change", "id": "e1", "provider": PROVIDER, "modelId": MODEL_ID},
-        {"type": "thinking_level_change", "id": "e2", "thinkingLevel": THINKING},
+        {"type": "model_change", "id": "e1", "provider": provider, "modelId": model_id},
+        {"type": "thinking_level_change", "id": "e2", "thinkingLevel": thinking},
         *(extra_entries or []),
     ]
-    with open(Path(session_dir) / "2026-01-01T00-00-00_fake-session.jsonl", "w") as handle:
+    with open(path, "w") as handle:
         for entry in entries:
             handle.write(json.dumps(entry) + "\n")
+
+
+def write_child_sessions() -> None:
+    """One child `pi` process and one in-process child session, each answering once. The one
+    named by FAKE_PI_CHILD_WHERE ("process" or "in-process") uses FAKE_PI_CHILD_MODEL and
+    FAKE_PI_CHILD_THINKING when set; the other runs on the parent's model and level."""
+    where = os.environ.get("FAKE_PI_CHILD_WHERE")
+    targets = {
+        "process": Path(os.environ["PI_CODING_AGENT_SESSION_DIR"]) / "process-child.jsonl",
+        "in-process": Path(os.environ["PI_CODING_AGENT_DIR"]) / "sessions" / "--work--" / "in-process.jsonl",
+    }
+    for name, path in targets.items():
+        model_id = os.environ.get("FAKE_PI_CHILD_MODEL", MODEL_ID) if name == where else MODEL_ID
+        thinking = os.environ.get("FAKE_PI_CHILD_THINKING", THINKING) if name == where else THINKING
+        answer = assistant([{"type": "text", "text": "child done"}], "stop", usage(10, 2, 0, 0, 0.001), model=model_id)
+        message = {"type": "message", "id": "e3", "parentId": "e2", "message": answer["message"]}
+        write_session_file(path, PROVIDER, model_id, thinking, [message])
 
 
 def snapshot_agent_dir() -> dict:
@@ -158,6 +208,7 @@ def record_invocation(stdin_text: str) -> None:
                 "cwd": os.getcwd(),
                 "stdin": stdin_text,
                 "agent_dir": os.environ.get("PI_CODING_AGENT_DIR"),
+                "session_dir_env": os.environ.get("PI_CODING_AGENT_SESSION_DIR"),
                 "agent_dir_entries": snapshot_agent_dir(),
                 "env_names": sorted(os.environ),
                 "pid": os.getpid(),
@@ -220,8 +271,9 @@ def failing_extensions() -> list[str]:
 
 
 def extension_stack_trace() -> str:
-    """What Node prints when extension code throws outside any handler Pi catches."""
-    extension = flag_values("-e")[0]
+    """What Node prints when extension code throws outside any handler Pi catches: by default in
+    the first -e file, or in FAKE_PI_CRASH_FILE (a module inside a package, say)."""
+    extension = os.environ.get("FAKE_PI_CRASH_FILE") or flag_values("-e")[0]
     return (
         f"{extension}:2\n"
         '    setTimeout(() => { throw new Error("boom from candidate extension") }, 0)\n'
@@ -342,6 +394,20 @@ def main() -> int:
         # A bash command that daemonized (fork + setsid) and an extension's own detached child,
         # neither in any process group the adapter knows of.
         spawn_daemons()
+        emit(SUCCESS_EVENTS)
+    elif scenario == "terminate":
+        emit([HEADER, AGENT_START, USER, TOOL_USE, TOOL_RESULT, *submit_batch(("s1", "ANSWER: 42", True)), AGENT_END])
+    elif scenario == "terminate_partial":
+        emit([HEADER, AGENT_START, USER, *submit_batch(("s1", "ANSWER: 42", True), ("s2", "more", False)), AGENT_END])
+    elif scenario == "terminate_without_agent_end":
+        emit([HEADER, AGENT_START, USER, *submit_batch(("s1", "ANSWER: 42", True))])
+        return 1
+    elif scenario == "child_sessions":
+        write_session()
+        write_child_sessions()
+        emit(SUCCESS_EVENTS)
+    elif scenario == "nested_session_model_change":
+        write_session([{"type": "model_change", "id": "e3", "provider": "openai", "modelId": "gpt-5.5-pro"}], "nested")
         emit(SUCCESS_EVENTS)
     elif scenario == "timeout_ignores_sigterm":
         signal.signal(signal.SIGTERM, signal.SIG_IGN)

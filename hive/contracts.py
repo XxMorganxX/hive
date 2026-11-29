@@ -161,6 +161,13 @@ class ExtensionSpec:
     # The pinned API definitions themselves (e.g. the framework's extension type declarations),
     # as text: the overseer works in a sandbox that can't read the installed framework.
     api_reference: str = ""
+    # File names that make a directory `extensions/<name>/` one extension (a package with helper
+    # modules and data files), e.g. ("index.ts", "index.js") or ("__init__.py",). Empty: single
+    # files only. A package is loaded, and named in the load report, by its directory.
+    package_entries: tuple[str, ...] = ()
+    # The framework's own API source and docs at the pinned version, vendored in the repo next to
+    # the adapter. The overseer gets a read-only copy, so it can read the whole API, not an excerpt.
+    reference_dir: Path | None = None
 
 
 @dataclass(frozen=True)
@@ -204,6 +211,11 @@ class Agent(Protocol):
         Must not raise for agent-side failures: return status="errored" instead.
         Must write its native trace files into `trace_dir`.
         May be called concurrently from several threads, each with its own workdir and trace_dir.
+
+        Optional, for adapters that declare `supports_sandbox`: with an execution backend
+        (hive/sandbox), the controller also passes `sandbox=`, the trial's own container sandbox,
+        and every process of the run must be launched through it. `endpoint` is then the address
+        the container reaches the gateway at. Never passed on the host backend.
         """
         ...
 
@@ -224,7 +236,13 @@ class AgentAdapter(Protocol):
         ...
 
     def build(self, candidate: Candidate, model: ModelSpec, settings: Mapping[str, Any]) -> Agent:
-        """Turn a valid candidate into a runnable agent. `settings` come from the experiment config."""
+        """Turn a valid candidate into a runnable agent. `settings` come from the experiment config.
+
+        Optional: an adapter whose trials can run in containers sets the class attribute
+        `supports_sandbox = True` and accepts `sandbox=` here (the run's execution backend, to
+        check its pinned image) and in `Agent.run`. The controller refuses a container backend
+        for any other adapter, so a trial never silently runs on the host (P7).
+        """
         ...
 
     def describe_valves(self) -> str:
@@ -268,8 +286,40 @@ class Suite(Protocol):
         """Score a completed run. Only called when result.status == "completed".
 
         May be called concurrently from several threads, each with its own workdir.
+
+        Optional: a suite whose grader executes agent-written code may define
+        `use_sandbox(backend)`. With a container backend the controller calls it before grading,
+        and the suite then runs that code in its own verifier container (P7). A suite that runs
+        no agent code needs nothing.
         """
         ...
+
+
+@dataclass(frozen=True)
+class AttemptEvidence:
+    """One earlier child and what it did, for the overseer to contrast with its parent (P10).
+
+    Every path is a copy in the brief's temp bundle, never the run's own file. Only
+    search-split evaluations become attempts; the controller asserts it (P7). Parent and child
+    ran on the same tasks, k, model and gateway rules, so their traces compare directly.
+    """
+
+    name: str  # directory name for this attempt: "gen-<NNN>", or "gen-<NNN>-<scope>" when scoped
+    generation: int
+    scope: str | None
+    candidate_id: str
+    parent_id: str
+    promoted: bool
+    reason: str  # the controller's decision, in words
+    diff: Path  # unified diff of the child against its parent (lineage.json left out)
+    report: Path  # the child's search-split EvalReport as JSON
+    parent_report: Path  # the parent's search-split EvalReport as JSON
+    # The child's trial directories; None when the brief's byte cap left them out.
+    evidence_dir: Path | None
+    # Where the child's trials were recorded, so an overseer can map trace paths (as evidence_origin).
+    evidence_origin: Path | None = None
+    # Why part of the attempt is missing or partial (traces over the byte cap, uncopyable files); "" if nothing is.
+    note: str = ""
 
 
 @dataclass(frozen=True)
@@ -292,6 +342,15 @@ class OverseerBrief:
     # How to write extensions for this candidate's framework, rendered by the controller from the
     # adapter's ExtensionSpec so it reads the same for every framework; "" if it has none.
     extension_guide: str = ""
+    # The framework's pinned API source and docs (ExtensionSpec.reference_dir), to copy read-only
+    # into the overseer's context; None if the adapter vendors none.
+    reference_dir: Path | None = None
+    # Recent children (promoted and rejected) with their diffs, reports and traces, oldest first;
+    # empty with [overseer] attempt_evidence_generations = 0 and in the first generation.
+    attempts: Sequence[AttemptEvidence] = ()
+    # The remit of this proposal when [overseer] scopes is set, one proposal per scope; None for
+    # the single unscoped proposal. The overseer owns each scope's text (Overseer.check_scopes).
+    scope: str | None = None
 
 
 @dataclass(frozen=True)
@@ -313,3 +372,9 @@ class Overseer(Protocol):
         Must not raise for overseer-side failures: return a Proposal with candidate_dir=None and an error.
         """
         ...
+
+    # Optional, and not part of the Protocol so existing overseers still satisfy it: an overseer
+    # that supports [overseer] scopes defines `check_scopes(scopes: Sequence[str]) -> list[str]`,
+    # returning one problem per scope it has no remit for ([] when it can take them all). The
+    # loop calls it before spending anything and refuses scopes for an overseer without it, so a
+    # plug-in that would ignore its remit never runs N identical-intent proposals unnoticed.

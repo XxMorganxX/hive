@@ -9,6 +9,7 @@
 # [evaluation]  trials per task (k) and how many trials run at once
 # [loop]        generations to search, the promotion margin, and the hard dollar cap (nothing is spent)
 # [overseer]    the null control, which re-proposes the incumbent unchanged to measure noise (P9)
+# [execution]   "host": the scripted agent runs no candidate code, so the dry run needs no Docker
 
 [experiment]
 name = "dryrun-exact-answer"
@@ -35,3 +36,6 @@ max_usd = 1.0
 
 [overseer]
 kind = "null"
+
+[execution]
+backend = "host"

@@ -449,6 +449,51 @@ def test_cost_changing_parameters_are_refused_as_violations(gateway, upstream, p
     assert only_call(ledger).error_code == code and len(ledger.violations) == 1
 
 
+@pytest.mark.parametrize(
+    "path, body",
+    [
+        (CHAT, chat_body(temperature=0.2)),
+        (RESPONSES, responses_body(temperature=0)),
+        (CHAT, chat_body(top_p=0.5)),
+        (RESPONSES, responses_body(top_p=1)),
+        (CHAT, chat_body(frequency_penalty=0.5)),
+        (CHAT, chat_body(presence_penalty=-1)),
+        (CHAT, chat_body(logit_bias={"50256": -100})),
+        (CHAT, chat_body(seed=7)),
+        (CHAT, chat_body(verbosity="low")),
+        (RESPONSES, responses_body(text={"verbosity": "high"})),
+        (CHAT, chat_body(modalities=["text", "audio"])),
+        (CHAT, chat_body(audio={"voice": "alloy", "format": "wav"})),
+        # Rejected prediction tokens are billed as output (P12).
+        (CHAT, chat_body(prediction={"type": "content", "content": "x"})),
+    ],
+)
+def test_sampling_parameters_are_refused_because_the_model_is_frozen(gateway, upstream, path, body):
+    # P3: the model's output distribution belongs to the experiment, whatever object candidate code builds.
+    key, endpoint = gateway.open_trial()
+    status, _, raw = send(endpoint, path, body)
+    assert status == 403 and refusal_code(raw) == "sampling_not_allowed"
+    assert upstream.requests == []
+    assert len(gateway.close_trial(key).violations) == 1
+
+
+@pytest.mark.parametrize(
+    "path, body",
+    [
+        # Output caps and tool routing are how a harness uses the model, not the model itself.
+        (CHAT, chat_body(max_tokens=100, max_completion_tokens=100, stop=["END"], parallel_tool_calls=False)),
+        (CHAT, chat_body(tool_choice="auto", modalities=["text"], temperature=None)),
+        (RESPONSES, responses_body(max_output_tokens=200, parallel_tool_calls=True, truncation="auto",
+                                   text={"format": {"type": "text"}}, prompt_cache_key="s1")),
+        (RESPONSES, responses_body(reasoning={"effort": "low", "summary": "auto"})),
+    ],
+)  # fmt: skip
+def test_harness_shaped_parameters_pass(gateway, upstream, path, body):
+    key, endpoint = gateway.open_trial()
+    assert send(endpoint, path, body)[0] == 200
+    assert gateway.close_trial(key).violations == ()
+
+
 def test_n_of_one_passes(gateway, upstream):
     key, endpoint = gateway.open_trial()
     assert send(endpoint, CHAT, chat_body(n=1))[0] == 200

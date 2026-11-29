@@ -46,9 +46,12 @@ def controller_key(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", CONTROLLER_KEY)
 
 
-def write_candidate(root: Path) -> Candidate:
+def write_candidate(root: Path, valves: str = "", files: dict[str, str] | None = None) -> Candidate:
     root.mkdir(parents=True, exist_ok=True)
-    (root / "candidate.toml").write_text('schema_version = 1\nagent = "strands"\ndescription = "test"\n\n[valves]\n')
+    (root / "candidate.toml").write_text(f'schema_version = 1\nagent = "strands"\ndescription = "test"\n\n[valves]\n{valves}')
+    for relative, text in (files or {}).items():
+        (root / relative).parent.mkdir(parents=True, exist_ok=True)
+        (root / relative).write_text(text)
     return Candidate.load(root)
 
 
@@ -67,9 +70,10 @@ class Trial:
     token: str
 
 
-def run_trial(tmp_path: Path, gateway: ModelGateway, agent_model: ModelSpec = MODEL) -> Trial:
+def run_trial(tmp_path: Path, gateway: ModelGateway, agent_model: ModelSpec = MODEL,
+              candidate: Candidate | None = None) -> Trial:  # fmt: skip
     """One trial the way the controller runs it: open a grant, run with its endpoint, close it."""
-    agent = StrandsAdapter().build(write_candidate(tmp_path / "candidate"), agent_model,
+    agent = StrandsAdapter().build(candidate or write_candidate(tmp_path / "candidate"), agent_model,
                                    {"python_path": str(STRANDS_PYTHON), "strands_version": "1.61.1", "timeout_s": 60,
                                     "max_model_attempts": 1})  # fmt: skip
     workdir, trace_dir = tmp_path / "work", tmp_path / "trace"
@@ -175,3 +179,46 @@ def test_an_out_of_credit_provider_is_quota_and_the_ledger_has_its_code(tmp_path
     result, ledger = trial.result, trial.ledger
     assert result.error_class == "quota", result.error
     assert [call.error_code for call in ledger.calls] == ["insufficient_quota"]  # not retried
+
+
+# A sub-agent, built by an extension once the entry agent has answered, makes one more call.
+SECOND_OPINION = '''
+from strands import Agent
+from strands.hooks import AfterInvocationEvent
+from strands.plugins import Plugin, hook
+
+
+class SecondOpinion(Plugin):
+    name = "second"
+
+    @hook
+    def ask(self, event: AfterInvocationEvent) -> None:
+        Agent(system_prompt="Check the answer.")("Is it right?")
+
+
+def extension():
+    return SecondOpinion()
+'''
+
+
+def test_a_sub_agents_calls_go_through_the_gateway_and_are_billed_and_labelled(tmp_path):
+    candidate = write_candidate(tmp_path / "candidate", files={"extensions/second.py": SECOND_OPINION})
+    with FakeOpenAIUpstream() as upstream, gateway_in_front_of(upstream) as gateway:
+        trial = run_trial(tmp_path, gateway, candidate=candidate)
+    result, ledger = trial.result, trial.ledger
+    assert result.status == "completed", result.error
+    assert ledger.violations == ()
+    assert [call.status for call in ledger.calls] == [200, 200]
+    assert [call["agent"] for call in traced_calls(trial.trace_dir)] == ["main", "agent"]
+    assert {request.json["reasoning_effort"] for request in upstream.requests} == {"low"}
+
+
+@pytest.mark.parametrize("context", ['manager = "agentic"\n', 'manager = "auto"\n',
+                                     'manager = "summarizing"\nproactive_compression = true\n'],
+                         ids=["agentic", "auto", "summarizing"])  # fmt: skip
+def test_what_a_context_manager_sends_passes_the_gateways_pinning(tmp_path, context):
+    candidate = write_candidate(tmp_path / "candidate", valves=f"\n[valves.context]\n{context}")
+    with FakeOpenAIUpstream() as upstream, gateway_in_front_of(upstream) as gateway:
+        trial = run_trial(tmp_path, gateway, candidate=candidate)
+    assert trial.result.status == "completed", trial.result.error
+    assert trial.ledger.violations == ()

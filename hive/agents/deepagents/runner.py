@@ -42,15 +42,25 @@ and langchain-openai 1.7.2. Why the less obvious choices:
 - `LocalShellBackend.execute` starts each command in a new session and waits on pipes, so a
   group kill misses it and `cmd &` blocks until its timeout. HIVE's subclass records each
   command's process group and waits on the shell itself, with output going to files.
-- HIVE's guards sit after the candidate's middleware: a tool allowlist (the `tools` valve) and
-  ToolErrorMiddleware, so a tool's own exception becomes an error result while an extension
-  hook's exception still ends the run. deepagents replaces any stack entry whose name a custom
-  middleware reuses, in place, even entries inner to the guards; so an extension middleware
-  named like a stack entry (except the summarization slot) or a guard fails to load.
-- The general-purpose subagent is off unless the valve asks for it. User middleware never
-  reaches it (graph.py), so when it is on, HIVE builds it explicitly with its guards, and binds
-  the experiment's recursion_limit on it: create_agent binds 9_999, and a subagent's bound
-  config wins over the parent's run config.
+- Every agent is a stack the runner builds the same way: the main agent, the general-purpose
+  subagent (off unless the valve asks for it), each subagents/<name>.md, and the rubric grader.
+  deepagents' own stacks would leave user middleware and HIVE's guards off its subagents
+  (graph.py), so the runner passes each subagent spec its whole middleware list: Filesystem and
+  Summarization middleware built from the valves with the experiment's one model instance (they
+  replace deepagents' defaults by name), planning, a fresh instance of each extension the stack
+  names (extension() is called once per stack), then HIVE's guards. The guards are a tool
+  allowlist (the `tools` valve, or a subagent's own list), which also applies the candidate's tool
+  descriptions, and ToolErrorMiddleware, so a tool's own exception becomes an error result while
+  an extension hook's exception still ends the run. deepagents replaces any stack entry whose name
+  a custom middleware reuses, in place, even entries inner to the guards; so an extension
+  middleware named like a stack entry (except the summarization slot), a guard or a middleware
+  the runner builds fails to load.
+- Subagent specs never carry a model, so deepagents gives them the main model instance (P3), and
+  the experiment's recursion_limit is bound on every compiled subagent and on the grader:
+  create_agent binds 9_999, and a bound config wins over the parent's run config.
+- deepagents writes evicted tool results and summarized history under the backend's artifacts
+  root, which would be the graded workdir. A route sends them to <trace_dir>/artifacts instead,
+  where the overseer can read them (P6).
 - The token (or legacy key) never enters the environment. A process's exec-time environment
   stays readable by its children (`ps eww $PPID`, /proc/<pid>/environ) after os.environ.pop,
   so it arrives on stdin, read to EOF before anything else runs, and goes straight to the
@@ -71,10 +81,11 @@ import sys
 # change, and `-I` ignores PYTHONDONTWRITEBYTECODE.
 sys.dont_write_bytecode = True
 
+import importlib  # noqa: E402
 import importlib.util  # noqa: E402
+import inspect  # noqa: E402
 import json  # noqa: E402
 import os  # noqa: E402
-import re  # noqa: E402
 import shutil  # noqa: E402
 import signal  # noqa: E402
 import subprocess  # noqa: E402
@@ -96,6 +107,8 @@ HOOK_POINTS = {
     "after_agent": ("after_run",),
 }
 SUMMARIZATION_SLOT = "SummarizationMiddleware"
+# Names of middleware the runner builds from the valves; extensions may not take them either.
+RUNNER_BUILT_NAMES = ("TodoListMiddleware", "SummarizationToolMiddleware", "RubricMiddleware")
 # Every middleware name deepagents 0.7.28 puts in a stack it builds (graph.py create_deep_agent,
 # main agent and subagents; some only with options HIVE never sets). A custom middleware with
 # one of these names replaces that entry in place, wherever it sits, including inner to HIVE's
@@ -104,12 +117,31 @@ DEEPAGENTS_STACK_NAMES = frozenset({
     "FilesystemMiddleware", "SubAgentMiddleware", "_ParentNotifierMiddleware", SUMMARIZATION_SLOT,
     "PatchToolCallsMiddleware", "AsyncSubAgentMiddleware", "SkillsMiddleware", "AnthropicPromptCachingMiddleware",
     "MemoryMiddleware", "HumanInTheLoopMiddleware", "UnsupportedContentMiddleware", "_ToolExclusionMiddleware",
+    "_ForkTaskToolMiddleware",
 })  # fmt: skip
 OPENAI_CREDENTIAL = "OPENAI_API_KEY"
+# Extensions are imported as modules of this package, from the candidate's extensions/ directory only.
+EXTENSIONS_PACKAGE = "hive_candidate_extensions"
+# Virtual paths in the agent's filesystem. Evicted results and history go under ARTIFACTS_ROOT,
+# which a route maps to <trace_dir>/artifacts; skills and memory are per-trial copies.
+ARTIFACTS_ROOT = "/.deepagents_artifacts"
+SKILLS_ROUTE = "/skills/"
+SUBAGENT_SKILLS_ROUTE = "/subagent_skills/{name}/"
+MEMORY_ROUTE = "/memory/"
+MEMORY_SOURCE = "/memory/AGENTS.md"
+SUBAGENT_TOOL = "task"
+TODO_TOOL = "write_todos"
+COMPACT_TOOL = "compact_conversation"
 # HIVE_TRIAL_ID is the process helper's trial marker (hive/agents/process.py): a shell command
 # that daemonizes is still found and killed after the trial by it.
-SHELL_ENV_VARIABLES = ("PATH", "HOME", "LANG", "HIVE_TRIAL_ID")
+# The proxy variables are set only in a container (hive/sandbox), where they point at the
+# deny-and-log egress proxy, so a shell command's denied request is recorded on the trial.
+PROXY_ENV_VARIABLES = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "all_proxy",
+                       "no_proxy")  # fmt: skip
+SHELL_ENV_VARIABLES = ("PATH", "HOME", "LANG", "HIVE_TRIAL_ID", *PROXY_ENV_VARIABLES)
 MAIN_AGENT_NAME = "main"
+GENERAL_PURPOSE_NAME = "general-purpose"
+GRADER_AGENT_NAME = "rubric_grader"  # deepagents' own name for the rubric grader agent
 TRACE_TEXT_CHARS = 4000
 STDERR_EXCERPT_LINES = 12
 
@@ -227,14 +259,22 @@ class Trial:
         self.loads: list[dict[str, Any]] | None = None  # set once the load phase has run
         self.workdir = Path(spec["workdir"])
         self.trace = TraceFile(Path(spec["trace_file"]))
-        self.extension_files = {
-            os.path.realpath(entry["file"]): entry["path"] for entry in spec["extensions"]
-        }  # absolute file -> candidate-relative path, to attribute tracebacks
+        self.extension_files = extension_source_files(spec)  # absolute file -> candidate-relative path
         self.temporary_dirs: list[str] = []
 
     def cleanup(self) -> None:
         for directory in self.temporary_dirs:
             shutil.rmtree(directory, ignore_errors=True)
+
+    def stack_names(self) -> dict[str, list[str]]:
+        """Each agent (stack) the runner builds, in order, with the extensions it names."""
+        spec = self.spec
+        stacks = {MAIN_AGENT_NAME: list(spec["main_middleware"])}
+        if spec["general_purpose"]["enabled"]:
+            stacks[GENERAL_PURPOSE_NAME] = list(spec["general_purpose"]["middleware"])
+        for subagent in spec["subagents"]:
+            stacks[subagent["name"]] = list(subagent["middleware"])
+        return stacks
 
     def run(self) -> dict[str, Any]:
         # Framework imports happen here, inside main()'s catch-all: a broken venv is a result too.
@@ -242,9 +282,8 @@ class Trial:
         model = build_model(fw, self.spec, self.access)
         self.access.clear()  # the model holds the token or key now; this object keeps no copy
 
-        loads, middleware, tools = load_extensions(
-            fw, self.spec["extensions"], allowed=set(self.spec["tools"]), builtin=set(self.spec["builtin_tools"])
-        )
+        loads, stacks = load_extensions(fw, self.spec, self.stack_names(), allowed=set(self.spec["tools"]),
+                                        builtin=set(self.spec["builtin_tools"]))  # fmt: skip
         self.loads = loads
         self.trace.write("extensions_loaded", extensions=loads)
         if not all(load["loaded"] for load in loads):
@@ -254,7 +293,7 @@ class Trial:
 
         callbacks = make_trace_callbacks(fw, self.trace, self.spec["model"], self.spec["limits"]["max_model_calls"])
         try:
-            agent = self.build_agent(fw, model, middleware, tools)
+            agent = self.build_agent(fw, model, stacks)
         except Exception as error:  # noqa: BLE001 (e.g. a tool deepagents rejects): the candidate can't run as written
             self.trace.write("build_error", error=f"{type(error).__name__}: {error}")
             return {"error_class": "harness_load_error", "extensions": loads,
@@ -262,10 +301,8 @@ class Trial:
 
         limits = self.spec["limits"]
         try:
-            output = agent.invoke(
-                {"messages": [{"role": "user", "content": self.spec["instruction"]}]},
-                config={"callbacks": [callbacks], "recursion_limit": limits["recursion_limit"]},
-            )
+            output = agent.invoke(self.agent_input(),
+                                  config={"callbacks": [callbacks], "recursion_limit": limits["recursion_limit"]})  # fmt: skip
         except BaseException as error:  # noqa: BLE001 (extension code may raise SystemExit or KeyboardInterrupt)
             traceback.print_exc()
             return {"extensions": loads, **self.classify_failure(fw, error, callbacks)}
@@ -273,52 +310,122 @@ class Trial:
             # An extension caught the violation and carried on; the run still left the experiment (P3).
             return {"extensions": loads, "error_class": "model_mismatch", "error": "; ".join(callbacks.violations)}
         if callbacks.limit_reached:
-            # An extension caught the limit error and carried on; the run still used up its calls.
+            # An extension (or the rubric grader) caught the limit error and carried on; the calls are still used up.
             return {"extensions": loads, "error_class": "agent_error", "error": self.call_limit_message()}
         return {"extensions": loads, **final_answer(fw, output)}
+
+    def agent_input(self) -> dict[str, Any]:
+        """The task, plus the skills to pin before the first model call and the rubric to grade against."""
+        state: dict[str, Any] = {"messages": [{"role": "user", "content": self.spec["instruction"]}]}
+        if self.spec["skills"]["pinned"]:
+            state["pinned_skills"] = list(self.spec["skills"]["pinned"])
+        if self.spec["rubric"] is not None:
+            state["rubric"] = self.spec["rubric"]["rubric"]
+        return state
 
     def call_limit_message(self) -> str:
         return f"the run hit the model call limit ({self.spec['limits']['max_model_calls']}) without finishing"
 
-    def build_agent(self, fw: Framework, model: Any, extension_middleware: list, extension_tools: list) -> Any:
+    def build_agent(self, fw: Framework, model: Any, stacks: dict[str, StackExtensions]) -> Any:
         spec, limits = self.spec, self.spec["limits"]
-        allowed = list(spec["tools"])
-        backend = make_shell_backend(fw, self.workdir, Path(spec["child_pgids_file"]), limits["shell_timeout_s"])
-        skills = None
-        if spec.get("skills_dir"):
-            # A copy: the agent can write under /skills/, and must not change the candidate.
-            copy = tempfile.mkdtemp(prefix="hive-skills-")
-            self.temporary_dirs.append(copy)
-            shutil.copytree(spec["skills_dir"], copy, dirs_exist_ok=True)
-            backend = fw.CompositeBackend(default=backend,
-                                          routes={"/skills/": fw.FilesystemBackend(root_dir=copy, virtual_mode=True)})  # fmt: skip
-            skills = ["/skills/"]
+        backend, skill_sources = self.make_backend(fw)
+        self.register_profile(fw, model)
+        bind_subagent_recursion_limit(fw, limits["recursion_limit"])
+        builder = StackBuilder(fw, spec, model, backend)
+        empty = StackExtensions()
+        tools_without_task = [tool for tool in spec["tools"] if tool != SUBAGENT_TOOL]
 
         subagents: list[dict[str, Any]] = []
-        if spec["general_purpose_subagent"]:
-            # Built explicitly, not left to deepagents: its auto-added subagent would run
-            # without HIVE's guards (tool allowlist, tool errors).
-            subagents.append({**fw.GENERAL_PURPOSE_SUBAGENT,
-                              "middleware": hive_guards(fw, [t for t in allowed if t != "task"])})  # fmt: skip
-            bind_subagent_recursion_limit(fw, limits["recursion_limit"])
-        else:
-            # The only switch for the auto-added subagent is a harness profile for this model.
-            key = f"{fw.get_model_provider(model)}:{fw.get_model_identifier(model)}"
-            fw.register_harness_profile(
-                key, fw.HarnessProfile(general_purpose_subagent=fw.GeneralPurposeSubagentProfile(enabled=False))
-            )
+        if spec["general_purpose"]["enabled"]:
+            # Built explicitly, as every subagent is: deepagents' auto-added one would run without
+            # HIVE's guards and the candidate's middleware. Like deepagents' own, it gets every skill.
+            extensions = stacks.get(GENERAL_PURPOSE_NAME, empty)
+            general = {**fw.GENERAL_PURPOSE_SUBAGENT, "tools": extensions.tools,
+                       "middleware": builder.middleware(GENERAL_PURPOSE_NAME, tools_without_task, extensions,
+                                                        skill_sources.get(GENERAL_PURPOSE_NAME))}  # fmt: skip
+            if spec["general_purpose"]["description"]:
+                general["description"] = spec["general_purpose"]["description"]
+            if spec["prompts"].get("general_purpose"):
+                general["system_prompt"] = spec["prompts"]["general_purpose"]
+            subagents.append(general)
+        for subagent in spec["subagents"]:
+            name, extensions = subagent["name"], stacks.get(subagent["name"], empty)
+            declared = {"name": name, "description": subagent["description"], "system_prompt": subagent["system_prompt"],
+                        "tools": extensions.tools,
+                        "middleware": builder.middleware(name, subagent["tools"], extensions, skill_sources.get(name))}  # fmt: skip
+            if subagent["mode"] == "fork":
+                declared["mode"] = "fork"
+            if subagent["response_schema"] is not None:
+                # The schema's title names the structured-output tool (ToolStrategy) or response format.
+                declared["response_format"] = {"title": f"{name.replace('-', '_')}_response", **subagent["response_schema"]}
+            subagents.append(declared)
 
+        extensions = stacks.get(MAIN_AGENT_NAME, empty)
         prompt_parts = [part for part in (spec.get("system_prompt"), spec["workdir_note"]) if part and part.strip()]
         return fw.create_deep_agent(
             model,
-            tools=extension_tools,
+            tools=extensions.tools,
             system_prompt="\n\n".join(part.strip() for part in prompt_parts),
-            middleware=[*extension_middleware, *hive_guards(fw, allowed)],
+            middleware=builder.middleware(MAIN_AGENT_NAME, spec["tools"], extensions, skill_sources.get(MAIN_AGENT_NAME),
+                                          main=True),  # fmt: skip
             subagents=subagents,
-            skills=skills,
+            skills=skill_sources.get(MAIN_AGENT_NAME),
+            memory=[MEMORY_SOURCE] if spec["memory_dir"] else None,
             backend=backend,
             name=MAIN_AGENT_NAME,
         )
+
+    def register_profile(self, fw: Framework, model: Any) -> None:
+        """The harness profile for this model, from candidate data only (candidate code may not touch it).
+
+        It switches off the auto-added general-purpose subagent (the runner builds it), and carries
+        what deepagents applies only through a profile: the prompt suffix every stack gets, the
+        `task` tool's description, and switching summarization off.
+        """
+        spec = self.spec
+        task_description = spec["tool_descriptions"].get(SUBAGENT_TOOL)
+        excluded = frozenset() if spec["summarization"]["enabled"] else frozenset({SUMMARIZATION_SLOT})
+        key = f"{fw.get_model_provider(model)}:{fw.get_model_identifier(model)}"
+        fw.register_harness_profile(key, fw.HarnessProfile(
+            general_purpose_subagent=fw.GeneralPurposeSubagentProfile(enabled=False),
+            system_prompt_suffix=spec["prompt_suffix"],
+            tool_description_overrides={SUBAGENT_TOOL: task_description} if task_description else {},
+            excluded_middleware=excluded,
+        ))  # fmt: skip
+
+    def make_backend(self, fw: Framework) -> tuple[Any, dict[str, list[str]]]:
+        """The shell backend at the workdir, with routes for the copies and the artifacts.
+
+        Returns the backend and each stack's skill sources. Copies, because the agent can write
+        under every route and must not change the candidate.
+        """
+        spec, limits = self.spec, self.spec["limits"]
+        shell = make_shell_backend(fw, self.workdir, Path(spec["child_pgids_file"]), limits["shell_timeout_s"],
+                                   spec["filesystem"]["max_output_bytes"])  # fmt: skip
+        artifacts = Path(spec["artifacts_dir"])
+        artifacts.mkdir(parents=True, exist_ok=True)
+        routes = {ARTIFACTS_ROOT + "/": fw.FilesystemBackend(root_dir=artifacts, virtual_mode=True)}
+        sources: dict[str, list[str]] = {}
+        if spec.get("skills_dir"):
+            routes[SKILLS_ROUTE] = fw.FilesystemBackend(root_dir=self.copy_of(spec["skills_dir"]), virtual_mode=True)
+            sources[MAIN_AGENT_NAME] = [SKILLS_ROUTE]
+            sources[GENERAL_PURPOSE_NAME] = [SKILLS_ROUTE]
+        for subagent in spec["subagents"]:
+            if subagent["skills"]:
+                route = SUBAGENT_SKILLS_ROUTE.format(name=subagent["name"])
+                copy = self.copy_of(spec["skills_dir"], only=subagent["skills"])
+                routes[route] = fw.FilesystemBackend(root_dir=copy, virtual_mode=True)
+                sources[subagent["name"]] = [route]
+        if spec["memory_dir"]:
+            routes[MEMORY_ROUTE] = fw.FilesystemBackend(root_dir=self.copy_of(spec["memory_dir"]), virtual_mode=True)
+        return fw.CompositeBackend(default=shell, routes=routes, artifacts_root=ARTIFACTS_ROOT), sources
+
+    def copy_of(self, directory: str, only: list[str] | None = None) -> str:
+        copy = tempfile.mkdtemp(prefix="hive-candidate-copy-")
+        self.temporary_dirs.append(copy)
+        for name in only if only is not None else [""]:
+            shutil.copytree(Path(directory) / name, Path(copy) / name, dirs_exist_ok=True)
+        return copy
 
     def classify_failure(self, fw: Framework, error: BaseException, callbacks: Any) -> dict[str, Any]:
         described = f"{type(error).__name__}: {error}"
@@ -358,6 +465,111 @@ class Trial:
         return None
 
 
+def extension_source_files(spec: dict[str, Any]) -> dict[str, str]:
+    """Every Python file under the candidate's extensions/, by real path -> candidate-relative path."""
+    directory = spec.get("extensions_dir")
+    if not directory or not Path(directory).is_dir():
+        return {}
+    root = Path(directory)
+    return {os.path.realpath(path): f"extensions/{path.relative_to(root).as_posix()}" for path in root.rglob("*.py")}
+
+
+class StackBuilder:
+    """The middleware list of one agent: what the valves configure, the stack's extensions, the guards.
+
+    Order (deepagents swaps same-named entries into their place in its own stack, and appends the
+    rest after its core, ahead of skills, prompt caching and memory): Filesystem, Summarization
+    (both replace deepagents' defaults in place), the compact tool, planning, the rubric (main
+    agent only), the extensions in the order the stack names them, HIVE's guards, then Skills and
+    Memory (replacing deepagents' tail entries in place).
+    """
+
+    def __init__(self, fw: Framework, spec: dict[str, Any], model: Any, backend: Any):
+        self.fw, self.spec, self.model, self.backend = fw, spec, model, backend
+        self.prompts: dict[str, str] = spec["prompts"]
+        self.descriptions: dict[str, str] = spec["tool_descriptions"]
+
+    def middleware(self, stack: str, allowed: list[str], extensions: StackExtensions, skill_sources: list[str] | None,
+                   *, main: bool = False) -> list:  # fmt: skip
+        fw, spec = self.fw, self.spec
+        items: list = [self.filesystem()]
+        summarization = None
+        slot_taken = any(item.name == SUMMARIZATION_SLOT for item in extensions.middleware)
+        if slot_taken and not spec["summarization"]["enabled"]:
+            # The profile's exclusion removes every entry with that name, the extension's too.
+            raise ValueError(f"an extension in the '{stack}' stack takes the '{SUMMARIZATION_SLOT}' slot, but "
+                             "[valves.summarization] enabled = false removes that slot")  # fmt: skip
+        if spec["summarization"]["enabled"] and not slot_taken:
+            summarization = self.summarization()
+            items.append(summarization)
+        if spec["summarization"]["compact_tool"] and COMPACT_TOOL in allowed:
+            if summarization is None:
+                raise ValueError(f"[valves.summarization] compact_tool needs deepagents' summarization in the '{stack}' "
+                                 f"stack, but an extension takes its '{SUMMARIZATION_SLOT}' slot there")  # fmt: skip
+            items.append(fw.SummarizationToolMiddleware(summarization))
+        if spec["planning"]["todo_list"] and TODO_TOOL in allowed:
+            items.append(fw.TodoListMiddleware(**self.planning_options()))
+        if main and spec["rubric"] is not None:
+            items.append(self.rubric())
+        items += extensions.middleware
+        items += hive_guards(fw, allowed, self.descriptions)
+        if skill_sources:
+            gated = [describe_tool(tool, self.descriptions.get(tool.name)) for tool in extensions.gated_tools]
+            options = {"system_prompt": self.prompts["skills"]} if "skills" in self.prompts else {}
+            items.append(fw.SkillsMiddleware(backend=self.backend, sources=skill_sources, tools=gated or None, **options))
+        if main and spec["memory_dir"]:
+            options = {"system_prompt": self.prompts["memory"]} if "memory" in self.prompts else {}
+            items.append(fw.MemoryMiddleware(backend=self.backend, sources=[MEMORY_SOURCE], add_cache_control=True,
+                                             **options))  # fmt: skip
+        return items
+
+    def filesystem(self) -> Any:
+        options = dict(self.spec["filesystem"])
+        options.pop("max_output_bytes")  # the shell backend's, set in make_backend
+        if "filesystem" in self.prompts:
+            options["system_prompt"] = self.prompts["filesystem"]
+        return self.fw.FilesystemMiddleware(backend=self.backend, max_execute_timeout=self.spec["limits"]["max_execute_timeout"],
+                                            **options)  # fmt: skip
+
+    def summarization(self) -> Any:
+        """deepagents' summarizer, as create_summarization_middleware builds it, with the valves on top."""
+        config = self.spec["summarization"]
+        defaults = self.fw.compute_summarization_defaults(self.model)
+        trigger = config["trigger"]
+        if trigger is not None:
+            trigger = tuple(trigger) if isinstance(trigger[0], str) else [tuple(size) for size in trigger]
+        truncate = dict(defaults["truncate_args_settings"])
+        for key, value in (config["truncate_args"] or {}).items():
+            truncate[key] = tuple(value) if isinstance(value, list) else value
+        options = {"summary_prompt": self.prompts["summary"]} if "summary" in self.prompts else {}
+        return self.fw.SummarizationMiddleware(
+            self.model,
+            backend=self.backend,
+            trigger=trigger if trigger is not None else defaults["trigger"],
+            keep=tuple(config["keep"]) if config["keep"] is not None else defaults["keep"],
+            trim_tokens_to_summarize=config["trim_tokens_to_summarize"],
+            truncate_args_settings=truncate,
+            **options,
+        )
+
+    def planning_options(self) -> dict[str, str]:
+        options = {"system_prompt": self.prompts["planning"]} if "planning" in self.prompts else {}
+        if TODO_TOOL in self.descriptions:
+            options["tool_description"] = self.descriptions[TODO_TOOL]
+        return options
+
+    def rubric(self) -> Any:
+        config = self.spec["rubric"]
+        options = {"system_prompt": config["grader_prompt"]} if config["grader_prompt"] else {}
+        return hive_middleware_classes(self.fw)["HiveRubric"](
+            model=self.model,  # the experiment's instance: the grader is the same model (P3)
+            max_iterations=config["max_iterations"],
+            grader_middleware=hive_guards(self.fw, [], {}),  # the grader gets no tools
+            recursion_limit=self.spec["limits"]["recursion_limit"],
+            **options,
+        )
+
+
 def final_answer(fw: Framework, output: Any) -> dict[str, Any]:
     """Completed only on the framework's own end-of-run signal: a model reply with no tool calls."""
     messages = output.get("messages") if isinstance(output, dict) else None
@@ -386,10 +598,20 @@ class Framework:
         from deepagents.backends import CompositeBackend, FilesystemBackend, LocalShellBackend
         from deepagents.backends.protocol import ExecuteResponse
         from deepagents.middleware import subagents as subagents_module
+        from deepagents.middleware.filesystem import FilesystemMiddleware
+        from deepagents.middleware.memory import MemoryMiddleware
+        from deepagents.middleware.rubric import RubricMiddleware
+        from deepagents.middleware.skills import SkillsMiddleware
         from deepagents.middleware.subagents import GENERAL_PURPOSE_SUBAGENT
+        from deepagents.middleware.summarization import (
+            SummarizationMiddleware,
+            SummarizationToolMiddleware,
+            compute_summarization_defaults,
+        )
         from langchain.agents.middleware import (
             AgentMiddleware,
             ContextEditingMiddleware,
+            TodoListMiddleware,
             ToolErrorMiddleware,
         )
         from langchain.agents.middleware.model_call_limit import ModelCallLimitExceededError
@@ -398,7 +620,7 @@ class Framework:
         from langchain_core.language_models.chat_models import BaseChatModel
         from langchain_core.messages import AIMessage, ToolMessage
         from langchain_core.outputs import ChatGeneration, ChatResult
-        from langchain_core.tools import BaseTool
+        from langchain_core.tools import BaseTool, tool
         from langgraph.errors import GraphRecursionError
 
         self.GeneralPurposeSubagentProfile = GeneralPurposeSubagentProfile
@@ -413,6 +635,15 @@ class Framework:
         self.ExecuteResponse = ExecuteResponse
         self.GENERAL_PURPOSE_SUBAGENT = GENERAL_PURPOSE_SUBAGENT
         self.subagents_module = subagents_module
+        self.FilesystemMiddleware = FilesystemMiddleware
+        self.MemoryMiddleware = MemoryMiddleware
+        self.RubricMiddleware = RubricMiddleware
+        self.SkillsMiddleware = SkillsMiddleware
+        self.SummarizationMiddleware = SummarizationMiddleware
+        self.SummarizationToolMiddleware = SummarizationToolMiddleware
+        self.compute_summarization_defaults = compute_summarization_defaults
+        self.TodoListMiddleware = TodoListMiddleware
+        self.tool = tool
         self.AgentMiddleware = AgentMiddleware
         self.ContextEditingMiddleware = ContextEditingMiddleware
         self.ToolErrorMiddleware = ToolErrorMiddleware
@@ -509,7 +740,8 @@ def scripted_model_class(fw: Framework) -> type:
             return params
 
         def bind_tools(self, tools: Any, *, tool_choice: Any = None, **kwargs: Any) -> Any:
-            return self.bind(tools=[{"type": "function", "name": tool_name(tool)} for tool in tools], **kwargs)
+            bound = [{"type": "function", "name": tool_name(tool), "description": tool_description(tool)} for tool in tools]
+            return self.bind(tools=bound, **kwargs)
 
         def _generate(self, messages: Any, stop: Any = None, run_manager: Any = None, **kwargs: Any) -> Any:
             turn = self.turns[min(self.position, len(self.turns) - 1)]
@@ -556,44 +788,152 @@ def tool_name(tool: Any) -> str:
     return str(getattr(tool, "name", "") or getattr(tool, "__name__", ""))
 
 
+def tool_description(tool: Any) -> str:
+    """What the model is told a tool does: a BaseTool's description, or a provider dict's."""
+    if isinstance(tool, dict):
+        return str(tool.get("description") or tool.get("function", {}).get("description") or "")
+    return str(getattr(tool, "description", "") or "")
+
+
+def describe_tool(tool: Any, description: str | None) -> Any:
+    """`tool` with the candidate's description (tool_descriptions/<tool>.md), or unchanged."""
+    if not description or tool_description(tool) == description:
+        return tool
+    if isinstance(tool, dict):
+        if isinstance(tool.get("function"), dict):
+            return {**tool, "function": {**tool["function"], "description": description}}
+        return {**tool, "description": description}
+    return tool.model_copy(update={"description": description})
+
+
 # --- extensions -------------------------------------------------------------------------------------
 
 
-def load_extensions(fw: Framework, entries: list[dict[str, str]], *, allowed: set[str], builtin: set[str]):
-    """Import every extension file and call its extension(); report each one, loaded or not.
+class StackExtensions:
+    """What the extensions one stack names returned, from that stack's own extension() calls."""
 
-    `allowed` is the tools valve; `builtin` the framework's own tool names, which an extension
-    tool must not reuse (two tools with one name would leave which one runs to the framework).
+    def __init__(self) -> None:
+        self.middleware: list = []
+        self.tools: list = []  # given to the agent
+        self.gated_tools: list = []  # given to SkillsMiddleware: shown once a skill that lists them is read
+        self.owners: dict[str, str] = {}  # middleware name -> the extension that returned it
+
+
+def load_extensions(fw: Framework, spec: dict[str, Any], stacks: dict[str, list[str]], *, allowed: set[str],
+                    builtin: set[str]) -> tuple[list[dict[str, Any]], dict[str, StackExtensions]]:  # fmt: skip
+    """Import every extension, then call its extension() once per stack that names it; report each one.
+
+    `stacks` maps each agent to the extension names it runs, in order. An extension no stack names
+    is still called once, so the contract is checked for every file the controller expects to
+    load. `allowed` is the tools valve; `builtin` the framework's own tool names, which an
+    extension tool must not reuse (two tools with one name would leave which one runs to the
+    framework). A failure anywhere marks that extension not loaded.
     """
-    loads, middleware, tools = [], [], []
-    middleware_owners: dict[str, str] = {}  # middleware name -> the extension file that returned it
-    for index, entry in enumerate(entries):
-        load: dict[str, Any] = {"path": entry["path"], "loaded": False, "error": None, "registered": []}
+    if spec["extensions"]:
+        install_extension_importer(spec["extensions_dir"])
+    gated = set(spec["skills"]["gated_tools"])
+    built: dict[str, StackExtensions] = {stack: StackExtensions() for stack in stacks}
+    loads = []
+    for entry in spec["extensions"]:
+        load: dict[str, Any] = {"path": entry["path"], "loaded": False, "error": None, "registered": [], "stacks": []}
         try:
-            items = call_entry_function(import_isolated(entry["file"], index))
+            module = import_extension(entry["name"])
+            users = [stack for stack, names in stacks.items() if entry["name"] in names]
             registered: list[str] = []
-            for item in items:
-                registered += registration_of(fw, item, allowed, builtin)
-            file_middleware = [item for item in items if isinstance(item, fw.AgentMiddleware)]
-            names = check_middleware_names(file_middleware, entry["path"], middleware_owners)
-            middleware += file_middleware
-            tools += [item for item in items if isinstance(item, fw.BaseTool)]
-            middleware_owners.update(names)
-            load.update(loaded=True, registered=list(dict.fromkeys(registered)))
+            for stack in users or [None]:
+                items = [as_tool_or_middleware(fw, item) for item in call_entry_function(module)]
+                for item in items:
+                    registered += registration_of(fw, item, allowed, builtin)
+                if stack is None:
+                    continue
+                target = built[stack]
+                file_middleware = [item for item in items if isinstance(item, fw.AgentMiddleware)]
+                target.owners.update(check_middleware_names(file_middleware, entry["path"], target.owners))
+                target.middleware += file_middleware
+                for item in items:
+                    if isinstance(item, fw.BaseTool):
+                        (target.gated_tools if item.name in gated else target.tools).append(item)
+            load.update(loaded=True, registered=list(dict.fromkeys(registered)), stacks=users)
         except BaseException as error:  # noqa: BLE001 (an extension may raise anything, KeyboardInterrupt included)
-            load["error"] = describe_load_error(error, entry["file"])
+            load["error"] = describe_load_error(error, entry)
         loads.append(load)
-    return loads, middleware, tools
+    return loads, built
+
+
+def install_extension_importer(directory: str) -> None:
+    """Make `hive_candidate_extensions.<name>` import `<directory>/<name>.py` or `<name>/__init__.py`.
+
+    The candidate directory never goes on sys.path, so a candidate module named like a stdlib or
+    framework module (`json.py`) can't shadow it, and packages import their own modules
+    relatively. Only `.py` source is ever loaded, compiled from the file itself: no bytecode
+    cache, compiled module or file validate() didn't parse. Every package has an empty __path__,
+    so no other finder looks inside the candidate.
+    """
+    import importlib.abc
+    import importlib.machinery
+
+    root = Path(directory)
+
+    class SourceOnlyLoader(importlib.machinery.SourceFileLoader):
+        def get_code(self, fullname: str) -> Any:
+            path = self.get_filename(fullname)
+            return self.source_to_code(self.get_data(path), path)
+
+    class CandidateExtensionFinder(importlib.abc.MetaPathFinder):
+        def find_spec(self, fullname: str, path: Any = None, target: Any = None) -> Any:
+            if fullname == EXTENSIONS_PACKAGE:
+                return importlib.machinery.ModuleSpec(fullname, None, is_package=True)
+            if not fullname.startswith(EXTENSIONS_PACKAGE + "."):
+                return None
+            base = root.joinpath(*fullname.split(".")[1:])
+            for file, package in ((base / "__init__.py", True), (base.with_name(base.name + ".py"), False)):
+                if file.is_file():
+                    return importlib.util.spec_from_file_location(
+                        fullname, file, loader=SourceOnlyLoader(fullname, str(file)),
+                        submodule_search_locations=[] if package else None,
+                    )  # fmt: skip
+            return None
+
+    if not any(type(finder).__name__ == "CandidateExtensionFinder" for finder in sys.meta_path):
+        sys.meta_path.insert(0, CandidateExtensionFinder())
+
+
+def import_extension(name: str) -> Any:
+    module_name = f"{EXTENSIONS_PACKAGE}.{name}"
+    try:
+        return importlib.import_module(module_name)
+    except BaseException:
+        # A half-imported module (or its helpers) must not linger for another extension to pick up.
+        for loaded in [key for key in sys.modules if key == module_name or key.startswith(module_name + ".")]:
+            del sys.modules[loaded]
+        raise
+
+
+def as_tool_or_middleware(fw: Framework, item: Any) -> Any:
+    """One item extension() returned: middleware and tools as they are, a plain function as a tool."""
+    if isinstance(item, fw.BaseTool | fw.AgentMiddleware):
+        return item
+    if isinstance(item, dict):
+        raise ExtensionContractError(
+            "extension() returned a dict tool; provider-hosted tools run and bill outside the trial's token usage "
+            "(P12), so return a BaseTool or a plain function instead"
+        )
+    if inspect.isfunction(item):
+        return fw.tool(item)  # as create_agent does with a callable; it needs a docstring
+    raise ExtensionContractError(
+        f"extension() returned a {type(item).__name__}; each item must be an AgentMiddleware, a BaseTool or a "
+        "plain function (made into a tool)"
+    )
 
 
 def check_middleware_names(items: list, path: str, owners: dict[str, str]) -> dict[str, str]:
-    """Reject a middleware name deepagents would swap into its stack in place, or one already taken.
+    """Reject a middleware name deepagents or HIVE would swap into its stack in place, or one already taken.
 
     deepagents replaces a same-named stack entry instead of adding the middleware, even entries
     inner to HIVE's guards, and keeps only the last of two custom middleware sharing a stack
-    name. Returns the names this file adds.
+    name. `owners` holds the names this stack already has. Returns the names this file adds.
     """
-    reserved = (DEEPAGENTS_STACK_NAMES - {SUMMARIZATION_SLOT}) | set(_GUARD_NAMES)
+    reserved = (DEEPAGENTS_STACK_NAMES - {SUMMARIZATION_SLOT}) | HIVE_MIDDLEWARE_NAMES
     names: dict[str, str] = {}
     for item in items:
         name = item.name
@@ -607,21 +947,6 @@ def check_middleware_names(items: list, path: str, owners: dict[str, str]) -> di
             raise ExtensionContractError(f"it returns middleware named '{name}', a duplicate of one from {owner}")
         names[name] = path
     return names
-
-
-def import_isolated(file: str, index: int) -> Any:
-    # A unique module name per file: two extensions named alike never share a module, and
-    # registering it in sys.modules lets pydantic and dataclasses resolve its own types.
-    name = f"hive_extension_{index}_{re.sub(r'\W', '_', Path(file).stem)}"
-    spec = importlib.util.spec_from_file_location(name, file)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module
-    try:
-        spec.loader.exec_module(module)
-    except BaseException:
-        del sys.modules[name]
-        raise
-    return module
 
 
 def call_entry_function(module: Any) -> list:
@@ -638,10 +963,6 @@ def registration_of(fw: Framework, item: Any, allowed: set[str], builtin: set[st
     """What one returned object hooks, as neutral lifecycle ids and 'tool:<name>' entries."""
     if isinstance(item, fw.BaseTool):
         return tool_registration(item, allowed, builtin)
-    if not isinstance(item, fw.AgentMiddleware):
-        raise ExtensionContractError(
-            f"extension() returned a {type(item).__name__}; each item must be an AgentMiddleware or a BaseTool"
-        )
     registered: list[str] = []
     cls = type(item)
     for hook, points in HOOK_POINTS.items():
@@ -673,26 +994,47 @@ def tool_registration(tool: Any, allowed: set[str], builtin: set[str]) -> list[s
     return ["register_tool", f"tool:{name}"]
 
 
-def describe_load_error(error: BaseException, file: str) -> str:
+def describe_load_error(error: BaseException, entry: dict[str, str]) -> str:
+    """The error, with the innermost line of this extension's own code it came from."""
     described = f"{type(error).__name__}: {error}"
     if isinstance(error, ExtensionContractError):
         return described
-    lines = [frame.lineno for frame in traceback.extract_tb(error.__traceback__)
-             if os.path.realpath(frame.filename) == os.path.realpath(file)]  # fmt: skip
-    return f"{described} (line {lines[-1]})" if lines else described
+    entry_file = os.path.realpath(entry["file"])
+    own = [frame for frame in traceback.extract_tb(error.__traceback__) if _is_own_file(frame.filename, entry)]
+    if not own:
+        return described
+    file, line = os.path.realpath(own[-1].filename), own[-1].lineno
+    if file == entry_file:
+        return f"{described} (line {line})"
+    helper = Path(file).relative_to(Path(entry_file).parent).as_posix()  # a module of the package
+    return f"{described} ({entry['path']}/{helper} line {line})"
+
+
+def _is_own_file(filename: str, entry: dict[str, str]) -> bool:
+    file, entry_file = os.path.realpath(filename), os.path.realpath(entry["file"])
+    if not entry["path"].endswith(".py"):  # a package: any file under its directory
+        return file.startswith(os.path.dirname(entry_file) + os.sep)
+    return file == entry_file
 
 
 # --- HIVE's guards ----------------------------------------------------------------------------------
 
 
-def hive_guards(fw: Framework, allowed_tools: list[str]) -> list:
+def hive_guards(fw: Framework, allowed_tools: list[str], descriptions: dict[str, str]) -> list:
     """Inner to every extension middleware (load_extensions rejects names deepagents would swap
     in place), so an extension's hooks see the allowlisted tools and its exceptions are not
     turned into tool results. The model-call limit is not here: it is counted per trial in the
-    trace callback, which sees every call, retries and subagents included."""
+    trace callback, which sees every call, retries, subagents and the grader included.
+
+    `descriptions` are the candidate's tool descriptions, applied here because this is the one
+    place every tool of a stack passes through, whoever registered it (deepagents, a runner-built
+    middleware or an extension). `task` is the exception: its description is a template the
+    harness profile fills in.
+    """
     classes = hive_middleware_classes(fw)
     return [
-        classes["HiveToolAllowlist"](allowed_tools),
+        classes["HiveToolAllowlist"](allowed_tools, {name: text for name, text in descriptions.items()
+                                                     if name != SUBAGENT_TOOL}),  # fmt: skip
         classes["HiveToolErrors"](on_error=lambda error, request: tool_error_content(fw, error)),
     ]
 
@@ -729,6 +1071,8 @@ def tool_error_content(fw: Framework, error: Exception) -> str | None:
 
 _GUARD_CLASSES: dict[str, type] = {}
 _GUARD_NAMES = ("HiveToolAllowlist", "HiveToolErrors")  # the guards' middleware names (their class names)
+# Every middleware name the runner itself puts in a stack: an extension may take none of them.
+HIVE_MIDDLEWARE_NAMES = frozenset({*_GUARD_NAMES, *RUNNER_BUILT_NAMES})
 
 
 def hive_middleware_classes(fw: Framework) -> dict[str, type]:
@@ -741,11 +1085,13 @@ def hive_middleware_classes(fw: Framework) -> dict[str, type]:
     class HiveToolAllowlist(fw.AgentMiddleware):
         """The `tools` valve: unlisted tools are hidden from the model and refused if called anyway."""
 
-        def __init__(self, allowed: list[str]):
+        def __init__(self, allowed: list[str], descriptions: dict[str, str]):
             self.allowed = frozenset(allowed)
+            self.descriptions = descriptions
 
         def wrap_model_call(self, request: Any, handler: Any) -> Any:
-            visible = [tool for tool in request.tools if tool_name(tool) in self.allowed]
+            visible = [describe_tool(tool, self.descriptions.get(tool_name(tool)))
+                       for tool in request.tools if tool_name(tool) in self.allowed]  # fmt: skip
             return handler(request.override(tools=visible))
 
         def wrap_tool_call(self, request: Any, handler: Any) -> Any:
@@ -755,18 +1101,48 @@ def hive_middleware_classes(fw: Framework) -> dict[str, type]:
             return fw.ToolMessage(content=f"Error: the tool '{name}' is not available.",
                                   tool_call_id=request.tool_call["id"], name=name, status="error")  # fmt: skip
 
-    _GUARD_CLASSES.update(HiveToolErrors=HiveToolErrors, HiveToolAllowlist=HiveToolAllowlist)
+    class HiveRubric(fw.RubricMiddleware):
+        """deepagents' grade-and-revise loop, with the experiment's step limit bound on its grader.
+
+        The grader is a create_agent graph (bound 9_999) built on first use; its model calls go
+        through the same model instance and callbacks, so they are checked, counted and traced
+        (agent 'rubric_grader') like every other call.
+        """
+
+        def __init__(self, *, recursion_limit: int, **kwargs: Any):
+            super().__init__(**kwargs)
+            self.hive_recursion_limit = recursion_limit
+
+        @property
+        def name(self) -> str:
+            return "RubricMiddleware"
+
+        @staticmethod
+        def _grader_invocation_config(metadata: dict[str, str]) -> Any:
+            # The grader inherits the main agent's metadata, agent name included; label its calls as its own.
+            config = fw.RubricMiddleware._grader_invocation_config(metadata)
+            config["metadata"]["lc_agent_name"] = GRADER_AGENT_NAME
+            return config
+
+        def _ensure_grader(self) -> Any:
+            if self._grader is None:
+                super()._ensure_grader()
+                self._grader = self._grader.with_config(recursion_limit=self.hive_recursion_limit)
+            return self._grader
+
+    _GUARD_CLASSES.update(HiveToolErrors=HiveToolErrors, HiveToolAllowlist=HiveToolAllowlist, HiveRubric=HiveRubric)
     return _GUARD_CLASSES
 
 
 # --- shell backend ----------------------------------------------------------------------------------
 
 
-def make_shell_backend(fw: Framework, workdir: Path, pgids_file: Path, timeout_s: int) -> Any:
+def make_shell_backend(fw: Framework, workdir: Path, pgids_file: Path, timeout_s: int, max_output_bytes: int) -> Any:
     # An explicit environment: PATH, HOME, LANG and the trial marker only (the credential is never in
     # os.environ either).
     env = {name: os.environ[name] for name in SHELL_ENV_VARIABLES if name in os.environ}
-    return _shell_backend_class(fw)(workdir, pgids_file=pgids_file, virtual_mode=True, timeout=timeout_s, env=env)
+    return _shell_backend_class(fw)(workdir, pgids_file=pgids_file, virtual_mode=True, timeout=timeout_s, env=env,
+                                    max_output_bytes=max_output_bytes)  # fmt: skip
 
 
 def _shell_backend_class(fw: Framework) -> type:
@@ -860,6 +1236,7 @@ def trace_callbacks_class(fw: Framework) -> type:
             self._lock = threading.Lock()
             self.agents_seen: set[str] = set()
             self.tool_names: dict[Any, str] = {}
+            self.call_agents: dict[Any, str] = {}  # model run id -> the agent that made the call
 
         def on_chat_model_start(self, serialized: Any, messages: Any, *, run_id: Any, metadata: Any = None,
                                 **kwargs: Any) -> None:  # fmt: skip
@@ -871,9 +1248,14 @@ def trace_callbacks_class(fw: Framework) -> type:
             line: dict[str, Any] = {"agent": agent, "model": model, "reasoning_effort": effort,
                                     "tools": [tool_name(tool) for tool in params.get("tools") or ()],
                                     "n_messages": len(messages[0]) if messages else 0}  # fmt: skip
-            if agent not in self.agents_seen and messages and messages[0] and messages[0][0].type == "system":
-                line["system_prompt"] = messages[0][0].text  # the effective prompt, framework additions included
+            if agent not in self.agents_seen:
+                # What this agent was told, once: the effective prompt (framework additions included)
+                # and tool descriptions (the candidate's overrides included).
+                if messages and messages[0] and messages[0][0].type == "system":
+                    line["system_prompt"] = messages[0][0].text
+                line["tool_descriptions"] = {tool_name(tool): tool_description(tool) for tool in params.get("tools") or ()}
             self.agents_seen.add(agent)
+            self.call_agents[run_id] = agent
             self.trace.write("model_request", **line)
             if model != self.expected_model or effort != self.expected_effort:
                 violation = (
@@ -906,6 +1288,7 @@ def trace_callbacks_class(fw: Framework) -> type:
             cache_write = int(details.get("cache_creation") or 0)
             self.trace.write(
                 "model_call",
+                agent=self.call_agents.pop(run_id, MAIN_AGENT_NAME),
                 model=reported,
                 usage={"input_tokens": max(int(usage.get("input_tokens") or 0) - cache_read - cache_write, 0),
                        "output_tokens": int(usage.get("output_tokens") or 0),
@@ -915,7 +1298,8 @@ def trace_callbacks_class(fw: Framework) -> type:
             )  # fmt: skip
 
         def on_llm_error(self, error: BaseException, *, run_id: Any, **kwargs: Any) -> None:
-            self.trace.write("model_error", error=clip(f"{type(error).__name__}: {error}"))
+            self.trace.write("model_error", agent=self.call_agents.pop(run_id, MAIN_AGENT_NAME),
+                             error=clip(f"{type(error).__name__}: {error}"))  # fmt: skip
 
         def on_tool_start(self, serialized: Any, input_str: str, *, run_id: Any, **kwargs: Any) -> None:
             name = (serialized or {}).get("name") or kwargs.get("name") or ""

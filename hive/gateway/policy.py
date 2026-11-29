@@ -24,6 +24,16 @@ _CLIENT_EXECUTED_TOOL_TYPES = frozenset({"function", "custom"})
 # Service tiers that bill at the standard rate. "flex", "priority" and "scale" change the price.
 _DEFAULT_SERVICE_TIERS = (None, "auto", "default")
 
+# Fields that change the model's output distribution (P3), or bill outside plain token usage
+# (`prediction`: rejected prediction tokens; audio output), so they must stay at the provider's
+# default. Output caps (`max_*tokens`, `stop`) and tool routing (`parallel_tool_calls`,
+# `tool_choice`) are how a harness uses the model, not the model, and frameworks set them
+# themselves (Pi caps compaction summaries with `max_output_tokens`), so they pass.
+_SAMPLING_FIELDS = (
+    "temperature", "top_p", "frequency_penalty", "presence_penalty", "logit_bias", "seed",
+    "verbosity", "audio", "prediction",
+)  # fmt: skip
+
 
 @dataclass(frozen=True)
 class Refusal:
@@ -55,6 +65,9 @@ def prepare(path: str, body: dict[str, Any], model: ModelSpec) -> dict[str, Any]
     refusal = _check_tools(path, body.get("tools"))
     if refusal is not None:
         return refusal
+    refusal = _check_sampling(path, body)
+    if refusal is not None:
+        return refusal
 
     forwarded = dict(body)
     if model.thinking is not None:
@@ -81,6 +94,22 @@ def _check_tools(path: str, tools: Any) -> Refusal | None:
                            f"{path}: tool type {kind!r} runs at the provider and is billed outside token usage; "
                            "only function and custom tools are allowed", True)  # fmt: skip
     return None
+
+
+def _check_sampling(path: str, body: dict[str, Any]) -> Refusal | None:
+    """Every sampling field must be absent: the provider's default is part of the frozen model (P3)."""
+    text = body.get("text")
+    present = [field for field in _SAMPLING_FIELDS if body.get(field) is not None]
+    if isinstance(text, dict) and text.get("verbosity") is not None:
+        present.append("text.verbosity")
+    modalities = body.get("modalities")
+    if modalities is not None and modalities != ["text"]:
+        present.append("modalities")
+    if not present:
+        return None
+    return Refusal("sampling_not_allowed",
+                   f"{path}: {', '.join(present)} would change the frozen model's sampling or billing; "
+                   "leave them at the provider default", True)  # fmt: skip
 
 
 def _check_effort(path: str, body: dict[str, Any], model: ModelSpec) -> Refusal | None:

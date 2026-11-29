@@ -37,6 +37,7 @@ from hive.contracts import (
     Usage,
 )
 from hive.loop import SKIPPED_EVIDENCE_FILE
+from hive.overseers.claude_code import ClaudeCodeOverseer
 from hive.overseers.claude_code.overseer import build_workspace
 from hive.suites.exact_answer.suite import BUNDLED_TASKS_FILE
 
@@ -194,10 +195,12 @@ class RecordingOverseer(_BaseOverseer):
     heldout_existed: list[bool] = []
     reports: list[dict[str, Any]] = []
     skipped_notes: list[str | None] = []  # the evidence's skipped-files note, when there is one
+    attempts: list[list[dict[str, Any]]] = []  # per brief, what each attempt's copied files held
 
     def propose(self, brief: OverseerBrief, workspace: Path) -> Proposal:
         workspace = Path(workspace)
         RecordingOverseer.briefs.append(brief)
+        RecordingOverseer.attempts.append([_attempt_record(attempt) for attempt in brief.attempts])
         RecordingOverseer.workspaces.append(workspace)
         # The brief's files are temporary copies, so record what they held while they exist.
         RecordingOverseer.reports.append(json.loads(Path(brief.incumbent_report).read_text()))
@@ -209,6 +212,10 @@ class RecordingOverseer(_BaseOverseer):
         build_workspace(brief, workspace)
         return Proposal(candidate_dir=workspace / "candidate", rationale="recorded")
 
+    def check_scopes(self, scopes):
+        # It lays out the Claude Code workspace, remit included, so it takes the same scopes.
+        return ClaudeCodeOverseer().check_scopes(scopes)
+
     @classmethod
     def reset(cls) -> None:
         cls.briefs = []
@@ -216,6 +223,71 @@ class RecordingOverseer(_BaseOverseer):
         cls.heldout_existed = []
         cls.reports = []
         cls.skipped_notes = []
+        cls.attempts = []
+
+
+def _attempt_record(attempt: Any) -> dict[str, Any]:
+    evidence = Path(attempt.evidence_dir) if attempt.evidence_dir is not None else None
+    return {
+        "name": attempt.name,
+        "generation": attempt.generation,
+        "candidate_id": attempt.candidate_id,
+        "parent_id": attempt.parent_id,
+        "promoted": attempt.promoted,
+        "diff": Path(attempt.diff).read_text(),
+        "report": json.loads(Path(attempt.report).read_text()),
+        "parent_report": json.loads(Path(attempt.parent_report).read_text()),
+        "evidence_files": sorted(str(path.relative_to(evidence)) for path in evidence.rglob("*")) if evidence else None,
+        "paths": [str(path) for path in (attempt.diff, attempt.report, attempt.parent_report, attempt.evidence_dir)
+                  if path is not None],
+    }
+
+
+class EditingRecordingOverseer(RecordingOverseer):
+    """The recording overseer, but it really edits, on the copy it laid out the way the Claude
+    Code overseer does. settings["edit"] picks the edit, or settings["edit_by_scope"] picks one
+    per scope: "improve" fixes the first failing search task, "improve_second" the second,
+    "improve_two" both; "worsen" breaks the first passing one. settings["cost"] is each
+    proposal's cost."""
+
+    name = "editing-recording"
+    proposes_changes = True
+
+    def propose(self, brief: OverseerBrief, workspace: Path) -> Proposal:
+        proposal = super().propose(brief, workspace)
+        child = Path(workspace) / "candidate"
+        default, responses = read_responses(child)
+        edit = self.settings.get("edit_by_scope", {}).get(brief.scope, self.settings.get("edit", "improve"))
+        failing = failing_task_ids(brief.incumbent_report)
+        if edit == "worsen":
+            task_ids = [passing_task_ids(brief.incumbent_report)[0]]
+            responses[task_ids[0]] = "ANSWER: definitely wrong"
+        else:
+            task_ids = {"improve": failing[:1], "improve_second": failing[1:2], "improve_two": failing[:2]}[edit]
+            responses.update({task_id: f"ANSWER: {exact_answers()[task_id]}" for task_id in task_ids})
+        write_responses(child / RESPONSES, default, responses)
+        return dataclasses.replace(proposal, rationale=f"edited {', '.join(task_ids)}",
+                                   cost_usd=float(self.settings.get("cost", 0.0)))  # fmt: skip
+
+
+class CitingOverseer(EditingRecordingOverseer):
+    """The editing overseer, writing a RATIONALE.md whose Observed part is settings["observed"]
+    (a list holds one text per generation). settings["plant_link"] adds context/evidence/escape,
+    a link out to the candidate."""
+
+    name = "citing"
+
+    def propose(self, brief: OverseerBrief, workspace: Path) -> Proposal:
+        proposal = super().propose(brief, workspace)
+        if self.settings.get("plant_link"):
+            os.symlink("../../candidate", Path(workspace) / "context" / "evidence" / "escape")
+        observed = self.settings.get("observed", "")
+        if isinstance(observed, list):
+            observed = observed[brief.generation - 1]
+        rationale = (f"## Observed\n{observed}\n\n## Changed\n{proposal.rationale}\n\n"
+                     "## Why it should transfer\nIt fixes the root cause.\n")  # fmt: skip
+        (Path(workspace) / "RATIONALE.md").write_text(rationale)
+        return dataclasses.replace(proposal, rationale=rationale)
 
 
 # --- suites ------------------------------------------------------------------------------
@@ -385,6 +457,7 @@ EXTENSION_SPEC = ExtensionSpec(
     entry_convention="define `def extension()`",
     framework_version="9.9.9",
     lifecycle=(LifecyclePoint("before_tool_call", "supported", "on_tool_call", "cancel the call"),),
+    reference_dir=Path(__file__).resolve().parent / "fakes" / "extension_reference",
 )
 
 

@@ -58,6 +58,24 @@ ledger then decides (P3, P12), before the extension check above:
 
 The ledger is written to the trial dir as gateway.json (calls, violations, limit_reached: no
 token and no key), and a compact summary goes into the trial's outcome.
+
+An execution backend (hive/sandbox; `evaluate(..., sandbox=...)`, None for the host) isolates
+each trial. With one:
+
+- the adapter must declare `supports_sandbox`, or the evaluation is refused before anything is
+  built; `adapter.build(..., sandbox=backend)` lets it check its image, and a suite with
+  `use_sandbox` (one that executes agent-written code) gets the backend for its verifier;
+- each trial opens its own trial sandbox next to its gateway grant, passes it to
+  `agent.run(..., sandbox=trial)` with the endpoint the container must use (the relay, same
+  token), and always closes it: the sandbox first, so no container can still call the gateway,
+  then the grant. A sandbox that can't be set up raises (SandboxError), like a failed build;
+  an infrastructure failure is never scored as the candidate's (P8);
+- closing returns the trial's egress record, straight to the controller. It is written to the
+  trial dir as egress.json, summarized on the outcome (`egress`), and noted in the detail, but
+  denied egress never changes the trial's status: some frameworks probe the network on start.
+
+Without a backend nothing here changes: no sandbox is passed, and outcomes and reports carry no
+egress fields.
 """
 
 from __future__ import annotations
@@ -95,6 +113,7 @@ from hive.extensions import expected_extension_files, load_problem
 if TYPE_CHECKING:
     from hive.candidate import Candidate
     from hive.gateway import ModelGateway, TrialLedger
+    from hive.sandbox import DockerBackend
 
 TRIAL_ERROR_CLASSES = AGENT_ERROR_CLASSES + ("grader_error", "workspace_error")
 
@@ -103,6 +122,7 @@ TrialStatus = Literal["scored", "errored"]
 REPORT_FILE = "report.json"
 OUTCOME_FILE = "outcome.json"
 GATEWAY_FILE = "gateway.json"
+EGRESS_FILE = "egress.json"
 TRIALS_DIR = "trials"
 
 _SAFE_ID_CHARACTERS = re.compile(r"[^A-Za-z0-9._-]")
@@ -151,6 +171,24 @@ class GatewaySummary:
 
 
 @dataclass(frozen=True)
+class EgressSummary:
+    """What the egress sidecar denied during one trial, in brief; the full list is in egress.json."""
+
+    denied: int  # every denied attempt
+    targets: tuple[str, ...]  # distinct, sorted (of the attempts the sidecar kept)
+
+    @classmethod
+    def of(cls, record: Any) -> EgressSummary:
+        return cls(denied=int(record.total), targets=tuple(record.targets))
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any] | None) -> EgressSummary | None:
+        if data is None:
+            return None
+        return cls(denied=data["denied"], targets=tuple(data["targets"]))
+
+
+@dataclass(frozen=True)
 class TrialOutcome:
     task_id: str
     trial: int  # 1-based
@@ -166,16 +204,22 @@ class TrialOutcome:
     load_report: LoadReport | None = None
     # The model gateway's account of the trial; None when no gateway was used (scripted runs).
     gateway: GatewaySummary | None = None
+    # Denied egress from the trial's sandbox; None on the host backend, where nothing is watched.
+    egress: EgressSummary | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {**asdict(self), "usage": asdict(self.usage)}
+        data = {**asdict(self), "usage": asdict(self.usage)}
+        if self.egress is None:
+            del data["egress"]  # host runs write exactly what they wrote before sandboxes existed
+        return data
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> TrialOutcome:
         # Outcomes written before load reports or the gateway existed have no key; they recorded none.
         report = data.get("load_report")
         return cls(**{**data, "usage": Usage(**data["usage"]), "load_report": _load_report_from_dict(report),
-                      "gateway": GatewaySummary.from_dict(data.get("gateway"))})  # fmt: skip
+                      "gateway": GatewaySummary.from_dict(data.get("gateway")),
+                      "egress": EgressSummary.from_dict(data.get("egress"))})  # fmt: skip
 
 
 def _load_report_from_dict(data: Mapping[str, Any] | None) -> LoadReport | None:
@@ -285,7 +329,25 @@ class EvalReport:
     def cost_usd(self) -> float:
         return self.usage.cost_usd
 
+    def _trials(self) -> list[TrialOutcome]:
+        return [trial for task in self.tasks for trial in task.trials]
+
+    @property
+    def n_trials_with_denied_egress(self) -> int:
+        return sum(1 for trial in self._trials() if trial.egress is not None and trial.egress.denied)
+
+    @property
+    def egress_denied_attempts(self) -> int:
+        return sum(trial.egress.denied for trial in self._trials() if trial.egress is not None)
+
     def to_dict(self) -> dict[str, Any]:
+        data = self._to_dict()
+        if any(trial.egress is not None for trial in self._trials()):  # sandboxed runs only
+            data["n_trials_with_denied_egress"] = self.n_trials_with_denied_egress
+            data["egress_denied_attempts"] = self.egress_denied_attempts
+        return data
+
+    def _to_dict(self) -> dict[str, Any]:
         return {
             "candidate_id": self.candidate_id,
             "suite": self.suite,
@@ -343,6 +405,7 @@ def evaluate(
     concurrency: int = 1,
     on_trial_cost: Callable[[float], None] | None = None,
     gateway: ModelGateway | None = None,
+    sandbox: DockerBackend | None = None,
 ) -> EvalReport:
     """Run every task in `split` `trials_per_task` times and write report.json under `out_dir`.
 
@@ -352,6 +415,9 @@ def evaluate(
     `gateway`, a running ModelGateway, is required for every real provider: each trial gets
     its own grant, and the trial's ledger decides its usage and model checks (see the module
     docstring). Without one, `agent.run` is called without an endpoint.
+
+    `sandbox`, a running execution backend (hive.sandbox.open_backend), runs every trial in its
+    own container (see the module docstring). None, the host backend, changes nothing.
 
     Raises EvaluationError for configuration bugs, before any agent is built or run.
     Exceptions from `adapter.build` propagate: a candidate that can't be built is an
@@ -367,6 +433,9 @@ def evaluate(
         raise EvaluationError(
             f"candidate {candidate.id} belongs to agent adapter {candidate.agent!r}, not {adapter.name!r}"
         )
+    if sandbox is not None and not getattr(adapter, "supports_sandbox", False):
+        raise EvaluationError(f"agent adapter {adapter.name!r} cannot run its trials in a container; "
+                              'use [execution] backend = "host" for it')  # fmt: skip
     tasks = suite.tasks(split)
     _check_tasks(tasks, suite.name, split)
 
@@ -381,10 +450,16 @@ def evaluate(
     # not the adapter, decides which of its files must load (P8).
     expected_extensions = tuple(expected_extension_files(candidate, adapter.extension_spec()))
 
-    agent = adapter.build(candidate, model, agent_settings)
+    if sandbox is None:
+        agent = adapter.build(candidate, model, agent_settings)
+    else:
+        use_sandbox = getattr(suite, "use_sandbox", None)
+        if callable(use_sandbox):  # a suite that runs agent-written code grades in its own container
+            use_sandbox(sandbox)
+        agent = adapter.build(candidate, model, agent_settings, sandbox=sandbox)
 
     jobs = [(task, trial) for task in tasks for trial in range(1, trials_per_task + 1)]
-    trial_context = _TrialContext(agent, suite, model, expected_extensions, gateway)
+    trial_context = _TrialContext(agent, suite, model, expected_extensions, gateway, sandbox=sandbox)
     outcomes = _run_all(jobs, trial_context, trials_root, concurrency, on_trial_cost or _ignore_cost)
 
     report = EvalReport(
@@ -421,6 +496,7 @@ class _TrialContext:
     # Gateway spend of trials that raised out of the run (Ctrl-C): they have no outcome, but
     # the money is spent. Appended from worker threads; list.append is atomic.
     interrupted_costs: list[float] = dataclasses.field(default_factory=list)
+    sandbox: DockerBackend | None = None  # the execution backend; None runs trials on the host
 
 
 def _run_all(
@@ -501,7 +577,7 @@ def _run_trial(context: _TrialContext, task: Task, trial: int, trials_root: Path
 
     def outcome(
         status: TrialStatus, reward, error_class, detail, usage=Usage(), wall_clock_s=0.0, load_report=None,
-        gateway=None,
+        gateway=None, egress=None,
     ) -> TrialOutcome:
         return TrialOutcome(
             task_id=task.id,
@@ -515,6 +591,7 @@ def _run_trial(context: _TrialContext, task: Task, trial: int, trials_root: Path
             trial_dir=relative_trial_dir,
             load_report=load_report,
             gateway=gateway,
+            egress=egress,
         )
 
     workspace_problem = _materialize_workspace(task.workspace_files, workdir)
@@ -543,7 +620,10 @@ def _run_and_grade(context: _TrialContext, task: Task, trial_dir: Path, workdir:
                    outcome) -> TrialOutcome:  # fmt: skip
     started = time.monotonic()
     ledger = None
-    if context.gateway is None:
+    egress = None
+    if context.sandbox is not None:
+        returned, ledger, egress = _run_sandboxed(context, task, trial_dir, workdir, trace_dir)
+    elif context.gateway is None:
         returned = _call(lambda: context.agent.run(task, workdir, trace_dir))
     else:
         trial_key, endpoint = context.gateway.open_trial()
@@ -569,11 +649,15 @@ def _run_and_grade(context: _TrialContext, task: Task, trial_dir: Path, workdir:
                                                 account.load_report)  # fmt: skip
         account = dataclasses.replace(account, error_class=error_class, detail=detail)
     summary = GatewaySummary.of(ledger) if ledger is not None else None
+    egress_summary = EgressSummary.of(egress) if egress is not None else None
+    if egress_summary is not None and egress_summary.denied:
+        egress_note = _egress_note(egress_summary)
+        note = f"{note}; {egress_note}" if note else egress_note
 
     def finish(status: TrialStatus, reward, error_class, detail) -> TrialOutcome:
         detail = f"{detail}; {note}" if detail and note else (detail or note)
         return outcome(status, reward, error_class, detail, account.usage, account.wall_clock_s,
-                       account.load_report, summary)  # fmt: skip
+                       account.load_report, summary, egress_summary)  # fmt: skip
 
     if account.error_class is not None:
         return finish("errored", None, account.error_class, account.detail)
@@ -586,6 +670,41 @@ def _run_and_grade(context: _TrialContext, task: Task, trial_dir: Path, workdir:
     if problem is not None:
         return finish("errored", None, "grader_error", problem)
     return finish("scored", float(grade.reward), None, grade.detail)
+
+
+def _run_sandboxed(context: _TrialContext, task: Task, trial_dir: Path, workdir: Path,
+                   trace_dir: Path) -> tuple[object, TrialLedger | None, Any]:  # fmt: skip
+    """Run one trial in its own sandbox: (what run returned, the gateway ledger, the egress record).
+
+    The sandbox is opened after the grant and closed before it, so no container is left that
+    could still spend on the trial's token. Both are always closed, even on Ctrl-C."""
+    grant = context.gateway.open_trial() if context.gateway is not None else None
+    trial_sandbox = None
+    egress = None
+    ledger = None
+    run_returned = False
+    try:
+        trial_sandbox = context.sandbox.open_trial(grant[1] if grant is not None else None)
+        kwargs: dict[str, Any] = {"sandbox": trial_sandbox}
+        if trial_sandbox.endpoint is not None:
+            kwargs["endpoint"] = trial_sandbox.endpoint
+        returned = _call(lambda: context.agent.run(task, workdir, trace_dir, **kwargs))
+        run_returned = True
+    finally:
+        if trial_sandbox is not None:
+            egress = trial_sandbox.close()
+            _write_json(trial_dir / EGRESS_FILE, egress.to_dict())
+        if grant is not None:
+            ledger = context.gateway.close_trial(grant[0])
+            _write_json(trial_dir / GATEWAY_FILE, _ledger_to_dict(ledger))
+            if not run_returned:
+                context.interrupted_costs.append(ledger.usage.cost_usd)
+    return returned, ledger, egress
+
+
+def _egress_note(egress: EgressSummary) -> str:
+    shown = ", ".join(egress.targets[:5]) + (", ..." if len(egress.targets) > 5 else "")
+    return f"egress denied: {egress.denied} attempt(s) to reach {shown or 'unrecorded targets'} (blocked; only the model gateway is reachable)"
 
 
 def _call(run: Callable[[], object]) -> object:
@@ -646,6 +765,10 @@ def _apply_ledger(account: _Account, ledger: TrialLedger, model: ModelSpec, max_
     if mismatches:
         mismatches = list(dict.fromkeys(mismatches))  # the gateway already lists some of these
         return errored("model_mismatch", "the model gateway recorded: " + "; ".join(mismatches))
+    if account.error_class is None and not any(200 <= call.status < 300 for call in ledger.calls):
+        # Candidate code can answer from an in-process fake provider the gateway never sees. A run
+        # that finished without one reply from the frozen model did not run on it (P3).
+        return errored("model_mismatch", "the run completed with no model call answered through the model gateway")
     if account.error_class in (None, "model_mismatch"):
         return account
     if ledger.limit_reached:

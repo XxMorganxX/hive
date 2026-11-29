@@ -15,11 +15,19 @@ One run, in order:
 2. Evaluate the seed on the search split. It becomes the first incumbent, and its cost
    calibrates the per-trial cost estimate used by every budget check after it (P12).
 3. Each generation: stop if the next search evaluation is not expected to fit under the
-   cap; brief the overseer with *copies* of the incumbent and its evidence, in temporary
-   directories outside the repository; reject empty, invalid, unchanged or duplicate
-   proposals without spending on them; skip the child's evaluation if the overseer's own
-   spend left too little budget; otherwise evaluate the child on search and apply
+   cap; brief the overseer with *copies* of the incumbent, its evidence and the recent
+   children's diffs and traces (attempts), in temporary directories outside the repository;
+   reject empty, invalid, unchanged, duplicate or unjustified (no evidence cited) proposals
+   without spending on them; skip the child's evaluation if the overseer's own spend left
+   too little budget; otherwise evaluate the child on search and apply
    `hive.selection.decide` (P9).
+
+   With `[overseer] scopes`, a generation makes one proposal per scope, each from its own
+   copy of the brief with its scope's remit, and none sees another. Only as many scopes are
+   proposed as their evaluations are expected to fit; children are evaluated in scope order
+   while each fits; identical children are scored once; and the best child that clears the
+   bar is promoted (`hive.selection.best_eligible`). Without scopes this is exactly one
+   unscoped proposal per generation.
 4. Score the seed and the final incumbent on the held-out split, once, at the very end,
    if the estimate fits. Nothing held-out is ever placed in a brief or a workspace (P7).
 
@@ -29,6 +37,12 @@ fixed for that provider (OPENAI_API_KEY for openai), refuses to start without it
 only to the gateway. Each trial gets its own token, so the key never enters a trial process
 and is never written under the run directory; run_meta.json records that the gateway was used.
 
+Where trials execute is `[execution] backend`, opened once per run by hive.sandbox.open_backend
+(the one entry point, P5) inside the gateway's lifetime. "docker" runs every trial in its own
+container whose only network path is the gateway; "host" runs them as host processes, as
+before, and the run is labelled unisolated in run_meta.json and summary.json (with a warning
+when the agent could have been isolated). summary.json also counts trials with denied egress.
+
 Every evaluation first re-hashes the candidate snapshot it is about to score. A snapshot
 that changed on disk raises `LoopError` instead of being scored under a stale id (P4).
 
@@ -37,7 +51,9 @@ Ctrl-C or a crash still shows its real cost in run_meta.json.
 
 Trial workdirs are agent-controlled, so the evidence copied into a brief skips anything that
 is not a regular file, directory or symlink, or that can't be read, and lists what it
-skipped in the evidence's SKIPPED_EVIDENCE_FILE instead of failing the run.
+skipped in the evidence's SKIPPED_EVIDENCE_FILE instead of failing the run. The same filter
+copies the attempts' traces, and only search evaluations under evals/ can become attempts:
+`_check_search_evidence` refuses anything else before it is copied (P7).
 
 The cap is estimate-gated, not exact: the loop never *starts* work it expects to push the
 spend past `max_usd`, but a run can still overshoot by the estimate's error, and the
@@ -49,11 +65,14 @@ Run directory, `<output_dir>/<experiment name>/<run id>/`:
                                error, spend; written at the start and again in a finally block
     candidates/<id>/           snapshot of every evaluated candidate, with lineage.json
     evals/gen-000/             the seed on search: report.json + trials/<task>/<n>/
-    evals/gen-<NNN>/           the child evaluated in generation NNN (absent when not evaluated)
-    overseer/gen-<NNN>/        workspace/ (copy of the overseer's workspace) + proposal.json
+    evals/gen-<NNN>/           the child evaluated in generation NNN (absent when not evaluated);
+                               gen-<NNN>-<scope>/ per scope when [overseer] scopes is set
+    overseer/gen-<NNN>/        workspace/ (copy of the overseer's workspace) + proposal.json;
+                               gen-<NNN>-<scope>/ per scope, likewise
     heldout/seed/              the seed on held-out
     heldout/final/             the final incumbent on held-out (absent when it is the seed)
-    generations.jsonl          one row per generation, appended as it happens
+    generations.jsonl          one row per proposal (one per generation without scopes), appended
+                               when its generation ends
     summary.json               the ExperimentSummary
 
 Evaluations are stored per generation, not per candidate id as §6.1 sketches, because
@@ -64,6 +83,7 @@ reuse an output directory.
 from __future__ import annotations
 
 import datetime
+import difflib
 import json
 import logging
 import math
@@ -80,14 +100,25 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from hive.candidate import Candidate, CandidateError, content_hash
+from hive.candidate import Candidate, CandidateError, content_files, content_hash
 from hive.config import ExperimentConfig, snapshot
-from hive.contracts import SPLITS, AgentAdapter, Overseer, OverseerBrief, Proposal, Split, Suite
-from hive.evaluate import REPORT_FILE, TRIALS_DIR, EvalReport, evaluate
+from hive.contracts import (
+    SPLITS,
+    AgentAdapter,
+    AttemptEvidence,
+    Overseer,
+    OverseerBrief,
+    Proposal,
+    Split,
+    Suite,
+)
+from hive.citations import check_citations, describe_citation_rule
+from hive.evaluate import REPORT_FILE, TRIALS_DIR, EvalReport, evaluate, safe_task_dirname
 from hive.extensions import render_extension_guide
 from hive.gateway import ModelGateway
 from hive.registry import make_agent_adapter, make_overseer, make_suite
-from hive.selection import decide, describe_rule
+from hive.sandbox import DockerBackend, execution_record, open_backend, unisolated_warning
+from hive.selection import Decision, best_eligible, decide, describe_rule
 
 LOGGER = logging.getLogger("hive")
 
@@ -107,6 +138,10 @@ WORKSPACE_DIR = "workspace"
 # Written into the brief's evidence dir when some trial files could not be copied. The space
 # keeps it from colliding with a task directory: safe_task_dirname never produces one.
 SKIPPED_EVIDENCE_FILE = "SKIPPED FILES.txt"
+# Inside a brief bundle: one directory per earlier child (tasks/harness2-adoptions.md §1).
+ATTEMPTS_DIR = "attempts"
+DIFF_FILE = "diff.patch"
+PARENT_REPORT_FILE = "parent_report.json"
 
 SEED_ORIGIN = "seed"
 
@@ -119,6 +154,7 @@ STATUS_NO_PROPOSAL = "no_proposal"
 STATUS_INVALID = "invalid"
 STATUS_UNCHANGED = "unchanged"
 STATUS_DUPLICATE = "duplicate"
+STATUS_UNJUSTIFIED = "unjustified"  # the rationale cites no existing evidence (hive.citations)
 STATUS_OVER_BUDGET = "over_budget"  # a valid child left unevaluated because the budget would not cover it
 
 # The run id becomes a directory name, so it must not be able to climb out of the experiment dir.
@@ -184,6 +220,8 @@ class ExperimentSummary:
     generations: tuple[Mapping[str, Any], ...]
     total_cost_usd: float
     stopped_reason: str  # STOPPED_COMPLETED | STOPPED_BUDGET
+    # Where trials ran: {"backend", "isolated"}, plus denied-egress counts when sandboxed.
+    execution: Mapping[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -196,6 +234,7 @@ class ExperimentSummary:
             "generations": [dict(row) for row in self.generations],
             "total_cost_usd": self.total_cost_usd,
             "stopped_reason": self.stopped_reason,
+            "execution": dict(self.execution) if self.execution is not None else None,
         }
 
 
@@ -207,6 +246,36 @@ class _Evaluated:
     report: EvalReport
     eval_dir: Path
     generation: int
+
+
+@dataclass(frozen=True)
+class _Attempt:
+    """An evaluated child, its parent's evaluation, and what the controller decided."""
+
+    name: str  # its directory name in a brief, the same as its evals/ and overseer/ directories
+    generation: int
+    scope: str | None
+    child: _Evaluated
+    parent: _Evaluated
+    promoted: bool
+    reason: str
+
+
+@dataclass
+class _Proposed:
+    """One proposal of a generation while the generation runs: its row is filled in as it goes."""
+
+    generation: int
+    scope: str | None
+    name: str  # its overseer/, evals/ and attempt directory name
+    row: dict[str, Any]
+    child: Candidate | None = None
+    rationale: str = ""
+    twin: _Proposed | None = None  # the identical child earlier in this generation, scored for both
+
+    @property
+    def label(self) -> str:
+        return self.scope if self.scope is not None else f"generation {self.generation}"
 
 
 def run_experiment(config: ExperimentConfig, *, run_id: str | None = None) -> ExperimentSummary:
@@ -232,21 +301,27 @@ def run_experiment(config: ExperimentConfig, *, run_id: str | None = None) -> Ex
         listing = "; ".join(problems)
         raise LoopError(f"seed candidate {config.seed_candidate} is not valid for agent {seed.agent!r}: {listing}")
 
+    _check_scopes(overseer, config.scopes)
     key = provider_key(config)  # before the run dir exists: a missing key leaves nothing behind
+    if config.execution_backend == "host" and (warning := unisolated_warning(adapter)) is not None:
+        LOGGER.warning(warning)
+    if config.execution_backend != "host" and not getattr(adapter, "supports_sandbox", False):
+        raise LoopError(f"agent {seed.agent!r} cannot run its trials in a container; use [execution] backend = \"host\"")
 
     run_dir = (Path(config.output_dir) / config.name / run_id).resolve()
     if run_dir.exists():
         raise LoopError(f"run directory {run_dir} already exists; choose another run id so runs never mix")
-    with model_gateway(config, key) as gateway:
+    with model_gateway(config, key) as gateway, open_backend(config.execution_backend, gateway) as sandbox:
         del key  # only the gateway holds it from here on
-        return _run(config, run_id, run_dir, suite, overseer, adapter, seed, gateway)
+        return _run(config, run_id, run_dir, suite, overseer, adapter, seed, gateway, sandbox)
 
 
 def _run(config: ExperimentConfig, run_id: str, run_dir: Path, suite: Suite, overseer: Overseer,
-         adapter: AgentAdapter, seed: Candidate, gateway: ModelGateway | None) -> ExperimentSummary:  # fmt: skip
+         adapter: AgentAdapter, seed: Candidate, gateway: ModelGateway | None,
+         sandbox: DockerBackend | None = None) -> ExperimentSummary:  # fmt: skip
     run_dir.mkdir(parents=True)
 
-    experiment = _Experiment(config, run_dir, suite, overseer, adapter, gateway)
+    experiment = _Experiment(config, run_dir, suite, overseer, adapter, gateway, sandbox)
     meta: dict[str, Any] = {
         "run_id": run_id,
         "config": snapshot(config),
@@ -257,6 +332,7 @@ def _run(config: ExperimentConfig, run_id: str, run_dir: Path, suite: Suite, ove
         "error": None,
         "spent_usd": 0.0,
         "model_gateway": gateway_record(config),
+        "execution": execution_record(config.execution_backend, sandbox),
         "python_version": platform.python_version(),
         "platform": platform.platform(),
         "git_commit": _git_commit(),
@@ -274,6 +350,7 @@ def _run(config: ExperimentConfig, run_id: str, run_dir: Path, suite: Suite, ove
     finally:
         meta["ended_at"] = _utc_now().isoformat()
         meta["spent_usd"] = experiment.spent_usd
+        meta["execution"] = execution_record(config.execution_backend, sandbox)  # now with the images checked
         _write_json(run_dir / RUN_META_FILE, meta)
 
 
@@ -281,9 +358,12 @@ class _Experiment:
     """The mutable state of one run: the incumbent, the spend and what has been evaluated."""
 
     def __init__(self, config: ExperimentConfig, run_dir: Path, suite: Suite, overseer: Overseer, adapter: AgentAdapter,
-                 gateway: ModelGateway | None = None):  # fmt: skip
+                 gateway: ModelGateway | None = None, sandbox: DockerBackend | None = None):  # fmt: skip
         self.config = config
         self.gateway = gateway  # every evaluation's trials go through it (None: scripted provider)
+        self.sandbox = sandbox  # every trial runs in its own container (None: on the host)
+        self.egress_trials = 0  # trials with denied egress, over every evaluation of the run
+        self.egress_attempts = 0
         self.run_dir = run_dir
         self.suite = suite
         self.overseer = overseer
@@ -295,6 +375,10 @@ class _Experiment:
         self.rows: list[dict[str, Any]] = []
         # Candidate id -> its latest search evaluation, for duplicate detection.
         self.evaluated: dict[str, _Evaluated] = {}
+        # Every evaluated child, in order: later briefs show the recent ones (§1).
+        self.attempts: list[_Attempt] = []
+        # The null control never edits and its rationale is fixed, so only a changing overseer is held to it.
+        self.citations_required = config.require_citations and overseer.proposes_changes
 
     def run(self, seed: Candidate) -> ExperimentSummary:
         config = self.config
@@ -331,6 +415,7 @@ class _Experiment:
             generations=tuple(self.rows),
             total_cost_usd=self.spent_usd,
             stopped_reason=stopped_reason,
+            execution=self._execution_summary(),
         )
         _write_json(self.run_dir / SUMMARY_FILE, summary.to_dict())
         LOGGER.info("done: %s, final %s, spent $%.4f", stopped_reason, incumbent.candidate.id, self.spent_usd)
@@ -375,14 +460,23 @@ class _Experiment:
             # Per trial, not from the finished report: an aborted evaluation has still spent.
             on_trial_cost=self._record_trial_cost,
             gateway=self.gateway,
+            sandbox=self.sandbox,
         )
+        self.egress_trials += report.n_trials_with_denied_egress
+        self.egress_attempts += report.egress_denied_attempts
         return report
+
+    def _execution_summary(self) -> dict[str, Any]:
+        execution: dict[str, Any] = {"backend": self.config.execution_backend, "isolated": self.sandbox is not None}
+        if self.sandbox is not None:
+            execution.update(trials_with_denied_egress=self.egress_trials, egress_denied_attempts=self.egress_attempts)
+        return execution
 
     def _record_trial_cost(self, cost_usd: float) -> None:
         self.spent_usd += cost_usd
 
-    def _evaluate_search(self, candidate: Candidate, generation: int) -> _Evaluated:
-        eval_dir = self.run_dir / EVALS_DIR / _generation_dirname(generation)
+    def _evaluate_search(self, candidate: Candidate, generation: int, name: str | None = None) -> _Evaluated:
+        eval_dir = self.run_dir / EVALS_DIR / (name or _generation_dirname(generation))
         report = self._evaluate(candidate, "search", eval_dir)
         evaluated = _Evaluated(candidate=candidate, report=report, eval_dir=eval_dir, generation=generation)
         self.evaluated[candidate.id] = evaluated
@@ -391,46 +485,106 @@ class _Experiment:
     # --- one generation ------------------------------------------------------------------
 
     def _generation(self, generation: int, incumbent: _Evaluated, seed: _Evaluated) -> _Evaluated:
-        record_dir = self.run_dir / OVERSEER_DIR / _generation_dirname(generation)
-        record_dir.mkdir(parents=True)
-        LOGGER.info("generation %d: asking overseer %s to improve %s", generation, self.overseer.name,
-                    incumbent.candidate.id)  # fmt: skip
-        # The overseer gets copies, never the run's own files: nothing it writes can change a
-        # snapshot that is scored later or the evidence later generations are briefed with.
-        with tempfile.TemporaryDirectory(prefix=BRIEF_PREFIX, ignore_cleanup_errors=True) as bundle:
-            bundle_dir = Path(bundle).resolve()
-            shutil.copy2(incumbent.eval_dir / REPORT_FILE, bundle_dir / REPORT_FILE)
-            evidence = incumbent.eval_dir / TRIALS_DIR
-            if evidence.is_dir():
-                skipped = _copy_evidence(evidence, bundle_dir / TRIALS_DIR)
-                if skipped:
-                    LOGGER.warning("generation %d: skipped %d evidence entries the brief can't carry", generation,
-                                   len(skipped))  # fmt: skip
-                    (bundle_dir / TRIALS_DIR).mkdir(exist_ok=True)
-                    note = "Not copied into this evidence (paths relative to this directory):\n\n"
-                    (bundle_dir / TRIALS_DIR / SKIPPED_EVIDENCE_FILE).write_text(
-                        note + "".join(f"{line}\n" for line in skipped)
-                    )
-            brief = OverseerBrief(
-                incumbent=incumbent.candidate.copy_to(bundle_dir / "incumbent"),
-                metric=self.suite.metric(),
-                suite_description=self.suite.describe(),
-                valves=self.adapter.describe_valves(),
-                selection_rule=describe_rule(self.config.promotion_margin),
-                generation=generation,
-                incumbent_report=bundle_dir / REPORT_FILE,
-                evidence_dir=bundle_dir / TRIALS_DIR,
-                evidence_origin=incumbent.eval_dir / TRIALS_DIR,
-                history=[dict(row) for row in self.rows],
-                # Rendered here, not by the adapter, so it reads the same for every framework (§5.2).
-                extension_guide=render_extension_guide(self.adapter.extension_spec()),
-            )
-            proposal, archived_candidate = self._propose(brief, record_dir)
-        overseer_cost = _checked_cost(proposal, self.overseer.name)
-        self.spent_usd += overseer_cost
+        """One proposal per scope (one unscoped proposal without scopes), then evaluation and promotion.
 
-        row: dict[str, Any] = {
+        Every proposal is made before any child is evaluated, each from its own copy of the same
+        brief, so no proposal sees another's (§2). Only as many scopes are proposed as their
+        evaluations are expected to fit, so no overseer spend goes on a child that could never be
+        scored (P12). Children are then evaluated in scope order while each still fits, an
+        identical child is scored once (P4), and the best eligible child is promoted (P9).
+        """
+        scopes: list[str | None] = list(self.config.scopes) or [None]
+        affordable = self._evaluations_that_fit(len(scopes))
+        proposed: list[_Proposed] = []
+        first_by_id: dict[str, _Proposed] = {}  # child id -> the first proposal of it to be evaluated
+        for index, scope in enumerate(scopes):
+            if index >= affordable:
+                proposed.append(self._unproposed(generation, scope, incumbent, affordable, len(scopes)))
+                self.budget_exhausted = True
+                continue
+            entry = self._propose_child(generation, scope, incumbent, first_by_id)
+            proposed.append(entry)
+            if entry.row["status"] == STATUS_EVALUATED and entry.child is not None:
+                first_by_id.setdefault(entry.child.id, entry)
+
+        contenders: list[tuple[_Proposed, _Evaluated, Decision]] = []
+        for entry in proposed:
+            row = entry.row
+            if row["status"] != STATUS_EVALUATED or entry.child is None:
+                continue
+            if not self._fits(self._estimate("search")):
+                row["status"] = STATUS_OVER_BUDGET
+                row["reason"] = (
+                    f"a search evaluation (~${self._estimate('search'):.4f}) would not fit under the cap "
+                    f"(${self.spent_usd:.4f} spent of ${self.config.max_usd:.4f}); not evaluated"
+                )
+                self.budget_exhausted = True
+                continue
+            snapshot_candidate = self._snapshot_child(entry.child, incumbent.candidate, entry.rationale)
+            spent_before = self.spent_usd
+            evaluated = self._evaluate_search(snapshot_candidate, generation, entry.name)
+            decision = decide(evaluated.report, incumbent.report, seed.report, self.config.promotion_margin)
+            row.update(
+                child_selection_score=evaluated.report.selection_score,
+                child_measured_mean=evaluated.report.measured_mean,
+                reason=decision.reason,
+                eval_cost_usd=self.spent_usd - spent_before,
+            )
+            contenders.append((entry, evaluated, decision))
+
+        next_incumbent = self._promote(contenders, incumbent)
+        for entry in proposed:
+            twin = entry.twin
+            if twin is not None and twin.row["child_selection_score"] is not None:
+                entry.row["child_selection_score"] = twin.row["child_selection_score"]
+                entry.row["child_measured_mean"] = twin.row["child_measured_mean"]
+            elif twin is not None:
+                entry.row["reason"] += f"; the {twin.label} proposal was not evaluated either ({twin.row['status']})"
+            entry.row["spent_usd"] = self.spent_usd
+            self.rows.append(entry.row)
+            with (self.run_dir / GENERATIONS_FILE).open("a") as handle:
+                handle.write(json.dumps(entry.row) + "\n")
+            LOGGER.info("generation %d%s: %s%s; %s", generation, f" ({entry.scope})" if entry.scope else "",
+                        entry.row["status"], " (promoted)" if entry.row["promoted"] else "",
+                        entry.row["reason"])  # fmt: skip
+        return next_incumbent
+
+    def _promote(self, contenders: list[tuple[_Proposed, _Evaluated, Decision]], incumbent: _Evaluated) -> _Evaluated:
+        """Promote the best eligible child (hive.selection.best_eligible); record every child as an attempt."""
+        winner = best_eligible([evaluated.report for _, evaluated, _ in contenders],
+                               [decision for _, _, decision in contenders])  # fmt: skip
+        next_incumbent = incumbent
+        for index, (entry, evaluated, decision) in enumerate(contenders):
+            promoted = index == winner
+            entry.row["promoted"] = promoted
+            if decision.promoted and not promoted:
+                best_entry, best, _ = contenders[winner]
+                comparison = decision.reason.removeprefix("promoted: ")
+                if best.report.selection_score > evaluated.report.selection_score:
+                    beaten = f"the {best_entry.label} child scored higher ({best.report.selection_score:.4f})"
+                else:
+                    beaten = f"the {best_entry.label} child tied it and was proposed first"
+                entry.row["reason"] = f"not promoted: it cleared the bar, but {beaten}: {comparison}"
+            self.attempts.append(
+                _Attempt(name=entry.name, generation=entry.generation, scope=entry.scope, child=evaluated,
+                         parent=incumbent, promoted=promoted, reason=entry.row["reason"])  # fmt: skip
+            )
+            if promoted:
+                next_incumbent = evaluated
+        return next_incumbent
+
+    def _evaluations_that_fit(self, wanted: int) -> int:
+        """How many of `wanted` search evaluations are expected to fit under the cap, all together."""
+        estimate = self._estimate("search")
+        fit = 0
+        while fit < wanted and self._fits(estimate * (fit + 1)):
+            fit += 1
+        return fit
+
+    def _new_row(self, generation: int, scope: str | None, incumbent: _Evaluated) -> dict[str, Any]:
+        return {
             "generation": generation,
+            "scope": scope,
             "overseer": self.overseer.name,
             "status": None,
             "child_id": None,
@@ -440,50 +594,166 @@ class _Experiment:
             "incumbent_score_before": incumbent.report.selection_score,
             "promoted": False,
             "reason": "",
-            "rationale": proposal.rationale,
-            "error": proposal.error,
-            "overseer_cost_usd": overseer_cost,
+            "rationale": "",
+            "error": None,
+            "overseer_cost_usd": 0.0,
             "eval_cost_usd": 0.0,
             "spent_usd": None,
+            "citations": [],
+            "cited_task_ids": [],
         }
-        next_incumbent = incumbent
-        status, child, reason = self._classify(proposal, archived_candidate, incumbent.candidate)
+
+    def _unproposed(self, generation: int, scope: str | None, incumbent: _Evaluated, affordable: int,
+                    wanted: int) -> _Proposed:  # fmt: skip
+        row = self._new_row(generation, scope, incumbent)
+        row["status"] = STATUS_OVER_BUDGET
+        row["reason"] = (
+            f"not proposed: only {affordable} of {wanted} search evaluations (~${self._estimate('search'):.4f} each) "
+            f"fit under the cap (${self.spent_usd:.4f} spent of ${self.config.max_usd:.4f})"
+        )
+        return _Proposed(generation=generation, scope=scope, name=_record_name(generation, scope), row=row)
+
+    def _propose_child(self, generation: int, scope: str | None, incumbent: _Evaluated,
+                       first_by_id: Mapping[str, _Proposed]) -> _Proposed:  # fmt: skip
+        """Brief the overseer, archive its workspace and check its child; nothing here is evaluated."""
+        name = _record_name(generation, scope)
+        record_dir = self.run_dir / OVERSEER_DIR / name
+        record_dir.mkdir(parents=True)
+        LOGGER.info("generation %d%s: asking overseer %s to improve %s", generation, f" ({scope})" if scope else "",
+                    self.overseer.name, incumbent.candidate.id)  # fmt: skip
+        # The overseer gets copies, never the run's own files: nothing it writes can change a
+        # snapshot that is scored later or the evidence later generations are briefed with. Each
+        # proposal gets its own copies, so one scope's overseer can't change what another reads.
+        with tempfile.TemporaryDirectory(prefix=BRIEF_PREFIX, ignore_cleanup_errors=True) as bundle:
+            brief = self._brief(Path(bundle).resolve(), incumbent, generation, scope)
+            proposal, archived_candidate = self._propose(brief, record_dir)
+        overseer_cost = _checked_cost(proposal, self.overseer.name)
+        self.spent_usd += overseer_cost
+
+        row = self._new_row(generation, scope, incumbent)
+        row.update(rationale=proposal.rationale, error=proposal.error, overseer_cost_usd=overseer_cost)
+        status, child, reason = self._classify(proposal, archived_candidate, incumbent.candidate, first_by_id)
+        if status == STATUS_EVALUATED and self.citations_required:
+            check = check_citations(proposal.rationale, record_dir / WORKSPACE_DIR, self._task_ids_by_dirname())
+            row["citations"], row["cited_task_ids"] = list(check.citations), list(check.task_ids)
+            if not check.justified:
+                status, reason = STATUS_UNJUSTIFIED, f"{check.problem}; not evaluated"
         row["status"], row["reason"] = status, reason
+        twin = None
         if child is not None:
             row["child_id"] = child.id
-        if status == STATUS_DUPLICATE:
+        if status == STATUS_DUPLICATE and child.id in first_by_id:
+            twin = first_by_id[child.id]  # scored below, once, for both
+        elif status == STATUS_DUPLICATE:
             earlier = self.evaluated[child.id]
             row["child_selection_score"] = earlier.report.selection_score
             row["child_measured_mean"] = earlier.report.measured_mean
-        elif status == STATUS_EVALUATED and not self._fits(self._estimate("search")):
-            row["status"] = STATUS_OVER_BUDGET
-            row["reason"] = (
-                f"a search evaluation (~${self._estimate('search'):.4f}) would not fit under the cap "
-                f"(${self.spent_usd:.4f} spent of ${self.config.max_usd:.4f}); not evaluated"
-            )
-            self.budget_exhausted = True
-        elif status == STATUS_EVALUATED:
-            snapshot_candidate = self._snapshot_child(child, incumbent.candidate, proposal.rationale)
-            spent_before = self.spent_usd
-            evaluated = self._evaluate_search(snapshot_candidate, generation)
-            decision = decide(evaluated.report, incumbent.report, seed.report, self.config.promotion_margin)
-            row.update(
-                child_selection_score=evaluated.report.selection_score,
-                child_measured_mean=evaluated.report.measured_mean,
-                promoted=decision.promoted,
-                reason=decision.reason,
-                eval_cost_usd=self.spent_usd - spent_before,
-            )
-            if decision.promoted:
-                next_incumbent = evaluated
-        row["spent_usd"] = self.spent_usd
+        return _Proposed(generation=generation, scope=scope, name=name, row=row, child=child,
+                         rationale=proposal.rationale, twin=twin)  # fmt: skip
 
-        self.rows.append(row)
-        with (self.run_dir / GENERATIONS_FILE).open("a") as handle:
-            handle.write(json.dumps(row) + "\n")
-        LOGGER.info("generation %d: %s%s; %s", generation, row["status"], " (promoted)" if row["promoted"] else "",
-                    row["reason"])  # fmt: skip
-        return next_incumbent
+    def _brief(self, bundle_dir: Path, incumbent: _Evaluated, generation: int, scope: str | None) -> OverseerBrief:
+        """Copy the incumbent, its search report and traces, and the recent attempts into `bundle_dir`."""
+        _check_search_evidence(incumbent.eval_dir, self.run_dir)
+        shutil.copy2(incumbent.eval_dir / REPORT_FILE, bundle_dir / REPORT_FILE)
+        evidence = incumbent.eval_dir / TRIALS_DIR
+        if evidence.is_dir():
+            _copy_brief_evidence(evidence, bundle_dir / TRIALS_DIR, f"generation {generation}")
+        spec = self.adapter.extension_spec()
+        return OverseerBrief(
+            incumbent=incumbent.candidate.copy_to(bundle_dir / "incumbent"),
+            metric=self.suite.metric(),
+            suite_description=self.suite.describe(),
+            valves=self.adapter.describe_valves(),
+            selection_rule=self._selection_rule(),
+            generation=generation,
+            incumbent_report=bundle_dir / REPORT_FILE,
+            evidence_dir=bundle_dir / TRIALS_DIR,
+            evidence_origin=incumbent.eval_dir / TRIALS_DIR,
+            history=[dict(row) for row in self.rows],
+            # Rendered here, not by the adapter, so it reads the same for every framework (§5.2).
+            extension_guide=render_extension_guide(spec),
+            reference_dir=spec.reference_dir if spec is not None else None,
+            attempts=self._brief_attempts(bundle_dir / ATTEMPTS_DIR),
+            scope=scope,
+        )
+
+    def _selection_rule(self) -> str:
+        """How a proposal is judged, in words: the promotion rule, plus the citation check when it applies."""
+        rule = describe_rule(self.config.promotion_margin, proposals_per_generation=max(1, len(self.config.scopes)))
+        if self.citations_required:
+            rule = f"{rule.rstrip()}\n\n{describe_citation_rule().rstrip()}\n"
+        return rule
+
+    def _task_ids_by_dirname(self) -> dict[str, str]:
+        """Search task ids by their trial directory name, to read the task out of a cited path."""
+        return {safe_task_dirname(task.id): task.id for task in self.suite.tasks("search")}
+
+    def _recent_attempts(self) -> list[_Attempt]:
+        """The children of the last `attempt_evidence_generations` generations that evaluated any."""
+        wanted = self.config.attempt_evidence_generations
+        if wanted <= 0:
+            return []
+        generations = sorted({attempt.generation for attempt in self.attempts})[-wanted:]
+        return [attempt for attempt in self.attempts if attempt.generation in generations]
+
+    def _brief_attempts(self, root: Path) -> tuple[AttemptEvidence, ...]:
+        """Copy each recent attempt's diff, reports and traces under `root` (§1).
+
+        Only search evaluations under evals/ are ever copied, and each is checked (P7). The
+        traces share one byte cap, filled newest first, so the oldest are the first left out;
+        diffs and reports always go in.
+        """
+        attempts = self._recent_attempts()
+        room = self.config.attempt_evidence_max_bytes
+        traces_fit: set[str] = set()
+        for attempt in reversed(attempts):
+            size = _tree_size(attempt.child.eval_dir / TRIALS_DIR)
+            if size <= room:
+                room -= size
+                traces_fit.add(attempt.name)
+
+        copied = []
+        for attempt in attempts:
+            for evaluated in (attempt.child, attempt.parent):
+                _check_search_evidence(evaluated.eval_dir, self.run_dir)
+            target = root / attempt.name
+            target.mkdir(parents=True)
+            diff = _candidate_diff(attempt.parent.candidate.root, attempt.child.candidate.root)
+            (target / DIFF_FILE).write_text(diff)
+            shutil.copy2(attempt.child.eval_dir / REPORT_FILE, target / REPORT_FILE)
+            shutil.copy2(attempt.parent.eval_dir / REPORT_FILE, target / PARENT_REPORT_FILE)
+            trials = attempt.child.eval_dir / TRIALS_DIR
+            evidence_dir: Path | None = None
+            note = ""
+            if attempt.name not in traces_fit:
+                note = (
+                    f"traces left out: the attempts' traces in this brief are capped at "
+                    f"{self.config.attempt_evidence_max_bytes} bytes ([overseer] attempt_evidence_max_bytes), "
+                    "filled newest first"
+                )
+            elif trials.is_dir():
+                evidence_dir = target / TRIALS_DIR
+                skipped = _copy_brief_evidence(trials, evidence_dir, f"attempt {attempt.name}")
+                if skipped:
+                    note = f"{len(skipped)} trial entries could not be copied; see {SKIPPED_EVIDENCE_FILE}"
+            copied.append(
+                AttemptEvidence(
+                    name=attempt.name,
+                    generation=attempt.generation,
+                    scope=attempt.scope,
+                    candidate_id=attempt.child.candidate.id,
+                    parent_id=attempt.parent.candidate.id,
+                    promoted=attempt.promoted,
+                    reason=attempt.reason,
+                    diff=target / DIFF_FILE,
+                    report=target / REPORT_FILE,
+                    parent_report=target / PARENT_REPORT_FILE,
+                    evidence_dir=evidence_dir,
+                    evidence_origin=trials,
+                    note=note,
+                )
+            )
+        return tuple(copied)
 
     def _propose(self, brief: OverseerBrief, record_dir: Path) -> tuple[Proposal, Path | None]:
         """Run the overseer in a fresh temp workspace, archive it, and map the child into the archive.
@@ -523,7 +793,8 @@ class _Experiment:
         return proposal, archived_candidate
 
     def _classify(
-        self, proposal: Proposal, archived_candidate: Path | None, incumbent: Candidate
+        self, proposal: Proposal, archived_candidate: Path | None, incumbent: Candidate,
+        first_by_id: Mapping[str, _Proposed],
     ) -> tuple[str, Candidate | None, str]:
         """(status, loaded child or None, reason). Nothing here spends on evaluation."""
         if proposal.candidate_dir is None:
@@ -544,6 +815,12 @@ class _Experiment:
         # The null control's copies are identical by design; re-measuring them is how it measures noise.
         if self.overseer.proposes_changes and child.id == incumbent.id:
             return STATUS_UNCHANGED, child, "candidate is identical to the incumbent; not evaluated"
+        # Within one generation, identical children are scored once, the null control's included (§2).
+        if child.id in first_by_id:
+            return STATUS_DUPLICATE, child, (
+                f"candidate is identical to the {first_by_id[child.id].label} proposal of this generation; "
+                "evaluated once for both"
+            )
         if self.overseer.proposes_changes and child.id in self.evaluated:
             earlier = self.evaluated[child.id].generation
             return STATUS_DUPLICATE, child, f"candidate was already evaluated in generation {earlier}; not re-evaluated"
@@ -604,6 +881,21 @@ def _check_splits(suite: Suite) -> None:
         raise LoopError(f"suite {suite.name!r} has no tasks in the search split")
 
 
+def _check_scopes(overseer: Overseer, scopes: tuple[str, ...]) -> None:
+    """Scopes need an overseer that declares it can take them, with a remit for each (§2)."""
+    if not scopes:
+        return
+    check = getattr(overseer, "check_scopes", None)
+    if not callable(check):
+        raise LoopError(
+            f"overseer {overseer.name!r} does not support [overseer] scopes (it defines no check_scopes); "
+            "remove scopes or use an overseer that gives each proposal its remit"
+        )
+    problems = check(list(scopes))
+    if problems:
+        raise LoopError(f"[overseer] scopes for overseer {overseer.name!r}: " + "; ".join(problems))
+
+
 def _check_temp_dir_outside_git() -> None:
     """Overseer workspaces are temp dirs; inside a git checkout, Claude Code would load that repo's CLAUDE.md."""
     temp_root = Path(tempfile.gettempdir()).resolve()
@@ -629,6 +921,74 @@ def _checked_cost(proposal: Proposal, overseer_name: str) -> float:
     if isinstance(cost, bool) or not isinstance(cost, int | float) or not math.isfinite(cost) or cost < 0:
         raise ValueError(f"overseer {overseer_name!r} reported an invalid cost {cost!r}")
     return float(cost)
+
+
+def _check_search_evidence(eval_dir: Path, run_dir: Path) -> None:
+    """Brief evidence, the incumbent's and every attempt's, may come only from a search evaluation (P7).
+
+    The evaluation must sit under evals/ and its report must say split "search". Children are
+    never scored on held-out, so this can only fail through a controller bug; it is checked
+    anyway, on what is actually about to be copied.
+    """
+    evals_root = (run_dir / EVALS_DIR).resolve()
+    resolved = eval_dir.resolve()
+    try:
+        split = json.loads((eval_dir / REPORT_FILE).read_text()).get("split")
+    except (OSError, ValueError, AttributeError) as error:
+        raise LoopError(f"refusing to brief evidence from {eval_dir}: its report can't be read ({error})") from error
+    if not resolved.is_relative_to(evals_root) or split != "search":
+        raise LoopError(
+            f"refusing to brief evidence from {eval_dir} (split {split!r}): brief evidence must be a search "
+            f"evaluation under {evals_root}, never held-out (P7)"
+        )
+
+
+def _candidate_diff(parent: Path, child: Path) -> str:
+    """A unified diff of two candidate directories' content files (lineage.json is not content)."""
+    parent_files = {relative.as_posix() for relative in content_files(parent)}
+    child_files = {relative.as_posix() for relative in content_files(child)}
+    chunks: list[str] = []
+    for relative in sorted(parent_files | child_files):
+        before = (parent / relative).read_bytes() if relative in parent_files else None
+        after = (child / relative).read_bytes() if relative in child_files else None
+        if before == after:
+            continue
+        old_name = f"a/{relative}" if before is not None else "/dev/null"
+        new_name = f"b/{relative}" if after is not None else "/dev/null"
+        try:
+            old_lines = before.decode().splitlines(keepends=True) if before is not None else []
+            new_lines = after.decode().splitlines(keepends=True) if after is not None else []
+        except UnicodeDecodeError:
+            chunks.append(f"Binary files {old_name} and {new_name} differ\n")
+            continue
+        for line in difflib.unified_diff(old_lines, new_lines, fromfile=old_name, tofile=new_name):
+            chunks.append(line if line.endswith("\n") else line + "\n\\ No newline at end of file\n")
+    return "".join(chunks)
+
+
+def _tree_size(root: Path) -> int:
+    """Bytes in the regular files under `root`, without following symlinks; 0 if it is absent."""
+    total = 0
+    for directory, _, filenames in os.walk(root):
+        for name in filenames:
+            try:
+                status = (Path(directory) / name).lstat()
+            except OSError:
+                continue
+            if stat.S_ISREG(status.st_mode):
+                total += status.st_size
+    return total
+
+
+def _copy_brief_evidence(source: Path, destination: Path, label: str) -> list[str]:
+    """`_copy_evidence` for a brief: anything left out is listed in the copy's SKIPPED_EVIDENCE_FILE."""
+    skipped = _copy_evidence(source, destination)
+    if skipped:
+        LOGGER.warning("%s: skipped %d evidence entries the brief can't carry", label, len(skipped))
+        destination.mkdir(exist_ok=True)
+        note = "Not copied into this evidence (paths relative to this directory):\n\n"
+        (destination / SKIPPED_EVIDENCE_FILE).write_text(note + "".join(f"{line}\n" for line in skipped))
+    return skipped
 
 
 def _copy_evidence(source: Path, destination: Path) -> list[str]:
@@ -687,6 +1047,11 @@ def _relative_inside(path: Path | None, root: Path) -> Path | None:
 
 def _generation_dirname(generation: int) -> str:
     return f"gen-{generation:03d}"
+
+
+def _record_name(generation: int, scope: str | None) -> str:
+    """A proposal's directory name: gen-<NNN> when unscoped, gen-<NNN>-<scope> with scopes."""
+    return _generation_dirname(generation) if scope is None else f"{_generation_dirname(generation)}-{scope}"
 
 
 def _git_commit() -> str | None:

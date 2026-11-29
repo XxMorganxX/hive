@@ -86,3 +86,7 @@ def test_vanished_incumbent_returns_an_error_instead_of_raising(tmp_path):
     proposal = NullOverseer().propose(make_brief(incumbent, tmp_path), tmp_path / "workspace")
     assert proposal.candidate_dir is None
     assert proposal.error
+
+
+def test_null_overseer_takes_any_scopes():
+    assert NullOverseer().check_scopes(["topology", "anything"]) == []

@@ -10,24 +10,30 @@ framework = "strands-agents"
 version = "1.61.1"
 language = "python"
 suffixes = [".py"]
+package_entries = ["__init__.py"]
 
 entry_convention = """\
 define a top-level, non-async function `def extension()` that takes no arguments and returns \
-one instance of a `strands.plugins.Plugin` subclass whose `name` equals the file's stem \
-(`extensions/guard.py` -> `name = "guard"`). HIVE imports the file on its own (no sibling \
-imports), calls `extension()`, and attaches the plugin: `init_agent(agent)` runs first, then \
-every `@hook` method is registered for the event type in its annotation, then every `@tool` \
-method is added as a tool (active only if its name is in the `tools` valve). Inside \
-`init_agent` you may also call `agent.add_hook(callback)` or `agent.hooks.add_hook(provider)` \
-for a HookProvider. A hook that raises aborts the whole run (`extension_error`); a tool that \
-raises only returns an error result to the model."""
+one instance of a `strands.plugins.Plugin` subclass whose `name` equals the extension's name \
+(`extensions/guard.py` or the package `extensions/guard/` -> `name = "guard"`), or a list of \
+Plugins and `strands.interventions.InterventionHandler`s, each named `"guard"` or \
+`"guard:<anything>"`. HIVE imports each extension on its own under a private module name (a \
+package's helpers import relatively, `from .rules import x`; extensions can't import each \
+other), calls `extension()`, gives the handlers to the entry agent, and attaches each plugin: \
+`init_agent(agent)` runs first, then every `@hook` method is registered for the event type in \
+its annotation, then every `@tool` method is added as a tool (active only if its name is in \
+the `tools` valve). Inside `init_agent` you may also call `agent.add_hook(callback)` or \
+`agent.hooks.add_hook(provider)` for a HookProvider, and build other agents (they get HIVE's \
+guards). A hook that raises aborts the whole run (`extension_error`); a tool that raises only \
+returns an error result to the model."""
 
 forbidden = [
-  "assigning `agent.model` (or `event.agent.model`), or calling `agent.model.update_config(...)`: the model and its parameters are fixed by the experiment (P3)",
+  "assigning `agent.model` or `agent.aux_model` (or `event.agent.model`), or calling `agent.model.update_config(...)`: the model and its parameters are fixed by the experiment (P3)",
   "importing `strands.models` or any model class (`BedrockModel`, `OpenAIModel`, `AnthropicModel`, ...), `openai`, `boto3`, `botocore` or `anthropic`",
   "`strands._middleware` and `strands.models.routing.ModelRouter`: private, provisional, and they route the model call",
-  "creating another `Agent` (a sub-agent) without passing `model=agent.model`: Strands defaults to `BedrockModel`, which HIVE disables",
-  "`aux_model`, or a `SummarizingConversationManager` given its own `summarization_agent` with a different model",
+  "giving any `Agent` a `model` or `aux_model` (another model object, or a model id string, which Strands turns into a `BedrockModel`): pass none and it gets the experiment's model; anything else is `model_mismatch`",
+  "giving any `Agent` a `session_manager`, `memory_manager`, `storage`, `sandbox`, `load_tools_from_directory=True` or its own `retry_strategy`: HIVE refuses to build it (isolation, spend)",
+  "importing `strands.session`, `strands.tools.mcp`, `mcp`, A2A agents, or the vended `http_request`, `web_fetch`, `mcp_router` and `a2a_client` tools: they reach outside the trial (isolation)",
 ]
 
 [[lifecycle]]
@@ -70,7 +76,7 @@ id = "before_tool_call"
 support = "supported"
 native_api = "@hook def f(self, event: BeforeToolCallEvent); for a whole batch, BeforeToolsEvent"
 can_modify = "event.tool_use (rewrite the 'input' dict), event.selected_tool (swap the tool object), event.cancel_tool = True or a message (the model sees it as an error result); BeforeToolsEvent.cancel cancels the batch"
-caveats = "Tools requested in one model turn run concurrently by default, so the events of one batch interleave. Tool names arrive in event.tool_use['name']."
+caveats = "Tools requested in one model turn run concurrently by default ([valves.tool_execution] executor), so the events of one batch interleave. Tool names arrive in event.tool_use['name']. For a policy (allow, deny, guide), an InterventionHandler returned by extension() is the declarative form."
 
 [[lifecycle]]
 id = "after_tool_call"
@@ -89,9 +95,9 @@ caveats = "A tool is offered to the model only if its name is in the tools valve
 [[lifecycle]]
 id = "compaction"
 support = "partial"
-native_api = "in init_agent: agent.conversation_manager = <your strands.agent.conversation_manager.ConversationManager subclass>"
+native_api = "[valves.context] chooses Strands' own managers and their parameters; for your own strategy, in init_agent: agent.conversation_manager = <your strands.agent.conversation_manager.ConversationManager subclass>"
 can_modify = "how agent.messages is trimmed or summarized: apply_management(agent) after each invocation, reduce_context(agent, e) on a context overflow"
-caveats = "HIVE's default is SlidingWindowConversationManager(window_size = the conversation_window valve), whose hooks are already registered before init_agent runs; replacing the attribute does not unregister them. A summarizing manager must use the agent's own model, never a second one (P3)."
+caveats = "The manager [valves.context] builds has its hooks registered before init_agent runs; replacing the attribute does not unregister them (set [valves.context] manager = \"null\" first). A summarizing manager uses the experiment's model; a summarization_agent you build is a guarded Agent on that model too (P3)."
 
 [[lifecycle]]
 id = "after_run"

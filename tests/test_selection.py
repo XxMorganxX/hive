@@ -5,7 +5,7 @@ import pytest
 
 from hive.contracts import Usage
 from hive.evaluate import EvalReport, TaskOutcome, TrialOutcome
-from hive.selection import Decision, decide, describe_rule
+from hive.selection import Decision, best_eligible, decide, describe_rule
 
 
 def report_scoring(*task_rewards: float, candidate_id: str = "c", **overrides) -> EvalReport:
@@ -157,3 +157,39 @@ def test_gain_clearly_above_a_decimal_margin_is_still_promoted():
     incumbent = report_scoring(*([1.0] * 7 + [0.0] * 3), candidate_id="inc")  # 0.7
     child = report_scoring(*([1.0] * 9 + [0.0] * 1), candidate_id="child")  # 0.9
     assert decide(child, incumbent, incumbent, margin=0.1).promoted
+
+
+# --- several children in one generation (tasks/harness2-adoptions.md §2) ------------------------
+
+ELIGIBLE = Decision(promoted=True, reason="promoted: ...")
+INELIGIBLE = Decision(promoted=False, reason="rejected: ...")
+
+
+def test_the_best_eligible_child_wins():
+    reports = [report_scoring(1, 1, 1, 0), report_scoring(1, 1, 1, 1), report_scoring(1, 1, 0, 0)]
+    assert best_eligible(reports, [ELIGIBLE, ELIGIBLE, INELIGIBLE]) == 1
+
+
+def test_an_ineligible_child_never_wins_even_with_the_top_score():
+    reports = [report_scoring(1, 1, 1, 0), report_scoring(1, 1, 1, 1)]
+    assert best_eligible(reports, [ELIGIBLE, INELIGIBLE]) == 0
+
+
+def test_a_tie_goes_to_the_earlier_child():
+    reports = [report_scoring(1, 1, 1, 0), report_scoring(1, 1, 0, 1)]
+    assert best_eligible(reports, [ELIGIBLE, ELIGIBLE]) == 0
+
+
+def test_no_eligible_child_means_no_winner():
+    assert best_eligible([report_scoring(1, 0, 0, 0)], [INELIGIBLE]) is None
+
+
+def test_the_rule_for_several_proposals_says_only_the_best_eligible_one_is_kept():
+    text = describe_rule(0.05, proposals_per_generation=2)
+    assert "2 proposals" in text
+    assert "highest" in text
+
+
+def test_the_rule_for_one_proposal_is_unchanged():
+    assert describe_rule(0.05) == describe_rule(0.05, proposals_per_generation=1)
+    assert "proposals" not in describe_rule(0.05)
