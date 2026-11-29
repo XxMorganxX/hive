@@ -19,7 +19,7 @@ Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-uv run pytest -q                                        # the whole suite; no network, no model calls
+uv run pytest -q                                        # the default suite: no network, no model calls, no Docker
 uv run hive run experiments/dryrun-exact-answer.toml    # the full loop with a scripted agent: $0
 uv run hive run experiments/dryrun-python-functions.toml
 ```
@@ -39,10 +39,35 @@ These need:
   - **Pi 0.75.3** on `PATH` (`pi --version`);
   - **Deep Agents / Strands:** their pinned venvs, built with `scripts/setup-framework-venvs.sh` (they go to `.venvs/`).
 - **Claude Code** on `PATH`, logged in. It is the overseer.
+- **Docker** (Docker Desktop on macOS) and the trial images. The real-run experiments set `[execution] backend = "docker"`.
+
+### Isolated trials (Docker)
+
+```bash
+scripts/build-images.sh            # pulls the pinned Python base; builds hive-pi, hive-deepagents, hive-strands
+uv run pytest -m docker            # the container tests: no model calls, nothing leaves the machine
+```
+
+With `backend = "docker"`, each trial runs in its own container:
+- **It sees only** its workdir and trace dir (read-write) and the files its adapter passes (read-only): no repository, no suite data, no hidden tests, no home directory. It runs as your user, never root, on a read-only root filesystem.
+- **Its only network path is the model gateway,** through a per-trial relay sidecar on an `--internal` network. External DNS and every other destination fail. HTTP(S) requests through the proxy variables are refused and recorded on the trial (`egress.json`, counted in the report and `summary.json`); a raw socket is blocked but not recorded.
+- **`python_functions` grades** in a separate no-network container, the only place its hidden cases are mounted.
+- **A timeout** stops the container itself.
+
+`run_meta.json` records the backend and every image id. Re-run `scripts/build-images.sh` after changing a Dockerfile, `docker/pi/package-lock.json` or a framework's `requirements.txt`: trials refuse a stale image. The dry runs stay on `backend = "host"` and need no Docker. A real agent on the host backend logs a warning, and its run is labelled unisolated.
 
 The same experiment runs on any framework: `experiments/{pi,deepagents,strands}-exact-answer.toml` differ only in the seed and the `[agent]` settings.
 
 Every tunable lives in the experiment file, including the model, trials per task, generations, promotion margin, dollar cap and overseer model. Change the file, not the code.
+
+`[overseer]` also holds four keys that belong to the controller, not to the overseer plug-in:
+
+| Key | Default | What it does |
+|---|---|---|
+| `attempt_evidence_generations` | `2` | The brief carries the children of this many recent generations, promoted and rejected, each with its diff against its parent, both reports and its traces (`context/attempts/`). `0` gives the incumbent's evidence alone. |
+| `attempt_evidence_max_bytes` | `50_000_000` | A cap on those children's copied traces, filled newest first. Diffs and reports always go in. |
+| `require_citations` | `true` | A changed child whose `RATIONALE.md` "Observed" part cites no existing path under `context/evidence/` or `context/attempts/` is rejected as `unjustified`, unscored. |
+| `scopes` | `[]` | One proposal per listed scope per generation, each with its own remit (`hive/overseers/claude_code/scopes/<scope>.md`: `topology`, `single_agent`). The best child that clears the bar is promoted. `[]` keeps one unscoped proposal. A null-control arm must run with the same list. |
 
 ## Plugging something in
 
@@ -63,9 +88,14 @@ uv run hive validate harnesses/pi-baseline   # check a candidate against its ada
 ## Status
 
 The scaffold runs end to end. Deliberately deferred work, each tied to a principle, is listed in [tasks/scaffold-contracts-and-loop.md](tasks/scaffold-contracts-and-loop.md):
-- container isolation for trials (Harbor);
 - multi-agent topology;
 - lower-bound selection;
 - the noise-floor run.
 
-Until container isolation lands, trials run on the host, so don't trust headline numbers from them.
+Trials run in containers with egress limited to the model gateway ([tasks/container-isolation.md](tasks/container-isolation.md)). Don't trust headline numbers from a run labelled unisolated.
+
+Improvements to the loop drawn from the Harness² paper are logged in [tasks/harness2-adoptions.md](tasks/harness2-adoptions.md). All four are in:
+- container isolation, with egress limited to the gateway ([tasks/container-isolation.md](tasks/container-isolation.md));
+- giving the overseer the traces of earlier children;
+- trace-cited rationales;
+- an option for scoped multi-proposal generations.

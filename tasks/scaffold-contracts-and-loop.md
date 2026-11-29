@@ -83,7 +83,7 @@ Spec lives in `docs/FOUNDING_PRINCIPLES.md` §5–§8. The code-level source of 
 
 ## Out of scope (deferred, tracked against principles)
 
-- Harbor suite and Docker isolation for agent-written code. The `python_functions` grader runs code in a local subprocess with a timeout, which is not a sandbox.
+- Harbor suite and Docker isolation for agent-written code. The `python_functions` grader runs code in a local subprocess with a timeout, which is not a sandbox. **2026-10-20: done: `[execution] backend = "docker"`, with egress limited to the gateway and the verifier in its own container. See [container-isolation.md](container-isolation.md). Harbor datasets as a suite are still deferred.**
 - Multi-agent topology (`topology.yaml` compiler for Pi).
 - Wilson lower-bound selection, a noise-floor run, valve diversity, `flips/` diffs, ATIF export.
 - Extension typecheck (`tsc --noEmit`) in Pi `validate`.
