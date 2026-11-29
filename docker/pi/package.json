@@ -1,0 +1,13 @@
+{
+  "name": "hive-pi-image",
+  "private": true,
+  "description": "Pi, pinned for HIVE's trial containers. The lock file pins every transitive package (P13).",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "0.75.3"
+  },
+  "overrides": {
+    "@earendil-works/pi-ai": "0.75.3",
+    "@earendil-works/pi-agent-core": "0.75.3",
+    "@earendil-works/pi-tui": "0.75.3"
+  }
+}
