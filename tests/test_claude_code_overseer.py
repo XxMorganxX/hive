@@ -506,7 +506,8 @@ def test_argv_has_every_required_flag(monkeypatch, fake_claude_bin, brief, tmp_p
     assert flag_value(argv, "--output-format") == "json"
     assert flag_value(argv, "--model") == "sonnet"
     assert flag_value(argv, "--tools") == "Read,Grep,Glob,Edit,Write"
-    assert "--no-session-persistence" in argv
+    # The session leaves a transcript so the Claude usage tracker counts it (developer-heaven spec 31).
+    assert "--no-session-persistence" not in argv
     assert float(flag_value(argv, "--max-budget-usd")) == 1.0
 
 

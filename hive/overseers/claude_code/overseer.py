@@ -222,7 +222,7 @@ class ClaudeCodeOverseer:
             # Skips the user's CLAUDE.md, skills, plugins and hooks, so nothing from this
             # machine steers the proposal or names paths outside the workspace.
             "--safe-mode",
-            "--no-session-persistence",
+            # No --no-session-persistence: the session must leave a transcript so the Claude usage tracker counts it (developer-heaven spec 31).
             "--max-budget-usd",
             str(self.settings.max_usd_per_proposal),
         ]
