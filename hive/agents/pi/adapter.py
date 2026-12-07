@@ -1,7 +1,8 @@
 """The Pi adapter: the only code in HIVE that knows Pi's CLI, file layout and event format.
 
 A Pi candidate is a directory of Pi-native files (see VALVES.md). Each task runs as one
-`pi --mode json -p` process. Behaviour below was checked against Pi 0.75.3's installed
+`pi --mode json -p` process. A candidate may also declare a team (`team.toml` plus
+`agents/<role>.md`, validated and shaped in team.py; tasks/pi-team-topologies.md). Behaviour below was checked against Pi 0.75.3's installed
 source (dist/config.js, dist/cli/args.js, dist/main.js, dist/core/resource-loader.js,
 dist/core/sdk.js, dist/core/skills.js, dist/modes/print-mode.js, pi-agent-core agent-loop.js):
 
@@ -141,6 +142,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from hive.agents.pi.surface import PI_SURFACE, SETTINGS_FILE_KEYS
+from hive.agents.pi.team import AGENTS_DIR, TEAM_FILE, TEAM_TOOLS, Team, read_team
 from hive.agents.pi.vendor_reference import REFERENCE_DIR
 from hive.agents.process import TRIAL_MARKER_ENV, TrialProcesses, new_trial_marker
 from hive.agents.references import missing_reference_problems
@@ -184,10 +186,13 @@ PACKAGE_MANIFEST = "package.json"
 # Directories Pi collects from a package's root besides, or instead of, its index file
 # (package-manager.js RESOURCE_TYPES); they would load files validation never saw.
 PACKAGE_RESOURCE_DIRS = ("extensions", "skills", "prompts", "themes")
-DIRECTORIES = (EXTENSIONS_DIR, SKILLS_DIR, PROMPTS_DIR)
+# agents/ and team.toml are the candidate's team (team.py); without them the candidate is one agent.
+DIRECTORIES = (EXTENSIONS_DIR, SKILLS_DIR, PROMPTS_DIR, AGENTS_DIR)
 ALLOWED_TOP_LEVEL = {
-    MANIFEST, "README.md", SYSTEM_PROMPT_FILE, APPEND_SYSTEM_PROMPT_FILE, SETTINGS_FILE, *DIRECTORIES,
+    MANIFEST, "README.md", SYSTEM_PROMPT_FILE, APPEND_SYSTEM_PROMPT_FILE, SETTINGS_FILE, TEAM_FILE, *DIRECTORIES,
 }  # fmt: skip
+# Directories whose paths a prompt may name; a named path must ship (hive.agents.references).
+REFERENCED_DIRECTORIES = (EXTENSIONS_DIR, SKILLS_DIR, AGENTS_DIR)
 # A template runs as `/<name> args`: no whitespace, and no ':' (skills run as `/skill:<name>`).
 PROMPT_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
 
@@ -281,6 +286,8 @@ class PiLayout:
     prompts: tuple[Path, ...]
     settings: Mapping[str, Any]  # the candidate's settings.json; {} when absent or invalid
     problems: tuple[str, ...]
+    team: Team | None = None  # team.toml with its roles; None for a single-agent candidate
+    roles: tuple[Path, ...] = ()  # the agents/<role>.md prompt files
 
 
 def read_layout(root: Path) -> PiLayout:
@@ -291,6 +298,7 @@ def read_layout(root: Path) -> PiLayout:
     skill_files: dict[str, set[str]] = {}
     file_skills: list[Path] = []
     prompts: list[Path] = []
+    role_files: list[PurePosixPath] = []
 
     for relative in content_files(root):
         parts = PurePosixPath(relative.as_posix()).parts
@@ -323,6 +331,11 @@ def read_layout(root: Path) -> PiLayout:
                 problems.append(f"'{relative.as_posix()}': prompt templates must be .md files directly in prompts/")
             else:
                 prompts.append(root / relative)
+        elif top == AGENTS_DIR:
+            role_files.append(PurePosixPath(relative.as_posix()))
+
+    team, team_problems = read_team(root, role_files)
+    problems.extend(team_problems)
 
     extensions = [ExtensionUnit(path, (path,)) for path in single_extensions]
     for name in sorted(packages):
@@ -370,6 +383,8 @@ def read_layout(root: Path) -> PiLayout:
         prompts=tuple(sorted(prompts)),
         settings=settings,
         problems=tuple(problems),
+        team=team,
+        roles=tuple(sorted(root / file for file in role_files)) if team is not None else (),
     )
 
 
@@ -616,6 +631,11 @@ def valve_problems(valves: Mapping[str, Any]) -> list[str]:
             # Tool names travel comma-joined in one --tools argument.
             if not isinstance(tool, str) or not tool.strip() or "," in tool or tool != tool.strip():
                 problems.append(f"valve 'tools' has an invalid tool name {tool!r}")
+            elif tool in TEAM_TOOLS:
+                problems.append(
+                    f"valve 'tools' lists '{tool}', a team tool: HIVE adds team tools to main from {TEAM_FILE}'s "
+                    "edges, so leave it out"
+                )
     return problems
 
 
@@ -957,6 +977,37 @@ def forbidden_call_problems(extensions: Sequence[ExtensionUnit], root: Path) -> 
     return problems
 
 
+# Only HIVE's team runtime builds agents (D12): a team is declared in team.toml so the overseer
+# sees it (P11) and every agent's calls are attributed (P12). Spawning `pi` through
+# child_process can't be caught statically; the post-run check catches it (unregistered_child).
+AGENT_SESSION_FACTORY = "createAgentSession"
+AGENT_SESSION_FACTORY_USE = re.compile(rf"(?<![\w$]){AGENT_SESSION_FACTORY}(?![\w$])")
+
+
+def agent_building_problems(extensions: Sequence[ExtensionUnit], root: Path) -> list[str]:
+    """Extension code that registers a team tool or uses createAgentSession, in any module of a
+    package. Static: a registerTool name given as a string literal, and the factory named in
+    code outside comments and strings (an import, a call, a reference) or as a whole string
+    literal (`sdk["createAgentSession"]`). A name assembled at runtime is not caught."""
+    problems = []
+    for path in (source for unit in extensions for source in unit.sources):
+        source = path.read_text(encoding="utf-8", errors="replace")
+        shown = path.relative_to(root).as_posix()
+        for name in literal_tool_names(source):
+            if name in TEAM_TOOLS:
+                problems.append(
+                    f"'{shown}' registers '{name}', a team tool only HIVE's team runtime may register; declare "
+                    f"helper agents in {TEAM_FILE} instead"
+                )
+        _, skeleton = code_views(source)
+        if AGENT_SESSION_FACTORY_USE.search(skeleton) or AGENT_SESSION_FACTORY in set(string_literals(source)):
+            problems.append(
+                f"'{shown}' uses {AGENT_SESSION_FACTORY}: extensions may not create agents; declare helper agents "
+                f"in {TEAM_FILE} instead"
+            )
+    return problems
+
+
 def extension_tool_problems(extensions: Sequence[ExtensionUnit], root: Path, valves: Mapping[str, Any]) -> list[str]:
     """Pi silently leaves out an extension tool whose name is not in --tools; catch the cases
     where the name is a string literal, in any module of a package. A name built at runtime
@@ -968,7 +1019,7 @@ def extension_tool_problems(extensions: Sequence[ExtensionUnit], root: Path, val
     problems = []
     for path in (source for unit in extensions for source in unit.sources):
         for name in literal_tool_names(path.read_text(encoding="utf-8", errors="replace")):
-            if name not in allowed:
+            if name not in allowed and name not in TEAM_TOOLS:  # agent_building_problems reports team tools
                 problems.append(
                     f"'{path.relative_to(root).as_posix()}' registers tool '{name}', which is not in "
                     "[valves].tools, so Pi would leave it inactive; add it to tools or remove the registration"
@@ -1059,7 +1110,8 @@ class PiAdapter:
             problems.extend(layout.problems)
             problems.extend(extension_tool_problems(layout.extensions, candidate.root, candidate.valves))
             problems.extend(forbidden_call_problems(layout.extensions, candidate.root))
-            problems.extend(missing_reference_problems(candidate.root, (EXTENSIONS_DIR, SKILLS_DIR)))
+            problems.extend(agent_building_problems(layout.extensions, candidate.root))
+            problems.extend(missing_reference_problems(candidate.root, REFERENCED_DIRECTORIES))
             return problems
         except Exception as error:  # validate must never raise; an unreadable candidate is a problem
             return [f"could not inspect candidate at {candidate.root}: {error}"]
