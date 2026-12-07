@@ -33,6 +33,7 @@ Every change to the controller, loop, graders, sandbox, gateway or recorded data
 
 | Date | Change | Why | Commit |
 |---|---|---|---|
+| 2026-12-07 | `.gitignore` rule `jobs/` anchored to `/jobs/`; the missing fixture `workspace_questions/server_build_wirefmt_version/files/packages/jobs/pyproject.toml` committed | The unanchored rule (meant for Harbor run outputs) hid a task fixture. Every clean clone, including the run worktree, had a broken task that couldn't be answered. The main working tree had the file, so its tests passed and hid the bug. | 513c054 (branch harder-suites) |
 | 2026-12-07 | `run_meta.json` gains `process` {pid, hostname} | The console can tell a killed run from a live one (a SIGKILL never reaches the finally block) | b2b84f1 (branch run-data-tracking) |
 | 2026-12-07 | Baseline before this work: commit 8f2ba84 (three 50-task suites, shared graders, `hive noise`) | Starting point | 8f2ba84 |
 
@@ -74,6 +75,7 @@ Every change to the controller, loop, graders, sandbox, gateway or recorded data
 | 2026-12-07 | smoke `pi-exact-answer` eval ×2 | $0.0012 |
 | 2026-12-07 | calibration, 3 suites × search × k=3 | $0.384 |
 | 2026-12-07 | calibration, python_functions + bug_fix × validation + held-out × k=3 | $0.121 |
+| 2026-12-07 | `hive noise` workspace_questions, 5 runs × 90 trials | $0.905 |
 
 ## Open questions
 
