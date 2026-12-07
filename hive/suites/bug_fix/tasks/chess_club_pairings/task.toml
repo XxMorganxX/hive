@@ -1,0 +1,14 @@
+id = "chess_club_pairings"
+split = "search"
+difficulty = "hard"
+theme = "ordering_boundaries"
+entry = "pairings.py"
+function = "pair_round"
+symptom = """
+The pairings for our club's Swiss tournament stop making sense after the first round. Going into round \
+3 of the autumn tournament, four of us had 2 points and four had 1, yet every player on 2 points was paired \
+against someone on 1 point. In a Swiss tournament players on equal points are paired with each other. \
+First-round pairings, when everyone is on 0 points, come out right.
+
+The pairing rules are the ones in the code's docstrings, and every round must follow them.
+"""

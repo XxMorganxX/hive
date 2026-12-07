@@ -1,0 +1,803 @@
+[
+ {
+  "args": [
+   [
+    {
+     "course": "CS 1110",
+     "term": "2024FA",
+     "credits": 4,
+     "grade": "A-"
+    },
+    {
+     "course": "MATH 1910",
+     "term": "2024FA",
+     "credits": 4,
+     "grade": "B+"
+    },
+    {
+     "course": "PE 1100",
+     "term": "2024FA",
+     "credits": 1,
+     "grade": "S"
+    },
+    {
+     "course": "PHYS 1112",
+     "term": "2025SP",
+     "credits": 4,
+     "grade": "B"
+    },
+    {
+     "course": "WRIT 1100",
+     "term": "2024FA",
+     "credits": 3,
+     "grade": "A"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "3.47",
+   "gpa_credits": 15,
+   "credits_earned": 16,
+   "terms": [
+    "2024FA",
+    "2025SP"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "ECON 1110",
+     "term": "2023FA",
+     "credits": 3,
+     "grade": "B-"
+    },
+    {
+     "course": "ECON 1120",
+     "term": "2024SP",
+     "credits": 3,
+     "grade": "W"
+    },
+    {
+     "course": "HIST 2500",
+     "term": "2023FA",
+     "credits": 3,
+     "grade": "C+"
+    },
+    {
+     "course": "MUSIC 1100",
+     "term": "2024SU",
+     "credits": 2,
+     "grade": "U"
+    },
+    {
+     "course": "SPAN 1210",
+     "term": "2024SP",
+     "credits": 4,
+     "grade": "B"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.70",
+   "gpa_credits": 10,
+   "credits_earned": 10,
+   "terms": [
+    "2023FA",
+    "2024SP",
+    "2024SU"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "BIO 1010",
+     "term": "2025SU",
+     "credits": 3,
+     "grade": "W"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": null,
+   "gpa_credits": 0,
+   "credits_earned": 0,
+   "terms": [
+    "2025SU"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "ART 1500",
+     "term": "2022FA",
+     "credits": 3,
+     "grade": "F"
+    },
+    {
+     "course": "ART 1600",
+     "term": "2023SP",
+     "credits": 3,
+     "grade": "D-"
+    },
+    {
+     "course": "ART 2500",
+     "term": "2023SU",
+     "credits": 3,
+     "grade": "A+"
+    },
+    {
+     "course": "ART 2600",
+     "term": "2023FA",
+     "credits": 3,
+     "grade": "C"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "1.75",
+   "gpa_credits": 12,
+   "credits_earned": 9,
+   "terms": [
+    "2022FA",
+    "2023SP",
+    "2023SU",
+    "2023FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "CHEM 2070",
+     "term": "2025SP",
+     "credits": 4,
+     "grade": "B"
+    },
+    {
+     "course": "CHEM 2080",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "B-"
+    },
+    {
+     "course": "CHEM 2080L",
+     "term": "2025FA",
+     "credits": 1,
+     "grade": "A"
+    },
+    {
+     "course": "MATH 2930",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "C+"
+    },
+    {
+     "course": "PE 1300",
+     "term": "2025SU",
+     "credits": 1,
+     "grade": "S"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.77",
+   "gpa_credits": 13,
+   "credits_earned": 14,
+   "terms": [
+    "2025SP",
+    "2025SU",
+    "2025FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "CS 2110",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "C"
+    },
+    {
+     "course": "CS 2110",
+     "term": "2025SP",
+     "credits": 4,
+     "grade": "A-"
+    },
+    {
+     "course": "MATH 1920",
+     "term": "2025SP",
+     "credits": 4,
+     "grade": "B+"
+    },
+    {
+     "course": "WRIT 1100",
+     "term": "2024FA",
+     "credits": 3,
+     "grade": "B"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.75",
+   "gpa_credits": 11,
+   "credits_earned": 11,
+   "terms": [
+    "2024FA",
+    "2025SP",
+    "2025FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "CHEM 2070",
+     "term": "2024FA",
+     "credits": 4,
+     "grade": "D"
+    },
+    {
+     "course": "CHEM 2070",
+     "term": "2024SU",
+     "credits": 4,
+     "grade": "B"
+    },
+    {
+     "course": "BIO 1440",
+     "term": "2024SP",
+     "credits": 4,
+     "grade": "A"
+    },
+    {
+     "course": "ENGL 1105",
+     "term": "2024SP",
+     "credits": 3,
+     "grade": "A-"
+    },
+    {
+     "course": "PE 1100",
+     "term": "2024SP",
+     "credits": 1,
+     "grade": "S"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.83",
+   "gpa_credits": 11,
+   "credits_earned": 12,
+   "terms": [
+    "2024SP",
+    "2024SU",
+    "2024FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "ECON 3130",
+     "term": "2026FA",
+     "credits": 4,
+     "grade": "F"
+    },
+    {
+     "course": "ECON 3130",
+     "term": "2026SP",
+     "credits": 4,
+     "grade": "C+"
+    },
+    {
+     "course": "ECON 3120",
+     "term": "2026SP",
+     "credits": 4,
+     "grade": "B"
+    },
+    {
+     "course": "STAT 2040",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "B+"
+    },
+    {
+     "course": "STAT 2040",
+     "term": "2025SP",
+     "credits": 4,
+     "grade": "W"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.10",
+   "gpa_credits": 12,
+   "credits_earned": 8,
+   "terms": [
+    "2025SP",
+    "2025FA",
+    "2026SP",
+    "2026FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "PHYS 2213",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "B-"
+    },
+    {
+     "course": "PHYS 2213",
+     "term": "2025SU",
+     "credits": 4,
+     "grade": "A"
+    },
+    {
+     "course": "PHYS 2213",
+     "term": "2024FA",
+     "credits": 4,
+     "grade": "F"
+    },
+    {
+     "course": "MATH 2940",
+     "term": "2025SP",
+     "credits": 4,
+     "grade": "A-"
+    },
+    {
+     "course": "MATH 2940",
+     "term": "2024FA",
+     "credits": 4,
+     "grade": "C"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "3.20",
+   "gpa_credits": 8,
+   "credits_earned": 8,
+   "terms": [
+    "2024FA",
+    "2025SP",
+    "2025SU",
+    "2025FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "SPAN 2090",
+     "term": "2023FA",
+     "credits": 4,
+     "grade": "U"
+    },
+    {
+     "course": "SPAN 2090",
+     "term": "2023SP",
+     "credits": 4,
+     "grade": "S"
+    },
+    {
+     "course": "LING 1101",
+     "term": "2023SP",
+     "credits": 3,
+     "grade": "B"
+    },
+    {
+     "course": "LING 1102",
+     "term": "2023FA",
+     "credits": 3,
+     "grade": "B+"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "3.15",
+   "gpa_credits": 6,
+   "credits_earned": 6,
+   "terms": [
+    "2023SP",
+    "2023FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "ORIE 3500",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "D-"
+    },
+    {
+     "course": "ORIE 3500",
+     "term": "2025SP",
+     "credits": 4,
+     "grade": "B+"
+    },
+    {
+     "course": "ORIE 3300",
+     "term": "2025SP",
+     "credits": 4,
+     "grade": "A"
+    },
+    {
+     "course": "CS 3110",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "C-"
+    },
+    {
+     "course": "CS 3110",
+     "term": "2025SU",
+     "credits": 4,
+     "grade": "A"
+    },
+    {
+     "course": "CS 3110",
+     "term": "2024FA",
+     "credits": 4,
+     "grade": "W"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.13",
+   "gpa_credits": 12,
+   "credits_earned": 12,
+   "terms": [
+    "2024FA",
+    "2025SP",
+    "2025SU",
+    "2025FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "ARCH 1101",
+     "term": "2024FA",
+     "credits": 6,
+     "grade": "C"
+    },
+    {
+     "course": "ARCH 1101",
+     "term": "2024SP",
+     "credits": 6,
+     "grade": "A"
+    },
+    {
+     "course": "ARCH 1101",
+     "term": "2025SP",
+     "credits": 6,
+     "grade": "W"
+    },
+    {
+     "course": "ARCH 1501",
+     "term": "2024SP",
+     "credits": 3,
+     "grade": "B"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.33",
+   "gpa_credits": 9,
+   "credits_earned": 9,
+   "terms": [
+    "2024SP",
+    "2024FA",
+    "2025SP"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "NS 1150",
+     "term": "2026FA",
+     "credits": 3,
+     "grade": "B"
+    },
+    {
+     "course": "NS 1150",
+     "term": "2026SU",
+     "credits": 3,
+     "grade": "A+"
+    },
+    {
+     "course": "NS 1220",
+     "term": "2026SU",
+     "credits": 3,
+     "grade": "A"
+    },
+    {
+     "course": "PSYCH 1101",
+     "term": "2026SP",
+     "credits": 3,
+     "grade": "A-"
+    },
+    {
+     "course": "PSYCH 1101",
+     "term": "2025FA",
+     "credits": 3,
+     "grade": "F"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "3.57",
+   "gpa_credits": 9,
+   "credits_earned": 9,
+   "terms": [
+    "2025FA",
+    "2026SP",
+    "2026SU",
+    "2026FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "MATH 1110",
+     "term": "2024FA",
+     "credits": 4,
+     "grade": "C-"
+    },
+    {
+     "course": "MATH 1110",
+     "term": "2024SP",
+     "credits": 4,
+     "grade": "B"
+    },
+    {
+     "course": "MATH 1120",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "C"
+    },
+    {
+     "course": "MATH 1120",
+     "term": "2025SP",
+     "credits": 4,
+     "grade": "A-"
+    },
+    {
+     "course": "PE 1500",
+     "term": "2024FA",
+     "credits": 1,
+     "grade": "U"
+    },
+    {
+     "course": "PE 1500",
+     "term": "2024SP",
+     "credits": 1,
+     "grade": "S"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "1.85",
+   "gpa_credits": 8,
+   "credits_earned": 8,
+   "terms": [
+    "2024SP",
+    "2024FA",
+    "2025SP",
+    "2025FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "CS 4820",
+     "term": "2026FA",
+     "credits": 4,
+     "grade": "D"
+    },
+    {
+     "course": "CS 4820",
+     "term": "2026SP",
+     "credits": 4,
+     "grade": "B"
+    },
+    {
+     "course": "CS 4820",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "W"
+    },
+    {
+     "course": "CS 4780",
+     "term": "2026FA",
+     "credits": 4,
+     "grade": "B+"
+    },
+    {
+     "course": "CS 4780",
+     "term": "2026SU",
+     "credits": 4,
+     "grade": "A"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.15",
+   "gpa_credits": 8,
+   "credits_earned": 8,
+   "terms": [
+    "2025FA",
+    "2026SP",
+    "2026SU",
+    "2026FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "GOVT 1111",
+     "term": "2023FA",
+     "credits": 4,
+     "grade": "B-"
+    },
+    {
+     "course": "GOVT 1111",
+     "term": "2023SP",
+     "credits": 4,
+     "grade": "A"
+    },
+    {
+     "course": "GOVT 1111",
+     "term": "2024SP",
+     "credits": 4,
+     "grade": "W"
+    },
+    {
+     "course": "GOVT 1817",
+     "term": "2023FA",
+     "credits": 4,
+     "grade": "C+"
+    },
+    {
+     "course": "GOVT 1817",
+     "term": "2022FA",
+     "credits": 4,
+     "grade": "A-"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.50",
+   "gpa_credits": 8,
+   "credits_earned": 8,
+   "terms": [
+    "2022FA",
+    "2023SP",
+    "2023FA",
+    "2024SP"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "AEM 2400",
+     "term": "2025FA",
+     "credits": 3,
+     "grade": "F"
+    },
+    {
+     "course": "AEM 2400",
+     "term": "2025SP",
+     "credits": 3,
+     "grade": "C"
+    },
+    {
+     "course": "AEM 2210",
+     "term": "2025FA",
+     "credits": 4,
+     "grade": "A-"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "2.11",
+   "gpa_credits": 7,
+   "credits_earned": 4,
+   "terms": [
+    "2025SP",
+    "2025FA"
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "course": "FREN 1210",
+     "term": "2024SU",
+     "credits": 4,
+     "grade": "W"
+    },
+    {
+     "course": "FREN 1210",
+     "term": "2024SP",
+     "credits": 4,
+     "grade": "B-"
+    },
+    {
+     "course": "FREN 1220",
+     "term": "2024FA",
+     "credits": 4,
+     "grade": "A"
+    },
+    {
+     "course": "FREN 1220",
+     "term": "2024SU",
+     "credits": 4,
+     "grade": "C-"
+    },
+    {
+     "course": "HADM 1360",
+     "term": "2024FA",
+     "credits": 3,
+     "grade": "B+"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "gpa": "3.34",
+   "gpa_credits": 11,
+   "credits_earned": 11,
+   "terms": [
+    "2024SP",
+    "2024SU",
+    "2024FA"
+   ]
+  }
+ }
+]

@@ -1,0 +1,2334 @@
+[
+ {
+  "args": [
+   {
+    "billing": [
+     "ana",
+     "ben",
+     "cho"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "billing",
+     "B-101"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-102"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-103"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-104"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-105"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "B-101",
+     "ana"
+    ],
+    [
+     "B-102",
+     "ben"
+    ],
+    [
+     "B-103",
+     "cho"
+    ],
+    [
+     "B-104",
+     "ana"
+    ],
+    [
+     "B-105",
+     "ben"
+    ]
+   ],
+   "load": {
+    "ana": 2,
+    "ben": 2,
+    "cho": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "billing": [
+     "ana",
+     "ben"
+    ],
+    "tech": [
+     "ben",
+     "dev",
+     "eli"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "tech",
+     "T-1"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-2"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-1"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-3"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-4"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-2"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-3"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "T-1",
+     "ben"
+    ],
+    [
+     "T-2",
+     "dev"
+    ],
+    [
+     "B-1",
+     "ana"
+    ],
+    [
+     "T-3",
+     "eli"
+    ],
+    [
+     "T-4",
+     "ben"
+    ],
+    [
+     "B-2",
+     "ben"
+    ],
+    [
+     "B-3",
+     "ana"
+    ]
+   ],
+   "load": {
+    "ana": 2,
+    "ben": 3,
+    "dev": 1,
+    "eli": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "tech": [
+     "kai",
+     "lia",
+     "mo",
+     "nia"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "tech",
+     "T-10"
+    ],
+    [
+     "leave",
+     "lia"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-11"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-12"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-13"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-14"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "T-10",
+     "kai"
+    ],
+    [
+     "T-11",
+     "mo"
+    ],
+    [
+     "T-12",
+     "nia"
+    ],
+    [
+     "T-13",
+     "kai"
+    ],
+    [
+     "T-14",
+     "mo"
+    ]
+   ],
+   "load": {
+    "kai": 2,
+    "mo": 2,
+    "nia": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "sales": [
+     "pat",
+     "quin",
+     "rae"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "sales",
+     "S-1"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-2"
+    ],
+    [
+     "leave",
+     "rae"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-3"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-4"
+    ],
+    [
+     "ticket",
+     "returns",
+     "R-1"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "S-1",
+     "pat"
+    ],
+    [
+     "S-2",
+     "quin"
+    ],
+    [
+     "S-3",
+     "pat"
+    ],
+    [
+     "S-4",
+     "quin"
+    ],
+    [
+     "R-1",
+     null
+    ]
+   ],
+   "load": {
+    "pat": 2,
+    "quin": 2
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "tech": []
+   },
+   [
+    [
+     "ticket",
+     "tech",
+     "T-1"
+    ],
+    [
+     "join",
+     "zoe",
+     [
+      "tech"
+     ]
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-2"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-3"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "T-1",
+     null
+    ],
+    [
+     "T-2",
+     "zoe"
+    ],
+    [
+     "T-3",
+     "zoe"
+    ]
+   ],
+   "load": {
+    "zoe": 2
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "billing": [
+     "ana",
+     "ben",
+     "cho"
+    ]
+   },
+   [
+    [
+     "leave",
+     "dan"
+    ],
+    [
+     "join",
+     "ben",
+     [
+      "billing"
+     ]
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-7"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-8"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-9"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-10"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "B-7",
+     "ana"
+    ],
+    [
+     "B-8",
+     "ben"
+    ],
+    [
+     "B-9",
+     "cho"
+    ],
+    [
+     "B-10",
+     "ana"
+    ]
+   ],
+   "load": {
+    "ana": 2,
+    "ben": 1,
+    "cho": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "tech": [
+     "kai",
+     "lia",
+     "mo",
+     "nia"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "tech",
+     "T-20"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-21"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-22"
+    ],
+    [
+     "leave",
+     "kai"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-23"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-24"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-25"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-26"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "T-20",
+     "kai"
+    ],
+    [
+     "T-21",
+     "lia"
+    ],
+    [
+     "T-22",
+     "mo"
+    ],
+    [
+     "T-23",
+     "nia"
+    ],
+    [
+     "T-24",
+     "lia"
+    ],
+    [
+     "T-25",
+     "mo"
+    ],
+    [
+     "T-26",
+     "nia"
+    ]
+   ],
+   "load": {
+    "kai": 1,
+    "lia": 2,
+    "mo": 2,
+    "nia": 2
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "billing": [
+     "ana",
+     "ben",
+     "cho",
+     "dan",
+     "eve"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "billing",
+     "B-1"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-2"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-3"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-4"
+    ],
+    [
+     "leave",
+     "ben"
+    ],
+    [
+     "leave",
+     "ana"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-5"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-6"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-7"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-8"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "B-1",
+     "ana"
+    ],
+    [
+     "B-2",
+     "ben"
+    ],
+    [
+     "B-3",
+     "cho"
+    ],
+    [
+     "B-4",
+     "dan"
+    ],
+    [
+     "B-5",
+     "eve"
+    ],
+    [
+     "B-6",
+     "cho"
+    ],
+    [
+     "B-7",
+     "dan"
+    ],
+    [
+     "B-8",
+     "eve"
+    ]
+   ],
+   "load": {
+    "ana": 1,
+    "ben": 1,
+    "cho": 2,
+    "dan": 2,
+    "eve": 2
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "tech": [
+     "kai",
+     "lia",
+     "mo"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "tech",
+     "T-1"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-2"
+    ],
+    [
+     "join",
+     "nia",
+     [
+      "tech"
+     ]
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-3"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-4"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-5"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-6"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-7"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "T-1",
+     "kai"
+    ],
+    [
+     "T-2",
+     "lia"
+    ],
+    [
+     "T-3",
+     "mo"
+    ],
+    [
+     "T-4",
+     "kai"
+    ],
+    [
+     "T-5",
+     "lia"
+    ],
+    [
+     "T-6",
+     "nia"
+    ],
+    [
+     "T-7",
+     "mo"
+    ]
+   ],
+   "load": {
+    "kai": 2,
+    "lia": 2,
+    "mo": 2,
+    "nia": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "billing": [
+     "ana",
+     "ben",
+     "cho"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "billing",
+     "B-1"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-2"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-3"
+    ],
+    [
+     "join",
+     "dan",
+     [
+      "billing"
+     ]
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-4"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-5"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-6"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-7"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-8"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "B-1",
+     "ana"
+    ],
+    [
+     "B-2",
+     "ben"
+    ],
+    [
+     "B-3",
+     "cho"
+    ],
+    [
+     "B-4",
+     "ana"
+    ],
+    [
+     "B-5",
+     "ben"
+    ],
+    [
+     "B-6",
+     "cho"
+    ],
+    [
+     "B-7",
+     "dan"
+    ],
+    [
+     "B-8",
+     "ana"
+    ]
+   ],
+   "load": {
+    "ana": 3,
+    "ben": 2,
+    "cho": 2,
+    "dan": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "billing": [
+     "ana",
+     "ben",
+     "cho"
+    ],
+    "tech": [
+     "ben",
+     "dev",
+     "eli"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "billing",
+     "B-1"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-2"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-1"
+    ],
+    [
+     "join",
+     "fay",
+     [
+      "billing",
+      "tech"
+     ]
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-2"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-3"
+    ],
+    [
+     "leave",
+     "ben"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-3"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-4"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-5"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-4"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-5"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-6"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "B-1",
+     "ana"
+    ],
+    [
+     "B-2",
+     "ben"
+    ],
+    [
+     "T-1",
+     "ben"
+    ],
+    [
+     "T-2",
+     "dev"
+    ],
+    [
+     "T-3",
+     "eli"
+    ],
+    [
+     "B-3",
+     "cho"
+    ],
+    [
+     "B-4",
+     "ana"
+    ],
+    [
+     "B-5",
+     "fay"
+    ],
+    [
+     "T-4",
+     "fay"
+    ],
+    [
+     "T-5",
+     "dev"
+    ],
+    [
+     "T-6",
+     "eli"
+    ]
+   ],
+   "load": {
+    "ana": 2,
+    "ben": 2,
+    "cho": 1,
+    "dev": 2,
+    "eli": 2,
+    "fay": 2
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "support": [
+     "amir",
+     "bea",
+     "cal",
+     "dina",
+     "ed"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "support",
+     "S-1"
+    ],
+    [
+     "ticket",
+     "support",
+     "S-2"
+    ],
+    [
+     "ticket",
+     "support",
+     "S-3"
+    ],
+    [
+     "leave",
+     "amir"
+    ],
+    [
+     "join",
+     "gus",
+     [
+      "support"
+     ]
+    ],
+    [
+     "ticket",
+     "support",
+     "S-4"
+    ],
+    [
+     "ticket",
+     "support",
+     "S-5"
+    ],
+    [
+     "ticket",
+     "support",
+     "S-6"
+    ],
+    [
+     "ticket",
+     "support",
+     "S-7"
+    ],
+    [
+     "ticket",
+     "support",
+     "S-8"
+    ],
+    [
+     "ticket",
+     "support",
+     "S-9"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "S-1",
+     "amir"
+    ],
+    [
+     "S-2",
+     "bea"
+    ],
+    [
+     "S-3",
+     "cal"
+    ],
+    [
+     "S-4",
+     "dina"
+    ],
+    [
+     "S-5",
+     "ed"
+    ],
+    [
+     "S-6",
+     "bea"
+    ],
+    [
+     "S-7",
+     "cal"
+    ],
+    [
+     "S-8",
+     "gus"
+    ],
+    [
+     "S-9",
+     "dina"
+    ]
+   ],
+   "load": {
+    "amir": 1,
+    "bea": 2,
+    "cal": 2,
+    "dina": 2,
+    "ed": 1,
+    "gus": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "returns": [
+     "ola",
+     "pim",
+     "quy"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "returns",
+     "R-1"
+    ],
+    [
+     "join",
+     "ray",
+     [
+      "returns"
+     ]
+    ],
+    [
+     "join",
+     "sol",
+     [
+      "returns"
+     ]
+    ],
+    [
+     "ticket",
+     "returns",
+     "R-2"
+    ],
+    [
+     "ticket",
+     "returns",
+     "R-3"
+    ],
+    [
+     "ticket",
+     "returns",
+     "R-4"
+    ],
+    [
+     "ticket",
+     "returns",
+     "R-5"
+    ],
+    [
+     "ticket",
+     "returns",
+     "R-6"
+    ],
+    [
+     "leave",
+     "pim"
+    ],
+    [
+     "ticket",
+     "returns",
+     "R-7"
+    ],
+    [
+     "ticket",
+     "returns",
+     "R-8"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "R-1",
+     "ola"
+    ],
+    [
+     "R-2",
+     "pim"
+    ],
+    [
+     "R-3",
+     "quy"
+    ],
+    [
+     "R-4",
+     "ola"
+    ],
+    [
+     "R-5",
+     "ray"
+    ],
+    [
+     "R-6",
+     "sol"
+    ],
+    [
+     "R-7",
+     "quy"
+    ],
+    [
+     "R-8",
+     "ola"
+    ]
+   ],
+   "load": {
+    "ola": 3,
+    "pim": 1,
+    "quy": 2,
+    "ray": 1,
+    "sol": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "tech": [
+     "kai",
+     "lia"
+    ],
+    "sales": [
+     "mo",
+     "nia",
+     "pat"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "sales",
+     "S-1"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-2"
+    ],
+    [
+     "leave",
+     "mo"
+    ],
+    [
+     "join",
+     "kai",
+     [
+      "sales"
+     ]
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-3"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-4"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-5"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-1"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-2"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-3"
+    ],
+    [
+     "join",
+     "quin",
+     [
+      "tech",
+      "sales"
+     ]
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-4"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-5"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-6"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-7"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "S-1",
+     "mo"
+    ],
+    [
+     "S-2",
+     "nia"
+    ],
+    [
+     "S-3",
+     "pat"
+    ],
+    [
+     "S-4",
+     "nia"
+    ],
+    [
+     "S-5",
+     "kai"
+    ],
+    [
+     "T-1",
+     "kai"
+    ],
+    [
+     "T-2",
+     "lia"
+    ],
+    [
+     "T-3",
+     "kai"
+    ],
+    [
+     "T-4",
+     "lia"
+    ],
+    [
+     "T-5",
+     "kai"
+    ],
+    [
+     "S-6",
+     "pat"
+    ],
+    [
+     "S-7",
+     "nia"
+    ]
+   ],
+   "load": {
+    "kai": 4,
+    "lia": 2,
+    "mo": 1,
+    "nia": 3,
+    "pat": 2
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "billing": [
+     "ana",
+     "ben",
+     "cho",
+     "dan"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "billing",
+     "B-1"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-2"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-3"
+    ],
+    [
+     "leave",
+     "cho"
+    ],
+    [
+     "leave",
+     "ana"
+    ],
+    [
+     "join",
+     "eve",
+     [
+      "billing"
+     ]
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-4"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-5"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-6"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-7"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "B-1",
+     "ana"
+    ],
+    [
+     "B-2",
+     "ben"
+    ],
+    [
+     "B-3",
+     "cho"
+    ],
+    [
+     "B-4",
+     "dan"
+    ],
+    [
+     "B-5",
+     "ben"
+    ],
+    [
+     "B-6",
+     "eve"
+    ],
+    [
+     "B-7",
+     "dan"
+    ]
+   ],
+   "load": {
+    "ana": 1,
+    "ben": 2,
+    "cho": 1,
+    "dan": 2,
+    "eve": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "night": [
+     "vic",
+     "wes",
+     "xan"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "night",
+     "N-1"
+    ],
+    [
+     "ticket",
+     "night",
+     "N-2"
+    ],
+    [
+     "leave",
+     "vic"
+    ],
+    [
+     "leave",
+     "wes"
+    ],
+    [
+     "ticket",
+     "night",
+     "N-3"
+    ],
+    [
+     "leave",
+     "xan"
+    ],
+    [
+     "ticket",
+     "night",
+     "N-4"
+    ],
+    [
+     "join",
+     "yas",
+     [
+      "night"
+     ]
+    ],
+    [
+     "join",
+     "zed",
+     [
+      "night"
+     ]
+    ],
+    [
+     "ticket",
+     "night",
+     "N-5"
+    ],
+    [
+     "ticket",
+     "night",
+     "N-6"
+    ],
+    [
+     "ticket",
+     "night",
+     "N-7"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "N-1",
+     "vic"
+    ],
+    [
+     "N-2",
+     "wes"
+    ],
+    [
+     "N-3",
+     "xan"
+    ],
+    [
+     "N-4",
+     null
+    ],
+    [
+     "N-5",
+     "yas"
+    ],
+    [
+     "N-6",
+     "zed"
+    ],
+    [
+     "N-7",
+     "yas"
+    ]
+   ],
+   "load": {
+    "vic": 1,
+    "wes": 1,
+    "xan": 1,
+    "yas": 2,
+    "zed": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "tech": [
+     "kai",
+     "lia",
+     "mo",
+     "nia",
+     "ola"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "tech",
+     "T-1"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-2"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-3"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-4"
+    ],
+    [
+     "join",
+     "pim",
+     [
+      "tech"
+     ]
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-5"
+    ],
+    [
+     "leave",
+     "lia"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-6"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-7"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-8"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-9"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-10"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "T-1",
+     "kai"
+    ],
+    [
+     "T-2",
+     "lia"
+    ],
+    [
+     "T-3",
+     "mo"
+    ],
+    [
+     "T-4",
+     "nia"
+    ],
+    [
+     "T-5",
+     "ola"
+    ],
+    [
+     "T-6",
+     "kai"
+    ],
+    [
+     "T-7",
+     "mo"
+    ],
+    [
+     "T-8",
+     "nia"
+    ],
+    [
+     "T-9",
+     "pim"
+    ],
+    [
+     "T-10",
+     "ola"
+    ]
+   ],
+   "load": {
+    "kai": 2,
+    "lia": 1,
+    "mo": 2,
+    "nia": 2,
+    "ola": 2,
+    "pim": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "chat": [
+     "ari",
+     "bo",
+     "cy",
+     "di"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "chat",
+     "C-1"
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-2"
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-3"
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-4"
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-5"
+    ],
+    [
+     "join",
+     "eva",
+     [
+      "chat"
+     ]
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-6"
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-7"
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-8"
+    ],
+    [
+     "join",
+     "fin",
+     [
+      "chat"
+     ]
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-9"
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-10"
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-11"
+    ],
+    [
+     "ticket",
+     "chat",
+     "C-12"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "C-1",
+     "ari"
+    ],
+    [
+     "C-2",
+     "bo"
+    ],
+    [
+     "C-3",
+     "cy"
+    ],
+    [
+     "C-4",
+     "di"
+    ],
+    [
+     "C-5",
+     "ari"
+    ],
+    [
+     "C-6",
+     "bo"
+    ],
+    [
+     "C-7",
+     "cy"
+    ],
+    [
+     "C-8",
+     "di"
+    ],
+    [
+     "C-9",
+     "ari"
+    ],
+    [
+     "C-10",
+     "eva"
+    ],
+    [
+     "C-11",
+     "bo"
+    ],
+    [
+     "C-12",
+     "cy"
+    ]
+   ],
+   "load": {
+    "ari": 3,
+    "bo": 3,
+    "cy": 3,
+    "di": 2,
+    "eva": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "billing": [
+     "ana",
+     "ben",
+     "cho"
+    ],
+    "tech": [
+     "dev",
+     "eli"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "billing",
+     "B-1"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-1"
+    ],
+    [
+     "join",
+     "ana",
+     [
+      "billing",
+      "tech"
+     ]
+    ],
+    [
+     "join",
+     "gil",
+     [
+      "billing"
+     ]
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-2"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-3"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-4"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-5"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-2"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-3"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-4"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "B-1",
+     "ana"
+    ],
+    [
+     "T-1",
+     "dev"
+    ],
+    [
+     "B-2",
+     "ben"
+    ],
+    [
+     "B-3",
+     "cho"
+    ],
+    [
+     "B-4",
+     "ana"
+    ],
+    [
+     "B-5",
+     "gil"
+    ],
+    [
+     "T-2",
+     "eli"
+    ],
+    [
+     "T-3",
+     "dev"
+    ],
+    [
+     "T-4",
+     "ana"
+    ]
+   ],
+   "load": {
+    "ana": 3,
+    "ben": 1,
+    "cho": 1,
+    "dev": 2,
+    "eli": 1,
+    "gil": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "vip": [
+     "hal",
+     "ivy"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "vip",
+     "V-1"
+    ],
+    [
+     "ticket",
+     "vip",
+     "V-2"
+    ],
+    [
+     "ticket",
+     "vip",
+     "V-3"
+    ],
+    [
+     "join",
+     "jon",
+     [
+      "vip"
+     ]
+    ],
+    [
+     "ticket",
+     "vip",
+     "V-4"
+    ],
+    [
+     "join",
+     "kim",
+     [
+      "vip"
+     ]
+    ],
+    [
+     "ticket",
+     "vip",
+     "V-5"
+    ],
+    [
+     "ticket",
+     "vip",
+     "V-6"
+    ],
+    [
+     "ticket",
+     "vip",
+     "V-7"
+    ],
+    [
+     "ticket",
+     "vip",
+     "V-8"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "V-1",
+     "hal"
+    ],
+    [
+     "V-2",
+     "ivy"
+    ],
+    [
+     "V-3",
+     "hal"
+    ],
+    [
+     "V-4",
+     "ivy"
+    ],
+    [
+     "V-5",
+     "hal"
+    ],
+    [
+     "V-6",
+     "jon"
+    ],
+    [
+     "V-7",
+     "ivy"
+    ],
+    [
+     "V-8",
+     "kim"
+    ]
+   ],
+   "load": {
+    "hal": 3,
+    "ivy": 3,
+    "jon": 1,
+    "kim": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "sales": [
+     "mo",
+     "nia",
+     "pat",
+     "quin"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "sales",
+     "S-1"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-2"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-3"
+    ],
+    [
+     "join",
+     "rae",
+     [
+      "sales"
+     ]
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-4"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-5"
+    ],
+    [
+     "leave",
+     "quin"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-6"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-7"
+    ],
+    [
+     "ticket",
+     "sales",
+     "S-8"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "S-1",
+     "mo"
+    ],
+    [
+     "S-2",
+     "nia"
+    ],
+    [
+     "S-3",
+     "pat"
+    ],
+    [
+     "S-4",
+     "quin"
+    ],
+    [
+     "S-5",
+     "mo"
+    ],
+    [
+     "S-6",
+     "nia"
+    ],
+    [
+     "S-7",
+     "pat"
+    ],
+    [
+     "S-8",
+     "rae"
+    ]
+   ],
+   "load": {
+    "mo": 2,
+    "nia": 2,
+    "pat": 2,
+    "quin": 1,
+    "rae": 1
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "billing": [
+     "ana",
+     "ben"
+    ],
+    "tech": [
+     "cho",
+     "dan",
+     "eve"
+    ]
+   },
+   [
+    [
+     "ticket",
+     "tech",
+     "T-1"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-2"
+    ],
+    [
+     "leave",
+     "cho"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-3"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-4"
+    ],
+    [
+     "join",
+     "cho",
+     [
+      "tech",
+      "billing"
+     ]
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-5"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-6"
+    ],
+    [
+     "ticket",
+     "tech",
+     "T-7"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-1"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-2"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-3"
+    ],
+    [
+     "ticket",
+     "billing",
+     "B-4"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "assigned": [
+    [
+     "T-1",
+     "cho"
+    ],
+    [
+     "T-2",
+     "dan"
+    ],
+    [
+     "T-3",
+     "eve"
+    ],
+    [
+     "T-4",
+     "dan"
+    ],
+    [
+     "T-5",
+     "eve"
+    ],
+    [
+     "T-6",
+     "dan"
+    ],
+    [
+     "T-7",
+     "cho"
+    ],
+    [
+     "B-1",
+     "ana"
+    ],
+    [
+     "B-2",
+     "ben"
+    ],
+    [
+     "B-3",
+     "cho"
+    ],
+    [
+     "B-4",
+     "ana"
+    ]
+   ],
+   "load": {
+    "ana": 2,
+    "ben": 1,
+    "cho": 3,
+    "dan": 3,
+    "eve": 2
+   }
+  }
+ }
+]

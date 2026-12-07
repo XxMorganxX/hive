@@ -1,0 +1,628 @@
+[
+ {
+  "args": [
+   "# Release checklist\n\nSteps we follow for every release.\n\n## Before the freeze ##\n- update the changelog\n## Freeze\n### Notes\n## After the freeze\n### Notes\n#not-a-heading because no space\n    # indented four spaces is not a heading\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Release checklist",
+    "anchor": "release-checklist"
+   },
+   {
+    "level": 2,
+    "title": "Before the freeze",
+    "anchor": "before-the-freeze"
+   },
+   {
+    "level": 2,
+    "title": "Freeze",
+    "anchor": "freeze"
+   },
+   {
+    "level": 3,
+    "title": "Notes",
+    "anchor": "notes"
+   },
+   {
+    "level": 2,
+    "title": "After the freeze",
+    "anchor": "after-the-freeze"
+   },
+   {
+    "level": 3,
+    "title": "Notes",
+    "anchor": "notes-1"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Installing the CLI\n\n## With pip\n```bash\n# create a virtual environment first\npython3 -m venv .venv\n# then install\npip install docs-cli\n```\n\n## From source\n```\n# clone\ngit clone https://example.org/docs-cli.git\n```\n## Checking it works\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Installing the CLI",
+    "anchor": "installing-the-cli"
+   },
+   {
+    "level": 2,
+    "title": "With pip",
+    "anchor": "with-pip"
+   },
+   {
+    "level": 2,
+    "title": "From source",
+    "anchor": "from-source"
+   },
+   {
+    "level": 2,
+    "title": "Checking it works",
+    "anchor": "checking-it-works"
+   }
+  ]
+ },
+ {
+  "args": [
+   "Just a paragraph.\n\nAnd another one, with a #hashtag.\n"
+  ],
+  "kwargs": {},
+  "expected": []
+ },
+ {
+  "args": [
+   "# Plugins\n\n## Writing a plugin\n```python\n# plugin.py\ndef setup(app):\n    # register the hook\n    app.connect(\"build\", on_build)\n```\n## Registering it\n```toml\n# docs.toml\n[plugins]\nnames = [\"plugin\"]\n```\n## Troubleshooting & FAQ\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Plugins",
+    "anchor": "plugins"
+   },
+   {
+    "level": 2,
+    "title": "Writing a plugin",
+    "anchor": "writing-a-plugin"
+   },
+   {
+    "level": 2,
+    "title": "Registering it",
+    "anchor": "registering-it"
+   },
+   {
+    "level": 2,
+    "title": "Troubleshooting & FAQ",
+    "anchor": "troubleshooting--faq"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Title #\n## C# tips\n## Ends with hash#\n#### Spaces   ###   \n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Title",
+    "anchor": "title"
+   },
+   {
+    "level": 2,
+    "title": "C# tips",
+    "anchor": "c-tips"
+   },
+   {
+    "level": 2,
+    "title": "Ends with hash#",
+    "anchor": "ends-with-hash"
+   },
+   {
+    "level": 4,
+    "title": "Spaces",
+    "anchor": "spaces"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Deploying the site\n\n## Build\n~~~bash\n# build the static files\nmake html\n# Output\nls build/\n~~~\n## Publish\n## Output\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Deploying the site",
+    "anchor": "deploying-the-site"
+   },
+   {
+    "level": 2,
+    "title": "Build",
+    "anchor": "build"
+   },
+   {
+    "level": 2,
+    "title": "Publish",
+    "anchor": "publish"
+   },
+   {
+    "level": 2,
+    "title": "Output",
+    "anchor": "output"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Writing pages\n\n## Code samples\nWrap a sample in three backticks. To show that markup itself, use four:\n\n````markdown\n## Example\n```python\n# say hello\nprint(\"hello\")\n```\n````\n\n## Headings\nUse one top-level heading per page.\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Writing pages",
+    "anchor": "writing-pages"
+   },
+   {
+    "level": 2,
+    "title": "Code samples",
+    "anchor": "code-samples"
+   },
+   {
+    "level": 2,
+    "title": "Headings",
+    "anchor": "headings"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Style guide\n\n## Fences\nWe write fences with tildes in this guide so samples can hold backticks:\n\n~~~~markdown\n# Page title\n```\n# not a heading either\n```\n~~~\n## Section\n~~~~\n\n## Lists\n## Tables\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Style guide",
+    "anchor": "style-guide"
+   },
+   {
+    "level": 2,
+    "title": "Fences",
+    "anchor": "fences"
+   },
+   {
+    "level": 2,
+    "title": "Lists",
+    "anchor": "lists"
+   },
+   {
+    "level": 2,
+    "title": "Tables",
+    "anchor": "tables"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Config reference\n\n## Paths\n```ini\n# home directory, ~ is expanded\n~~~ = home\n# output\nout = ~/site\n```\n## Themes\n### Output\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Config reference",
+    "anchor": "config-reference"
+   },
+   {
+    "level": 2,
+    "title": "Paths",
+    "anchor": "paths"
+   },
+   {
+    "level": 2,
+    "title": "Themes",
+    "anchor": "themes"
+   },
+   {
+    "level": 3,
+    "title": "Output",
+    "anchor": "output"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Nesting fences\n\n## How deep can it go\n`````\n````markdown\n# Outer example\n```text\n## inner\n````\n# still inside the five\n`````\n## Summary\n## Summary\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Nesting fences",
+    "anchor": "nesting-fences"
+   },
+   {
+    "level": 2,
+    "title": "How deep can it go",
+    "anchor": "how-deep-can-it-go"
+   },
+   {
+    "level": 2,
+    "title": "Summary",
+    "anchor": "summary"
+   },
+   {
+    "level": 2,
+    "title": "Summary",
+    "anchor": "summary-1"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Snippets\n\n## Long fence\n````\n# shell prompt\n```\n## Fake section inside the block\n````\n## Real section\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Snippets",
+    "anchor": "snippets"
+   },
+   {
+    "level": 2,
+    "title": "Long fence",
+    "anchor": "long-fence"
+   },
+   {
+    "level": 2,
+    "title": "Real section",
+    "anchor": "real-section"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Language tags\n\n## Tagging samples\n````markdown\n```python\n# a comment\n```\n## inside still\n````\n## Next steps\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Language tags",
+    "anchor": "language-tags"
+   },
+   {
+    "level": 2,
+    "title": "Tagging samples",
+    "anchor": "tagging-samples"
+   },
+   {
+    "level": 2,
+    "title": "Next steps",
+    "anchor": "next-steps"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Quick start\n\n1. Install:\n   ~~~bash\n   # needs Python 3.11\n   pip install docs-cli\n   ~~~   \n2. Run it.\n\n## Next\n## Build & Serve\n   ~~~~\n   ~~~\n   ## served at localhost\n   ~~~~\n### Done\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Quick start",
+    "anchor": "quick-start"
+   },
+   {
+    "level": 2,
+    "title": "Next",
+    "anchor": "next"
+   },
+   {
+    "level": 2,
+    "title": "Build & Serve",
+    "anchor": "build--serve"
+   },
+   {
+    "level": 3,
+    "title": "Done",
+    "anchor": "done"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# API\n\n## Requests\n````\n```http\n# GET /pages\n```\n````\n## Responses\n````\n```json\n# 200 OK\n```\n````\n## Requests\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "API",
+    "anchor": "api"
+   },
+   {
+    "level": 2,
+    "title": "Requests",
+    "anchor": "requests"
+   },
+   {
+    "level": 2,
+    "title": "Responses",
+    "anchor": "responses"
+   },
+   {
+    "level": 2,
+    "title": "Requests",
+    "anchor": "requests-1"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Templates\n\n## Page template\n~~~~~\n~~~\n# Title\n~~~\n## Section\n~~~~~\n## Partials\n~~~\n# partial name\n~~~\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Templates",
+    "anchor": "templates"
+   },
+   {
+    "level": 2,
+    "title": "Page template",
+    "anchor": "page-template"
+   },
+   {
+    "level": 2,
+    "title": "Partials",
+    "anchor": "partials"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Glossary\n\n## Build\nThe step that turns pages into HTML.\n## Theme\n```\n# theme.toml\nname = \"plain\"\n```"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Glossary",
+    "anchor": "glossary"
+   },
+   {
+    "level": 2,
+    "title": "Build",
+    "anchor": "build"
+   },
+   {
+    "level": 2,
+    "title": "Theme",
+    "anchor": "theme"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Admonitions\n\n## Syntax\n````markdown\n!!! note\n    Notes are indented.\n```\n# a fenced sample inside the note\n```\n## Rendered as a box\n````\n\n## Types\n## Nesting\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Admonitions",
+    "anchor": "admonitions"
+   },
+   {
+    "level": 2,
+    "title": "Syntax",
+    "anchor": "syntax"
+   },
+   {
+    "level": 2,
+    "title": "Types",
+    "anchor": "types"
+   },
+   {
+    "level": 2,
+    "title": "Nesting",
+    "anchor": "nesting"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Including files\n\n## The include directive\nWrite it on its own line:\n\n````\n```include\npath: snippets/setup.md\n```\n# Setup\n## Requirements\n````\n\n## Relative paths\n## Missing files\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Including files",
+    "anchor": "including-files"
+   },
+   {
+    "level": 2,
+    "title": "The include directive",
+    "anchor": "the-include-directive"
+   },
+   {
+    "level": 2,
+    "title": "Relative paths",
+    "anchor": "relative-paths"
+   },
+   {
+    "level": 2,
+    "title": "Missing files",
+    "anchor": "missing-files"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Content tabs\n\n## Two tabs\n````markdown\n=== \"pip\"\n    ```\n    # pip install docs-cli\n    ```\n=== \"conda\"\n## Tab titles\n````\n## Three tabs\n````markdown\n```\n# third tab\n```\n### Tab order\n````\n### Tab order\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Content tabs",
+    "anchor": "content-tabs"
+   },
+   {
+    "level": 2,
+    "title": "Two tabs",
+    "anchor": "two-tabs"
+   },
+   {
+    "level": 2,
+    "title": "Three tabs",
+    "anchor": "three-tabs"
+   },
+   {
+    "level": 3,
+    "title": "Tab order",
+    "anchor": "tab-order"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Callouts\n\n## Writing a callout\n~~~~markdown\n~~~\n# Warning\n~~~\n## After the callout\n~~~~\n## Callout colours\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Callouts",
+    "anchor": "callouts"
+   },
+   {
+    "level": 2,
+    "title": "Writing a callout",
+    "anchor": "writing-a-callout"
+   },
+   {
+    "level": 2,
+    "title": "Callout colours",
+    "anchor": "callout-colours"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Front matter\n\n## Fields\n````yaml\n```\n# title: shown in the browser tab\n```\n# description: used by search\n`````\n## Defaults\n## Fields\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Front matter",
+    "anchor": "front-matter"
+   },
+   {
+    "level": 2,
+    "title": "Fields",
+    "anchor": "fields"
+   },
+   {
+    "level": 2,
+    "title": "Defaults",
+    "anchor": "defaults"
+   },
+   {
+    "level": 2,
+    "title": "Fields",
+    "anchor": "fields-1"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Troubleshooting\n\n## A section is missing from the outline\nCheck that headings are not inside a code sample:\n\n````markdown\n## Install\n```\n## Usage\n~~~\n# this line is code\n~~~\n````\n\n## The page is blank\n## The page is blank\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Troubleshooting",
+    "anchor": "troubleshooting"
+   },
+   {
+    "level": 2,
+    "title": "A section is missing from the outline",
+    "anchor": "a-section-is-missing-from-the-outline"
+   },
+   {
+    "level": 2,
+    "title": "The page is blank",
+    "anchor": "the-page-is-blank"
+   },
+   {
+    "level": 2,
+    "title": "The page is blank",
+    "anchor": "the-page-is-blank-1"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Highlighting\n\n## Languages\n```\nStart a sample with a language name:\n```python\n# everything up to the next bare fence is still this sample\n## Not a section\n```\n## Line numbers\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Highlighting",
+    "anchor": "highlighting"
+   },
+   {
+    "level": 2,
+    "title": "Languages",
+    "anchor": "languages"
+   },
+   {
+    "level": 2,
+    "title": "Line numbers",
+    "anchor": "line-numbers"
+   }
+  ]
+ },
+ {
+  "args": [
+   "# Upgrading to 3.0\n\n## Fence changes\n````diff\n- ```\n+ ```text\n```\n# old comment style\n```\n## Removed options\n````\n## New options\n### Removed options\n"
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "level": 1,
+    "title": "Upgrading to 3.0",
+    "anchor": "upgrading-to-30"
+   },
+   {
+    "level": 2,
+    "title": "Fence changes",
+    "anchor": "fence-changes"
+   },
+   {
+    "level": 2,
+    "title": "New options",
+    "anchor": "new-options"
+   },
+   {
+    "level": 3,
+    "title": "Removed options",
+    "anchor": "removed-options"
+   }
+  ]
+ }
+]

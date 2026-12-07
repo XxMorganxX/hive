@@ -1,0 +1,14 @@
+id = "library_loan_policies"
+split = "search"
+difficulty = "hard"
+theme = "shared_state"
+entry = "desk.py"
+function = "run_desk"
+symptom = """
+Changing the loan rules for one kind of item changes them for everything. This morning the desk set the \
+loan period for DVDs to 5 days, and from then on books, periodicals and every other item went out for 5 \
+days too. Changes to the rules for all items at once behave as expected.
+
+Every loan and the end-of-day rules must follow the rules set on each kind and the way kinds take rules \
+from their parent kinds, as the code's docstrings describe.
+"""

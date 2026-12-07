@@ -1,0 +1,15 @@
+id = "card_fee_passthrough"
+split = "search"
+difficulty = "hard"
+theme = "money_numbers"
+entry = "checkout.py"
+function = "card_checkout"
+symptom = """
+We pass card fees on to customers, so that after the card processor takes its fee we keep the full \
+invoice amount. Customers who pay small invoices with a corporate card leave us short, though: a 12.00 \
+invoice was charged at 12.34, the processor took its 0.60 minimum fee, and we kept only 11.74. Larger \
+corporate-card invoices don't seem to lose money.
+
+What each customer is charged must follow the rule in the code's docstrings, for every card type and \
+every invoice amount.
+"""

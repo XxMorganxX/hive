@@ -1,0 +1,1097 @@
+[
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Northwind",
+      "number": "N-881",
+      "po": "PO-2231",
+      "amount": 129900
+     },
+     {
+      "supplier": "Fabrikam",
+      "number": "F-17",
+      "po": "PO-2240",
+      "amount": 48250
+     },
+     {
+      "supplier": "Contoso",
+      "number": "7731",
+      "po": "PO-2198",
+      "amount": 310000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "N-881",
+     "F-17",
+     "7731"
+    ],
+    "errors": [],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Northwind",
+      "number": "N-882",
+      "po": "",
+      "amount": 45000
+     },
+     {
+      "supplier": "Fabrikam",
+      "number": "F-18",
+      "po": "PO-2241",
+      "amount": 0
+     },
+     {
+      "supplier": "Litware",
+      "number": "L-5",
+      "po": "PO-2250",
+      "amount": 725000
+     },
+     {
+      "supplier": "Northwind",
+      "number": "N-882",
+      "po": "PO-2231",
+      "amount": 45000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "L-5"
+    ],
+    "errors": [
+     "Northwind N-882: missing purchase order",
+     "Fabrikam F-18: amount must be above zero",
+     "Northwind N-882: duplicate of an invoice already received"
+    ],
+    "warnings": [
+     "Litware L-5: 725000 is over the approval limit"
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    []
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [],
+    "errors": [],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Tailspin",
+      "number": "TS-1001",
+      "po": "PO-3000",
+      "amount": -1500
+     },
+     {
+      "supplier": "Tailspin",
+      "number": "TS-1001",
+      "po": " ",
+      "amount": -1500
+     }
+    ]
+   ],
+   100000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [],
+    "errors": [
+     "Tailspin TS-1001: amount must be above zero",
+     "Tailspin TS-1001: missing purchase order",
+     "Tailspin TS-1001: amount must be above zero",
+     "Tailspin TS-1001: duplicate of an invoice already received"
+    ],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Adatum",
+      "number": "A-1",
+      "po": "PO-1",
+      "amount": 10000
+     }
+    ],
+    [
+     {
+      "supplier": "Adatum",
+      "number": "A-2",
+      "po": "PO-1",
+      "amount": 20000
+     }
+    ],
+    [
+     {
+      "supplier": "Adatum",
+      "number": "A-3",
+      "po": "PO-2",
+      "amount": 30000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "A-1"
+    ],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "A-2"
+    ],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "A-3"
+    ],
+    "errors": [],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Proseware",
+      "number": "P-90",
+      "po": "PO-77",
+      "amount": 990000
+     },
+     {
+      "supplier": "Proseware",
+      "number": "P-91",
+      "po": "PO-77",
+      "amount": 12000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "P-90",
+     "P-91"
+    ],
+    "errors": [],
+    "warnings": [
+     "Proseware P-90: 990000 is over the approval limit"
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Northwind",
+      "number": "N-900",
+      "po": "",
+      "amount": 52000
+     },
+     {
+      "supplier": "Fabrikam",
+      "number": "F-30",
+      "po": "PO-2260",
+      "amount": 61000
+     }
+    ],
+    [
+     {
+      "supplier": "Contoso",
+      "number": "7800",
+      "po": "PO-2270",
+      "amount": 88000
+     },
+     {
+      "supplier": "Litware",
+      "number": "L-9",
+      "po": "",
+      "amount": 14000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "F-30"
+    ],
+    "errors": [
+     "Northwind N-900: missing purchase order"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "7800"
+    ],
+    "errors": [
+     "Litware L-9: missing purchase order"
+    ],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Fabrikam",
+      "number": "F-40",
+      "po": "PO-2300",
+      "amount": 640000
+     }
+    ],
+    [
+     {
+      "supplier": "Fabrikam",
+      "number": "F-41",
+      "po": "PO-2301",
+      "amount": 70000
+     }
+    ],
+    [
+     {
+      "supplier": "Fabrikam",
+      "number": "F-42",
+      "po": "PO-2302",
+      "amount": 880000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "F-40"
+    ],
+    "errors": [],
+    "warnings": [
+     "Fabrikam F-40: 640000 is over the approval limit"
+    ]
+   },
+   {
+    "accepted": [
+     "F-41"
+    ],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "F-42"
+    ],
+    "errors": [],
+    "warnings": [
+     "Fabrikam F-42: 880000 is over the approval limit"
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Contoso",
+      "number": "7810",
+      "po": "",
+      "amount": 30000
+     }
+    ],
+    [
+     {
+      "supplier": "Contoso",
+      "number": "7811",
+      "po": "PO-2280",
+      "amount": 25000
+     },
+     {
+      "supplier": "Contoso",
+      "number": "7812",
+      "po": "PO-2280",
+      "amount": 26000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [],
+    "errors": [
+     "Contoso 7810: missing purchase order"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "7811",
+     "7812"
+    ],
+    "errors": [],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Northwind",
+      "number": "N-950",
+      "po": "PO-2400",
+      "amount": 73000
+     },
+     {
+      "supplier": "Litware",
+      "number": "L-12",
+      "po": "PO-2401",
+      "amount": 15500
+     }
+    ],
+    [
+     {
+      "supplier": "Northwind",
+      "number": "N-950",
+      "po": "PO-2400",
+      "amount": 73000
+     },
+     {
+      "supplier": "Northwind",
+      "number": "N-951",
+      "po": "PO-2400",
+      "amount": 8000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "N-950",
+     "L-12"
+    ],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "N-951"
+    ],
+    "errors": [
+     "Northwind N-950: duplicate of an invoice already received"
+    ],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Tailspin",
+      "number": "TS-2001",
+      "po": "",
+      "amount": 41000
+     }
+    ],
+    [
+     {
+      "supplier": "Tailspin",
+      "number": "TS-2001",
+      "po": "PO-3100",
+      "amount": 41000
+     },
+     {
+      "supplier": "Tailspin",
+      "number": "TS-2002",
+      "po": "PO-3100",
+      "amount": 39000
+     }
+    ],
+    [
+     {
+      "supplier": "Tailspin",
+      "number": "TS-2002",
+      "po": "PO-3100",
+      "amount": 39000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [],
+    "errors": [
+     "Tailspin TS-2001: missing purchase order"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "TS-2002"
+    ],
+    "errors": [
+     "Tailspin TS-2001: duplicate of an invoice already received"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [],
+    "errors": [
+     "Tailspin TS-2002: duplicate of an invoice already received"
+    ],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Adatum",
+      "number": "A-77",
+      "po": "PO-12",
+      "amount": 560000
+     },
+     {
+      "supplier": "Proseware",
+      "number": "P-120",
+      "po": "PO-13",
+      "amount": 0
+     }
+    ],
+    [
+     {
+      "supplier": "Proseware",
+      "number": "P-120",
+      "po": "PO-13",
+      "amount": 4500
+     },
+     {
+      "supplier": "Adatum",
+      "number": "A-78",
+      "po": "PO-12",
+      "amount": 21000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "A-77"
+    ],
+    "errors": [
+     "Proseware P-120: amount must be above zero"
+    ],
+    "warnings": [
+     "Adatum A-77: 560000 is over the approval limit"
+    ]
+   },
+   {
+    "accepted": [
+     "A-78"
+    ],
+    "errors": [
+     "Proseware P-120: duplicate of an invoice already received"
+    ],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Contoso",
+      "number": "8001",
+      "po": "PO-2500",
+      "amount": 12000
+     },
+     {
+      "supplier": "Fabrikam",
+      "number": "8001",
+      "po": "PO-2501",
+      "amount": 12000
+     }
+    ],
+    [
+     {
+      "supplier": "Contoso",
+      "number": "8001",
+      "po": "PO-2500",
+      "amount": 12000
+     }
+    ],
+    [
+     {
+      "supplier": "Fabrikam",
+      "number": "8002",
+      "po": "",
+      "amount": 9900
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "8001",
+     "8001"
+    ],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [],
+    "errors": [
+     "Contoso 8001: duplicate of an invoice already received"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [],
+    "errors": [
+     "Fabrikam 8002: missing purchase order"
+    ],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Litware",
+      "number": "L-30",
+      "po": "PO-2600",
+      "amount": 250000
+     }
+    ],
+    [],
+    [
+     {
+      "supplier": "Litware",
+      "number": "L-30",
+      "po": "PO-2600",
+      "amount": 250000
+     },
+     {
+      "supplier": "Litware",
+      "number": "L-31",
+      "po": "PO-2601",
+      "amount": 350000
+     }
+    ]
+   ],
+   300000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "L-30"
+    ],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "L-31"
+    ],
+    "errors": [
+     "Litware L-30: duplicate of an invoice already received"
+    ],
+    "warnings": [
+     "Litware L-31: 350000 is over the approval limit"
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Northwind",
+      "number": "N-990",
+      "po": "PO-2700",
+      "amount": 18000
+     },
+     {
+      "supplier": "Northwind",
+      "number": "N-991",
+      "po": "",
+      "amount": 22000
+     },
+     {
+      "supplier": "Northwind",
+      "number": "N-992",
+      "po": "PO-2700",
+      "amount": -500
+     }
+    ],
+    [
+     {
+      "supplier": "Northwind",
+      "number": "N-991",
+      "po": "PO-2700",
+      "amount": 22000
+     },
+     {
+      "supplier": "Northwind",
+      "number": "N-993",
+      "po": "PO-2700",
+      "amount": 610000
+     }
+    ],
+    [
+     {
+      "supplier": "Northwind",
+      "number": "N-993",
+      "po": "PO-2700",
+      "amount": 610000
+     },
+     {
+      "supplier": "Northwind",
+      "number": "N-994",
+      "po": "PO-2701",
+      "amount": 31000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "N-990"
+    ],
+    "errors": [
+     "Northwind N-991: missing purchase order",
+     "Northwind N-992: amount must be above zero"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "N-993"
+    ],
+    "errors": [
+     "Northwind N-991: duplicate of an invoice already received"
+    ],
+    "warnings": [
+     "Northwind N-993: 610000 is over the approval limit"
+    ]
+   },
+   {
+    "accepted": [
+     "N-994"
+    ],
+    "errors": [
+     "Northwind N-993: duplicate of an invoice already received"
+    ],
+    "warnings": [
+     "Northwind N-993: 610000 is over the approval limit"
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Proseware",
+      "number": "P-200",
+      "po": "PO-40",
+      "amount": 48000
+     }
+    ],
+    [
+     {
+      "supplier": "Proseware",
+      "number": "P-201",
+      "po": "PO-41",
+      "amount": 51000
+     }
+    ],
+    [
+     {
+      "supplier": "Proseware",
+      "number": "P-200",
+      "po": "PO-40",
+      "amount": 48000
+     },
+     {
+      "supplier": "Adatum",
+      "number": "A-90",
+      "po": "",
+      "amount": 7000
+     }
+    ]
+   ],
+   50000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "P-200"
+    ],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "P-201"
+    ],
+    "errors": [],
+    "warnings": [
+     "Proseware P-201: 51000 is over the approval limit"
+    ]
+   },
+   {
+    "accepted": [],
+    "errors": [
+     "Proseware P-200: duplicate of an invoice already received",
+     "Adatum A-90: missing purchase order"
+    ],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Fabrikam",
+      "number": "F-60",
+      "po": "PO-2800",
+      "amount": 15000
+     },
+     {
+      "supplier": "Fabrikam",
+      "number": "F-60",
+      "po": "PO-2800",
+      "amount": 15000
+     }
+    ],
+    [
+     {
+      "supplier": "Fabrikam",
+      "number": "F-60",
+      "po": "PO-2800",
+      "amount": 15000
+     }
+    ],
+    [
+     {
+      "supplier": "Fabrikam",
+      "number": "F-61",
+      "po": "PO-2801",
+      "amount": 15000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "F-60"
+    ],
+    "errors": [
+     "Fabrikam F-60: duplicate of an invoice already received"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [],
+    "errors": [
+     "Fabrikam F-60: duplicate of an invoice already received"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "F-61"
+    ],
+    "errors": [],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Tailspin",
+      "number": "TS-3001",
+      "po": "PO-3200",
+      "amount": 705000
+     }
+    ],
+    [
+     {
+      "supplier": "Contoso",
+      "number": "8100",
+      "po": "PO-2900",
+      "amount": 999000
+     },
+     {
+      "supplier": "Tailspin",
+      "number": "TS-3001",
+      "po": "PO-3200",
+      "amount": 705000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "TS-3001"
+    ],
+    "errors": [],
+    "warnings": [
+     "Tailspin TS-3001: 705000 is over the approval limit"
+    ]
+   },
+   {
+    "accepted": [
+     "8100"
+    ],
+    "errors": [
+     "Tailspin TS-3001: duplicate of an invoice already received"
+    ],
+    "warnings": [
+     "Contoso 8100: 999000 is over the approval limit",
+     "Tailspin TS-3001: 705000 is over the approval limit"
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Adatum",
+      "number": "A-300",
+      "po": "",
+      "amount": 0
+     }
+    ],
+    [
+     {
+      "supplier": "Adatum",
+      "number": "A-301",
+      "po": "PO-20",
+      "amount": 13000
+     }
+    ],
+    [
+     {
+      "supplier": "Adatum",
+      "number": "A-300",
+      "po": "PO-20",
+      "amount": 13000
+     }
+    ],
+    [
+     {
+      "supplier": "Adatum",
+      "number": "A-302",
+      "po": "PO-20",
+      "amount": 13000
+     }
+    ]
+   ],
+   500000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [],
+    "errors": [
+     "Adatum A-300: missing purchase order",
+     "Adatum A-300: amount must be above zero"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "A-301"
+    ],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [],
+    "errors": [
+     "Adatum A-300: duplicate of an invoice already received"
+    ],
+    "warnings": []
+   },
+   {
+    "accepted": [
+     "A-302"
+    ],
+    "errors": [],
+    "warnings": []
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    [
+     {
+      "supplier": "Litware",
+      "number": "L-50",
+      "po": "PO-3300",
+      "amount": 120000
+     },
+     {
+      "supplier": "Contoso",
+      "number": "8200",
+      "po": "PO-3301",
+      "amount": 80000
+     }
+    ],
+    [
+     {
+      "supplier": "Litware",
+      "number": "L-51",
+      "po": "PO-3302",
+      "amount": 95000
+     }
+    ],
+    [
+     {
+      "supplier": "Contoso",
+      "number": "8200",
+      "po": "PO-3301",
+      "amount": 80000
+     },
+     {
+      "supplier": "Litware",
+      "number": "L-52",
+      "po": "",
+      "amount": 60000
+     }
+    ]
+   ],
+   100000
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accepted": [
+     "L-50",
+     "8200"
+    ],
+    "errors": [],
+    "warnings": [
+     "Litware L-50: 120000 is over the approval limit"
+    ]
+   },
+   {
+    "accepted": [
+     "L-51"
+    ],
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "accepted": [],
+    "errors": [
+     "Contoso 8200: duplicate of an invoice already received",
+     "Litware L-52: missing purchase order"
+    ],
+    "warnings": []
+   }
+  ]
+ }
+]

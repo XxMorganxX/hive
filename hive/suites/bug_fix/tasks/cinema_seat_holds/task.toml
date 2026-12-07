@@ -1,0 +1,14 @@
+id = "cinema_seat_holds"
+split = "heldout"
+difficulty = "hard"
+theme = "shared_state"
+entry = "box_office.py"
+function = "run_screening"
+symptom = """
+Customers are being told that free seats are taken. Someone held seat G7 for the evening screening and \
+walked away without paying; a quarter of an hour later the seat map showed G7 as free again, but when the \
+next customer tried to hold it, the box office answered "taken". Seats nobody had held before can be held \
+and bought without trouble.
+
+Once a hold has lapsed, the box office must treat it exactly as the code's docstrings describe.
+"""

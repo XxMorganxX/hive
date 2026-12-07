@@ -1,0 +1,14 @@
+id = "marathon_start_waves"
+split = "search"
+difficulty = "hard"
+theme = "ordering_boundaries"
+entry = "waves.py"
+function = "plan_waves"
+symptom = """
+Runners are missing from the marathon's start-wave plan. For the club relay trial we had 21 runners in 4 \
+waves, and the plan put 5 runners in each wave; the slowest runner, who had registered like everyone \
+else, wasn't in any wave and had no start time. When the field divides evenly between the waves, the \
+plan is right.
+
+Every runner must be in exactly one wave, with the waves laid out as the code's docstrings describe.
+"""

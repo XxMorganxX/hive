@@ -1,0 +1,17 @@
+id = "elevator_stop_planner"
+split = "search"
+difficulty = "hard"
+theme = "ordering_boundaries"
+entry = "planner.py"
+function = "stop_order"
+symptom = """
+Tenants say the lift in the office tower stops for them going the wrong way. Someone on a middle floor \
+presses "down" while the car is on its way up to a higher floor, the car stops for them anyway, they \
+step in and ride all the way up before going down. And when the car stops at a floor for a passenger \
+getting out, the light on that floor's button for the other direction goes out too, and the car never \
+comes back for whoever pressed it. When everyone who is waiting wants to go the same way \
+the car is already going, the stops come in the right order.
+
+The car must answer calls by directional collective control, exactly as the planner's documentation \
+lays out the rules, for every mix of calls.
+"""

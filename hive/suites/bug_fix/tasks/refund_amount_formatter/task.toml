@@ -1,5 +1,5 @@
 id = "refund_amount_formatter"
-split = "heldout"
+split = "validation"
 difficulty = "easy"
 theme = "money_numbers"
 entry = "money.py"

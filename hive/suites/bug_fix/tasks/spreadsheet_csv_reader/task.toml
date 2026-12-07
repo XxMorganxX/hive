@@ -1,5 +1,5 @@
 id = "spreadsheet_csv_reader"
-split = "heldout"
+split = "validation"
 difficulty = "hard"
 theme = "parsing"
 entry = "csvreader.py"

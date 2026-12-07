@@ -1,5 +1,5 @@
 id = "phone_number_normalizer"
-split = "validation"
+split = "heldout"
 difficulty = "easy"
 theme = "parsing"
 entry = "phones.py"

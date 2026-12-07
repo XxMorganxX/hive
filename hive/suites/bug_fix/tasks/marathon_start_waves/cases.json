@@ -1,0 +1,2576 @@
+[
+ {
+  "args": [
+   [
+    {
+     "bib": 3041,
+     "registered": 510,
+     "predicted": "5:17:00"
+    },
+    {
+     "bib": 3019,
+     "registered": 398,
+     "predicted": "3:41:00"
+    },
+    {
+     "bib": 4467,
+     "registered": 440,
+     "predicted": null
+    },
+    {
+     "bib": 2188,
+     "registered": 452,
+     "predicted": "3:41:00"
+    },
+    {
+     "bib": 4699,
+     "registered": 977,
+     "predicted": "2:50:11"
+    },
+    {
+     "bib": 2792,
+     "registered": 544,
+     "predicted": "5:23:00"
+    },
+    {
+     "bib": 1308,
+     "registered": 331,
+     "predicted": "4:02:00"
+    },
+    {
+     "bib": 3900,
+     "registered": 284,
+     "predicted": "5:18:33"
+    },
+    {
+     "bib": 2777,
+     "registered": 870,
+     "predicted": "3:43:00"
+    },
+    {
+     "bib": 2749,
+     "registered": 914,
+     "predicted": "3:44:00"
+    },
+    {
+     "bib": 4821,
+     "registered": 489,
+     "predicted": "3:44:00"
+    },
+    {
+     "bib": 2914,
+     "registered": 407,
+     "predicted": "4:06:00"
+    }
+   ],
+   4,
+   "08:00",
+   10
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "08:00",
+    "bibs": [
+     4699,
+     3019,
+     2188
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:10",
+    "bibs": [
+     2777,
+     4821,
+     2749
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:20",
+    "bibs": [
+     1308,
+     2914,
+     3041
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "08:30",
+    "bibs": [
+     3900,
+     2792,
+     4467
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 2565,
+     "registered": 203,
+     "predicted": "2:45:00"
+    },
+    {
+     "bib": 2050,
+     "registered": 581,
+     "predicted": "2:45:00"
+    },
+    {
+     "bib": 1440,
+     "registered": 950,
+     "predicted": "5:21:52"
+    },
+    {
+     "bib": 3767,
+     "registered": 475,
+     "predicted": "4:41:55"
+    },
+    {
+     "bib": 88,
+     "registered": 155,
+     "predicted": "4:11:00"
+    },
+    {
+     "bib": 4710,
+     "registered": 254,
+     "predicted": "3:18:00"
+    },
+    {
+     "bib": 942,
+     "registered": 197,
+     "predicted": "5:04:00"
+    },
+    {
+     "bib": 2418,
+     "registered": 602,
+     "predicted": "5:24:00"
+    },
+    {
+     "bib": 3798,
+     "registered": 315,
+     "predicted": "3:42:15"
+    },
+    {
+     "bib": 2196,
+     "registered": 650,
+     "predicted": "3:42:15"
+    },
+    {
+     "bib": 3051,
+     "registered": 814,
+     "predicted": "5:06:00"
+    },
+    {
+     "bib": 1760,
+     "registered": 505,
+     "predicted": "3:25:00"
+    },
+    {
+     "bib": 287,
+     "registered": 358,
+     "predicted": "5:14:00"
+    },
+    {
+     "bib": 2530,
+     "registered": 499,
+     "predicted": "2:37:00"
+    },
+    {
+     "bib": 4640,
+     "registered": 323,
+     "predicted": "2:37:00"
+    }
+   ],
+   3,
+   "07:30",
+   12
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "07:30",
+    "bibs": [
+     4640,
+     2530,
+     2565,
+     2050,
+     4710
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "07:42",
+    "bibs": [
+     1760,
+     3798,
+     2196,
+     88,
+     3767
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "07:54",
+    "bibs": [
+     942,
+     3051,
+     287,
+     1440,
+     2418
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 1116,
+     "registered": 450,
+     "predicted": "3:26:50"
+    },
+    {
+     "bib": 3111,
+     "registered": 901,
+     "predicted": "3:26:50"
+    },
+    {
+     "bib": 520,
+     "registered": 182,
+     "predicted": "3:27:00"
+    },
+    {
+     "bib": 1684,
+     "registered": 556,
+     "predicted": "5:42:00"
+    },
+    {
+     "bib": 1084,
+     "registered": 533,
+     "predicted": "3:04:00"
+    },
+    {
+     "bib": 4159,
+     "registered": 714,
+     "predicted": "4:41:00"
+    },
+    {
+     "bib": 472,
+     "registered": 173,
+     "predicted": "3:43:20"
+    },
+    {
+     "bib": 547,
+     "registered": 193,
+     "predicted": null
+    },
+    {
+     "bib": 4361,
+     "registered": 835,
+     "predicted": "4:15:00"
+    },
+    {
+     "bib": 1494,
+     "registered": 693,
+     "predicted": "3:46:00"
+    },
+    {
+     "bib": 3560,
+     "registered": 488,
+     "predicted": "5:00:00"
+    },
+    {
+     "bib": 4024,
+     "registered": 104,
+     "predicted": "4:30:00"
+    },
+    {
+     "bib": 2477,
+     "registered": 850,
+     "predicted": "4:30:00"
+    },
+    {
+     "bib": 1927,
+     "registered": 675,
+     "predicted": "4:11:25"
+    },
+    {
+     "bib": 3370,
+     "registered": 318,
+     "predicted": "4:11:25"
+    },
+    {
+     "bib": 44,
+     "registered": 127,
+     "predicted": "4:11:25"
+    },
+    {
+     "bib": 2582,
+     "registered": 249,
+     "predicted": "4:49:59"
+    },
+    {
+     "bib": 296,
+     "registered": 605,
+     "predicted": "5:14:00"
+    },
+    {
+     "bib": 4517,
+     "registered": 504,
+     "predicted": null
+    },
+    {
+     "bib": 4678,
+     "registered": 777,
+     "predicted": "5:42:00"
+    }
+   ],
+   5,
+   "08:15",
+   8
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "08:15",
+    "bibs": [
+     1084,
+     1116,
+     3111,
+     520
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:23",
+    "bibs": [
+     472,
+     1494,
+     44,
+     3370
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:31",
+    "bibs": [
+     1927,
+     4361,
+     4024,
+     2477
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "08:39",
+    "bibs": [
+     4159,
+     2582,
+     3560,
+     296
+    ]
+   },
+   {
+    "wave": "E",
+    "start": "08:47",
+    "bibs": [
+     1684,
+     4678,
+     547,
+     4517
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 3079,
+     "registered": 589,
+     "predicted": "4:10:00"
+    },
+    {
+     "bib": 1452,
+     "registered": 426,
+     "predicted": "4:15:00"
+    },
+    {
+     "bib": 1143,
+     "registered": 821,
+     "predicted": "5:01:00"
+    },
+    {
+     "bib": 4403,
+     "registered": 687,
+     "predicted": "2:42:11"
+    },
+    {
+     "bib": 1366,
+     "registered": 204,
+     "predicted": "4:47:55"
+    },
+    {
+     "bib": 3808,
+     "registered": 155,
+     "predicted": "4:59:00"
+    },
+    {
+     "bib": 4411,
+     "registered": 625,
+     "predicted": "5:01:00"
+    },
+    {
+     "bib": 953,
+     "registered": 357,
+     "predicted": "2:50:00"
+    },
+    {
+     "bib": 364,
+     "registered": 721,
+     "predicted": "2:33:51"
+    },
+    {
+     "bib": 61,
+     "registered": 677,
+     "predicted": null
+    },
+    {
+     "bib": 2399,
+     "registered": 984,
+     "predicted": "2:54:00"
+    },
+    {
+     "bib": 3376,
+     "registered": 274,
+     "predicted": "2:54:00"
+    },
+    {
+     "bib": 808,
+     "registered": 216,
+     "predicted": "4:23:00"
+    },
+    {
+     "bib": 116,
+     "registered": 110,
+     "predicted": "4:11:56"
+    },
+    {
+     "bib": 3719,
+     "registered": 710,
+     "predicted": "4:11:56"
+    },
+    {
+     "bib": 4622,
+     "registered": 675,
+     "predicted": null
+    },
+    {
+     "bib": 1978,
+     "registered": 852,
+     "predicted": "4:11:56"
+    },
+    {
+     "bib": 1370,
+     "registered": 406,
+     "predicted": "4:47:00"
+    }
+   ],
+   6,
+   "09:00",
+   5
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "09:00",
+    "bibs": [
+     364,
+     4403,
+     953
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "09:05",
+    "bibs": [
+     3376,
+     2399,
+     3079
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "09:10",
+    "bibs": [
+     116,
+     3719,
+     1978
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "09:15",
+    "bibs": [
+     1452,
+     808,
+     1370
+    ]
+   },
+   {
+    "wave": "E",
+    "start": "09:20",
+    "bibs": [
+     1366,
+     3808,
+     4411
+    ]
+   },
+   {
+    "wave": "F",
+    "start": "09:25",
+    "bibs": [
+     1143,
+     4622,
+     61
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 1617,
+     "registered": 161,
+     "predicted": "4:41:23"
+    },
+    {
+     "bib": 2318,
+     "registered": 905,
+     "predicted": "3:45:37"
+    },
+    {
+     "bib": 2866,
+     "registered": 359,
+     "predicted": "2:44:00"
+    },
+    {
+     "bib": 4094,
+     "registered": 700,
+     "predicted": "2:46:43"
+    },
+    {
+     "bib": 4271,
+     "registered": 323,
+     "predicted": "2:55:00"
+    },
+    {
+     "bib": 4333,
+     "registered": 868,
+     "predicted": "3:40:00"
+    },
+    {
+     "bib": 1310,
+     "registered": 393,
+     "predicted": "3:59:00"
+    },
+    {
+     "bib": 1934,
+     "registered": 672,
+     "predicted": "3:59:00"
+    },
+    {
+     "bib": 4282,
+     "registered": 235,
+     "predicted": "4:21:33"
+    },
+    {
+     "bib": 3907,
+     "registered": 927,
+     "predicted": "4:59:00"
+    },
+    {
+     "bib": 4335,
+     "registered": 466,
+     "predicted": "5:41:00"
+    },
+    {
+     "bib": 3160,
+     "registered": 153,
+     "predicted": "5:01:00"
+    },
+    {
+     "bib": 1378,
+     "registered": 615,
+     "predicted": null
+    },
+    {
+     "bib": 4804,
+     "registered": 781,
+     "predicted": "3:48:00"
+    },
+    {
+     "bib": 1623,
+     "registered": 448,
+     "predicted": "5:05:00"
+    },
+    {
+     "bib": 1297,
+     "registered": 520,
+     "predicted": "5:17:00"
+    }
+   ],
+   2,
+   "07:45",
+   15
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "07:45",
+    "bibs": [
+     2866,
+     4094,
+     4271,
+     4333,
+     2318,
+     4804,
+     1310,
+     1934
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:00",
+    "bibs": [
+     4282,
+     1617,
+     3907,
+     3160,
+     1623,
+     1297,
+     4335,
+     1378
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 1349,
+     "registered": 382,
+     "predicted": "2:38:00"
+    },
+    {
+     "bib": 3067,
+     "registered": 890,
+     "predicted": null
+    },
+    {
+     "bib": 147,
+     "registered": 963,
+     "predicted": "5:38:00"
+    },
+    {
+     "bib": 3117,
+     "registered": 853,
+     "predicted": null
+    },
+    {
+     "bib": 4488,
+     "registered": 644,
+     "predicted": null
+    },
+    {
+     "bib": 1017,
+     "registered": 969,
+     "predicted": null
+    },
+    {
+     "bib": 2391,
+     "registered": 140,
+     "predicted": "5:38:00"
+    },
+    {
+     "bib": 2104,
+     "registered": 296,
+     "predicted": "5:38:00"
+    },
+    {
+     "bib": 2859,
+     "registered": 181,
+     "predicted": "5:38:00"
+    },
+    {
+     "bib": 3798,
+     "registered": 783,
+     "predicted": "5:38:00"
+    },
+    {
+     "bib": 3570,
+     "registered": 897,
+     "predicted": null
+    },
+    {
+     "bib": 2422,
+     "registered": 597,
+     "predicted": "3:39:00"
+    },
+    {
+     "bib": 832,
+     "registered": 243,
+     "predicted": null
+    }
+   ],
+   4,
+   "08:00",
+   10
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "08:00",
+    "bibs": [
+     1349,
+     2422,
+     2391
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:10",
+    "bibs": [
+     2859,
+     2104,
+     3798
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:20",
+    "bibs": [
+     147,
+     832,
+     4488
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "08:30",
+    "bibs": [
+     3117,
+     3067,
+     3570,
+     1017
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 3153,
+     "registered": 832,
+     "predicted": "3:54:00"
+    },
+    {
+     "bib": 1279,
+     "registered": 386,
+     "predicted": "4:24:00"
+    },
+    {
+     "bib": 3963,
+     "registered": 927,
+     "predicted": "4:03:00"
+    },
+    {
+     "bib": 1577,
+     "registered": 302,
+     "predicted": "5:42:00"
+    },
+    {
+     "bib": 3069,
+     "registered": 380,
+     "predicted": "4:20:00"
+    },
+    {
+     "bib": 1505,
+     "registered": 966,
+     "predicted": "4:22:00"
+    },
+    {
+     "bib": 1428,
+     "registered": 367,
+     "predicted": "3:37:27"
+    },
+    {
+     "bib": 4029,
+     "registered": 191,
+     "predicted": "3:37:27"
+    },
+    {
+     "bib": 2490,
+     "registered": 449,
+     "predicted": "2:46:41"
+    },
+    {
+     "bib": 3801,
+     "registered": 144,
+     "predicted": "3:23:39"
+    },
+    {
+     "bib": 2092,
+     "registered": 957,
+     "predicted": "4:56:00"
+    },
+    {
+     "bib": 2640,
+     "registered": 736,
+     "predicted": "4:56:00"
+    },
+    {
+     "bib": 3683,
+     "registered": 528,
+     "predicted": "3:51:35"
+    },
+    {
+     "bib": 2923,
+     "registered": 840,
+     "predicted": "3:51:35"
+    }
+   ],
+   4,
+   "08:00",
+   10
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "08:00",
+    "bibs": [
+     2490,
+     3801,
+     4029
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:10",
+    "bibs": [
+     1428,
+     3683,
+     2923
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:20",
+    "bibs": [
+     3153,
+     3963,
+     3069,
+     1505
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "08:30",
+    "bibs": [
+     1279,
+     2640,
+     2092,
+     1577
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 3062,
+     "registered": 943,
+     "predicted": "3:09:00"
+    },
+    {
+     "bib": 2302,
+     "registered": 238,
+     "predicted": "2:59:00"
+    },
+    {
+     "bib": 3316,
+     "registered": 381,
+     "predicted": "3:49:00"
+    },
+    {
+     "bib": 1981,
+     "registered": 606,
+     "predicted": "3:49:00"
+    },
+    {
+     "bib": 3397,
+     "registered": 315,
+     "predicted": null
+    },
+    {
+     "bib": 264,
+     "registered": 327,
+     "predicted": "3:49:00"
+    },
+    {
+     "bib": 2791,
+     "registered": 221,
+     "predicted": "3:59:53"
+    },
+    {
+     "bib": 1265,
+     "registered": 552,
+     "predicted": "3:59:53"
+    },
+    {
+     "bib": 3196,
+     "registered": 871,
+     "predicted": "4:44:42"
+    },
+    {
+     "bib": 4053,
+     "registered": 488,
+     "predicted": "4:23:00"
+    },
+    {
+     "bib": 3092,
+     "registered": 462,
+     "predicted": null
+    },
+    {
+     "bib": 4712,
+     "registered": 522,
+     "predicted": "4:43:00"
+    },
+    {
+     "bib": 485,
+     "registered": 843,
+     "predicted": "3:32:00"
+    },
+    {
+     "bib": 3427,
+     "registered": 538,
+     "predicted": "3:30:43"
+    },
+    {
+     "bib": 4021,
+     "registered": 926,
+     "predicted": "3:16:23"
+    },
+    {
+     "bib": 1118,
+     "registered": 996,
+     "predicted": "3:16:23"
+    },
+    {
+     "bib": 4081,
+     "registered": 399,
+     "predicted": "3:16:23"
+    },
+    {
+     "bib": 3027,
+     "registered": 605,
+     "predicted": null
+    },
+    {
+     "bib": 4577,
+     "registered": 908,
+     "predicted": "5:09:00"
+    },
+    {
+     "bib": 1279,
+     "registered": 114,
+     "predicted": "5:09:00"
+    },
+    {
+     "bib": 1404,
+     "registered": 928,
+     "predicted": "3:46:00"
+    },
+    {
+     "bib": 3891,
+     "registered": 650,
+     "predicted": "3:06:00"
+    },
+    {
+     "bib": 4828,
+     "registered": 513,
+     "predicted": "3:54:55"
+    }
+   ],
+   4,
+   "07:50",
+   10
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "07:50",
+    "bibs": [
+     2302,
+     3891,
+     3062,
+     4081,
+     4021
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:00",
+    "bibs": [
+     1118,
+     3427,
+     485,
+     1404,
+     264,
+     3316
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:10",
+    "bibs": [
+     1981,
+     4828,
+     2791,
+     1265,
+     4053,
+     4712
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "08:20",
+    "bibs": [
+     3196,
+     1279,
+     4577,
+     3397,
+     3092,
+     3027
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 2305,
+     "registered": 701,
+     "predicted": "4:04:00"
+    },
+    {
+     "bib": 675,
+     "registered": 880,
+     "predicted": null
+    },
+    {
+     "bib": 4377,
+     "registered": 177,
+     "predicted": "4:41:29"
+    },
+    {
+     "bib": 1392,
+     "registered": 328,
+     "predicted": "5:34:00"
+    },
+    {
+     "bib": 4063,
+     "registered": 331,
+     "predicted": "3:10:00"
+    },
+    {
+     "bib": 2550,
+     "registered": 742,
+     "predicted": "3:53:00"
+    },
+    {
+     "bib": 2677,
+     "registered": 226,
+     "predicted": "5:37:00"
+    },
+    {
+     "bib": 4698,
+     "registered": 823,
+     "predicted": "5:37:00"
+    },
+    {
+     "bib": 1570,
+     "registered": 784,
+     "predicted": null
+    },
+    {
+     "bib": 3484,
+     "registered": 911,
+     "predicted": "5:15:00"
+    },
+    {
+     "bib": 237,
+     "registered": 333,
+     "predicted": "5:15:00"
+    },
+    {
+     "bib": 1883,
+     "registered": 636,
+     "predicted": "5:29:53"
+    },
+    {
+     "bib": 3746,
+     "registered": 723,
+     "predicted": "4:10:00"
+    },
+    {
+     "bib": 589,
+     "registered": 619,
+     "predicted": "4:10:00"
+    },
+    {
+     "bib": 2149,
+     "registered": 488,
+     "predicted": "4:25:00"
+    },
+    {
+     "bib": 4411,
+     "registered": 620,
+     "predicted": "2:53:00"
+    },
+    {
+     "bib": 2318,
+     "registered": 971,
+     "predicted": "5:34:00"
+    }
+   ],
+   5,
+   "08:30",
+   6
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "08:30",
+    "bibs": [
+     4411,
+     4063,
+     2550
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:36",
+    "bibs": [
+     2305,
+     589,
+     3746
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:42",
+    "bibs": [
+     2149,
+     4377,
+     237
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "08:48",
+    "bibs": [
+     3484,
+     1883,
+     1392,
+     2318
+    ]
+   },
+   {
+    "wave": "E",
+    "start": "08:54",
+    "bibs": [
+     2677,
+     4698,
+     1570,
+     675
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 3083,
+     "registered": 874,
+     "predicted": null
+    },
+    {
+     "bib": 3548,
+     "registered": 299,
+     "predicted": "4:33:00"
+    },
+    {
+     "bib": 3659,
+     "registered": 169,
+     "predicted": null
+    },
+    {
+     "bib": 4436,
+     "registered": 522,
+     "predicted": "4:57:11"
+    },
+    {
+     "bib": 4279,
+     "registered": 861,
+     "predicted": "4:57:11"
+    },
+    {
+     "bib": 1177,
+     "registered": 145,
+     "predicted": "4:57:11"
+    },
+    {
+     "bib": 1411,
+     "registered": 766,
+     "predicted": "4:57:11"
+    },
+    {
+     "bib": 852,
+     "registered": 183,
+     "predicted": "5:16:17"
+    },
+    {
+     "bib": 4984,
+     "registered": 484,
+     "predicted": "5:16:17"
+    },
+    {
+     "bib": 2214,
+     "registered": 805,
+     "predicted": "3:16:00"
+    },
+    {
+     "bib": 3384,
+     "registered": 101,
+     "predicted": "3:45:00"
+    }
+   ],
+   3,
+   "08:00",
+   20
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "08:00",
+    "bibs": [
+     2214,
+     3384,
+     3548
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:20",
+    "bibs": [
+     1177,
+     4436,
+     1411,
+     4279
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:40",
+    "bibs": [
+     852,
+     4984,
+     3659,
+     3083
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 577,
+     "registered": 308,
+     "predicted": "4:56:00"
+    },
+    {
+     "bib": 4178,
+     "registered": 318,
+     "predicted": "4:15:01"
+    },
+    {
+     "bib": 3596,
+     "registered": 991,
+     "predicted": "4:15:01"
+    },
+    {
+     "bib": 4884,
+     "registered": 642,
+     "predicted": "5:34:00"
+    },
+    {
+     "bib": 1309,
+     "registered": 969,
+     "predicted": "2:31:00"
+    },
+    {
+     "bib": 1667,
+     "registered": 690,
+     "predicted": "5:09:00"
+    },
+    {
+     "bib": 749,
+     "registered": 518,
+     "predicted": "5:23:00"
+    },
+    {
+     "bib": 4057,
+     "registered": 835,
+     "predicted": "3:45:00"
+    },
+    {
+     "bib": 3490,
+     "registered": 995,
+     "predicted": "3:45:00"
+    },
+    {
+     "bib": 3316,
+     "registered": 575,
+     "predicted": "3:45:00"
+    },
+    {
+     "bib": 205,
+     "registered": 153,
+     "predicted": "5:25:00"
+    },
+    {
+     "bib": 756,
+     "registered": 493,
+     "predicted": "5:16:00"
+    },
+    {
+     "bib": 4596,
+     "registered": 876,
+     "predicted": "4:02:00"
+    },
+    {
+     "bib": 2494,
+     "registered": 611,
+     "predicted": "4:02:00"
+    },
+    {
+     "bib": 4256,
+     "registered": 340,
+     "predicted": "5:11:00"
+    },
+    {
+     "bib": 3058,
+     "registered": 878,
+     "predicted": "5:09:00"
+    },
+    {
+     "bib": 4960,
+     "registered": 719,
+     "predicted": "4:35:00"
+    },
+    {
+     "bib": 3668,
+     "registered": 599,
+     "predicted": "2:34:00"
+    },
+    {
+     "bib": 2955,
+     "registered": 830,
+     "predicted": "5:17:00"
+    },
+    {
+     "bib": 4978,
+     "registered": 384,
+     "predicted": "3:43:00"
+    },
+    {
+     "bib": 2712,
+     "registered": 933,
+     "predicted": "4:24:19"
+    },
+    {
+     "bib": 4754,
+     "registered": 277,
+     "predicted": "3:10:00"
+    }
+   ],
+   6,
+   "07:00",
+   7
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "07:00",
+    "bibs": [
+     1309,
+     3668,
+     4754
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "07:07",
+    "bibs": [
+     4978,
+     3316,
+     4057
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "07:14",
+    "bibs": [
+     3490,
+     2494,
+     4596,
+     4178
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "07:21",
+    "bibs": [
+     3596,
+     2712,
+     4960,
+     577
+    ]
+   },
+   {
+    "wave": "E",
+    "start": "07:28",
+    "bibs": [
+     1667,
+     3058,
+     4256,
+     756
+    ]
+   },
+   {
+    "wave": "F",
+    "start": "07:35",
+    "bibs": [
+     2955,
+     749,
+     205,
+     4884
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 3047,
+     "registered": 509,
+     "predicted": "2:48:00"
+    },
+    {
+     "bib": 1588,
+     "registered": 496,
+     "predicted": "4:08:55"
+    },
+    {
+     "bib": 805,
+     "registered": 571,
+     "predicted": "2:46:00"
+    },
+    {
+     "bib": 3742,
+     "registered": 737,
+     "predicted": "4:30:00"
+    },
+    {
+     "bib": 1380,
+     "registered": 648,
+     "predicted": "4:05:59"
+    },
+    {
+     "bib": 338,
+     "registered": 749,
+     "predicted": "4:05:59"
+    },
+    {
+     "bib": 186,
+     "registered": 682,
+     "predicted": "3:27:19"
+    },
+    {
+     "bib": 2700,
+     "registered": 549,
+     "predicted": "3:27:19"
+    },
+    {
+     "bib": 3116,
+     "registered": 538,
+     "predicted": "5:06:00"
+    },
+    {
+     "bib": 200,
+     "registered": 314,
+     "predicted": "4:50:00"
+    },
+    {
+     "bib": 989,
+     "registered": 327,
+     "predicted": "4:08:00"
+    },
+    {
+     "bib": 3110,
+     "registered": 525,
+     "predicted": null
+    },
+    {
+     "bib": 1947,
+     "registered": 801,
+     "predicted": "3:14:00"
+    },
+    {
+     "bib": 1936,
+     "registered": 493,
+     "predicted": "4:12:33"
+    },
+    {
+     "bib": 3501,
+     "registered": 635,
+     "predicted": "4:12:33"
+    },
+    {
+     "bib": 1179,
+     "registered": 109,
+     "predicted": "4:12:33"
+    },
+    {
+     "bib": 1003,
+     "registered": 995,
+     "predicted": "4:58:11"
+    },
+    {
+     "bib": 3880,
+     "registered": 341,
+     "predicted": null
+    },
+    {
+     "bib": 1659,
+     "registered": 334,
+     "predicted": "4:58:11"
+    }
+   ],
+   4,
+   "08:05",
+   10
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "08:05",
+    "bibs": [
+     805,
+     3047,
+     1947,
+     2700
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:15",
+    "bibs": [
+     186,
+     1380,
+     338,
+     989,
+     1588
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:25",
+    "bibs": [
+     1179,
+     1936,
+     3501,
+     3742,
+     200
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "08:35",
+    "bibs": [
+     1659,
+     1003,
+     3116,
+     3880,
+     3110
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 1436,
+     "registered": 160,
+     "predicted": "5:25:00"
+    },
+    {
+     "bib": 2353,
+     "registered": 803,
+     "predicted": "4:51:00"
+    },
+    {
+     "bib": 4713,
+     "registered": 489,
+     "predicted": "5:02:00"
+    },
+    {
+     "bib": 1829,
+     "registered": 412,
+     "predicted": "4:59:59"
+    },
+    {
+     "bib": 765,
+     "registered": 805,
+     "predicted": "4:59:59"
+    },
+    {
+     "bib": 4723,
+     "registered": 387,
+     "predicted": "5:32:00"
+    },
+    {
+     "bib": 3009,
+     "registered": 323,
+     "predicted": "5:05:57"
+    },
+    {
+     "bib": 2923,
+     "registered": 611,
+     "predicted": "4:06:00"
+    },
+    {
+     "bib": 1756,
+     "registered": 774,
+     "predicted": "4:32:00"
+    },
+    {
+     "bib": 4262,
+     "registered": 948,
+     "predicted": "3:28:00"
+    },
+    {
+     "bib": 1123,
+     "registered": 279,
+     "predicted": null
+    },
+    {
+     "bib": 4193,
+     "registered": 788,
+     "predicted": "2:47:10"
+    },
+    {
+     "bib": 2915,
+     "registered": 446,
+     "predicted": "3:34:52"
+    },
+    {
+     "bib": 2834,
+     "registered": 513,
+     "predicted": "5:44:26"
+    },
+    {
+     "bib": 1065,
+     "registered": 714,
+     "predicted": "3:48:00"
+    },
+    {
+     "bib": 4112,
+     "registered": 410,
+     "predicted": "3:48:00"
+    },
+    {
+     "bib": 2401,
+     "registered": 771,
+     "predicted": "3:36:18"
+    },
+    {
+     "bib": 2631,
+     "registered": 295,
+     "predicted": "3:18:00"
+    },
+    {
+     "bib": 1921,
+     "registered": 652,
+     "predicted": "3:18:00"
+    },
+    {
+     "bib": 3812,
+     "registered": 335,
+     "predicted": "5:30:00"
+    },
+    {
+     "bib": 2373,
+     "registered": 243,
+     "predicted": "5:30:00"
+    },
+    {
+     "bib": 1830,
+     "registered": 574,
+     "predicted": null
+    },
+    {
+     "bib": 3564,
+     "registered": 768,
+     "predicted": null
+    },
+    {
+     "bib": 1570,
+     "registered": 778,
+     "predicted": "5:30:00"
+    },
+    {
+     "bib": 922,
+     "registered": 162,
+     "predicted": "5:10:00"
+    },
+    {
+     "bib": 15,
+     "registered": 236,
+     "predicted": null
+    }
+   ],
+   8,
+   "06:55",
+   4
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "06:55",
+    "bibs": [
+     4193,
+     2631,
+     1921
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "06:59",
+    "bibs": [
+     4262,
+     2915,
+     2401
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "07:03",
+    "bibs": [
+     4112,
+     1065,
+     2923
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "07:07",
+    "bibs": [
+     1756,
+     2353,
+     1829
+    ]
+   },
+   {
+    "wave": "E",
+    "start": "07:11",
+    "bibs": [
+     765,
+     4713,
+     3009
+    ]
+   },
+   {
+    "wave": "F",
+    "start": "07:15",
+    "bibs": [
+     922,
+     1436,
+     2373
+    ]
+   },
+   {
+    "wave": "G",
+    "start": "07:19",
+    "bibs": [
+     3812,
+     1570,
+     4723,
+     2834
+    ]
+   },
+   {
+    "wave": "H",
+    "start": "07:23",
+    "bibs": [
+     15,
+     1123,
+     1830,
+     3564
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 3927,
+     "registered": 429,
+     "predicted": "3:12:00"
+    },
+    {
+     "bib": 1732,
+     "registered": 688,
+     "predicted": "4:11:00"
+    },
+    {
+     "bib": 4772,
+     "registered": 714,
+     "predicted": "4:11:00"
+    },
+    {
+     "bib": 3054,
+     "registered": 414,
+     "predicted": "4:11:00"
+    },
+    {
+     "bib": 3233,
+     "registered": 385,
+     "predicted": "3:51:00"
+    },
+    {
+     "bib": 3687,
+     "registered": 640,
+     "predicted": "3:51:00"
+    },
+    {
+     "bib": 4337,
+     "registered": 614,
+     "predicted": "5:28:00"
+    },
+    {
+     "bib": 1251,
+     "registered": 593,
+     "predicted": "5:01:44"
+    },
+    {
+     "bib": 4457,
+     "registered": 374,
+     "predicted": "5:01:44"
+    },
+    {
+     "bib": 2483,
+     "registered": 909,
+     "predicted": "3:30:00"
+    }
+   ],
+   4,
+   "08:00",
+   15
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "08:00",
+    "bibs": [
+     3927,
+     2483
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:15",
+    "bibs": [
+     3233,
+     3687
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:30",
+    "bibs": [
+     3054,
+     1732,
+     4772
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "08:45",
+    "bibs": [
+     4457,
+     1251,
+     4337
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 3020,
+     "registered": 945,
+     "predicted": null
+    },
+    {
+     "bib": 3536,
+     "registered": 703,
+     "predicted": "4:47:58"
+    },
+    {
+     "bib": 3803,
+     "registered": 748,
+     "predicted": "4:47:58"
+    },
+    {
+     "bib": 2237,
+     "registered": 845,
+     "predicted": null
+    },
+    {
+     "bib": 1757,
+     "registered": 997,
+     "predicted": "5:04:00"
+    },
+    {
+     "bib": 2798,
+     "registered": 607,
+     "predicted": "5:26:00"
+    },
+    {
+     "bib": 570,
+     "registered": 150,
+     "predicted": "5:27:00"
+    },
+    {
+     "bib": 4107,
+     "registered": 403,
+     "predicted": "2:37:52"
+    },
+    {
+     "bib": 4468,
+     "registered": 741,
+     "predicted": "4:41:53"
+    },
+    {
+     "bib": 1556,
+     "registered": 636,
+     "predicted": "5:18:37"
+    },
+    {
+     "bib": 1759,
+     "registered": 575,
+     "predicted": "5:18:37"
+    },
+    {
+     "bib": 3321,
+     "registered": 883,
+     "predicted": "3:55:00"
+    },
+    {
+     "bib": 4193,
+     "registered": 484,
+     "predicted": "3:55:00"
+    },
+    {
+     "bib": 1507,
+     "registered": 340,
+     "predicted": "3:11:35"
+    },
+    {
+     "bib": 3898,
+     "registered": 643,
+     "predicted": "3:11:35"
+    },
+    {
+     "bib": 1357,
+     "registered": 303,
+     "predicted": "5:19:00"
+    },
+    {
+     "bib": 482,
+     "registered": 909,
+     "predicted": "5:23:00"
+    },
+    {
+     "bib": 209,
+     "registered": 755,
+     "predicted": "4:50:00"
+    },
+    {
+     "bib": 3035,
+     "registered": 707,
+     "predicted": "2:31:00"
+    },
+    {
+     "bib": 406,
+     "registered": 492,
+     "predicted": "5:34:52"
+    },
+    {
+     "bib": 4121,
+     "registered": 603,
+     "predicted": null
+    },
+    {
+     "bib": 3535,
+     "registered": 152,
+     "predicted": "2:55:00"
+    },
+    {
+     "bib": 1613,
+     "registered": 858,
+     "predicted": "4:10:00"
+    },
+    {
+     "bib": 2346,
+     "registered": 138,
+     "predicted": null
+    },
+    {
+     "bib": 1193,
+     "registered": 568,
+     "predicted": "3:15:00"
+    },
+    {
+     "bib": 2105,
+     "registered": 896,
+     "predicted": "4:18:00"
+    },
+    {
+     "bib": 1799,
+     "registered": 458,
+     "predicted": "2:48:00"
+    },
+    {
+     "bib": 3769,
+     "registered": 587,
+     "predicted": "3:21:00"
+    },
+    {
+     "bib": 3454,
+     "registered": 142,
+     "predicted": "3:21:00"
+    },
+    {
+     "bib": 4454,
+     "registered": 695,
+     "predicted": "3:15:00"
+    }
+   ],
+   7,
+   "07:20",
+   9
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "07:20",
+    "bibs": [
+     3035,
+     4107,
+     1799,
+     3535
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "07:29",
+    "bibs": [
+     1507,
+     3898,
+     1193,
+     4454
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "07:38",
+    "bibs": [
+     3454,
+     3769,
+     4193,
+     3321
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "07:47",
+    "bibs": [
+     1613,
+     2105,
+     4468,
+     3536
+    ]
+   },
+   {
+    "wave": "E",
+    "start": "07:56",
+    "bibs": [
+     3803,
+     209,
+     1757,
+     1759
+    ]
+   },
+   {
+    "wave": "F",
+    "start": "08:05",
+    "bibs": [
+     1556,
+     1357,
+     482,
+     2798,
+     570
+    ]
+   },
+   {
+    "wave": "G",
+    "start": "08:14",
+    "bibs": [
+     406,
+     2346,
+     4121,
+     2237,
+     3020
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 2723,
+     "registered": 867,
+     "predicted": "3:11:00"
+    },
+    {
+     "bib": 174,
+     "registered": 677,
+     "predicted": "3:11:00"
+    },
+    {
+     "bib": 2509,
+     "registered": 525,
+     "predicted": "2:49:31"
+    },
+    {
+     "bib": 885,
+     "registered": 317,
+     "predicted": "3:34:00"
+    },
+    {
+     "bib": 3928,
+     "registered": 812,
+     "predicted": "3:55:14"
+    },
+    {
+     "bib": 269,
+     "registered": 572,
+     "predicted": "4:17:00"
+    },
+    {
+     "bib": 2303,
+     "registered": 694,
+     "predicted": "2:49:00"
+    },
+    {
+     "bib": 3417,
+     "registered": 577,
+     "predicted": "2:49:00"
+    }
+   ],
+   3,
+   "09:10",
+   12
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "09:10",
+    "bibs": [
+     3417,
+     2303
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "09:22",
+    "bibs": [
+     2509,
+     174,
+     2723
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "09:34",
+    "bibs": [
+     885,
+     3928,
+     269
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 996,
+     "registered": 555,
+     "predicted": "2:48:00"
+    },
+    {
+     "bib": 1799,
+     "registered": 139,
+     "predicted": null
+    },
+    {
+     "bib": 3156,
+     "registered": 801,
+     "predicted": null
+    },
+    {
+     "bib": 110,
+     "registered": 323,
+     "predicted": "2:37:00"
+    },
+    {
+     "bib": 939,
+     "registered": 141,
+     "predicted": "4:07:00"
+    },
+    {
+     "bib": 3402,
+     "registered": 505,
+     "predicted": "4:07:00"
+    },
+    {
+     "bib": 4250,
+     "registered": 344,
+     "predicted": "2:52:00"
+    },
+    {
+     "bib": 960,
+     "registered": 300,
+     "predicted": "5:23:05"
+    },
+    {
+     "bib": 1813,
+     "registered": 988,
+     "predicted": "5:07:00"
+    },
+    {
+     "bib": 2175,
+     "registered": 393,
+     "predicted": "3:06:00"
+    },
+    {
+     "bib": 134,
+     "registered": 565,
+     "predicted": "3:06:00"
+    },
+    {
+     "bib": 2623,
+     "registered": 168,
+     "predicted": "3:06:00"
+    },
+    {
+     "bib": 1670,
+     "registered": 882,
+     "predicted": "5:31:00"
+    },
+    {
+     "bib": 510,
+     "registered": 869,
+     "predicted": "3:10:00"
+    },
+    {
+     "bib": 3462,
+     "registered": 524,
+     "predicted": "3:10:00"
+    },
+    {
+     "bib": 963,
+     "registered": 541,
+     "predicted": "4:02:00"
+    },
+    {
+     "bib": 3480,
+     "registered": 592,
+     "predicted": "2:36:00"
+    },
+    {
+     "bib": 2846,
+     "registered": 317,
+     "predicted": "4:42:00"
+    },
+    {
+     "bib": 3758,
+     "registered": 650,
+     "predicted": null
+    },
+    {
+     "bib": 1855,
+     "registered": 225,
+     "predicted": "3:18:00"
+    },
+    {
+     "bib": 780,
+     "registered": 824,
+     "predicted": "3:18:00"
+    },
+    {
+     "bib": 1520,
+     "registered": 865,
+     "predicted": "3:18:00"
+    },
+    {
+     "bib": 1762,
+     "registered": 620,
+     "predicted": "3:18:00"
+    },
+    {
+     "bib": 4102,
+     "registered": 642,
+     "predicted": "4:02:00"
+    },
+    {
+     "bib": 3802,
+     "registered": 192,
+     "predicted": "4:02:00"
+    }
+   ],
+   7,
+   "08:00",
+   5
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "08:00",
+    "bibs": [
+     3480,
+     110,
+     996
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:05",
+    "bibs": [
+     4250,
+     2623,
+     2175
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:10",
+    "bibs": [
+     134,
+     3462,
+     510
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "08:15",
+    "bibs": [
+     1855,
+     1762,
+     780,
+     1520
+    ]
+   },
+   {
+    "wave": "E",
+    "start": "08:20",
+    "bibs": [
+     3802,
+     963,
+     4102,
+     939
+    ]
+   },
+   {
+    "wave": "F",
+    "start": "08:25",
+    "bibs": [
+     3402,
+     2846,
+     1813,
+     960
+    ]
+   },
+   {
+    "wave": "G",
+    "start": "08:30",
+    "bibs": [
+     1670,
+     1799,
+     3758,
+     3156
+    ]
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "bib": 4106,
+     "registered": 253,
+     "predicted": "2:36:00"
+    },
+    {
+     "bib": 1980,
+     "registered": 693,
+     "predicted": "3:34:00"
+    },
+    {
+     "bib": 600,
+     "registered": 540,
+     "predicted": "3:34:00"
+    },
+    {
+     "bib": 563,
+     "registered": 766,
+     "predicted": "4:29:00"
+    },
+    {
+     "bib": 2206,
+     "registered": 950,
+     "predicted": "3:01:00"
+    },
+    {
+     "bib": 1235,
+     "registered": 108,
+     "predicted": "4:07:48"
+    },
+    {
+     "bib": 4774,
+     "registered": 418,
+     "predicted": "3:04:00"
+    },
+    {
+     "bib": 3740,
+     "registered": 303,
+     "predicted": "4:31:00"
+    },
+    {
+     "bib": 2745,
+     "registered": 592,
+     "predicted": "3:20:00"
+    },
+    {
+     "bib": 2212,
+     "registered": 738,
+     "predicted": "2:39:19"
+    },
+    {
+     "bib": 3568,
+     "registered": 496,
+     "predicted": "4:25:23"
+    }
+   ],
+   4,
+   "07:40",
+   30
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "wave": "A",
+    "start": "07:40",
+    "bibs": [
+     4106,
+     2212
+    ]
+   },
+   {
+    "wave": "B",
+    "start": "08:10",
+    "bibs": [
+     2206,
+     4774,
+     2745
+    ]
+   },
+   {
+    "wave": "C",
+    "start": "08:40",
+    "bibs": [
+     600,
+     1980,
+     1235
+    ]
+   },
+   {
+    "wave": "D",
+    "start": "09:10",
+    "bibs": [
+     3568,
+     563,
+     3740
+    ]
+   }
+  ]
+ }
+]

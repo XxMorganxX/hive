@@ -90,7 +90,7 @@ Rate a task by how often you expect the seed (Pi on `gpt-5-nano` with low reason
 | `medium` | about half (40-60%) | the cause sits in a helper, or the fix must also cover cases the symptom only implies |
 | `hard` | few (10-30%) | the fix needs restructuring (a parser's precedence, a state machine), or several interacting places, and naive patches break other cases |
 
-The suite holds 15 easy, 20 medium and 15 hard tasks, so the seed should land near the middle (P14). A replacement task keeps that mix: replace an easy task with an easy one, and so on. Judge a label against the tasks already in the suite as well as against the table: a one-line fix in the function the symptom names is easy even when it takes some thought.
+Across the suite the target is roughly 15 easy, 20 medium and 15 hard of 50, so the seed lands near the middle (P14). The suite now holds 7 easy, 10 medium and 33 hard: the seed calibration of 2026-12-07 found the seed fixing most tasks every time, so the always-solved ones were replaced with harder ones. A replacement task keeps the current mix unless a calibration run says otherwise: replace an easy task with an easy one, and so on. Judge a label against the tasks already in the suite as well as against the table: a one-line fix in the function the symptom names is easy even when it takes some thought.
 
 ## Splits
 

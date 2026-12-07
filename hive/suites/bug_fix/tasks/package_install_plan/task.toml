@@ -1,5 +1,5 @@
 id = "package_install_plan"
-split = "search"
+split = "validation"
 difficulty = "medium"
 theme = "ordering_boundaries"
 entry = "installer.py"

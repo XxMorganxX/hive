@@ -1,0 +1,15 @@
+id = "shop_opening_hours"
+split = "validation"
+difficulty = "hard"
+theme = "parsing"
+entry = "hours.py"
+function = "weekly_hours"
+symptom = """
+Shop listings show the wrong opening hours whenever a later rule is meant to change a day that an \
+earlier rule already covered. The bakery added "Tu 07:00-13:00" after its weekday hours to close on \
+Tuesday afternoons, and its listing still shows it open on Tuesday afternoon, with the week's total \
+open time going up instead of down; another shop that added "Sa off" after its "Mo-Sa" hours is \
+still listed as open on Saturdays. Listings where every day is named only once are right.
+
+Make the hours follow the rules in the code's docstrings for every listing.
+"""

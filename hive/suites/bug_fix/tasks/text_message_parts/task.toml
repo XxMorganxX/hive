@@ -1,5 +1,5 @@
 id = "text_message_parts"
-split = "heldout"
+split = "search"
 difficulty = "hard"
 theme = "output_encoding"
 entry = "message_parts.py"

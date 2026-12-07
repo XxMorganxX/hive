@@ -1,5 +1,5 @@
 id = "activity_feed_cursor"
-split = "search"
+split = "heldout"
 difficulty = "hard"
 theme = "ordering_boundaries"
 entry = "feed.py"

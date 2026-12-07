@@ -1,0 +1,15 @@
+id = "fund_performance_fees"
+split = "search"
+difficulty = "hard"
+theme = "money_numbers"
+entry = "fees.py"
+function = "quarterly_fees"
+symptom = """
+An investor complained that we charged her a performance fee for a quarter in which her units were \
+still worth less than at their peak. The fund had a bad quarter and then recovered most, but not all, of \
+the loss in the next one, and the statement shows a fee for the recovery quarter. As far as she can tell, \
+she paid for the same gain twice. Statements for quarters in which nothing was charged look right.
+
+Fees must follow the high-water-mark rule exactly as the prospectus wording in the code's documentation \
+gives it, for every quarter of every statement.
+"""
