@@ -306,7 +306,16 @@ def find_noise_record(config: ExperimentConfig) -> tuple[Path, dict[str, Any]] |
     per task: the settings that change how noisy one evaluation is. Directory names carry a UTC
     timestamp, so the last in name order is the newest.
     """
-    root = experiment_dir(config)
+    return find_noise_record_in(experiment_dir(config), suite=config.suite_name, model=_model_key(config),
+                                trials_per_task=config.trials_per_task)  # fmt: skip
+
+
+def find_noise_record_in(root: Path, *, suite: str, model: Mapping[str, Any],
+                         trials_per_task: int) -> tuple[Path, dict[str, Any]] | None:  # fmt: skip
+    """find_noise_record on plain settings, for readers that hold a run's recorded config, not a live one.
+
+    `model` is {"provider", "id", "thinking"}, as run_meta.json's config snapshot records it.
+    """
     if not root.is_dir():
         return None
     for directory in sorted(root.glob(f"{NOISE_DIR_PREFIX}*"), reverse=True):
@@ -315,7 +324,7 @@ def find_noise_record(config: ExperimentConfig) -> tuple[Path, dict[str, Any]] |
             record = json.loads(path.read_text())
         except (OSError, ValueError):
             continue  # a half-written or hand-damaged record is no evidence; an older one may be
-        if isinstance(record, dict) and _matches(record, config):
+        if isinstance(record, dict) and _matches(record, suite=suite, model=model, trials_per_task=trials_per_task):
             return path, record
     return None
 
@@ -387,15 +396,15 @@ def _model_key(config: ExperimentConfig) -> dict[str, Any]:
     return {"provider": config.model.provider, "id": config.model.id, "thinking": config.model.thinking}
 
 
-def _matches(record: Mapping[str, Any], config: ExperimentConfig) -> bool:
+def _matches(record: Mapping[str, Any], *, suite: str, model: Mapping[str, Any], trials_per_task: int) -> bool:
     return (
         record.get("schema_version") == RECORD_SCHEMA_VERSION
         and _usable_margin(record.get("mde"))
         and _usable_margin(record.get("suggested_margin"))
-        and record.get("suite") == config.suite_name
+        and record.get("suite") == suite
         and record.get("split") == NOISE_SPLIT
-        and record.get("model") == _model_key(config)
-        and record.get("trials_per_task") == config.trials_per_task
+        and record.get("model") == dict(model)
+        and record.get("trials_per_task") == trials_per_task
     )
 
 

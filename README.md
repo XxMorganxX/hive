@@ -92,6 +92,15 @@ Every tunable lives in the experiment file, including the model, trials per task
 | `require_citations` | `true` | A changed child whose `RATIONALE.md` "Observed" part cites no existing path under `context/evidence/` or `context/attempts/` is rejected as `unjustified`, unscored. |
 | `scopes` | `[]` | One proposal per listed scope per generation, each with its own remit (`hive/overseers/claude_code/scopes/<scope>.md`: `topology`, `single_agent`). The best child that clears the bar is promoted. `[]` keeps one unscoped proposal. A null-control arm must run with the same list. |
 
+### Watch a run: the run console
+
+```bash
+uv run hive console --open        # serves http://localhost:8765/ over ./experience
+uv run hive console --experience path/to/experience --port 9000
+```
+
+A local, view-only page that reads `experience/` and never writes. `/` lists the runs. Each run's page shows its climb: the incumbent's search score by generation, every child against the bar it had to clear, and the null-control arm's re-measured score beside it. The null run is matched automatically (same seed, suite, model and trials per task, closest start time), and a menu switches to another. Next to the chart are the spend so far, the live evaluation trial by trial, and whether the margin covers the noise floor. Below it is every proposal with its rationale and selection reason. While a run is going the page refreshes every few seconds. Design and decisions: [tasks/run-console.md](tasks/run-console.md).
+
 ## Plugging something in
 
 Each role has one contract in [`hive/contracts.py`](hive/contracts.py). A new implementation is one class. Name it in a config, either by a built-in short name from [`hive/registry.py`](hive/registry.py) or by an import path such as `my_package.module:MyClass`. The controller does not change. An agent adapter's `name` attribute must equal the string candidates use (`agent = "my_package.module:MyAdapter"`), and the registry checks it.

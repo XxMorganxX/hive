@@ -4,6 +4,7 @@
     hive eval CONFIG [--candidate DIR] [--split SPLIT] [--trials K] [--output-dir DIR]
     hive noise CONFIG --runs N [--trials K] [--output-dir DIR]
     hive validate CANDIDATE_DIR
+    hive console [--experience DIR] [--host HOST] [--port N] [--open]
 
 Exit codes: 0 success; 1 `validate` found problems; 2 a user error (bad config,
 arguments, candidate or plug-in name), reported as one line on stderr with no
@@ -26,6 +27,9 @@ margin.
 All three run trials where `[execution] backend` says (hive/sandbox): `eval` writes the backend's
 record to execution.json next to report.json, `noise` puts it in noise.json, and all three print
 it. Docker being unavailable or an image missing is a user error, reported before anything runs.
+
+`console` serves the run console (hive/console): a local, view-only page over the experience
+directory that shows a run's climb, live while it runs. It never writes anything.
 """
 
 from __future__ import annotations
@@ -42,6 +46,8 @@ from typing import Any
 
 from hive.candidate import Candidate, CandidateError
 from hive.config import ConfigError, ExperimentConfig, load_experiment
+from hive.console.settings import DEFAULT_EXPERIENCE_DIR, DEFAULT_HOST, DEFAULT_PORT
+from hive.console.store import ConsoleError
 from hive.contracts import SPLITS
 from hive.evaluate import REPORT_FILE, EvalReport, EvaluationError, evaluate
 from hive.loop import (
@@ -72,7 +78,8 @@ from hive.noise import (
 from hive.registry import RegistryError, make_agent_adapter, make_suite
 from hive.sandbox import SandboxError, execution_record, open_backend, unisolated_warning
 
-USER_ERRORS = (ConfigError, LoopError, RegistryError, CandidateError, EvaluationError, SandboxError, NoiseError)
+USER_ERRORS = (ConfigError, LoopError, RegistryError, CandidateError, EvaluationError, SandboxError, NoiseError,
+               ConsoleError)
 EXECUTION_FILE = "execution.json"
 
 EXIT_OK = 0
@@ -137,6 +144,14 @@ def _build_parser() -> argparse.ArgumentParser:
     validate = commands.add_parser("validate", help="check that a candidate loads and its adapter accepts it")
     validate.add_argument("candidate", type=Path, help="candidate directory")
     validate.set_defaults(handler=_validate_command)
+
+    console = commands.add_parser("console", help="serve the run console: a local, view-only page over the runs")
+    console.add_argument("--experience", type=Path, default=Path(DEFAULT_EXPERIENCE_DIR),
+                         help=f"experience directory to read (default: ./{DEFAULT_EXPERIENCE_DIR})")
+    console.add_argument("--host", default=DEFAULT_HOST, help=f"address to listen on (default: {DEFAULT_HOST})")
+    console.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"port (default: {DEFAULT_PORT}; 0 picks one)")
+    console.add_argument("--open", action="store_true", help="open the page in the default browser")
+    console.set_defaults(handler=_console_command)
     return parser
 
 
@@ -362,6 +377,30 @@ def _format_noise(record: dict[str, Any], path: Path, *, max_usd: float) -> str:
         + "set it in the experiment toml; noise.json is its evidence)",
     ]
     return "\n".join(lines)
+
+
+# --- hive console ----------------------------------------------------------------------------
+
+
+def _console_command(args: argparse.Namespace) -> int:
+    from hive.console.server import make_server  # only `console` needs the HTTP server
+
+    experience = args.experience.expanduser().resolve()
+    server = make_server(experience, args.host, args.port)
+    host, port = server.server_address[:2]
+    url = f"http://{'localhost' if host in ('127.0.0.1', '::1') else host}:{port}/"
+    print(f"run console for {experience}\n{url}  (Ctrl-C to stop)", flush=True)
+    if args.open:
+        import webbrowser
+
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return EXIT_OK
 
 
 # --- hive validate ---------------------------------------------------------------------------
