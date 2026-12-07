@@ -40,7 +40,21 @@ Every change to the controller, loop, graders, sandbox, gateway or recorded data
 
 - 2026-12-07: **The isolation setup works end to end on a real model.** The first real containerized trial ran: container, then the gateway, then OpenAI. The gateway recorded the provider's error and classed it `quota`. All 6 trials errored because the OpenAI account has no active billing. No money was spent, and the failure was classified correctly rather than scored as a wrong answer (P8). Run: `experience/pi-exact-answer/eval-20261207-221640`.
 
-## Progress log
+- 2026-12-07: **Throughput is fine; overhead is about 20%.** Measured during calibration: 7–9 trials per minute per eval at concurrency 4, with slots 98–99% busy. A typical trial slot is about 31 s: about 25 s of agent run (mostly round trips to gpt-5-nano, about 10 calls) and about 6 s of Docker work (network plus sidecar setup about 2.7 s, sequential teardown about 2.2 s, verifier container about 1.35 s). Nothing is serialized. The host was heavily loaded (load average 105–119 on 10 cores) because three evals and a test suite ran at once. Possible speed-ups that don't change what is measured: higher concurrency, asynchronous teardown, a pool of pre-made single-use networks. Reusing verifier containers or sidecars across trials would weaken isolation, so we don't. Evidence: the scratchpad `docker events` captures and `hive/sandbox/docker.py:545-591`.
+- 2026-12-07: **Validity note on latency.** `wall_clock_s` includes `docker run` create and start (about 1 s median, 3.7 s p90 under load) and Node start-up, both of which slow down when the host is busy. Latency comparisons across arms (week 8) must hold concurrency and host load fixed, or use the controller-measured wall clock the team work adds (D16 in [pi-team-topologies.md](pi-team-topologies.md)).
+
+- 2026-12-07: **Week 2–3 baseline: plain Pi (gpt-5-nano, thinking low, k = 3) on each suite's 30 search tasks.** 270 trials, 0 errors, $0.38 in total.
+  - python_functions: **0.947** (22 tasks always solved, 0 never, 8 mixed). Far above the 30–70% band (P14).
+  - bug_fix: **0.853** (15 always, 0 never, 14 mixed). Above the band.
+  - workspace_questions: **0.311** (3 always, 12 never, 15 mixed). In the band.
+  - Max model calls in one trial: 8, 16 and 40. workspace_questions comes close to the 50-call cap.
+  - The difficulty labels written at authoring time were far too pessimistic for the two code suites: gpt-5-nano solves nearly every "hard" function task.
+  - Reports: `experience/pi-{python-functions,bug-fix,workspace-questions}/eval-20261207-222749/`.
+- 2026-12-07: **Decision (Morgan): write harder tasks** for python_functions and bug_fix, rather than lower the model's thinking level or drop the suites. workspace_questions goes ahead to the noise run and the climb.
+- 2026-12-07: **Calibration on validation and held-out (my call).** To choose which tasks to replace, the unchanged seed is scored once on validation and held-out of the two code suites. Output goes to `experience/_calibration/`. This is calibration of a fixed harness before any experiment. The overseer never sees it, and the splits are re-dealt after the new tasks land, so no held-out score of any experiment exists yet (P7 holds). The alternative, replacing only search tasks, would leave the splits unbalanced in difficulty.
+
+- 2026-12-07: **Seed on all 50 tasks of the two code suites** (search, validation and held-out together; k = 3): python_functions **0.937** (36 of 50 always solved), bug_fix **0.841** (25 of 50 always solved). Partial credit (the share of hidden cases passed) keeps even the hardest existing tasks at 0.33–0.6 for python_functions. A replacement task therefore has to make a typical first attempt fail most of its cases, not just one edge case. Replacement plan: 33 always-solved python_functions tasks (all but the three pinned to search) and 20 of the 25 always-solved bug_fix tasks. Each new task keeps the theme of the one it replaces. The plan comes from a brief on what trips the seed, built from its real traces, and every new task is solved blind before it is accepted. Then the seed is re-measured and the splits re-dealt. Projected seed mean if the new tasks land near 0.3: about 0.48 and 0.56.
+
 
 - 2026-12-07: Run worktree created at 8f2ba84. Smoke eval on `exact_answer` ran: infrastructure OK, OpenAI billing inactive, so it's blocked on Morgan. Contacted the console session and agreed on the data contract above. Started a design workflow for Pi team topologies and an audit of what the loop records.
 
@@ -51,12 +65,15 @@ Every change to the controller, loop, graders, sandbox, gateway or recorded data
 - **Runs on the laptop, kept awake with `caffeinate`,** not the Hub. The images and the console are here, and moving would cost about an hour of setup. The rule that long jobs go to the Hub is waived for these runs.
 - **Total OpenAI cap: $20** across calibration, noise, climbs and team baselines. The overseer runs on the Claude subscription, and its dollar figures are client-side estimates that don't count against this cap. Each experiment's `[loop] max_usd` mixes both, so it is not the ledger for this cap. The ledger is the sum of trial `usage.cost_usd`, tracked below.
 - **The findings report for the final write-up is Markdown in the repo,** at `docs/findings.md`.
+- **Pi teams:** a call cap of 150 for every arm (after the seed noise run confirms the single agent never hits it). Team arms run on `bug_fix` first. The self-decomposing team is included. Details are in [pi-team-topologies.md](pi-team-topologies.md).
 
 ## OpenAI spend ledger (cap $20)
 
 | Date | Run | Spend |
 |---|---|---|
 | 2026-12-07 | smoke `pi-exact-answer` eval ×2 | $0.0012 |
+| 2026-12-07 | calibration, 3 suites × search × k=3 | $0.384 |
+| 2026-12-07 | calibration, python_functions + bug_fix × validation + held-out × k=3 | $0.121 |
 
 ## Open questions
 
