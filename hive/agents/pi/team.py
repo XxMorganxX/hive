@@ -15,10 +15,17 @@ This module parses and validates the pair (rules 1-9 of §2) and derives the sha
 that need the rest of the candidate live in the adapter: the team tools may not appear in
 [valves].tools, candidate extensions may not build agents (rule 11), and prompts that name
 a role file must ship it (rule 12). Rule 10 needs the experiment's timeout and runs at build.
+
+It also compiles a valid team into a TeamPlan (compile_team, §3 Build). Python compiles and
+TypeScript executes: the plan holds every helper's exact argv tail, so the runtime
+(team/hive-team.ts, HIVE's own and mounted read-only) only prefixes the binary it runs under
+and appends the session dir and the task. The plan travels to the runtime in the HIVE_TEAM
+environment variable, which the running agent can't rewrite for itself (D5).
 """
 
 from __future__ import annotations
 
+import json
 import re
 import tomllib
 from collections.abc import Mapping, Sequence
@@ -61,6 +68,20 @@ ROLE_KEYS = ("description", "tools")
 EDGE_KEYS = ("from", "to", "mode")
 
 SHAPES = ("single", "manager-worker", "hierarchical", "peer", "self-decomposing", "mixed")
+
+# HIVE's team runtime: the only code that starts helpers. Mounted read-only as a single file in a
+# container (D5); never part of a candidate, so candidates can't edit it.
+TEAM_RUNTIME = Path(__file__).resolve().parent / "team" / "hive-team.ts"
+# What the runtime reads from its environment (§3 Build). HIVE_AGENT, the agent's own label, is
+# the adapter's (it labels gateway calls for single agents too).
+ENV_TEAM_PLAN = "HIVE_TEAM"
+ENV_TEAM_DEPTH = "HIVE_TEAM_DEPTH"
+ENV_TEAM_DEADLINE_MS = "HIVE_TEAM_DEADLINE_MS"
+# Seconds of the trial kept back from every helper: children are stopped this long before the
+# trial's own timeout, so main can still answer after they die. Rule 10 needs a child's own
+# timeout to fit below it too.
+TEAM_DEADLINE_RESERVE_S = 20
+PLAN_SCHEMA = 1
 
 
 @dataclass(frozen=True)
@@ -433,3 +454,135 @@ def derive_shape(edges: Sequence[Edge]) -> str:
     if depth >= 2:
         return "hierarchical"
     return "mixed"
+
+
+# --- compiling a team into the plan the runtime executes (§3 Build) ------------------------
+
+
+@dataclass(frozen=True)
+class AgentPlan:
+    """One agent of the trial as the runtime starts it. Main's argv is the adapter's own, so
+    main's plan carries only its tools and edges."""
+
+    name: str  # "main" or a role name
+    tools: tuple[str, ...]  # its whole --tools list: built-ins (or main's valve) plus team tools
+    delegates: tuple[str, ...]  # roles it may `delegate` to, sorted (the tool's enum)
+    peers: tuple[str, ...]  # agents it may message, sorted (message edges are two-way)
+    description: str = ""
+    argv: tuple[str, ...] = ()  # a helper's argv tail: everything but the binary, session dir and task
+    # The form started at max_depth: no `delegate`, and no runtime unless message tools remain.
+    leaf_argv: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class TeamPlan:
+    shape: str
+    limits: TeamLimits
+    runtime: Path  # TEAM_RUNTIME, resolved: the path a container sees it at too
+    main: AgentPlan
+    roles: tuple[AgentPlan, ...]  # sorted by name
+
+    def role(self, name: str) -> AgentPlan:
+        for plan in self.roles:
+            if plan.name == name:
+                return plan
+        raise KeyError(name)
+
+    def to_json(self) -> str:
+        """The plan as the runtime reads it from HIVE_TEAM: compact, keys sorted, so stable."""
+        agents: dict[str, dict[str, Any]] = {
+            self.main.name: {"tools": list(self.main.tools), "delegates": list(self.main.delegates),
+                             "peers": list(self.main.peers)},
+        }  # fmt: skip
+        for plan in self.roles:
+            agents[plan.name] = {
+                "tools": list(plan.tools),
+                "delegates": list(plan.delegates),
+                "peers": list(plan.peers),
+                "description": plan.description,
+                "argv": list(plan.argv),
+                "leaf_argv": list(plan.leaf_argv),
+            }
+        limits = {key: getattr(self.limits, key) for key in LIMIT_RULES}
+        plan = {"schema": PLAN_SCHEMA, "shape": self.shape, "runtime": str(self.runtime), "limits": limits,
+                "agents": agents}  # fmt: skip
+        return json.dumps(plan, sort_keys=True, separators=(",", ":"))
+
+
+def team_tools_of(name: str, edges: Sequence[Edge]) -> tuple[str, ...]:
+    """The team tools an agent's edges give it, in TEAM_TOOLS order (the coupling rule, §1)."""
+    tools: list[str] = []
+    if delegates_of(name, edges):
+        tools.append(DELEGATE_TOOL)
+    if message_partners_of(name, edges):
+        tools.extend(MESSAGE_TOOLS)
+    return tuple(tools)
+
+
+def delegates_of(name: str, edges: Sequence[Edge]) -> tuple[str, ...]:
+    return tuple(sorted({edge.target for edge in edges if edge.mode == DELEGATE and edge.source == name}))
+
+
+def message_partners_of(name: str, edges: Sequence[Edge]) -> tuple[str, ...]:
+    partners = set()
+    for edge in edges:
+        if edge.mode == MESSAGE and name in (edge.source, edge.target):
+            partners.add(edge.target if edge.source == name else edge.source)
+    return tuple(sorted(partners))
+
+
+def compile_team(team: Team, *, head: Sequence[str], thinking: str, main_tools: Sequence[str],
+                 trial_timeout_s: float) -> TeamPlan:  # fmt: skip
+    """The plan for a valid team (§3 Build).
+
+    `head` is the leading flags every Pi of the trial shares, exactly as main's argv starts
+    (mode, print, isolation, offline); main's `--model` comes after it and a helper never gets
+    one, since it inherits the locked defaultModel from the shared settings.json. A helper's
+    tail is then `--thinking`, its tools, an empty system prompt (the stock one, D10) with its
+    role file appended the way main's APPEND_SYSTEM.md is, and the runtime only if it has team
+    tools. Never `--no-session` and never a session dir: the runtime adds the dir per child.
+
+    Raises ValueError for rule 10 (the child timeout must fit inside the trial's)."""
+    limit = trial_timeout_s - TEAM_DEADLINE_RESERVE_S
+    if not team.limits.child_timeout_s < limit:
+        raise ValueError(f"'{TEAM_FILE}' [limits]: 'child_timeout_s' is {team.limits.child_timeout_s} but must be below "
+                         f"the trial's timeout_s ({trial_timeout_s:g}) minus {TEAM_DEADLINE_RESERVE_S} s kept for "
+                         f"main to answer, i.e. below {limit:g}")  # fmt: skip
+    runtime = TEAM_RUNTIME.resolve()
+
+    def tail(tools: Sequence[str], prompt: Path, with_runtime: bool) -> tuple[str, ...]:
+        return (
+            *head,
+            "--thinking", thinking,
+            *(["--tools", ",".join(tools)] if tools else ["--no-tools"]),
+            "--system-prompt", "",
+            "--append-system-prompt", str(prompt),
+            *(["-e", str(runtime)] if with_runtime else []),
+        )  # fmt: skip
+
+    roles = []
+    for role in team.roles:
+        team_tools = team_tools_of(role.name, team.edges)
+        leaf_team_tools = tuple(tool for tool in team_tools if tool != DELEGATE_TOOL)
+        roles.append(AgentPlan(
+            name=role.name,
+            tools=(*role.tools, *team_tools),
+            delegates=delegates_of(role.name, team.edges),
+            peers=message_partners_of(role.name, team.edges),
+            description=role.description,
+            argv=tail((*role.tools, *team_tools), role.prompt, bool(team_tools)),
+            leaf_argv=tail((*role.tools, *leaf_team_tools), role.prompt, bool(leaf_team_tools)),
+        ))  # fmt: skip
+    main = AgentPlan(
+        name=ENTRY_AGENT,
+        tools=(*main_tools, *team_tools_of(ENTRY_AGENT, team.edges)),
+        delegates=delegates_of(ENTRY_AGENT, team.edges),
+        peers=message_partners_of(ENTRY_AGENT, team.edges),
+    )
+    return TeamPlan(shape=team.shape, limits=team.limits, runtime=runtime, main=main, roles=tuple(roles))
+
+
+def team_environment(plan: TeamPlan, deadline_ms: int) -> dict[str, str]:
+    """What main's process gets besides its label (§3 Build): the plan, its depth (0) and the
+    wall-clock deadline (epoch ms) every helper must finish by."""
+    return {ENV_TEAM_PLAN: plan.to_json(), ENV_TEAM_DEPTH: "0", ENV_TEAM_DEADLINE_MS: str(deadline_ms)}

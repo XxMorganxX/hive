@@ -2022,3 +2022,188 @@ def test_validate_rejects_a_prompt_naming_an_extension_the_candidate_does_not_sh
     candidate = write_candidate(tmp_path / "c", files={"APPEND_SYSTEM.md": "extensions/guard.ts blocks rm -rf."})
     problems = PiAdapter().validate(candidate)
     assert any("extensions/guard.ts" in problem and "does not ship" in problem for problem in problems)
+
+
+# --- the no-team argv is frozen (tasks/pi-team-topologies.md Goal 4) --------------------
+
+# Recorded from the adapter at 7f6adb7, before team candidates were compiled into the argv.
+# Change it only for a deliberate change to every Pi run, and say why in the commit.
+ARGV_GOLDEN = Path(__file__).parent / "fixtures" / "pi_no_team_argv_golden.json"
+
+GOLDEN_FULL_FILES = {
+    "README.md": "notes",
+    "SYSTEM.md": "be terse",
+    "APPEND_SYSTEM.md": "check work",
+    "settings.json": '{"compaction": {"enabled": false}, "shellPath": "/bin/bash"}',
+    "extensions/guard.ts": "export default () => {}",
+    "extensions/kit/index.ts": "export default () => {}",
+    "extensions/kit/rules.json": "{}",
+    "skills/plan/SKILL.md": skill_md(),
+    "skills/triage.md": skill_md(name="triage"),
+    "prompts/review.md": "Review this: $@",
+}
+# name -> (valves, files, model, settings)
+GOLDEN_CASES = {
+    "minimal": ("", {}, MODEL, {}),
+    "full": ('tools = ["read", "bash"]\n', GOLDEN_FULL_FILES, MODEL, {}),
+    "no_tools": ("tools = []\n", {}, MODEL, {}),
+    "online_high_thinking": ('tools = ["read"]\n', {}, ModelSpec(provider="openai", id="gpt-5-nano", thinking="high"),
+                             {"offline": False}),  # fmt: skip
+}
+
+
+class RecordingBackend:
+    def check_image(self, image):
+        pass
+
+    def image_output(self, image, argv, timeout_s):
+        return SimpleNamespace(stdout="", stderr="0.75.3\n")
+
+
+class RecordingTrial:
+    def __init__(self):
+        self.runs = []
+
+    def run(self, container_run):
+        self.runs.append(container_run)
+        return SimpleNamespace(stdout=b"", stderr=b"", returncode=0, timed_out=False, launch_error=None)
+
+
+def golden_argv_record(tmp_path: Path, fake_pi) -> dict:
+    """Every no-team argv the adapter produces, with the run's temporary paths replaced."""
+    def normal(value: str, agent_dir: str | None = None) -> str:
+        if agent_dir:
+            value = value.replace(agent_dir, "<agent-dir>")
+        return value.replace(str(tmp_path.resolve()), "<tmp>").replace(str(tmp_path), "<tmp>")
+
+    record: dict = {}
+    for name, (valves, files, model, settings) in GOLDEN_CASES.items():
+        candidate = write_candidate(tmp_path / name, valves=valves, files=files)
+        agent = build_agent(candidate, model, **settings)
+        record[f"{name}/options"] = [normal(arg) for arg in agent.options]
+    full = write_candidate(tmp_path / "full", valves=GOLDEN_CASES["full"][0], files=GOLDEN_FULL_FILES)
+    run_via_gateway(build_agent(full), tmp_path)
+    record["full/host_argv"] = [normal(arg) for arg in fake_pi()["argv"]]
+
+    trial = RecordingTrial()
+    agent = PiAdapter().build(full, MODEL, {"pi_version": "0.75.3"}, sandbox=RecordingBackend())
+    workdir = tmp_path / "container-work"
+    workdir.mkdir()
+    agent.run(TASK, workdir, tmp_path / "container-trace", endpoint=ENDPOINT, sandbox=trial)
+    [container_run] = trial.runs
+    agent_dir = container_run.env["PI_CODING_AGENT_DIR"]
+    record["full/container_argv"] = [normal(arg, agent_dir) for arg in container_run.argv]
+    record["full/container_env"] = {key: normal(value, agent_dir) for key, value in sorted(container_run.env.items())}
+    record["full/container_mounts"] = [[normal(str(mount.path), agent_dir), mount.writable]
+                                       for mount in container_run.mounts]  # fmt: skip
+    return record
+
+
+def test_no_team_candidate_argv_is_byte_identical(tmp_path, fake_pi):
+    """A candidate without team.toml runs exactly as before teams existed: the same options,
+    host argv, container argv, container environment and mounts (golden file)."""
+    assert golden_argv_record(tmp_path, fake_pi) == json.loads(ARGV_GOLDEN.read_text())
+
+
+# --- a team candidate's run: env and mounts (tasks/pi-team-topologies.md §3 Build, D5) -----
+
+TEAM_FILES = {
+    "team.toml": (
+        'schema = 1\n\n[roles.worker]\ndescription = "Implements one subtask."\ntools = ["read", "bash"]\n\n'
+        '[[edges]]\nfrom = "main"\nto = "worker"\nmode = "delegate"\n'
+    ),
+    "agents/worker.md": "You implement one subtask.\n",
+}
+
+
+def test_team_env_reaches_container_env(tmp_path, user_agent_dir):
+    from hive.agents.pi.team import TEAM_DEADLINE_RESERVE_S
+
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=TEAM_FILES)
+    agent = PiAdapter().build(candidate, MODEL, {"pi_version": "0.75.3", "timeout_s": 300}, sandbox=RecordingBackend())
+    trial = RecordingTrial()
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    before = time.time()
+    agent.run(TASK, workdir, tmp_path / "trace", endpoint=ENDPOINT, sandbox=trial)
+    after = time.time()
+    [container_run] = trial.runs
+    env = container_run.env
+    assert env["HIVE_TEAM"] == agent.team.to_json()
+    assert env["HIVE_AGENT"] == "main"
+    assert env["HIVE_TEAM_DEPTH"] == "0"
+    deadline_s = int(env["HIVE_TEAM_DEADLINE_MS"]) / 1000
+    assert before + 300 - TEAM_DEADLINE_RESERVE_S - 1 <= deadline_s <= after + 300 - TEAM_DEADLINE_RESERVE_S + 1
+    assert "-e" in container_run.argv and str(agent.team.runtime) in container_run.argv
+
+
+def test_team_env_reaches_the_host_run(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("HIVE_TEAM_DEPTH", "3")  # inherited from an outer process: overridden
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=TEAM_FILES)
+    agent = build_agent(candidate)
+    run_via_gateway(agent, tmp_path)
+    record = fake_pi()
+    assert record["hive_agent"] == "main"
+    assert record["hive_team_env"]["HIVE_TEAM"] == agent.team.to_json()
+    assert record["hive_team_env"]["HIVE_TEAM_DEPTH"] == "0"
+    assert int(record["hive_team_env"]["HIVE_TEAM_DEADLINE_MS"]) > time.time() * 1000
+    assert flag_values(record["argv"], "-e") == [str(agent.team.runtime)]
+
+
+def test_runtime_mounted_read_only_and_passes_forbidden_mount_check(tmp_path, user_agent_dir):
+    from hive.agents.pi.team import TEAM_RUNTIME
+    from hive.sandbox.docker import Mount, forbidden_mount_problem, mount_args
+
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=TEAM_FILES)
+    agent = PiAdapter().build(candidate, MODEL, {"pi_version": "0.75.3"}, sandbox=RecordingBackend())
+    trial = RecordingTrial()
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    agent.run(TASK, workdir, tmp_path / "trace", endpoint=ENDPOINT, sandbox=trial)
+    [container_run] = trial.runs
+    runtime_mounts = [mount for mount in container_run.mounts if mount.path == TEAM_RUNTIME.resolve()]
+    assert runtime_mounts == [Mount(TEAM_RUNTIME.resolve(), writable=False)]
+    assert TEAM_RUNTIME.resolve().is_file()  # a single file: the package's directories are never mounted
+    assert forbidden_mount_problem(TEAM_RUNTIME) is None
+    assert mount_args(runtime_mounts)[-1].endswith(",readonly")
+    # The plan names the runtime at the path the container sees it.
+    assert json.loads(container_run.env["HIVE_TEAM"])["runtime"] == str(TEAM_RUNTIME.resolve())
+
+
+def test_a_no_team_container_run_mounts_no_runtime_and_sets_no_team_env(tmp_path, user_agent_dir):
+    agent = PiAdapter().build(write_candidate(tmp_path / "c"), MODEL, {"pi_version": "0.75.3"},
+                              sandbox=RecordingBackend())  # fmt: skip
+    trial = RecordingTrial()
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    agent.run(TASK, workdir, tmp_path / "trace", endpoint=ENDPOINT, sandbox=trial)
+    [container_run] = trial.runs
+    assert not any(name.startswith("HIVE_TEAM") for name in container_run.env)
+    assert len(container_run.mounts) == 4
+
+
+def test_real_pi_loads_the_team_runtime_and_offers_its_tools(tmp_path, user_agent_dir):
+    """The real binary through the gateway: main loads HIVE's runtime from the plan in its
+    environment and offers the model `delegate`, with the plan's roles as its enum and the
+    fan-out limit as maxItems (plain JSON schema, no TypeBox import). No helper starts yet."""
+    require_real_pi()
+    model = ModelSpec(provider="openai", id="gpt-5-nano", thinking="low")
+    files = {**TEAM_FILES, "team.toml": TEAM_FILES["team.toml"] + "\n[limits]\nchild_timeout_s = 60\n"}
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=files)
+    agent = PiAdapter().build(candidate, model, {"pi_bin": "pi", "timeout_s": 120})
+    with FakeOpenAIUpstream() as upstream, ModelGateway(
+        model=model, prices=Prices(input=0.05, output=0.40), upstream_url=upstream.url,
+        upstream_key="sk-fake-upstream-placeholder", max_calls_per_trial=5,
+    ) as gateway:  # fmt: skip
+        trial_key, endpoint = gateway.open_trial()
+        result, _, _ = run_via_gateway(agent, tmp_path, endpoint, Task(id="t", split="search", instruction="Say hi."))
+        gateway.close_trial(trial_key)
+        received = list(upstream.requests)
+
+    assert result.status == "completed", result.error
+    assert received
+    tools = {tool["name"]: tool for tool in json.loads(received[0].body)["tools"]}
+    assert set(tools) == {"read", "delegate"}
+    tasks = tools["delegate"]["parameters"]["properties"]["tasks"]
+    assert tasks["items"]["properties"]["to"]["enum"] == ["worker"]
+    assert tasks["maxItems"] == agent.team.limits.max_fanout

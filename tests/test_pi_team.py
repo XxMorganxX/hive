@@ -5,14 +5,17 @@ Every test goes through `PiAdapter.validate` or `read_layout`, the way the loop 
 candidate. Each validation rule of the spec has its own test.
 """
 
+import json
+import re
 from pathlib import Path
 
 import pytest
 
 from hive.agents.pi import PiAdapter
-from hive.agents.pi.adapter import read_layout
-from hive.agents.pi.team import Edge, derive_shape
+from hive.agents.pi.adapter import ISOLATION_FLAGS, read_layout
+from hive.agents.pi.team import TEAM_RUNTIME, Edge, derive_shape
 from hive.candidate import Candidate
+from hive.contracts import ModelSpec
 
 MANAGER_WORKER = """\
 schema = 1
@@ -435,3 +438,174 @@ def test_the_layout_carries_the_derived_shape(tmp_path):
     layout = read_layout(candidate.root)
     assert layout.problems == ()
     assert layout.team.shape == "hierarchical"
+
+
+# --- compiling the team into a plan (step 5: §3 Build, D5, D9, D10) -----------------------
+
+COMPILE_MODEL = ModelSpec(provider="openai", id="gpt-5-nano", thinking="medium")
+MANAGER_WORKER_FILES = {"team.toml": MANAGER_WORKER, **ROLE_FILES}
+HIERARCHICAL_FILES = team_files(
+    {"lead": ["read", "ls"], "coder": ["read", "bash", "edit", "write"], "tester": ["read", "bash"]},
+    [("main", "lead", "delegate"), ("lead", "coder", "delegate"), ("lead", "tester", "delegate")],
+    "max_depth = 2",
+)
+PEER_FILES = team_files(
+    {"critic": ["read", "grep"], "tester": ["read", "bash"]},
+    [("main", "critic", "message"), ("main", "tester", "message"), ("critic", "tester", "message")],
+)
+SELF_DECOMPOSING_FILES = team_files(
+    {"general": ["read", "bash", "edit", "write"]},
+    [("main", "general", "delegate"), ("general", "general", "delegate")],
+    "max_depth = 2",
+)
+
+
+def build_team(tmp_path: Path, files: dict[str, str] = MANAGER_WORKER_FILES, model: ModelSpec = COMPILE_MODEL,
+               valves: str = 'tools = ["read", "bash", "edit", "write"]\n', **settings):  # fmt: skip
+    candidate = write_candidate(tmp_path / "cand", files, valves=valves)
+    return PiAdapter().build(candidate, model, {"pi_bin": "pi", **settings}), candidate
+
+
+def flag_values(argv, flag: str) -> list[str]:
+    argv = list(argv)
+    return [argv[i + 1] for i, arg in enumerate(argv) if arg == flag]
+
+
+def test_no_team_candidate_has_no_plan(tmp_path):
+    agent, _ = build_team(tmp_path, files={})
+    assert agent.team is None
+    assert str(TEAM_RUNTIME) not in agent.options
+
+
+def test_build_adds_team_tools_and_runtime_to_main(tmp_path):
+    agent, _ = build_team(tmp_path)
+    assert flag_values(agent.options, "--tools") == ["read,bash,edit,write,delegate"]
+    assert flag_values(agent.options, "-e") == [str(TEAM_RUNTIME.resolve())]
+    assert agent.team.main.tools == ("read", "bash", "edit", "write", "delegate")
+    assert agent.team.main.delegates == ("checker", "worker")
+    assert agent.team.main.peers == ()
+
+
+def test_main_with_message_edges_gets_the_message_tools_and_no_delegate(tmp_path):
+    agent, _ = build_team(tmp_path, files=PEER_FILES)
+    assert flag_values(agent.options, "--tools") == ["read,bash,edit,write,send_message,read_messages"]
+    assert agent.team.main.peers == ("critic", "tester")
+
+
+def test_main_with_no_tools_valve_still_gets_its_team_tools(tmp_path):
+    agent, _ = build_team(tmp_path, valves="tools = []\n")
+    assert flag_values(agent.options, "--tools") == ["delegate"]
+    assert "--no-tools" not in agent.options
+
+
+def test_the_runtime_loads_after_the_candidates_own_extensions(tmp_path):
+    files = {**MANAGER_WORKER_FILES, "extensions/guard.ts": "export default function (pi) {}\n"}
+    agent, candidate = build_team(tmp_path, files=files)
+    assert flag_values(agent.options, "-e") == [str(candidate.root / "extensions/guard.ts"), str(TEAM_RUNTIME.resolve())]
+    # The runtime is HIVE's, not the candidate's: it is not in the candidate's load report.
+    assert [extension.relative for extension in agent.extensions] == ["extensions/guard.ts"]
+
+
+def test_child_argv_has_isolation_flags_thinking_offline(tmp_path):
+    agent, candidate = build_team(tmp_path)
+    assert agent.team.role("worker").argv == (
+        "--mode", "json", "-p", *ISOLATION_FLAGS, "--offline", "--thinking", "medium",
+        "--tools", "read,bash,edit,write",
+        "--system-prompt", "", "--append-system-prompt", str(candidate.root / "agents/worker.md"),
+    )  # fmt: skip
+    online, _ = build_team(tmp_path / "online", offline=False)
+    assert "--offline" not in online.team.role("worker").argv
+    assert flag_values(online.team.role("checker").argv, "--thinking") == ["medium"]
+
+
+def test_child_argv_follows_mains_flags_up_to_the_model(tmp_path):
+    """Main and every helper share the same leading flags, so the two can't drift apart."""
+    agent, _ = build_team(tmp_path)
+    head = agent.options[: agent.options.index("--model")]
+    for role in agent.team.roles:
+        assert role.argv[: len(head)] == head
+
+
+@pytest.mark.parametrize("files", [MANAGER_WORKER_FILES, HIERARCHICAL_FILES, PEER_FILES, SELF_DECOMPOSING_FILES],
+                         ids=["manager-worker", "hierarchical", "peer", "self-decomposing"])  # fmt: skip
+def test_child_argv_has_no_model_and_no_no_session(tmp_path, files):
+    agent, _ = build_team(tmp_path, files=files)
+    for role in agent.team.roles:
+        for argv in (role.argv, role.leaf_argv):
+            assert "--model" not in argv and "--models" not in argv
+            assert "--no-session" not in argv
+            # The runtime adds the session dir and the task; neither is the plan's to fix.
+            assert "--session-dir" not in argv
+            assert argv[-2] == "--append-system-prompt" or argv[-2] == "-e"
+
+
+def test_leaf_role_argv_has_no_runtime_extension(tmp_path):
+    agent, _ = build_team(tmp_path, files=HIERARCHICAL_FILES)
+    runtime = str(TEAM_RUNTIME.resolve())
+    lead, coder, tester = (agent.team.role(name) for name in ("lead", "coder", "tester"))
+    assert flag_values(lead.argv, "-e") == [runtime]
+    assert flag_values(lead.argv, "--tools") == ["read,ls,delegate"]
+    assert lead.delegates == ("coder", "tester")
+    for leaf in (coder, tester):
+        assert "-e" not in leaf.argv
+        assert leaf.leaf_argv == leaf.argv
+        assert leaf.tools == tuple(flag_values(leaf.argv, "--tools")[0].split(","))
+
+
+def test_a_self_decomposing_role_has_a_leaf_form_without_delegate(tmp_path):
+    """At max_depth the runtime starts the leaf form: no delegate tool and no runtime (§3 Guards)."""
+    agent, _ = build_team(tmp_path, files=SELF_DECOMPOSING_FILES)
+    general = agent.team.role("general")
+    assert flag_values(general.argv, "--tools") == ["read,bash,edit,write,delegate"]
+    assert flag_values(general.argv, "-e") == [str(TEAM_RUNTIME.resolve())]
+    assert flag_values(general.leaf_argv, "--tools") == ["read,bash,edit,write"]
+    assert "-e" not in general.leaf_argv
+
+
+def test_peers_keep_their_message_tools_and_runtime_at_any_depth(tmp_path):
+    agent, _ = build_team(tmp_path, files=PEER_FILES)
+    critic = agent.team.role("critic")
+    assert flag_values(critic.argv, "--tools") == ["read,grep,send_message,read_messages"]
+    assert flag_values(critic.argv, "-e") == [str(TEAM_RUNTIME.resolve())]
+    assert critic.leaf_argv == critic.argv
+    assert critic.peers == ("main", "tester")
+
+
+def test_a_role_with_no_built_in_tools_gets_only_its_team_tools(tmp_path):
+    files = team_files({"general": []}, [("main", "general", "delegate"), ("general", "general", "delegate")],
+                       "max_depth = 2")  # fmt: skip
+    agent, _ = build_team(tmp_path, files=files)
+    general = agent.team.role("general")
+    assert flag_values(general.argv, "--tools") == ["delegate"]
+    assert "--tools" not in general.leaf_argv and "--no-tools" in general.leaf_argv
+
+
+def test_rejects_child_timeout_not_below_trial_timeout(tmp_path):
+    """Rule 10: child_timeout_s < [agent] timeout_s - 20, so main can still answer after its children die."""
+    with pytest.raises(ValueError, match="child_timeout_s"):
+        build_team(tmp_path / "equal", timeout_s=260)  # 240 is not below 260 - 20
+    agent, _ = build_team(tmp_path / "ok", timeout_s=261)
+    assert agent.team.limits.child_timeout_s == 240
+
+
+def test_the_plan_json_carries_everything_the_runtime_reads(tmp_path):
+    agent, candidate = build_team(tmp_path, files=HIERARCHICAL_FILES)
+    plan = json.loads(agent.team.to_json())
+    assert plan["schema"] == 1
+    assert plan["shape"] == "hierarchical"
+    assert plan["runtime"] == str(TEAM_RUNTIME.resolve())
+    assert plan["limits"]["max_depth"] == 2 and plan["limits"]["max_fanout"] == 3
+    assert set(plan["agents"]) == {"main", "lead", "coder", "tester"}
+    assert plan["agents"]["main"]["delegates"] == ["lead"]
+    assert plan["agents"]["lead"]["argv"] == list(agent.team.role("lead").argv)
+    assert plan["agents"]["lead"]["description"] == "The lead."
+    assert plan["agents"]["coder"]["leaf_argv"] == list(agent.team.role("coder").leaf_argv)
+    assert "argv" not in plan["agents"]["main"]  # main's argv is the adapter's own
+    assert agent.team.to_json() == agent.team.to_json()  # stable: sorted keys
+
+
+def test_the_stub_runtime_imports_only_node_builtins():
+    """hive-team.ts runs inside the trial with no node_modules of its own (§3 Runtime)."""
+    source = TEAM_RUNTIME.read_text(encoding="utf-8")
+    specifiers = re.findall(r"""(?:from\s+|import\s*\(\s*|require\s*\(\s*)["']([^"']+)["']""", source)
+    assert specifiers and all(specifier.startswith("node:") for specifier in specifiers), specifiers

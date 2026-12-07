@@ -212,6 +212,7 @@ def record_invocation(stdin_text: str) -> None:
                 "agent_dir_entries": snapshot_agent_dir(),
                 "env_names": sorted(os.environ),
                 "hive_agent": os.environ.get("HIVE_AGENT"),
+                "hive_team_env": {name: value for name, value in os.environ.items() if name.startswith("HIVE_TEAM")},
                 "pid": os.getpid(),
             },
             handle,

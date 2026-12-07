@@ -2,7 +2,10 @@
 
 A Pi candidate is a directory of Pi-native files (see VALVES.md). Each task runs as one
 `pi --mode json -p` process. A candidate may also declare a team (`team.toml` plus
-`agents/<role>.md`, validated and shaped in team.py; tasks/pi-team-topologies.md). Behaviour below was checked against Pi 0.75.3's installed
+`agents/<role>.md`, validated, shaped and compiled in team.py; tasks/pi-team-topologies.md):
+main's argv then gains its team tools and `-e` HIVE's runtime, and its environment the
+compiled plan (HIVE_TEAM, HIVE_TEAM_DEPTH, HIVE_TEAM_DEADLINE_MS); a candidate without a team
+runs exactly as before. Behaviour below was checked against Pi 0.75.3's installed
 source (dist/config.js, dist/cli/args.js, dist/main.js, dist/core/resource-loader.js,
 dist/core/sdk.js, dist/core/skills.js, dist/modes/print-mode.js, pi-agent-core agent-loop.js):
 
@@ -113,7 +116,8 @@ container:
 
 - mounts, each at its host path: the workdir and trace dir (read-write), the per-run agent
   dir (read-write: Pi writes lock files and in-process child sessions there) and the
-  candidate root (read-only). Nothing else of the host is visible;
+  candidate root (read-only), plus, for a team candidate, HIVE's team runtime (read-only, one
+  file; team.py). Nothing else of the host is visible;
 - the agent dir links nothing: the user's fd/rg binaries are host binaries, and the image has
   its own on PATH. A gateway run's models.json is written as on the host, with the endpoint
   the controller gave (the egress relay, same per-trial token);
@@ -142,7 +146,17 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from hive.agents.pi.surface import PI_SURFACE, SETTINGS_FILE_KEYS
-from hive.agents.pi.team import AGENTS_DIR, TEAM_FILE, TEAM_TOOLS, Team, read_team
+from hive.agents.pi.team import (
+    AGENTS_DIR,
+    TEAM_DEADLINE_RESERVE_S,
+    TEAM_FILE,
+    TEAM_TOOLS,
+    Team,
+    TeamPlan,
+    compile_team,
+    read_team,
+    team_environment,
+)
 from hive.agents.pi.vendor_reference import REFERENCE_DIR
 from hive.agents.process import TRIAL_MARKER_ENV, TrialProcesses, new_trial_marker
 from hive.agents.references import missing_reference_problems
@@ -1139,10 +1153,15 @@ class PiAdapter:
 
         layout = read_layout(candidate.root)
         tools = candidate.valves.get("tools", list(DEFAULT_TOOLS))
+        # Every Pi of the trial (main and a team's helpers) starts with exactly these flags.
+        head = ["--mode", "json", "-p", *ISOLATION_FLAGS, *(["--offline"] if resolved["offline"] else [])]
+        team = None
+        if layout.team is not None:
+            team = compile_team(layout.team, head=head, thinking=thinking, main_tools=tools,
+                                trial_timeout_s=float(resolved["timeout_s"]))  # fmt: skip
+            tools = list(team.main.tools)
         options = [
-            "--mode", "json", "-p",
-            *ISOLATION_FLAGS,
-            *(["--offline"] if resolved["offline"] else []),
+            *head,
             "--model", model.qualified,
             "--thinking", thinking,
             *(["--tools", ",".join(tools)] if tools else ["--no-tools"]),
@@ -1161,6 +1180,8 @@ class PiAdapter:
         )
         for extension in extensions:
             options += ["-e", str(extension.path)]
+        if team is not None:
+            options += ["-e", str(team.runtime)]
         for skill in layout.skills:
             options += ["--skill", str(skill)]
         for prompt in layout.prompts:
@@ -1176,6 +1197,7 @@ class PiAdapter:
             settings=pi_settings(model, thinking, layout.settings),
             image=image,
             candidate_root=candidate.root.resolve() if image is not None else None,
+            team=team,
         )
 
     def describe_valves(self) -> str:
@@ -1229,6 +1251,8 @@ class PiAgent:
     # Set only when built for containers: the image every run uses, and the candidate to mount.
     image: ImageSpec | None = None
     candidate_root: Path | None = None
+    # A team candidate's compiled plan (team.py); None for a single agent, whose run is unchanged.
+    team: TeamPlan | None = None
 
     def run(self, task: Task, workdir: Path, trace_dir: Path, endpoint: ModelEndpoint | None = None,
             sandbox: DockerTrial | None = None) -> AgentResult:  # fmt: skip
@@ -1269,18 +1293,25 @@ class PiAgent:
             argv.append(task.instruction)
 
         started = time.monotonic()
+        team_env: dict[str, str] = {}
+        if self.team is not None:
+            # Wall clock, not monotonic: helpers in other processes (and a container) compare it.
+            deadline_ms = int((time.time() + self.timeout_s - TEAM_DEADLINE_RESERVE_S) * 1000)
+            team_env = team_environment(self.team, deadline_ms)
         try:
             linked = None if sandbox is None else CONTAINER_LINKED_AGENT_ENTRIES
             with isolated_agent_dir(self.user_agent_dir, self.model, endpoint, self.settings, linked) as agent_dir:
                 if sandbox is None:
                     env = {
                         **trial_environment(os.environ, endpoint),
+                        **team_env,
                         ENV_AGENT_DIR: str(agent_dir),
                         ENV_SESSION_DIR: str(children_dir),
                     }
                     outcome = self._execute(argv, workdir, stdin_text, env)
                 else:
-                    env = {**CONTAINER_ENV, ENV_AGENT_DIR: str(agent_dir.resolve()), ENV_SESSION_DIR: str(children_dir)}
+                    env = {**CONTAINER_ENV, **team_env, ENV_AGENT_DIR: str(agent_dir.resolve()),
+                           ENV_SESSION_DIR: str(children_dir)}  # fmt: skip
                     outcome = self._execute_in_container(sandbox, argv, workdir, trace_dir, agent_dir, stdin_text, env)
                 keep_agent_dir_sessions(agent_dir, children_dir)
         except OSError as error:  # the temp agent dir could not be made; Pi never ran
@@ -1360,6 +1391,9 @@ class PiAgent:
             Mount(trace_dir.resolve(), writable=True),
             Mount(agent_dir.resolve(), writable=True),
             Mount(self.candidate_root),
+            # HIVE's team runtime, read-only and as a single file (D5): every writable mount is
+            # the agent's to rewrite, so the code that starts helpers lives in none of them.
+            *([Mount(self.team.runtime)] if self.team is not None else []),
         )
         # Pi's streams go outside every mount, so nothing in the container can rewrite them.
         with tempfile.TemporaryDirectory(prefix="hive-pi-streams-") as streams:
