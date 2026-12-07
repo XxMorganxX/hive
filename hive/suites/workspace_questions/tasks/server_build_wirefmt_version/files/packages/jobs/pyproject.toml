@@ -1,0 +1,12 @@
+[project]
+name = "acme-jobs"
+version = "0.24.7"
+dependencies = [
+    "click>=8.1",
+    "redis>=5.0",
+    "pydantic>=2.6",
+    "structlog>=24.1",
+    "sqlalchemy>=2.0",
+    "wirefmt<=1.12",
+    "acme-common",
+]
