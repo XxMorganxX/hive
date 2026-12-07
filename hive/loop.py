@@ -62,7 +62,9 @@ overseer's own spend is bounded only by the overseer's per-proposal limit.
 Run directory, `<output_dir>/<experiment name>/<run id>/`:
 
     run_meta.json              config snapshot, versions, git commit, times, stop reason or
-                               error, spend; written at the start and again in a finally block
+                               error, spend, and the process (pid, hostname) so a viewer can tell
+                               a killed run from a live one; written at the start and again in a
+                               finally block
     candidates/<id>/           snapshot of every evaluated candidate, with lineage.json
     evals/gen-000/             the seed on search: report.json + trials/<task>/<n>/
     evals/gen-<NNN>/           the child evaluated in generation NNN (absent when not evaluated);
@@ -91,6 +93,7 @@ import platform
 import re
 import os
 import shutil
+import socket
 import stat
 import subprocess
 import tempfile
@@ -337,6 +340,9 @@ def _run(config: ExperimentConfig, run_id: str, run_dir: Path, suite: Suite, ove
         "platform": platform.platform(),
         "git_commit": _git_commit(),
         "git_dirty": _git_dirty(),
+        # A SIGKILLed run never reaches the finally block below, so ended_at stays null; the pid
+        # and host let a viewer on the same machine check whether the run is still alive.
+        "process": {"pid": os.getpid(), "hostname": socket.gethostname()},
     }
     # Written now as well as at the end, so even a killed process leaves a record (P13).
     _write_json(run_dir / RUN_META_FILE, meta)

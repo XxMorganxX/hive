@@ -607,6 +607,15 @@ def test_run_meta_records_whether_the_checkout_had_uncommitted_changes(tmp_path)
     assert meta["git_dirty"] in (True, False, None)  # None only when git is unavailable
 
 
+def test_run_meta_records_the_process_so_a_killed_run_can_be_told_from_a_live_one(tmp_path):
+    import os
+    import socket
+
+    summary = run(tmp_path)
+    meta = json.loads((summary.run_dir / "run_meta.json").read_text())
+    assert meta["process"] == {"pid": os.getpid(), "hostname": socket.gethostname()}
+
+
 # --- aborted evaluations ---------------------------------------------------------------------
 
 
