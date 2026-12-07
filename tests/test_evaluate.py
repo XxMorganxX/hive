@@ -1,6 +1,8 @@
+import dataclasses
 import http.client
 import json
 import math
+import statistics
 import threading
 import time
 from collections.abc import Callable, Mapping
@@ -15,6 +17,7 @@ from fakes.fake_openai_upstream import CHAT_USAGE, FakeOpenAIUpstream
 from hive.candidate import Candidate
 from hive.contracts import (
     AGENT_ERROR_CLASSES,
+    AGENT_LABEL_HEADER,
     AgentAdapter,
     AgentResult,
     ExtensionLoad,
@@ -24,11 +27,14 @@ from hive.contracts import (
     ModelEndpoint,
     ModelSpec,
     Task,
+    TeamAgent,
+    TeamRecord,
     Usage,
 )
 from hive.evaluate import (
     GATEWAY_FILE,
     TRIAL_ERROR_CLASSES,
+    AgentCallSummary,
     EvalReport,
     EvaluationError,
     GatewaySummary,
@@ -625,6 +631,49 @@ def test_from_dict_recomputes_aggregates_instead_of_trusting_them():
     assert EvalReport.from_dict(data).selection_score == sample_report().selection_score
 
 
+# --- consistency across k: per-task spread and flips (every run, not only noise runs) ------------
+
+
+def test_report_has_per_task_sd_and_flips():
+    report = report_of(
+        TaskOutcome("t1", (scored("t1", 1, 1.0), scored("t1", 2, 0.0))),
+        TaskOutcome("t2", (scored("t2", 1, 0.0), errored("t2", 2))),  # an errored trial counts as 0 (P8): steady
+        TaskOutcome("t3", (scored("t3", 1, 0.5), scored("t3", 2, 0.5))),
+        TaskOutcome("t4", (scored("t4", 1, 1.0), errored("t4", 2))),
+    )
+    sd_one_flip = statistics.stdev([1.0, 0.0])
+    assert [task.sd for task in report.tasks] == pytest.approx([sd_one_flip, 0.0, 0.0, sd_one_flip])
+    assert [task.flips for task in report.tasks] == [True, False, False, True]
+    assert (report.n_flipping_tasks, report.flip_rate) == (2, 0.5)
+    data = json.loads(json.dumps(report.to_dict()))
+    assert [task["flips"] for task in data["tasks"]] == [True, False, False, True]
+    assert [task["sd"] for task in data["tasks"]] == pytest.approx([sd_one_flip, 0.0, 0.0, sd_one_flip])
+    assert (data["n_flipping_tasks"], data["flip_rate"]) == (2, 0.5)
+    assert EvalReport.from_dict(data) == report
+
+
+def test_a_task_with_one_trial_has_no_sd_and_does_not_flip():
+    report = report_of(TaskOutcome("t1", (scored("t1", 1, 1.0),)), trials_per_task=1)
+    assert (report.tasks[0].sd, report.tasks[0].flips, report.flip_rate) == (None, False, 0.0)
+
+
+def gateway_summary(limit_reached: bool) -> GatewaySummary:
+    return GatewaySummary(calls=1, models_reported=(), error_codes=(), violations=(), limit_reached=limit_reached,
+                          spend_lower_bound=False)  # fmt: skip
+
+
+def test_report_has_the_call_limit_rate_when_a_gateway_was_used():
+    # D8: every arm shares one call cap, and how often a trial hit it is reported per arm.
+    limited = dataclasses.replace(scored("t1", 1, 1.0), gateway=gateway_summary(True))
+    free = dataclasses.replace(scored("t1", 2, 1.0), gateway=gateway_summary(False))
+    data = report_of(TaskOutcome("t1", (limited, free))).to_dict()
+    assert data["limit_reached_rate"] == 0.5
+
+
+def test_report_without_a_gateway_has_no_call_limit_rate():
+    assert "limit_reached_rate" not in sample_report().to_dict()
+
+
 # --- spend accounting and aborted evaluations ---------------------------------------------------
 
 
@@ -1083,14 +1132,19 @@ CHAT_BILL = Usage(input_tokens=CHAT_TOKENS.input_tokens, output_tokens=CHAT_TOKE
 EndpointBehavior = Callable[[Task, Path, Path, ModelEndpoint], AgentResult]
 
 
-def model_call(endpoint: ModelEndpoint, *, model: str = "gpt-5-nano", scenario: str = "ok") -> int:
-    """One chat completion through the endpoint, sent the way a framework's HTTP client would."""
+def model_call(endpoint: ModelEndpoint, *, model: str = "gpt-5-nano", scenario: str = "ok",
+               agent: str | None = None) -> int:  # fmt: skip
+    """One chat completion through the endpoint, sent the way a framework's HTTP client would.
+
+    `agent` is the label a team member's process sends (AGENT_LABEL_HEADER); None sends none."""
     parts = urlsplit(endpoint.base_url)
     body = {"model": model, "messages": [{"role": "user", "content": f"hi scenario={scenario}"}]}
+    headers = {"Authorization": f"Bearer {endpoint.api_key}", "Content-Type": "application/json"}
+    if agent is not None:
+        headers[AGENT_LABEL_HEADER] = agent
     connection = http.client.HTTPConnection(parts.hostname, parts.port, timeout=10)
     try:
-        connection.request("POST", parts.path + "/chat/completions", body=json.dumps(body),
-                           headers={"Authorization": f"Bearer {endpoint.api_key}", "Content-Type": "application/json"})  # fmt: skip
+        connection.request("POST", parts.path + "/chat/completions", body=json.dumps(body), headers=headers)
         response = connection.getresponse()
         response.read()
         return response.status
@@ -1179,7 +1233,8 @@ def test_usage_and_cost_come_from_the_ledger_not_the_adapter(candidate, tmp_path
     assert trial.usage == CHAT_BILL + CHAT_BILL
     assert costs == [pytest.approx(2 * CHAT_BILL.cost_usd)]
     assert trial.gateway == GatewaySummary(calls=2, models_reported=("gpt-5-nano-2025-08-07",), error_codes=(),
-                                           violations=(), limit_reached=False, spend_lower_bound=False)  # fmt: skip
+                                           violations=(), limit_reached=False, spend_lower_bound=False,
+                                           unattributed_calls=2)  # fmt: skip
 
 
 def test_a_refused_model_is_model_mismatch_even_when_the_run_completed(candidate, tmp_path, upstream):
@@ -1383,3 +1438,216 @@ def test_outcomes_without_a_gateway_summary_still_load(candidate, tmp_path):
     assert data["gateway"] is None
     del data["gateway"]
     assert TrialOutcome.from_dict(data) == only_trial(report)
+
+
+# --- controller-measured wall clock (D16) --------------------------------------------------------
+
+
+def test_controller_measures_trial_wall_clock(candidate, tmp_path):
+    def slow_but_claims_instant(task, workdir, trace_dir):
+        time.sleep(0.3)
+        return completed(wall_clock_s=0.0)
+
+    out_dir = tmp_path / "out"
+    trial = only_trial(run_eval(candidate, FakeAdapter(slow_but_claims_instant), FakeSuite([search_task("t1")]), out_dir))
+    assert trial.wall_clock_s == 0.0  # the agent's own account is kept, under its old key
+    assert 0.3 <= trial.controller_wall_clock_s < 10
+    written = json.loads((out_dir / trial.trial_dir / "outcome.json").read_text())
+    assert written["controller_wall_clock_s"] == trial.controller_wall_clock_s
+
+
+def test_the_controller_wall_clock_covers_the_run_not_the_grading(candidate, tmp_path):
+    def slow_grade(task, result, workdir):
+        time.sleep(0.5)
+        return Grade(reward=1.0, detail="passed")
+
+    trial = only_trial(run_eval(candidate, FakeAdapter(), FakeSuite([search_task("t1")], grade=slow_grade), tmp_path / "out"))
+    assert trial.controller_wall_clock_s < 0.5
+
+
+def test_the_controller_wall_clock_is_measured_when_the_run_raises(candidate, tmp_path):
+    def crash(task, workdir, trace_dir):
+        time.sleep(0.2)
+        raise RuntimeError("adapter bug")
+
+    trial = only_trial(run_eval(candidate, FakeAdapter(crash), FakeSuite([search_task("t1")]), tmp_path / "out"))
+    assert trial.error_class == "agent_error"
+    assert trial.controller_wall_clock_s >= 0.2
+
+
+def test_a_trial_that_never_ran_has_no_controller_wall_clock(candidate, tmp_path):
+    suite = FakeSuite([search_task("t1", files={"../escape": "x"})])
+    trial = only_trial(run_eval(candidate, FakeAdapter(), suite, tmp_path / "out"))
+    assert (trial.error_class, trial.controller_wall_clock_s) == ("workspace_error", None)
+
+
+def test_outcomes_written_before_the_controller_clock_still_load(candidate, tmp_path):
+    data = only_trial(run_eval(candidate, FakeAdapter(), FakeSuite([search_task("t1")]), tmp_path / "out")).to_dict()
+    del data["controller_wall_clock_s"]
+    assert TrialOutcome.from_dict(data).controller_wall_clock_s is None
+
+
+# --- per-agent attribution from the gateway ledger (P12) -----------------------------------------
+
+
+def test_per_agent_usage_from_ledger(candidate, tmp_path, upstream):
+    def team_calls(task, workdir, trace_dir, endpoint):
+        for agent in ("main", "worker-0", "main", None):
+            assert model_call(endpoint, agent=agent) == 200
+        return completed()
+
+    trial = only_trial(gateway_eval(candidate, team_calls, tmp_path, upstream=upstream))
+    by_agent = trial.gateway.by_agent
+    assert sorted(by_agent) == ["main", "worker-0"]
+    main, worker = by_agent["main"], by_agent["worker-0"]
+    assert (main.calls, worker.calls) == (2, 1)
+    assert (main.input_tokens, main.output_tokens, main.cache_read_tokens) == (
+        2 * CHAT_BILL.input_tokens, 2 * CHAT_BILL.output_tokens, 2 * CHAT_BILL.cache_read_tokens)
+    assert main.cost_usd == pytest.approx(2 * CHAT_BILL.cost_usd)
+    assert worker.cost_usd == pytest.approx(CHAT_BILL.cost_usd)
+    assert main.duration_s > 0 and worker.duration_s > 0
+    assert trial.gateway.unattributed_calls == 1
+    assert trial.usage == CHAT_BILL + CHAT_BILL + CHAT_BILL + CHAT_BILL  # attribution never changes the bill
+
+    outcome = json.loads((tmp_path / "out" / "trials" / "t1" / "1" / "outcome.json").read_text())
+    assert outcome["gateway"]["unattributed_calls"] == 1
+    assert outcome["gateway"]["by_agent"]["worker-0"] == {
+        "calls": 1, "input_tokens": CHAT_BILL.input_tokens, "output_tokens": CHAT_BILL.output_tokens,
+        "cache_read_tokens": CHAT_BILL.cache_read_tokens, "cache_write_tokens": 0,
+        "cost_usd": pytest.approx(CHAT_BILL.cost_usd), "duration_s": pytest.approx(worker.duration_s)}  # fmt: skip
+    assert TrialOutcome.from_dict(outcome) == trial
+
+
+def test_a_refused_call_counts_against_its_agent_with_no_usage(candidate, tmp_path, upstream):
+    def refused_then_ok(task, workdir, trace_dir, endpoint):
+        model_call(endpoint, agent="main")
+        model_call(endpoint, agent="worker-0", model="gpt-4o")  # refused by the model lock
+        return completed()
+
+    trial = only_trial(gateway_eval(candidate, refused_then_ok, tmp_path, upstream=upstream))
+    assert trial.error_class == "model_mismatch"
+    assert trial.gateway.by_agent["worker-0"] == AgentCallSummary(calls=1, duration_s=pytest.approx(
+        trial.gateway.by_agent["worker-0"].duration_s))  # fmt: skip
+
+
+def test_gateway_summaries_written_before_attribution_still_load(candidate, tmp_path, upstream):
+    statuses: list[int] = []
+    trial = only_trial(gateway_eval(candidate, calls_then(statuses), tmp_path, upstream=upstream))
+    data = trial.to_dict()
+    del data["gateway"]["by_agent"], data["gateway"]["unattributed_calls"]
+    loaded = TrialOutcome.from_dict(data)
+    assert (loaded.gateway.by_agent, loaded.gateway.unattributed_calls) == ({}, 0)
+
+
+# --- the neutral team record and the report's coordination roll-up (§7) --------------------------
+
+TEAM = TeamRecord(
+    shape="manager-worker",
+    agents=(
+        TeamAgent(agent_id="main", role="main", parent=None, depth=0, status="completed", wall_clock_s=2.0),
+        TeamAgent(agent_id="worker-0", role="worker", parent="main", depth=1, status="completed", wall_clock_s=1.0),
+        TeamAgent(agent_id="worker-1", role="worker", parent="main", depth=1, status="timeout", wall_clock_s=1.0),
+    ),
+    coordination_tokens=30,
+    work_tokens=60,
+    answer_tokens=10,
+    messages=0,
+    refusals=("agent limit reached",),
+)
+
+
+def team_run(team: Any = TEAM, labels: tuple[str | None, ...] = ("main", "worker-0", "worker-1", "main")):
+    def behavior(task, workdir, trace_dir, endpoint):
+        for label in labels:
+            model_call(endpoint, agent=label)
+        return AgentResult(status="completed", final_text="ok", usage=Usage(), wall_clock_s=1.0, team=team)
+    return behavior
+
+
+def outcome_json(tmp_path: Path, task_id: str = "t1") -> dict[str, Any]:
+    return json.loads((tmp_path / "out" / "trials" / task_id / "1" / "outcome.json").read_text())
+
+
+def test_a_team_record_reaches_the_outcome_with_ledger_usage_per_agent(candidate, tmp_path, upstream):
+    trial = only_trial(gateway_eval(candidate, team_run(), tmp_path, upstream=upstream))
+    assert trial.status == "scored"
+    assert trial.team == TEAM
+    block = outcome_json(tmp_path)["team"]
+    assert (block["shape"], block["agents_spawned"], block["max_depth"]) == ("manager-worker", 2, 1)
+    assert block["coordination_token_share"] == pytest.approx(0.3)
+    assert "estimate" in block["coordination_token_share_basis"]
+    assert (block["unattributed_calls"], block["refusals"], block["messages"]) == (0, ["agent limit reached"], 0)
+    assert block["parallelism"] == pytest.approx(4.0 / trial.controller_wall_clock_s)
+    agents = {agent["agent_id"]: agent for agent in block["agents"]}
+    assert agents["worker-1"] == {
+        "agent_id": "worker-1", "role": "worker", "parent": "main", "depth": 1, "status": "timeout",
+        "wall_clock_s": 1.0, "calls": 1, "input_tokens": CHAT_BILL.input_tokens,
+        "output_tokens": CHAT_BILL.output_tokens, "cost_usd": pytest.approx(CHAT_BILL.cost_usd)}  # fmt: skip
+    assert agents["main"]["calls"] == 2
+    assert TrialOutcome.from_dict(outcome_json(tmp_path)) == trial
+
+
+def test_a_team_record_without_a_gateway_has_no_per_agent_calls(candidate, tmp_path):
+    adapter = FakeAdapter(lambda task, workdir, trace_dir: AgentResult(
+        status="completed", final_text="ok", usage=Usage(), wall_clock_s=1.0, team=TEAM))  # fmt: skip
+    trial = only_trial(run_eval(candidate, adapter, FakeSuite([search_task("t1")]), tmp_path / "out"))
+    block = trial.to_dict()["team"]
+    assert block["unattributed_calls"] is None
+    assert all(agent["calls"] is None for agent in block["agents"])
+
+
+def test_a_team_record_given_as_lists_is_recorded_as_tuples(candidate, tmp_path, upstream):
+    listed = TeamRecord(shape="peer", agents=list(TEAM.agents), refusals=["x"])  # type: ignore[arg-type]
+    trial = only_trial(gateway_eval(candidate, team_run(listed), tmp_path, upstream=upstream))
+    assert trial.team == TeamRecord(shape="peer", agents=TEAM.agents, refusals=("x",))
+
+
+@pytest.mark.parametrize("team", [
+    "manager-worker",
+    TeamRecord(shape="peer", agents=("main",)),  # type: ignore[arg-type]
+    TeamRecord(shape="peer", agents=(dataclasses.replace(TEAM.agents[0], depth=-1),)),
+    TeamRecord(shape="peer", agents=(dataclasses.replace(TEAM.agents[0], wall_clock_s=math.nan),)),
+    TeamRecord(shape="peer", agents=TEAM.agents, coordination_tokens=-5),
+])  # fmt: skip
+def test_a_malformed_team_record_makes_the_trial_an_agent_error(candidate, tmp_path, upstream, team):
+    trial = only_trial(gateway_eval(candidate, team_run(team), tmp_path, upstream=upstream))
+    assert (trial.status, trial.error_class) == ("errored", "agent_error")
+    assert "malformed" in trial.detail and "team" in trial.detail
+    assert trial.team is None
+    assert trial.usage == CHAT_BILL + CHAT_BILL + CHAT_BILL + CHAT_BILL  # still billed
+
+
+def test_single_agent_report_has_no_coordination_block(candidate, tmp_path, upstream):
+    statuses: list[int] = []
+    report = gateway_eval(candidate, calls_then(statuses), tmp_path, upstream=upstream)
+    assert report.coordination is None
+    assert "coordination" not in json.loads((tmp_path / "out" / "report.json").read_text())
+    assert "team" not in outcome_json(tmp_path)
+
+
+def test_team_report_has_a_coordination_roll_up(candidate, tmp_path, upstream):
+    # Two team trials and one where the team record is missing (it counts in limit_reached_rate,
+    # not in the team means). "HIVE_AGENT" is what a Pi process with no label sends: no role knows it.
+    second = TeamRecord(shape="manager-worker", agents=TEAM.agents[:2], coordination_tokens=10, work_tokens=10)
+    behaviors = {"t1": team_run(), "t2": team_run(second, ("main", "worker-0", "HIVE_AGENT")),
+                 "t3": calls_then([])}  # fmt: skip
+
+    def by_task(task, workdir, trace_dir, endpoint):
+        return behaviors[task.id](task, workdir, trace_dir, endpoint)
+
+    suite = FakeSuite([search_task("t1"), search_task("t2"), search_task("t3")])
+    report = gateway_eval(candidate, by_task, tmp_path, upstream=upstream, suite=suite)
+    coordination = json.loads((tmp_path / "out" / "report.json").read_text())["coordination"]
+    assert coordination["n_team_trials"] == 2
+    assert coordination["mean_agents_spawned"] == pytest.approx(1.5)  # 2 helpers, then 1
+    assert coordination["mean_max_depth"] == pytest.approx(1.0)
+    assert coordination["coordination_token_share"] == pytest.approx((30 + 10) / (100 + 20))
+    tokens_per_call = (CHAT_BILL.input_tokens + CHAT_BILL.output_tokens + CHAT_BILL.cache_read_tokens)
+    assert coordination["tokens_per_agent_call"] == pytest.approx(tokens_per_call)
+    by_role = coordination["cost_by_role"]
+    assert sorted(by_role) == ["main", "unregistered", "worker"]
+    assert [by_role[role]["calls"] for role in ("main", "worker", "unregistered")] == [3, 3, 1]
+    assert by_role["worker"]["cost_usd"] == pytest.approx(3 * CHAT_BILL.cost_usd)
+    assert coordination["mean_parallelism"] is not None
+    assert report.to_dict()["limit_reached_rate"] == 0.0
+    assert EvalReport.from_dict(json.loads((tmp_path / "out" / "report.json").read_text())) == report

@@ -192,6 +192,41 @@ class LoadReport:
     runtime_errors: tuple[str, ...] = ()  # extension code that threw during the run, with its path when known
 
 
+# --- multi-agent runs ---------------------------------------------------------------------
+#
+# A run may be a team: an entry agent that starts helpers (delegates, peers). What the team did
+# is reported in one framework-neutral shape, so the Pi, Deep Agents and Strands adapters fill the
+# same fields and the controller rolls them up without knowing any framework (§7). Single-agent
+# runs report none. Model use per agent is not here: the gateway ledger, keyed by the label each
+# agent's calls carry (AGENT_LABEL_HEADER), is the one source of cost truth (P12).
+
+
+@dataclass(frozen=True)
+class TeamAgent:
+    """One agent of a team run, as the framework's own records show it."""
+
+    agent_id: str  # the AGENT_LABEL_HEADER value its model calls carried, e.g. "main", "worker-0"
+    role: str  # "main" for the entry agent
+    parent: str | None  # agent_id of the agent that started it; None for the entry agent
+    depth: int  # 0 for the entry agent, 1 for its helpers, ...
+    status: str  # how it ended, in the framework's words ("completed", "timeout", "turn_limit", ...)
+    wall_clock_s: float | None = None  # its own running time; None when unknown
+
+
+@dataclass(frozen=True)
+class TeamRecord:
+    """What a team run did. Token classes are an estimate from the agents' own sessions:
+    coordination (turns that only used team tools), work (any other tool), answer (text only)."""
+
+    shape: str  # derived from the team's structure, e.g. "manager-worker", "hierarchical", "peer"
+    agents: tuple[TeamAgent, ...]  # every agent that ran, the entry agent first
+    coordination_tokens: int = 0
+    work_tokens: int = 0
+    answer_tokens: int = 0
+    messages: int = 0  # messages passed between peers
+    refusals: tuple[str, ...] = ()  # team limits that refused a request (depth, fan-out, agent count, ...)
+
+
 @dataclass(frozen=True)
 class AgentResult:
     """What an agent run produced. `completed` means the run finished, not that it was correct."""
@@ -203,6 +238,7 @@ class AgentResult:
     error: str | None = None
     error_class: str | None = None  # one of AGENT_ERROR_CLASSES when status == "errored"
     load_report: LoadReport | None = None  # required when the candidate has extension files
+    team: TeamRecord | None = None  # set only by a multi-agent run
 
 
 @runtime_checkable
