@@ -27,7 +27,7 @@ from hive.agents.pi.adapter import PiAdapter
 from hive.agents.strands.adapter import StrandsAdapter
 from hive.candidate import Candidate
 from hive.contracts import AgentResult, Grade, ModelSpec, Task
-from hive.evaluate import EGRESS_FILE, evaluate
+from hive.evaluate import EGRESS_FILE, GATEWAY_FILE, evaluate
 from hive.gateway import ModelGateway
 from hive.pricing import Prices
 from hive.sandbox import open_backend
@@ -290,6 +290,8 @@ def test_a_pi_trial_runs_in_its_container_through_evaluate(gateway, run_dir):
     trial_dir = run_dir / "eval" / trial.trial_dir
     assert json.loads((trial_dir / EGRESS_FILE).read_text())["total"] == 0
     assert (trial_dir / "trace" / "events.jsonl").read_text().strip()
+    # Pi in the container labels its calls from HIVE_AGENT, through models.json's header.
+    assert {call["agent"] for call in json.loads((trial_dir / GATEWAY_FILE).read_text())["calls"]} == {"main"}
     for request in gateway.upstream.requests:
         assert request.headers["authorization"] == f"Bearer {UPSTREAM_KEY}"
 

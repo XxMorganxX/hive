@@ -211,6 +211,7 @@ def record_invocation(stdin_text: str) -> None:
                 "session_dir_env": os.environ.get("PI_CODING_AGENT_SESSION_DIR"),
                 "agent_dir_entries": snapshot_agent_dir(),
                 "env_names": sorted(os.environ),
+                "hive_agent": os.environ.get("HIVE_AGENT"),
                 "pid": os.getpid(),
             },
             handle,

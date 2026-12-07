@@ -61,6 +61,12 @@ class ModelSpec:
         return f"{self.provider}/{self.id}"
 
 
+# The request header naming which agent of a trial made a model call (a team's main, a worker,
+# a peer). Attribution only: the gateway records it on the call and never forwards it, and the
+# token, the call cap and the model lock don't depend on it (P12).
+AGENT_LABEL_HEADER = "x-hive-agent"
+
+
 @dataclass(frozen=True)
 class ModelEndpoint:
     """Where an agent must send every model request during one trial (the model gateway).

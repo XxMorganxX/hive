@@ -7,6 +7,11 @@ and cost rules (hive/gateway/policy.py), counted against the call limit, forward
 with the real key, relayed back as it arrives, and recorded with the usage the provider
 reported (hive/gateway/usage.py). `close_trial` revokes the token and returns the ledger.
 
+Each call also records which agent of the trial made it (the AGENT_LABEL_HEADER the process
+sent, sanitized, never forwarded upstream), when it started, how long it took and the
+provider's request id, so cost and time can be split per agent (P12). The label is
+attribution only: the token, the call cap and the model lock don't depend on it.
+
 Stdlib only: this is trusted controller code and must not depend on any agent framework.
 """
 
@@ -16,17 +21,19 @@ import hashlib
 import hmac
 import http.client
 import json
+import re
 import secrets
 import socketserver
 import threading
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import urlsplit
 
 from hive.agents.runner_protocol import model_matches
-from hive.contracts import ModelEndpoint, ModelSpec, Usage
+from hive.contracts import AGENT_LABEL_HEADER, ModelEndpoint, ModelSpec, Usage
 from hive.gateway import policy
 from hive.gateway.usage import StreamObserver, parse_body
 from hive.pricing import Prices
@@ -43,6 +50,9 @@ _REDACTED = b"[redacted]"
 # limit internals) stays in the gateway.
 _RELAYED_HEADERS = ("x-request-id", "retry-after", "retry-after-ms")
 _MAX_RECORDED_PATH = 256
+# An agent label as recorded: anything else (missing, too long, odd characters) is None, so a
+# label can't smuggle text into the ledger or a report.
+_AGENT_LABEL = re.compile(r"[A-Za-z0-9_#-]{1,64}")
 
 
 @dataclass(frozen=True)
@@ -56,6 +66,12 @@ class GatewayCall:
     usage: Usage  # tokens from the provider's response, cost from the experiment's prices
     error_code: str | None = None  # provider error code (e.g. "insufficient_quota") or the gateway's refusal reason
     streamed: bool = False
+    # Which agent of the trial made the call (the AGENT_LABEL_HEADER the process sent, sanitized);
+    # None if unlabelled. Attribution only: nothing the gateway enforces depends on it.
+    agent: str | None = None
+    started_at: str | None = None  # ISO 8601 UTC, when the request reached the gateway
+    duration_s: float | None = None  # until the reply (or refusal) was done; None if still running at close
+    request_id: str | None = None  # the provider's x-request-id; None if never forwarded or not sent
 
 
 @dataclass(frozen=True)
@@ -77,8 +93,20 @@ class _InFlight:
     """A request being handled, so close_trial can wait for it and name it if it can't."""
 
     path: str
+    agent: str | None = None
     model_requested: str = ""
     streamed: bool = False
+    started_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    started_monotonic: float = field(default_factory=time.monotonic)
+
+    def call(self, status: int, usage: Usage, error_code: str | None, *, model_reported: str | None = None,
+             request_id: str | None = None, finished: bool = True) -> GatewayCall:  # fmt: skip
+        """This request as a ledger entry."""
+        return GatewayCall(path=self.path, model_requested=self.model_requested, model_reported=model_reported,
+                           status=status, usage=usage, error_code=error_code, streamed=self.streamed,
+                           agent=self.agent, started_at=self.started_at,
+                           duration_s=time.monotonic() - self.started_monotonic if finished else None,
+                           request_id=request_id)  # fmt: skip
 
 
 @dataclass
@@ -204,17 +232,13 @@ class ModelGateway:
             self._trials_by_digest.pop(trial.token_digest, None)
             while trial.in_flight and (remaining := deadline - time.monotonic()) > 0:
                 self._changed.wait(remaining)
-            unfinished = [
-                GatewayCall(path=f.path, model_requested=f.model_requested, model_reported=None, status=0,
-                            usage=Usage(), error_code="in_flight_at_close", streamed=f.streamed)
-                for f in trial.in_flight.values()
-            ]  # fmt: skip
+            unfinished = [f.call(0, Usage(), "in_flight_at_close", finished=False) for f in trial.in_flight.values()]
             return TrialLedger(calls=tuple(trial.calls + unfinished), violations=tuple(trial.violations),
                                limit_reached=trial.limit_reached)  # fmt: skip
 
     # --- bookkeeping, called from request threads -------------------------------------------
 
-    def _admit(self, token: str | None, path: str) -> tuple[_Trial, int, _InFlight] | object | None:
+    def _admit(self, token: str | None, path: str, agent: str | None = None) -> tuple[_Trial, int, _InFlight] | object | None:
         """The trial a token belongs to, with this request registered as in flight; None if the
         token is unknown, _BUSY if the trial already has its maximum number of requests open."""
         if not token:
@@ -226,7 +250,7 @@ class ModelGateway:
                 return None
             if len(trial.in_flight) >= self.max_in_flight_per_trial:
                 return _BUSY
-            flight = _InFlight(path=path[:_MAX_RECORDED_PATH])
+            flight = _InFlight(path=path[:_MAX_RECORDED_PATH], agent=agent)
             flight_id = id(flight)
             trial.in_flight[flight_id] = flight
             return trial, flight_id, flight
@@ -285,6 +309,10 @@ def _digest(token: str) -> bytes:
     return hashlib.sha256(token.encode()).digest()
 
 
+def _agent_label(value: str | None) -> str | None:
+    return value if value is not None and _AGENT_LABEL.fullmatch(value) else None
+
+
 class _GatewayServer(ThreadingHTTPServer):
     daemon_threads = True
 
@@ -321,7 +349,7 @@ class _GatewayHandler(BaseHTTPRequestHandler):
 
     def _handle(self) -> None:
         gateway = self.server.gateway
-        admitted = gateway._admit(self._bearer_token(), self.path)
+        admitted = gateway._admit(self._bearer_token(), self.path, _agent_label(self.headers.get(AGENT_LABEL_HEADER)))
         if admitted is None:
             self.close_connection = True  # the body, if any, is never read
             self._send_json(401, _error_body("invalid_api_key", "unknown or revoked gateway token"), close=True)
@@ -336,9 +364,7 @@ class _GatewayHandler(BaseHTTPRequestHandler):
         try:
             self._serve(gateway, trial, flight)
         except Exception as error:  # noqa: BLE001  (a gateway bug must still be recorded, not lost)
-            gateway._record(trial, GatewayCall(path=flight.path, model_requested=flight.model_requested,
-                                               model_reported=None, status=500, usage=Usage(),
-                                               error_code="gateway_error", streamed=flight.streamed))  # fmt: skip
+            gateway._record(trial, flight.call(500, Usage(), "gateway_error"))
             self.close_connection = True
             try:
                 self._send_json(500, _error_body("gateway_error", f"gateway error: {type(error).__name__}"), close=True)
@@ -353,10 +379,7 @@ class _GatewayHandler(BaseHTTPRequestHandler):
 
     def _serve(self, gateway: ModelGateway, trial: _Trial, flight: _InFlight) -> None:
         def refuse(refusal: policy.Refusal, *, body_unread: bool = False) -> None:
-            gateway._record(trial, GatewayCall(path=flight.path, model_requested=flight.model_requested,
-                                               model_reported=None, status=403, usage=Usage(),
-                                               error_code=refusal.code, streamed=flight.streamed),
-                            refusal.message if refusal.violation else None)  # fmt: skip
+            gateway._record(trial, flight.call(403, Usage(), refusal.code), refusal.message if refusal.violation else None)
             if body_unread:
                 self.close_connection = True
             self._send_json(403, _error_body(refusal.code, refusal.message), close=body_unread)
@@ -403,12 +426,13 @@ class _GatewayHandler(BaseHTTPRequestHandler):
     # --- forwarding ------------------------------------------------------------------------------
 
     def _forward(self, gateway: ModelGateway, trial: _Trial, flight: _InFlight, data: bytes) -> None:
+        request_id: str | None = None
+
         def record(status: int, reported: str | None, tokens: Usage | None, error_code: str | None) -> None:
             if status < 300 and tokens is None and error_code is None:
                 error_code = "usage_missing"  # a success the provider didn't bill us for is worth seeing
-            gateway._record(trial, GatewayCall(path=flight.path, model_requested=flight.model_requested,
-                                               model_reported=reported, status=status, usage=gateway._priced(tokens),
-                                               error_code=error_code, streamed=flight.streamed),
+            gateway._record(trial, flight.call(status, gateway._priced(tokens), error_code, model_reported=reported,
+                                               request_id=request_id),
                             gateway._model_violation(flight.path, reported))  # fmt: skip
 
         connection = gateway._open_upstream()
@@ -423,6 +447,7 @@ class _GatewayHandler(BaseHTTPRequestHandler):
                 return
             content_type = response.getheader("Content-Type") or "application/json"
             relayed = {name: response.getheader(name) for name in _RELAYED_HEADERS if response.getheader(name)}
+            request_id = relayed.get("x-request-id")
             if response.status < 300 and content_type.startswith("text/event-stream"):
                 self._relay_stream(gateway, response, content_type, relayed, record)
                 return

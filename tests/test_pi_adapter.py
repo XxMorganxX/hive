@@ -4,16 +4,18 @@ import shutil
 import signal
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
-from fakes.fake_openai_upstream import FakeOpenAIUpstream
+from fakes.fake_openai_upstream import FakeOpenAIUpstream, ScriptedReply
 from hive.agents.pi import PiAdapter
 import hive.agents.pi.adapter as pi_adapter
 from hive.agents.pi.adapter import PiAgent, PiVersionMismatch, check_pi_version
 from hive.candidate import Candidate
 from hive.contracts import (
-    LIFECYCLE_POINTS, Agent, AgentAdapter, ExtensionSpec, Grade, LoadReport, MetricSpec, ModelEndpoint, ModelSpec,
+    AGENT_LABEL_HEADER, LIFECYCLE_POINTS, Agent, AgentAdapter, ExtensionSpec, Grade, LoadReport, MetricSpec,
+    ModelEndpoint, ModelSpec,
     Task, Usage,
 )  # fmt: skip
 from hive.evaluate import evaluate
@@ -739,8 +741,53 @@ def test_gateway_run_points_the_experiments_provider_at_the_endpoint_with_the_to
     models_json = fake_pi()["agent_dir_entries"]["models.json"]
     assert models_json["symlink"] is None
     assert json.loads(models_json["text"]) == {
-        "providers": {"openai": {"baseUrl": "http://127.0.0.1:9/v1", "apiKey": GATEWAY_TOKEN}}
-    }
+        "providers": {"openai": {"baseUrl": "http://127.0.0.1:9/v1", "apiKey": GATEWAY_TOKEN,
+                                 "headers": {"x-hive-agent": "HIVE_AGENT"}}}
+    }  # fmt: skip
+
+
+def test_models_json_carries_agent_header():
+    # The header's value names an env var: Pi 0.75.3 sends process.env[value] || value, so every
+    # Pi process labels its own calls with its own HIVE_AGENT (resolve-config-value.js).
+    provider = pi_adapter.gateway_models_json(MODEL, ENDPOINT)["providers"]["openai"]
+    assert provider["headers"] == {AGENT_LABEL_HEADER: "HIVE_AGENT"}
+    assert not provider["headers"][AGENT_LABEL_HEADER].startswith("!")  # never run as a command
+
+
+def test_host_run_labels_pi_as_main_over_an_inherited_label(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("HIVE_AGENT", "worker-9")  # e.g. HIVE itself started from inside a team
+    run_via_gateway(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert fake_pi()["hive_agent"] == "main"
+
+
+def test_host_run_without_an_endpoint_also_labels_pi_as_main(tmp_path, fake_pi):
+    run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert fake_pi()["hive_agent"] == "main"
+
+
+def test_container_env_labels_pi_as_main(tmp_path, user_agent_dir):
+    """The container's whole environment is CONTAINER_ENV plus the agent dirs: the label is in it."""
+    assert pi_adapter.CONTAINER_ENV["HIVE_AGENT"] == "main"
+    seen = []
+
+    class Backend:
+        def check_image(self, image):
+            pass
+
+        def image_output(self, image, argv, timeout_s):
+            return SimpleNamespace(stdout="", stderr="0.75.3\n")
+
+    class Trial:
+        def run(self, container_run):
+            seen.append(container_run)
+            return SimpleNamespace(stdout=b"", stderr=b"", returncode=0, timed_out=False, launch_error=None)
+
+    agent = PiAdapter().build(write_candidate(tmp_path / "c"), MODEL, {"pi_version": "0.75.3"}, sandbox=Backend())
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    agent.run(TASK, workdir, tmp_path / "trace", endpoint=ENDPOINT, sandbox=Trial())
+    [container_run] = seen
+    assert container_run.env["HIVE_AGENT"] == "main"
 
 
 def test_gateway_run_keeps_the_model_id_so_the_model_check_and_gateway_policy_match(tmp_path, fake_pi):
@@ -847,6 +894,37 @@ def test_real_pi_sends_every_request_to_the_gateway_with_the_token(tmp_path, use
         assert body["reasoning"]["effort"] == "low"
     for path in (path for path in trace_dir.rglob("*") if path.is_file()):
         assert endpoint.api_key not in path.read_text(errors="replace"), path
+
+
+def test_real_pi_sends_env_resolved_agent_header(tmp_path, user_agent_dir, monkeypatch):
+    """The real binary through the gateway, with a scripted tool call so Pi makes two model
+    calls: both carry the label Pi resolved from HIVE_AGENT ("main"), not the literal variable
+    name models.json holds, and the label never reaches the provider."""
+    require_real_pi()
+    monkeypatch.setenv("HIVE_AGENT", "inherited-label")  # the adapter must override it
+    model = ModelSpec(provider="openai", id="gpt-5-nano", thinking="low")
+    agent = PiAdapter().build(
+        write_candidate(tmp_path / "c", valves='tools = ["ls"]\n'), model, {"pi_bin": "pi", "timeout_s": 120}
+    )
+    with FakeOpenAIUpstream() as upstream, ModelGateway(
+        model=model, prices=Prices(input=0.05, output=0.40), upstream_url=upstream.url,
+        upstream_key="sk-fake-upstream-placeholder", max_calls_per_trial=5,
+    ) as gateway:  # fmt: skip
+        upstream.script(ScriptedReply(tool_calls=(("ls", {"path": "."}),)), ScriptedReply(text="Listed."))
+        trial_key, endpoint = gateway.open_trial()
+        result, _, _ = run_via_gateway(agent, tmp_path, endpoint, Task(id="t", split="search", instruction="List."))
+        ledger = gateway.close_trial(trial_key)
+        received = list(upstream.requests)
+
+    assert result.status == "completed", result.error
+    assert result.final_text == "Listed."
+    assert upstream.scripted_left == 0
+    assert len(ledger.calls) == 2 and ledger.violations == ()
+    assert [call.agent for call in ledger.calls] == ["main", "main"]
+    assert all(call.request_id == "req_fake123" and call.started_at and call.duration_s is not None
+               for call in ledger.calls)  # fmt: skip
+    for request in received:
+        assert AGENT_LABEL_HEADER not in request.headers
 
 
 def test_real_pi_runs_a_candidate_using_every_file_form(tmp_path, user_agent_dir):

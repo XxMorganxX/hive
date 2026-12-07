@@ -15,14 +15,24 @@ import subprocess
 import threading
 import time
 from contextlib import contextmanager
+from dataclasses import replace
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
 import pytest
 
-from fakes.fake_openai_upstream import CHAT_USAGE, OTHER_MODEL, REPLY_TEXT, RESPONSES_USAGE, FakeOpenAIUpstream
-from hive.contracts import ModelEndpoint, ModelSpec, Usage
+from fakes.fake_openai_upstream import (
+    CHAT_USAGE,
+    OTHER_MODEL,
+    REPLY_TEXT,
+    RESPONSES_USAGE,
+    SLOW_DELAY_S,
+    FakeOpenAIUpstream,
+    ScriptedReply,
+)
+from hive.contracts import AGENT_LABEL_HEADER, ModelEndpoint, ModelSpec, Usage
 from hive.gateway import GatewayCall, ModelGateway, TrialLedger
 from hive.pricing import Prices, parse_prices
 
@@ -240,8 +250,10 @@ def test_chat_non_streaming_is_relayed_and_billed(gateway, upstream):
     assert headers.get("x-request-id") == "req_fake123"
 
     call = only_call(gateway.close_trial(key))
-    assert call == GatewayCall(path=CHAT, model_requested="gpt-5-nano", model_reported="gpt-5-nano-2025-08-07",
-                               status=200, usage=CHAT_BILL, error_code=None, streamed=False)  # fmt: skip
+    assert replace(call, started_at=None, duration_s=None) == GatewayCall(
+        path=CHAT, model_requested="gpt-5-nano", model_reported="gpt-5-nano-2025-08-07", status=200,
+        usage=CHAT_BILL, error_code=None, streamed=False, agent=None, request_id="req_fake123",
+    )  # fmt: skip
     assert upstream.requests[0].path == CHAT
 
 
@@ -568,6 +580,180 @@ def test_a_trial_under_the_limit_is_not_flagged(gateway):
     key, endpoint = gateway.open_trial()
     send(endpoint, CHAT, chat_body())
     assert not gateway.close_trial(key).limit_reached
+
+
+# --- attribution and timing (P12: cost per agent) ----------------------------------------------------------------
+
+
+def test_records_agent_label_from_header(gateway, upstream):
+    key, endpoint = gateway.open_trial()
+    send(endpoint, CHAT, chat_body(), headers={AGENT_LABEL_HEADER: "worker-1"})
+    send(endpoint, RESPONSES, responses_body(stream=True), headers={AGENT_LABEL_HEADER: "main"})
+    send(endpoint, CHAT, chat_body(model="gpt-4o"), headers={AGENT_LABEL_HEADER: "critic#2"})  # refused, still labelled
+    ledger = gateway.close_trial(key)
+    assert [call.agent for call in ledger.calls] == ["worker-1", "main", "critic#2"]
+    assert [call.status for call in ledger.calls] == [200, 200, 403]
+
+
+@pytest.mark.parametrize("label", ["", "has space", "semi;colon", "x" * 65, "../etc", "dot.ted"])
+def test_sanitizes_bad_label(gateway, upstream, label):
+    key, endpoint = gateway.open_trial()
+    assert send(endpoint, CHAT, chat_body(), headers={AGENT_LABEL_HEADER: label})[0] == 200
+    assert only_call(gateway.close_trial(key)).agent is None
+
+
+def test_a_label_of_64_allowed_characters_is_kept(gateway, upstream):
+    label = "a" * 60 + "_#-9"
+    key, endpoint = gateway.open_trial()
+    send(endpoint, CHAT, chat_body(), headers={AGENT_LABEL_HEADER: label})
+    assert only_call(gateway.close_trial(key)).agent == label
+
+
+def test_missing_label_is_unattributed(gateway, upstream):
+    key, endpoint = gateway.open_trial()
+    send(endpoint, CHAT, chat_body())
+    assert only_call(gateway.close_trial(key)).agent is None
+
+
+def test_the_label_changes_neither_the_call_limit_nor_the_trial(upstream):
+    # Attribution only: one token, one cap, whatever label each call carries.
+    with make_gateway(upstream.url, max_calls=2) as gw:
+        key, endpoint = gw.open_trial()
+        for label in ("main", "worker-0", "worker-1"):
+            send(endpoint, CHAT, chat_body(), headers={AGENT_LABEL_HEADER: label})
+        ledger = gw.close_trial(key)
+    assert [call.status for call in ledger.calls] == [200, 200, 403] and ledger.limit_reached
+
+
+def test_does_not_forward_agent_header_upstream(gateway, upstream):
+    key, endpoint = gateway.open_trial()
+    send(endpoint, CHAT, chat_body(), headers={AGENT_LABEL_HEADER: "worker-1"})
+    send(endpoint, RESPONSES, responses_body(stream=True), headers={AGENT_LABEL_HEADER: "worker-1"})
+    gateway.close_trial(key)
+    assert len(upstream.requests) == 2
+    for request in upstream.requests:
+        assert AGENT_LABEL_HEADER not in request.headers
+        assert "worker-1" not in json.dumps(request.headers)
+
+
+def test_records_call_start_and_duration(gateway, upstream):
+    key, endpoint = gateway.open_trial()
+    before = datetime.now(timezone.utc)
+    send(endpoint, CHAT, chat_body())
+    send(endpoint, RESPONSES, responses_body(stream=True, input="scenario=slow_stream"))
+    send(endpoint, CHAT, chat_body(model="gpt-4o"))  # refused before forwarding: still timed
+    after = datetime.now(timezone.utc)
+    ledger = gateway.close_trial(key)
+    for call in ledger.calls:
+        started = datetime.fromisoformat(call.started_at)
+        assert started.tzinfo is not None and before <= started <= after
+        assert call.duration_s is not None and 0 <= call.duration_s <= (after - before).total_seconds()
+    starts = [datetime.fromisoformat(call.started_at) for call in ledger.calls]
+    assert starts == sorted(starts)
+    # The slow stream has six gaps between its seven events.
+    assert ledger.calls[1].duration_s >= 6 * SLOW_DELAY_S * 0.9
+
+
+def test_a_call_still_running_at_close_has_a_start_but_no_duration(upstream):
+    upstream.scenario = "hang"
+    upstream.hang_s = 1.0
+    with make_gateway(upstream.url, upstream_timeout_s=10, close_timeout_s=0.2) as gw:
+        key, endpoint = gw.open_trial()
+        thread = threading.Thread(target=lambda: send(endpoint, CHAT, chat_body(), headers={AGENT_LABEL_HEADER: "w-0"}))
+        thread.start()
+        while not upstream.requests:
+            time.sleep(0.01)
+        call = only_call(gw.close_trial(key))
+        thread.join()
+    assert call.error_code == "in_flight_at_close" and call.agent == "w-0"
+    assert call.started_at is not None and call.duration_s is None
+
+
+def test_records_request_id(gateway, upstream):
+    key, endpoint = gateway.open_trial()
+    send(endpoint, CHAT, chat_body())
+    send(endpoint, RESPONSES, responses_body(stream=True))
+    send(endpoint, CHAT, chat_body(messages=[{"role": "user", "content": "scenario=quota"}]))
+    send(endpoint, CHAT, chat_body(model="gpt-4o"))  # never forwarded: no provider id
+    ledger = gateway.close_trial(key)
+    assert [call.request_id for call in ledger.calls] == ["req_fake123", "req_fake123", "req_fake123", None]
+
+
+def test_the_ledger_written_by_the_controller_carries_the_new_fields(gateway, upstream):
+    from hive.evaluate import _ledger_to_dict
+
+    key, endpoint = gateway.open_trial()
+    send(endpoint, CHAT, chat_body(), headers={AGENT_LABEL_HEADER: "main"})
+    written = json.loads(json.dumps(_ledger_to_dict(gateway.close_trial(key))))
+    call = written["calls"][0]
+    assert call["agent"] == "main" and call["request_id"] == "req_fake123"
+    assert isinstance(call["started_at"], str) and isinstance(call["duration_s"], float)
+    # The existing keys stay as they were.
+    assert {"path", "model_requested", "model_reported", "status", "usage", "error_code", "streamed"} <= set(call)
+
+
+# --- the fake upstream's scripted replies ------------------------------------------------------------------------
+
+
+def test_scripted_replies_are_served_in_order_then_the_default(gateway, upstream):
+    upstream.script(ScriptedReply(tool_calls=(("ls", {"path": "."}),)), ScriptedReply(text="All done."))
+    key, endpoint = gateway.open_trial()
+    first = json.loads(send(endpoint, RESPONSES, responses_body())[2])
+    second = json.loads(send(endpoint, RESPONSES, responses_body())[2])
+    third = json.loads(send(endpoint, RESPONSES, responses_body())[2])
+    gateway.close_trial(key)
+    [call] = first["output"]
+    assert call["type"] == "function_call" and call["name"] == "ls" and json.loads(call["arguments"]) == {"path": "."}
+    assert call["call_id"] and first["usage"] == RESPONSES_USAGE
+    assert second["output"][0]["content"][0]["text"] == "All done."
+    assert third["output"][0]["content"][0]["text"] == REPLY_TEXT
+
+
+def test_a_scripted_tool_call_streams_as_function_call_events(gateway, upstream):
+    upstream.script(ScriptedReply(text="Listing.", tool_calls=(("ls", {"path": "."}), ("read", {"path": "a.py"}))))
+    key, endpoint = gateway.open_trial()
+    _, _, raw = send(endpoint, RESPONSES, responses_body(stream=True))
+    call = only_call(gateway.close_trial(key))
+    events = sse_data(raw)
+    types = [event["type"] for event in events]
+    assert types[0] == "response.created" and types[-1] == "response.completed"
+    done = [event for event in events if event["type"] == "response.function_call_arguments.done"]
+    assert [json.loads(event["arguments"]) for event in done] == [{"path": "."}, {"path": "a.py"}]
+    added = [event["item"] for event in events if event["type"] == "response.output_item.added"]
+    assert [item["type"] for item in added] == ["message", "function_call", "function_call"]
+    final = events[-1]["response"]["output"]
+    assert [item.get("name") for item in final] == [None, "ls", "read"]
+    assert [event["sequence_number"] for event in events] == list(range(len(events)))
+    assert call.usage == RESPONSES_BILL
+
+
+def test_scripted_tool_calls_on_chat_completions(gateway, upstream):
+    upstream.script(ScriptedReply(tool_calls=(("ls", {"path": "."}),)), ScriptedReply(tool_calls=(("ls", {"path": "."}),)))
+    key, endpoint = gateway.open_trial()
+    plain = json.loads(send(endpoint, CHAT, chat_body())[2])
+    _, _, raw = send(endpoint, CHAT, chat_body(stream=True))
+    ledger = gateway.close_trial(key)
+    choice = plain["choices"][0]
+    assert choice["finish_reason"] == "tool_calls"
+    [tool_call] = choice["message"]["tool_calls"]
+    assert tool_call["function"]["name"] == "ls" and json.loads(tool_call["function"]["arguments"]) == {"path": "."}
+    chunks = [chunk for chunk in sse_data(raw) if chunk != "[DONE]"]
+    deltas = [d for chunk in chunks for choice in chunk["choices"] for d in choice["delta"].get("tool_calls", [])]
+    assert deltas[0]["function"]["name"] == "ls"
+    assert json.loads("".join(d["function"].get("arguments", "") for d in deltas)) == {"path": "."}
+    assert [choice["finish_reason"] for chunk in chunks for choice in chunk["choices"]][-1] == "tool_calls"
+    assert [call.usage for call in ledger.calls] == [CHAT_BILL, CHAT_BILL]
+
+
+def test_a_scripted_reply_with_when_waits_for_a_matching_request(gateway, upstream):
+    upstream.script(ScriptedReply(text="for the worker", when="Task from main"), ScriptedReply(text="for anyone"))
+    key, endpoint = gateway.open_trial()
+    first = json.loads(send(endpoint, RESPONSES, responses_body(input="hello"))[2])
+    second = json.loads(send(endpoint, RESPONSES, responses_body(input="Task from main:\nfix it"))[2])
+    gateway.close_trial(key)
+    assert first["output"][0]["content"][0]["text"] == "for anyone"
+    assert second["output"][0]["content"][0]["text"] == "for the worker"
+    assert upstream.scripted_left == 0
 
 
 # --- upstream errors --------------------------------------------------------------------------------------------

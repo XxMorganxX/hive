@@ -46,6 +46,12 @@ dist/core/sdk.js, dist/core/skills.js, dist/modes/print-mode.js, pi-agent-core a
   variables from Pi's environment; the apiKey value is resolved as "!command", then as an
   environment variable name, then as a literal (resolve-config-value.js), so a token
   starting with "!" is refused.
+- Agent attribution: the gateway models.json also sets `"headers": {"x-hive-agent":
+  "HIVE_AGENT"}`. Header values resolve the same way, per request and uncached
+  (model-registry.js getApiKeyAndHeaders, resolveHeadersOrThrow), so each Pi process sends
+  its own $HIVE_AGENT and the gateway records it on every call (checked with the real binary
+  on the host and in the container). The run's own Pi is always "main" (trial_environment,
+  CONTAINER_ENV); a process without the variable would send the literal name.
 - Reasoning effort: for a reasoning model, pi-ai's openai-responses provider always sends
   `reasoning.effort`: the `--thinking` level, after the session clamps it to the levels the
   model supports (pi-ai models.js clampThinkingLevel), or at "off" the model's off mapping
@@ -140,6 +146,7 @@ from hive.agents.process import TRIAL_MARKER_ENV, TrialProcesses, new_trial_mark
 from hive.agents.references import missing_reference_problems
 from hive.candidate import MANIFEST, Candidate, content_files
 from hive.contracts import (
+    AGENT_LABEL_HEADER,
     EXTENSIONS_DIR,
     AgentResult,
     ExtensionLoad,
@@ -205,8 +212,14 @@ LINKED_AGENT_ENTRIES = ("auth.json", "bin")
 GATEWAY_LINKED_AGENT_ENTRIES = ("bin",)
 # A container links nothing: the links would name host paths, and the image has fd and rg.
 CONTAINER_LINKED_AGENT_ENTRIES: tuple[str, ...] = ()
+# Which agent of a trial a Pi process is. models.json names this variable as the value of
+# AGENT_LABEL_HEADER, and Pi 0.75.3 resolves a header value as process.env[value] || value
+# (resolve-config-value.js) on every request, so each process labels its own gateway calls.
+# The run's own Pi is always "main"; a team's helpers get their own labels.
+ENV_AGENT_LABEL = "HIVE_AGENT"
+MAIN_AGENT_LABEL = "main"
 # Pi's whole environment in a container (the backend adds HOME and the proxy variables).
-CONTAINER_ENV = {"LANG": "C.UTF-8"}
+CONTAINER_ENV = {"LANG": "C.UTF-8", ENV_AGENT_LABEL: MAIN_AGENT_LABEL}
 MODELS_FILE = "models.json"
 # Environment variables a gateway run never passes to Pi: every provider key pi-ai reads
 # (env-api-keys.js: OPENAI_API_KEY, ANTHROPIC_OAUTH_TOKEN, HF_TOKEN, AWS_BEARER_TOKEN_BEDROCK,
@@ -1309,16 +1322,21 @@ class PiAgent:
 
 def gateway_models_json(model: ModelSpec, endpoint: ModelEndpoint) -> dict[str, Any]:
     """An override-only models.json entry for the experiment's built-in provider: the same
-    models (ids, api type) at the gateway's base URL, with the per-trial token as the key."""
-    return {"providers": {model.provider: {"baseUrl": endpoint.base_url, "apiKey": endpoint.api_key}}}
+    models (ids, api type) at the gateway's base URL, with the per-trial token as the key, and
+    the agent label header, whose value Pi reads from the env var it names (ENV_AGENT_LABEL)."""
+    provider = {"baseUrl": endpoint.base_url, "apiKey": endpoint.api_key,
+                "headers": {AGENT_LABEL_HEADER: ENV_AGENT_LABEL}}  # fmt: skip
+    return {"providers": {model.provider: provider}}
 
 
 def trial_environment(environ: Mapping[str, str], endpoint: ModelEndpoint | None) -> dict[str, str]:
     """Pi's environment. Through the gateway, without any credential variable: Pi would
-    prefer a provider key there over the token (see module doc)."""
+    prefer a provider key there over the token (see module doc). Always labelled as the
+    trial's main agent, over any label inherited from the environment."""
     if endpoint is None:
-        return dict(environ)
-    return {name: value for name, value in environ.items() if not CREDENTIAL_ENV_NAME.search(name)}
+        return {**environ, ENV_AGENT_LABEL: MAIN_AGENT_LABEL}
+    kept = {name: value for name, value in environ.items() if not CREDENTIAL_ENV_NAME.search(name)}
+    return {**kept, ENV_AGENT_LABEL: MAIN_AGENT_LABEL}
 
 
 @contextmanager
