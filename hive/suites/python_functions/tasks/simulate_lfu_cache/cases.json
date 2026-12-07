@@ -1,0 +1,18 @@
+[
+  {"args": [2, []], "kwargs": {}, "expected": {"hits": 0, "misses": 0, "evicted": [], "contents": []}},
+  {"args": [0, ["a", "b", "a"]], "kwargs": {}, "expected": {"hits": 0, "misses": 3, "evicted": [], "contents": []}},
+  {"args": [3, ["a", "b", "a", "c"]], "kwargs": {}, "expected": {"hits": 1, "misses": 3, "evicted": [], "contents": ["a", "b", "c"]}},
+  {"args": [2, ["a", "a", "b", "c"]], "kwargs": {}, "expected": {"hits": 1, "misses": 3, "evicted": ["b"], "contents": ["a", "c"]}},
+  {"args": [2, ["a", "b", "b", "a", "c"]], "kwargs": {}, "expected": {"hits": 2, "misses": 3, "evicted": ["b"], "contents": ["a", "c"]}},
+  {"args": [2, ["a", "a", "b", "c", "b", "d"]], "kwargs": {}, "expected": {"hits": 1, "misses": 5, "evicted": ["b", "c", "b"], "contents": ["a", "d"]}},
+  {"args": [1, ["x", "x", "y", "x", "x"]], "kwargs": {}, "expected": {"hits": 2, "misses": 3, "evicted": ["x", "y"], "contents": ["x"]}},
+  {"args": [3, ["a", "b", "c", "b", "a", "c", "d"]], "kwargs": {}, "expected": {"hits": 3, "misses": 4, "evicted": ["b"], "contents": ["a", "c", "d"]}},
+  {"args": [3, ["m", "n", "o", "o", "n", "m", "p", "m"]], "kwargs": {}, "expected": {"hits": 4, "misses": 4, "evicted": ["o"], "contents": ["m", "n", "p"]}},
+  {"args": [3, ["a", "b", "c", "d", "e", "f"]], "kwargs": {}, "expected": {"hits": 0, "misses": 6, "evicted": ["a", "b", "c"], "contents": ["d", "e", "f"]}},
+  {"args": [3, ["img", "css", "img", "js", "font", "css", "img", "font", "svg", "js"]], "kwargs": {}, "expected": {"hits": 3, "misses": 7, "evicted": ["css", "js", "css", "svg"], "contents": ["font", "img", "js"]}},
+  {"args": [2, ["q", "q", "q", "r", "s", "r", "s", "q"]], "kwargs": {}, "expected": {"hits": 3, "misses": 5, "evicted": ["r", "s", "r"], "contents": ["q", "s"]}},
+  {"args": [3, ["k0", "k0", "k1", "k1", "k0", "k1", "k0", "k0", "k0", "k1", "k4", "k1", "k4", "k2", "k0", "k3", "k1", "k0", "k1", "k1", "k1", "k3", "k1", "k4", "k0", "k5", "k3", "k1", "k0", "k3", "k0", "k0", "k0", "k2", "k0", "k0", "k0", "k4", "k2", "k1"]], "kwargs": {}, "expected": {"hits": 29, "misses": 11, "evicted": ["k4", "k2", "k3", "k4", "k5", "k3", "k2", "k4"], "contents": ["k0", "k1", "k2"]}},
+  {"args": [2, ["k0", "k1", "k2", "k1", "k1", "k0", "k5", "k0", "k3", "k5", "k4", "k1", "k0", "k2", "k0", "k1", "k5", "k5", "k1", "k0", "k4", "k0", "k3", "k2", "k4", "k1", "k1", "k1", "k0", "k1", "k0", "k1", "k0", "k3", "k2", "k0", "k5", "k1", "k3", "k3", "k1", "k1", "k3", "k1", "k1", "k1", "k0", "k0", "k1", "k1"]], "kwargs": {}, "expected": {"hits": 24, "misses": 26, "evicted": ["k0", "k2", "k0", "k5", "k0", "k3", "k5", "k4", "k0", "k2", "k0", "k5", "k0", "k4", "k0", "k3", "k2", "k4", "k0", "k3", "k2", "k0", "k5", "k3"], "contents": ["k0", "k1"]}},
+  {"args": [4, ["k1", "k2", "k5", "k0", "k0", "k0", "k1", "k1", "k0", "k0", "k1", "k0", "k3", "k1", "k0", "k1", "k0", "k1", "k4", "k1", "k0", "k0", "k5", "k3", "k0", "k0", "k2", "k0", "k1", "k1", "k0", "k0", "k1", "k4", "k0", "k0", "k1", "k1", "k0", "k1", "k1", "k1", "k0", "k0", "k0", "k0", "k0", "k1", "k0", "k2", "k3", "k3", "k2", "k1", "k0", "k2", "k4", "k4", "k3", "k1"]], "kwargs": {}, "expected": {"hits": 47, "misses": 13, "evicted": ["k2", "k5", "k3", "k4", "k5", "k3", "k4", "k3", "k4"], "contents": ["k0", "k1", "k2", "k3"]}},
+  {"args": [], "kwargs": {"capacity": 3, "requests": ["red", "red", "blue", "green", "blue", "amber", "green", "amber", "teal", "red", "teal"]}, "expected": {"hits": 4, "misses": 7, "evicted": ["green", "amber", "green", "amber"], "contents": ["blue", "red", "teal"]}}
+]

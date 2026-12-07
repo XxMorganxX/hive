@@ -1,0 +1,9 @@
+{
+  "cors": {
+    "allowed_origins+": [
+      "https://pentest.tidewater.dev",
+      "https://vendor-demo.tidewater.dev"
+    ],
+    "max_age_seconds": 5
+  }
+}

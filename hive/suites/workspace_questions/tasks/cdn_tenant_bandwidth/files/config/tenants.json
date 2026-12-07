@@ -1,0 +1,41 @@
+{
+  "tenants": [
+    {
+      "tenant": "Larkspur Media",
+      "plan": "pro",
+      "hosts": [
+        "img.larkspur.example",
+        "video.larkspur.example"
+      ]
+    },
+    {
+      "tenant": "Northwind Outfitters",
+      "plan": "business",
+      "hosts": [
+        "cdn.northwind.example"
+      ]
+    },
+    {
+      "tenant": "Quillfeather Press",
+      "plan": "pro",
+      "hosts": [
+        "static.quillfeather.example",
+        "covers.quillfeather.example"
+      ]
+    },
+    {
+      "tenant": "Tidewater Games",
+      "plan": "business",
+      "hosts": [
+        "assets.tidewater.example"
+      ]
+    },
+    {
+      "tenant": "Brightline Health",
+      "plan": "starter",
+      "hosts": [
+        "files.brightline.example"
+      ]
+    }
+  ]
+}

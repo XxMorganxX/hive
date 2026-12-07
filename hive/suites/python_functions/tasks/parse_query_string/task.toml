@@ -1,0 +1,20 @@
+id = "parse_query_string"
+split = "search"
+difficulty = "medium"
+theme = "parsing"
+function = "parse_query_string"
+description = """
+`parse_query_string(query: str) -> dict[str, list[str]]` parses a URL query string into a dictionary.
+
+1. If the query starts with `?`, drop that one character.
+2. Split the rest on `&`. Skip empty pieces (from `&&`, a leading or trailing `&`, or an empty query).
+3. Split each piece at its first `=` into a key and a value. A piece with no `=` has the empty string as \
+its value. Later `=` characters belong to the value.
+4. Decode the key and the value separately: first replace every `+` with a space, then replace each \
+percent escape `%XY` (two hex digits, either case) by the byte it encodes, decoding the bytes as UTF-8. \
+A `%` that is not followed by two hex digits is kept as it is. Every input decodes to valid UTF-8.
+5. Each key maps to the list of all its decoded values, in the order they appear in the query. Empty \
+values are kept. A key may itself be empty (from a piece such as `=x`).
+
+Return the dictionary; an empty query returns `{}`.
+"""

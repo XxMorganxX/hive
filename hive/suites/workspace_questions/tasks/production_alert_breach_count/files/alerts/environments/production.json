@@ -1,0 +1,6 @@
+{
+  "thresholds": {
+    "cpu_pct": 80.0,
+    "p99_latency_ms": 750.0
+  }
+}

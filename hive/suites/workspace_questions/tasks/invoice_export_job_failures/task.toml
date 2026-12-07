@@ -1,0 +1,7 @@
+id = "invoice_export_job_failures"
+split = "search"
+difficulty = "easy"
+theme = "logs"
+question = "How many runs of the invoice export job failed, according to the scheduler log?"
+answers = ["9"]
+numeric = true

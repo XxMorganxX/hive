@@ -1,0 +1,8 @@
+# inventory
+
+team = "payments"
+port = 7070
+
+[deploy]
+cpu_millicores = 250
+memory_mb = 2048

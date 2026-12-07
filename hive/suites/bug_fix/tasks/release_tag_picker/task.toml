@@ -1,0 +1,15 @@
+id = "release_tag_picker"
+split = "validation"
+difficulty = "hard"
+theme = "ordering_boundaries"
+entry = "releases.py"
+function = "release_overview"
+symptom = """
+The releases page orders a project's tags wrongly. For the 3.1.0 release candidates, the tags \
+`3.1.0-rc.10` and `3.1.0-rc.11` are listed as older than `3.1.0-rc.2`, and when only release \
+candidates exist the page names `3.1.0-rc.9` as the newest. Tags that differ in their major, minor \
+or patch numbers are always ordered correctly.
+
+Tags are Semantic Versioning 2.0.0 versions, and every ordering on the page must follow the \
+precedence rules of section 11 of that specification, which the code's docstrings restate.
+"""

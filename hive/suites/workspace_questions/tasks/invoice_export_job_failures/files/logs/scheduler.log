@@ -1,0 +1,1211 @@
+2026-10-01T00:15:00Z scheduler INFO job=J03 run=r001004 event=start
+2026-10-01T00:29:34Z scheduler INFO job=J03 run=r001004 event=finish status=success exit_code=0 duration_s=874
+2026-10-01T01:30:00Z scheduler INFO job=J21 run=r001003 event=start
+2026-10-01T01:37:29Z scheduler INFO job=J21 run=r001003 event=finish status=success exit_code=0 duration_s=449
+2026-10-01T02:00:04Z scheduler INFO job=J17 run=r001001 event=start
+2026-10-01T02:12:49Z scheduler ERROR job=J17 run=r001001 event=finish status=failed exit_code=3 duration_s=765
+2026-10-01T02:12:50Z scheduler WARN job=J17 run=r001001 event=retry_scheduled delay_s=1800
+2026-10-01T02:42:49Z scheduler INFO job=J17 run=r001002 event=start
+2026-10-01T02:53:29Z scheduler INFO job=J17 run=r001002 event=finish status=success exit_code=0 duration_s=640
+2026-10-01T04:00:04Z scheduler INFO job=J08 run=r001007 event=start
+2026-10-01T04:08:44Z scheduler INFO job=J08 run=r001007 event=finish status=success exit_code=0 duration_s=520
+2026-10-01T05:45:01Z scheduler INFO job=J11 run=r001008 event=start
+2026-10-01T05:54:51Z scheduler INFO job=J11 run=r001008 event=finish status=success exit_code=0 duration_s=590
+2026-10-01T07:00:01Z scheduler INFO job=J14 run=r001010 event=start
+2026-10-01T07:14:11Z scheduler INFO job=J14 run=r001010 event=finish status=success exit_code=0 duration_s=850
+2026-10-01T08:15:04Z scheduler INFO job=J03 run=r001005 event=start
+2026-10-01T08:29:16Z scheduler INFO job=J03 run=r001005 event=finish status=success exit_code=0 duration_s=852
+2026-10-01T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-10-01T16:15:02Z scheduler INFO job=J03 run=r001006 event=start
+2026-10-01T16:23:33Z scheduler INFO job=J03 run=r001006 event=finish status=success exit_code=0 duration_s=511
+2026-10-01T17:45:03Z scheduler INFO job=J11 run=r001009 event=start
+2026-10-01T17:47:21Z scheduler INFO job=J11 run=r001009 event=finish status=success exit_code=0 duration_s=138
+2026-10-02T00:15:00Z scheduler INFO job=J03 run=r001014 event=start
+2026-10-02T00:21:56Z scheduler INFO job=J03 run=r001014 event=finish status=success exit_code=0 duration_s=416
+2026-10-02T01:30:04Z scheduler INFO job=J21 run=r001013 event=start
+2026-10-02T01:44:36Z scheduler INFO job=J21 run=r001013 event=finish status=success exit_code=0 duration_s=872
+2026-10-02T02:00:03Z scheduler INFO job=J17 run=r001011 event=start
+2026-10-02T02:11:38Z scheduler ERROR job=J17 run=r001011 event=finish status=failed exit_code=1 duration_s=695
+2026-10-02T02:11:39Z scheduler WARN job=J17 run=r001011 event=retry_scheduled delay_s=1800
+2026-10-02T02:41:38Z scheduler INFO job=J17 run=r001012 event=start
+2026-10-02T02:48:14Z scheduler ERROR job=J17 run=r001012 event=finish status=failed exit_code=3 duration_s=396
+2026-10-02T04:00:00Z scheduler INFO job=J08 run=r001017 event=start
+2026-10-02T04:12:50Z scheduler INFO job=J08 run=r001017 event=finish status=success exit_code=0 duration_s=770
+2026-10-02T05:45:00Z scheduler INFO job=J11 run=r001018 event=start
+2026-10-02T05:56:33Z scheduler INFO job=J11 run=r001018 event=finish status=success exit_code=0 duration_s=693
+2026-10-02T07:00:00Z scheduler INFO job=J14 run=r001020 event=start
+2026-10-02T07:05:57Z scheduler INFO job=J14 run=r001020 event=finish status=success exit_code=0 duration_s=357
+2026-10-02T08:15:02Z scheduler INFO job=J03 run=r001015 event=start
+2026-10-02T08:24:13Z scheduler INFO job=J03 run=r001015 event=finish status=success exit_code=0 duration_s=551
+2026-10-02T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-10-02T16:15:01Z scheduler INFO job=J03 run=r001016 event=start
+2026-10-02T16:29:37Z scheduler INFO job=J03 run=r001016 event=finish status=success exit_code=0 duration_s=876
+2026-10-02T17:45:02Z scheduler INFO job=J11 run=r001019 event=start
+2026-10-02T17:56:39Z scheduler INFO job=J11 run=r001019 event=finish status=success exit_code=0 duration_s=697
+2026-10-03T00:15:02Z scheduler INFO job=J03 run=r001023 event=start
+2026-10-03T00:24:41Z scheduler INFO job=J03 run=r001023 event=finish status=success exit_code=0 duration_s=579
+2026-10-03T01:30:00Z scheduler INFO job=J21 run=r001022 event=start
+2026-10-03T01:35:26Z scheduler ERROR job=J21 run=r001022 event=finish status=failed exit_code=1 duration_s=326
+2026-10-03T02:00:01Z scheduler INFO job=J17 run=r001021 event=start
+2026-10-03T02:07:53Z scheduler INFO job=J17 run=r001021 event=finish status=success exit_code=0 duration_s=472
+2026-10-03T04:00:02Z scheduler INFO job=J08 run=r001026 event=start
+2026-10-03T04:12:54Z scheduler INFO job=J08 run=r001026 event=finish status=success exit_code=0 duration_s=772
+2026-10-03T05:45:02Z scheduler INFO job=J11 run=r001027 event=start
+2026-10-03T05:58:37Z scheduler INFO job=J11 run=r001027 event=finish status=success exit_code=0 duration_s=815
+2026-10-03T07:00:04Z scheduler INFO job=J14 run=r001029 event=start
+2026-10-03T07:14:24Z scheduler INFO job=J14 run=r001029 event=finish status=success exit_code=0 duration_s=860
+2026-10-03T08:15:01Z scheduler INFO job=J03 run=r001024 event=start
+2026-10-03T08:18:40Z scheduler INFO job=J03 run=r001024 event=finish status=success exit_code=0 duration_s=219
+2026-10-03T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-10-03T16:15:03Z scheduler INFO job=J03 run=r001025 event=start
+2026-10-03T16:29:10Z scheduler INFO job=J03 run=r001025 event=finish status=success exit_code=0 duration_s=847
+2026-10-03T17:45:02Z scheduler INFO job=J11 run=r001028 event=start
+2026-10-03T17:53:10Z scheduler INFO job=J11 run=r001028 event=finish status=success exit_code=0 duration_s=488
+2026-10-04T00:15:04Z scheduler INFO job=J03 run=r001033 event=start
+2026-10-04T00:22:51Z scheduler ERROR job=J03 run=r001033 event=finish status=failed exit_code=3 duration_s=467
+2026-10-04T01:30:04Z scheduler INFO job=J21 run=r001032 event=start
+2026-10-04T01:41:03Z scheduler INFO job=J21 run=r001032 event=finish status=success exit_code=0 duration_s=659
+2026-10-04T02:00:02Z scheduler INFO job=J17 run=r001030 event=start
+2026-10-04T02:10:01Z scheduler ERROR job=J17 run=r001030 event=finish status=failed exit_code=137 duration_s=599
+2026-10-04T02:10:02Z scheduler WARN job=J17 run=r001030 event=retry_scheduled delay_s=1800
+2026-10-04T02:40:01Z scheduler INFO job=J17 run=r001031 event=start
+2026-10-04T02:43:06Z scheduler INFO job=J17 run=r001031 event=finish status=success exit_code=0 duration_s=185
+2026-10-04T04:00:00Z scheduler INFO job=J08 run=r001036 event=start
+2026-10-04T04:07:38Z scheduler INFO job=J08 run=r001036 event=finish status=success exit_code=0 duration_s=458
+2026-10-04T05:45:03Z scheduler INFO job=J11 run=r001037 event=start
+2026-10-04T05:59:04Z scheduler INFO job=J11 run=r001037 event=finish status=success exit_code=0 duration_s=841
+2026-10-04T07:00:03Z scheduler INFO job=J14 run=r001039 event=start
+2026-10-04T07:12:44Z scheduler INFO job=J14 run=r001039 event=finish status=success exit_code=0 duration_s=761
+2026-10-04T08:15:01Z scheduler INFO job=J03 run=r001034 event=start
+2026-10-04T08:24:03Z scheduler INFO job=J03 run=r001034 event=finish status=success exit_code=0 duration_s=542
+2026-10-04T12:00:00Z scheduler INFO heartbeat queue_depth=4 workers=4
+2026-10-04T16:15:01Z scheduler INFO job=J03 run=r001035 event=start
+2026-10-04T16:22:26Z scheduler INFO job=J03 run=r001035 event=finish status=success exit_code=0 duration_s=445
+2026-10-04T17:45:02Z scheduler INFO job=J11 run=r001038 event=start
+2026-10-04T17:58:54Z scheduler INFO job=J11 run=r001038 event=finish status=success exit_code=0 duration_s=832
+2026-10-05T00:15:02Z scheduler INFO job=J03 run=r001042 event=start
+2026-10-05T00:18:29Z scheduler INFO job=J03 run=r001042 event=finish status=success exit_code=0 duration_s=207
+2026-10-05T01:30:01Z scheduler INFO job=J21 run=r001041 event=start
+2026-10-05T01:41:35Z scheduler INFO job=J21 run=r001041 event=finish status=success exit_code=0 duration_s=694
+2026-10-05T01:41:37Z scheduler ERROR job=J21 run=r001041 event=notify_failed channel=email reason=smtp_timeout
+2026-10-05T02:00:02Z scheduler INFO job=J17 run=r001040 event=start
+2026-10-05T02:11:30Z scheduler INFO job=J17 run=r001040 event=finish status=success exit_code=0 duration_s=688
+2026-10-05T04:00:03Z scheduler INFO job=J08 run=r001045 event=start
+2026-10-05T04:03:50Z scheduler INFO job=J08 run=r001045 event=finish status=success exit_code=0 duration_s=227
+2026-10-05T05:45:03Z scheduler INFO job=J11 run=r001046 event=start
+2026-10-05T05:51:38Z scheduler INFO job=J11 run=r001046 event=finish status=success exit_code=0 duration_s=395
+2026-10-05T07:00:02Z scheduler INFO job=J14 run=r001048 event=start
+2026-10-05T07:07:07Z scheduler INFO job=J14 run=r001048 event=finish status=success exit_code=0 duration_s=425
+2026-10-05T08:15:02Z scheduler INFO job=J03 run=r001043 event=start
+2026-10-05T08:19:06Z scheduler ERROR job=J03 run=r001043 event=finish status=failed exit_code=3 duration_s=244
+2026-10-05T12:00:00Z scheduler INFO heartbeat queue_depth=4 workers=4
+2026-10-05T16:15:04Z scheduler INFO job=J03 run=r001044 event=start
+2026-10-05T16:21:23Z scheduler INFO job=J03 run=r001044 event=finish status=success exit_code=0 duration_s=379
+2026-10-05T17:45:02Z scheduler INFO job=J11 run=r001047 event=start
+2026-10-05T17:49:28Z scheduler INFO job=J11 run=r001047 event=finish status=success exit_code=0 duration_s=266
+2026-10-06T00:15:00Z scheduler INFO job=J03 run=r001051 event=start
+2026-10-06T00:28:37Z scheduler INFO job=J03 run=r001051 event=finish status=success exit_code=0 duration_s=817
+2026-10-06T01:30:00Z scheduler INFO job=J21 run=r001050 event=start
+2026-10-06T01:43:32Z scheduler INFO job=J21 run=r001050 event=finish status=success exit_code=0 duration_s=812
+2026-10-06T01:43:34Z scheduler ERROR job=J21 run=r001050 event=notify_failed channel=email reason=smtp_timeout
+2026-10-06T02:00:02Z scheduler INFO job=J17 run=r001049 event=start
+2026-10-06T02:04:46Z scheduler INFO job=J17 run=r001049 event=finish status=success exit_code=0 duration_s=284
+2026-10-06T04:00:02Z scheduler INFO job=J08 run=r001054 event=start
+2026-10-06T04:07:12Z scheduler INFO job=J08 run=r001054 event=finish status=success exit_code=0 duration_s=430
+2026-10-06T05:45:00Z scheduler INFO job=J11 run=r001055 event=start
+2026-10-06T05:48:17Z scheduler INFO job=J11 run=r001055 event=finish status=success exit_code=0 duration_s=197
+2026-10-06T07:00:03Z scheduler INFO job=J14 run=r001057 event=start
+2026-10-06T07:05:21Z scheduler INFO job=J14 run=r001057 event=finish status=success exit_code=0 duration_s=318
+2026-10-06T08:15:02Z scheduler INFO job=J03 run=r001052 event=start
+2026-10-06T08:30:01Z scheduler INFO job=J03 run=r001052 event=finish status=success exit_code=0 duration_s=899
+2026-10-06T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-10-06T16:15:02Z scheduler INFO job=J03 run=r001053 event=start
+2026-10-06T16:28:03Z scheduler INFO job=J03 run=r001053 event=finish status=success exit_code=0 duration_s=781
+2026-10-06T17:45:03Z scheduler INFO job=J11 run=r001056 event=start
+2026-10-06T17:52:29Z scheduler INFO job=J11 run=r001056 event=finish status=success exit_code=0 duration_s=446
+2026-10-07T00:15:02Z scheduler INFO job=J03 run=r001060 event=start
+2026-10-07T00:25:42Z scheduler INFO job=J03 run=r001060 event=finish status=success exit_code=0 duration_s=640
+2026-10-07T01:30:03Z scheduler INFO job=J21 run=r001059 event=start
+2026-10-07T01:30:50Z scheduler ERROR job=J21 run=r001059 event=finish status=failed exit_code=137 duration_s=47
+2026-10-07T02:00:02Z scheduler INFO job=J17 run=r001058 event=start
+2026-10-07T02:08:47Z scheduler INFO job=J17 run=r001058 event=finish status=success exit_code=0 duration_s=525
+2026-10-07T04:00:00Z scheduler INFO job=J08 run=r001063 event=start
+2026-10-07T04:05:02Z scheduler INFO job=J08 run=r001063 event=finish status=success exit_code=0 duration_s=302
+2026-10-07T05:45:01Z scheduler INFO job=J11 run=r001064 event=start
+2026-10-07T05:53:14Z scheduler INFO job=J11 run=r001064 event=finish status=success exit_code=0 duration_s=493
+2026-10-07T07:00:04Z scheduler INFO job=J14 run=r001066 event=start
+2026-10-07T07:12:48Z scheduler INFO job=J14 run=r001066 event=finish status=success exit_code=0 duration_s=764
+2026-10-07T08:15:02Z scheduler INFO job=J03 run=r001061 event=start
+2026-10-07T08:16:01Z scheduler INFO job=J03 run=r001061 event=finish status=success exit_code=0 duration_s=59
+2026-10-07T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-10-07T16:15:04Z scheduler INFO job=J03 run=r001062 event=start
+2026-10-07T16:28:56Z scheduler INFO job=J03 run=r001062 event=finish status=success exit_code=0 duration_s=832
+2026-10-07T17:45:00Z scheduler INFO job=J11 run=r001065 event=start
+2026-10-07T17:46:09Z scheduler INFO job=J11 run=r001065 event=finish status=success exit_code=0 duration_s=69
+2026-10-08T00:15:03Z scheduler INFO job=J03 run=r001069 event=start
+2026-10-08T00:24:09Z scheduler INFO job=J03 run=r001069 event=finish status=success exit_code=0 duration_s=546
+2026-10-08T01:30:03Z scheduler INFO job=J21 run=r001068 event=start
+2026-10-08T01:44:52Z scheduler INFO job=J21 run=r001068 event=finish status=success exit_code=0 duration_s=889
+2026-10-08T02:00:00Z scheduler INFO job=J17 run=r001067 event=start
+2026-10-08T02:08:17Z scheduler INFO job=J17 run=r001067 event=finish status=success exit_code=0 duration_s=497
+2026-10-08T04:00:04Z scheduler INFO job=J08 run=r001072 event=start
+2026-10-08T04:04:41Z scheduler INFO job=J08 run=r001072 event=finish status=success exit_code=0 duration_s=277
+2026-10-08T05:45:02Z scheduler INFO job=J11 run=r001073 event=start
+2026-10-08T05:59:04Z scheduler INFO job=J11 run=r001073 event=finish status=success exit_code=0 duration_s=842
+2026-10-08T07:00:04Z scheduler INFO job=J14 run=r001075 event=start
+2026-10-08T07:04:38Z scheduler INFO job=J14 run=r001075 event=finish status=success exit_code=0 duration_s=274
+2026-10-08T08:15:04Z scheduler INFO job=J03 run=r001070 event=start
+2026-10-08T08:20:06Z scheduler INFO job=J03 run=r001070 event=finish status=success exit_code=0 duration_s=302
+2026-10-08T12:00:00Z scheduler INFO heartbeat queue_depth=5 workers=4
+2026-10-08T16:15:02Z scheduler INFO job=J03 run=r001071 event=start
+2026-10-08T16:22:05Z scheduler INFO job=J03 run=r001071 event=finish status=success exit_code=0 duration_s=423
+2026-10-08T17:45:01Z scheduler INFO job=J11 run=r001074 event=start
+2026-10-08T17:57:01Z scheduler INFO job=J11 run=r001074 event=finish status=success exit_code=0 duration_s=720
+2026-10-09T00:15:01Z scheduler INFO job=J03 run=r001078 event=start
+2026-10-09T00:25:39Z scheduler INFO job=J03 run=r001078 event=finish status=success exit_code=0 duration_s=638
+2026-10-09T01:30:03Z scheduler INFO job=J21 run=r001077 event=start
+2026-10-09T01:32:54Z scheduler INFO job=J21 run=r001077 event=finish status=success exit_code=0 duration_s=171
+2026-10-09T01:32:56Z scheduler ERROR job=J21 run=r001077 event=notify_failed channel=email reason=smtp_timeout
+2026-10-09T02:00:01Z scheduler INFO job=J17 run=r001076 event=start
+2026-10-09T02:13:17Z scheduler INFO job=J17 run=r001076 event=finish status=success exit_code=0 duration_s=796
+2026-10-09T04:00:04Z scheduler INFO job=J08 run=r001081 event=start
+2026-10-09T04:04:29Z scheduler INFO job=J08 run=r001081 event=finish status=success exit_code=0 duration_s=265
+2026-10-09T05:45:00Z scheduler INFO job=J11 run=r001082 event=start
+2026-10-09T05:49:50Z scheduler INFO job=J11 run=r001082 event=finish status=success exit_code=0 duration_s=290
+2026-10-09T07:00:02Z scheduler INFO job=J14 run=r001084 event=start
+2026-10-09T07:05:13Z scheduler INFO job=J14 run=r001084 event=finish status=success exit_code=0 duration_s=311
+2026-10-09T08:15:00Z scheduler INFO job=J03 run=r001079 event=start
+2026-10-09T08:21:42Z scheduler INFO job=J03 run=r001079 event=finish status=success exit_code=0 duration_s=402
+2026-10-09T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-10-09T16:15:00Z scheduler INFO job=J03 run=r001080 event=start
+2026-10-09T16:19:30Z scheduler INFO job=J03 run=r001080 event=finish status=success exit_code=0 duration_s=270
+2026-10-09T17:45:04Z scheduler INFO job=J11 run=r001083 event=start
+2026-10-09T17:54:26Z scheduler INFO job=J11 run=r001083 event=finish status=success exit_code=0 duration_s=562
+2026-10-10T00:15:04Z scheduler INFO job=J03 run=r001088 event=start
+2026-10-10T00:27:13Z scheduler INFO job=J03 run=r001088 event=finish status=success exit_code=0 duration_s=729
+2026-10-10T01:30:00Z scheduler INFO job=J21 run=r001087 event=start
+2026-10-10T01:34:14Z scheduler INFO job=J21 run=r001087 event=finish status=success exit_code=0 duration_s=254
+2026-10-10T02:00:03Z scheduler INFO job=J17 run=r001085 event=start
+2026-10-10T02:10:24Z scheduler ERROR job=J17 run=r001085 event=finish status=failed exit_code=2 duration_s=621
+2026-10-10T02:10:25Z scheduler WARN job=J17 run=r001085 event=retry_scheduled delay_s=1800
+2026-10-10T02:40:24Z scheduler INFO job=J17 run=r001086 event=start
+2026-10-10T02:41:57Z scheduler INFO job=J17 run=r001086 event=finish status=success exit_code=0 duration_s=93
+2026-10-10T04:00:02Z scheduler INFO job=J08 run=r001091 event=start
+2026-10-10T04:07:18Z scheduler INFO job=J08 run=r001091 event=finish status=success exit_code=0 duration_s=436
+2026-10-10T05:45:01Z scheduler INFO job=J11 run=r001092 event=start
+2026-10-10T05:59:49Z scheduler INFO job=J11 run=r001092 event=finish status=success exit_code=0 duration_s=888
+2026-10-10T07:00:01Z scheduler INFO job=J14 run=r001094 event=start
+2026-10-10T07:07:13Z scheduler ERROR job=J14 run=r001094 event=finish status=failed exit_code=2 duration_s=432
+2026-10-10T08:15:02Z scheduler INFO job=J03 run=r001089 event=start
+2026-10-10T08:22:27Z scheduler ERROR job=J03 run=r001089 event=finish status=failed exit_code=3 duration_s=445
+2026-10-10T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-10-10T16:15:03Z scheduler INFO job=J03 run=r001090 event=start
+2026-10-10T16:29:28Z scheduler INFO job=J03 run=r001090 event=finish status=success exit_code=0 duration_s=865
+2026-10-10T17:45:03Z scheduler INFO job=J11 run=r001093 event=start
+2026-10-10T17:55:06Z scheduler INFO job=J11 run=r001093 event=finish status=success exit_code=0 duration_s=603
+2026-10-11T00:15:00Z scheduler INFO job=J03 run=r001097 event=start
+2026-10-11T00:27:38Z scheduler INFO job=J03 run=r001097 event=finish status=success exit_code=0 duration_s=758
+2026-10-11T01:30:01Z scheduler INFO job=J21 run=r001096 event=start
+2026-10-11T01:42:44Z scheduler INFO job=J21 run=r001096 event=finish status=success exit_code=0 duration_s=763
+2026-10-11T02:00:04Z scheduler INFO job=J17 run=r001095 event=start
+2026-10-11T02:01:13Z scheduler INFO job=J17 run=r001095 event=finish status=success exit_code=0 duration_s=69
+2026-10-11T04:00:03Z scheduler INFO job=J08 run=r001100 event=start
+2026-10-11T04:14:26Z scheduler INFO job=J08 run=r001100 event=finish status=success exit_code=0 duration_s=863
+2026-10-11T05:45:03Z scheduler INFO job=J11 run=r001101 event=start
+2026-10-11T05:52:57Z scheduler INFO job=J11 run=r001101 event=finish status=success exit_code=0 duration_s=474
+2026-10-11T07:00:04Z scheduler INFO job=J14 run=r001103 event=start
+2026-10-11T07:08:24Z scheduler INFO job=J14 run=r001103 event=finish status=success exit_code=0 duration_s=500
+2026-10-11T08:15:01Z scheduler INFO job=J03 run=r001098 event=start
+2026-10-11T08:17:53Z scheduler INFO job=J03 run=r001098 event=finish status=success exit_code=0 duration_s=172
+2026-10-11T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-10-11T16:15:02Z scheduler INFO job=J03 run=r001099 event=start
+2026-10-11T16:26:14Z scheduler INFO job=J03 run=r001099 event=finish status=success exit_code=0 duration_s=672
+2026-10-11T17:45:00Z scheduler INFO job=J11 run=r001102 event=start
+2026-10-11T17:46:41Z scheduler INFO job=J11 run=r001102 event=finish status=success exit_code=0 duration_s=101
+2026-10-12T00:15:00Z scheduler INFO job=J03 run=r001106 event=start
+2026-10-12T00:20:55Z scheduler INFO job=J03 run=r001106 event=finish status=success exit_code=0 duration_s=355
+2026-10-12T01:30:01Z scheduler INFO job=J21 run=r001105 event=start
+2026-10-12T01:32:06Z scheduler ERROR job=J21 run=r001105 event=finish status=failed exit_code=137 duration_s=125
+2026-10-12T02:00:04Z scheduler INFO job=J17 run=r001104 event=start
+2026-10-12T02:06:09Z scheduler INFO job=J17 run=r001104 event=finish status=success exit_code=0 duration_s=365
+2026-10-12T04:00:04Z scheduler INFO job=J08 run=r001109 event=start
+2026-10-12T04:04:54Z scheduler INFO job=J08 run=r001109 event=finish status=success exit_code=0 duration_s=290
+2026-10-12T05:45:00Z scheduler INFO job=J11 run=r001110 event=start
+2026-10-12T05:58:35Z scheduler INFO job=J11 run=r001110 event=finish status=success exit_code=0 duration_s=815
+2026-10-12T07:00:04Z scheduler INFO job=J14 run=r001112 event=start
+2026-10-12T07:04:56Z scheduler INFO job=J14 run=r001112 event=finish status=success exit_code=0 duration_s=292
+2026-10-12T08:15:02Z scheduler INFO job=J03 run=r001107 event=start
+2026-10-12T08:26:25Z scheduler INFO job=J03 run=r001107 event=finish status=success exit_code=0 duration_s=683
+2026-10-12T12:00:00Z scheduler INFO heartbeat queue_depth=4 workers=4
+2026-10-12T16:15:01Z scheduler INFO job=J03 run=r001108 event=start
+2026-10-12T16:24:50Z scheduler INFO job=J03 run=r001108 event=finish status=success exit_code=0 duration_s=589
+2026-10-12T17:45:01Z scheduler INFO job=J11 run=r001111 event=start
+2026-10-12T17:59:46Z scheduler INFO job=J11 run=r001111 event=finish status=success exit_code=0 duration_s=885
+2026-10-13T00:15:04Z scheduler INFO job=J03 run=r001115 event=start
+2026-10-13T00:23:39Z scheduler INFO job=J03 run=r001115 event=finish status=success exit_code=0 duration_s=515
+2026-10-13T01:30:03Z scheduler INFO job=J21 run=r001114 event=start
+2026-10-13T01:30:58Z scheduler INFO job=J21 run=r001114 event=finish status=success exit_code=0 duration_s=55
+2026-10-13T02:00:03Z scheduler INFO job=J17 run=r001113 event=start
+2026-10-13T02:12:59Z scheduler INFO job=J17 run=r001113 event=finish status=success exit_code=0 duration_s=776
+2026-10-13T04:00:04Z scheduler INFO job=J08 run=r001118 event=start
+2026-10-13T04:09:38Z scheduler INFO job=J08 run=r001118 event=finish status=success exit_code=0 duration_s=574
+2026-10-13T05:45:04Z scheduler INFO job=J11 run=r001119 event=start
+2026-10-13T05:53:24Z scheduler INFO job=J11 run=r001119 event=finish status=success exit_code=0 duration_s=500
+2026-10-13T07:00:03Z scheduler INFO job=J14 run=r001121 event=start
+2026-10-13T07:11:56Z scheduler INFO job=J14 run=r001121 event=finish status=success exit_code=0 duration_s=713
+2026-10-13T08:15:04Z scheduler INFO job=J03 run=r001116 event=start
+2026-10-13T08:20:42Z scheduler ERROR job=J03 run=r001116 event=finish status=failed exit_code=137 duration_s=338
+2026-10-13T12:00:00Z scheduler INFO heartbeat queue_depth=3 workers=4
+2026-10-13T16:15:02Z scheduler INFO job=J03 run=r001117 event=start
+2026-10-13T16:24:33Z scheduler INFO job=J03 run=r001117 event=finish status=success exit_code=0 duration_s=571
+2026-10-13T17:45:01Z scheduler INFO job=J11 run=r001120 event=start
+2026-10-13T17:56:36Z scheduler INFO job=J11 run=r001120 event=finish status=success exit_code=0 duration_s=695
+2026-10-14T00:15:00Z scheduler INFO job=J03 run=r001124 event=start
+2026-10-14T00:26:11Z scheduler INFO job=J03 run=r001124 event=finish status=success exit_code=0 duration_s=671
+2026-10-14T01:30:00Z scheduler INFO job=J21 run=r001123 event=start
+2026-10-14T01:37:04Z scheduler INFO job=J21 run=r001123 event=finish status=success exit_code=0 duration_s=424
+2026-10-14T01:37:06Z scheduler ERROR job=J21 run=r001123 event=notify_failed channel=email reason=smtp_timeout
+2026-10-14T02:00:03Z scheduler INFO job=J17 run=r001122 event=start
+2026-10-14T02:10:19Z scheduler INFO job=J17 run=r001122 event=finish status=success exit_code=0 duration_s=616
+2026-10-14T02:10:21Z scheduler ERROR job=J17 run=r001122 event=notify_failed channel=email reason=smtp_timeout
+2026-10-14T04:00:02Z scheduler INFO job=J08 run=r001127 event=start
+2026-10-14T04:09:14Z scheduler INFO job=J08 run=r001127 event=finish status=success exit_code=0 duration_s=552
+2026-10-14T05:45:00Z scheduler INFO job=J11 run=r001128 event=start
+2026-10-14T05:46:33Z scheduler INFO job=J11 run=r001128 event=finish status=success exit_code=0 duration_s=93
+2026-10-14T07:00:01Z scheduler INFO job=J14 run=r001130 event=start
+2026-10-14T07:06:58Z scheduler INFO job=J14 run=r001130 event=finish status=success exit_code=0 duration_s=417
+2026-10-14T08:15:02Z scheduler INFO job=J03 run=r001125 event=start
+2026-10-14T08:22:42Z scheduler INFO job=J03 run=r001125 event=finish status=success exit_code=0 duration_s=460
+2026-10-14T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-10-14T16:15:01Z scheduler INFO job=J03 run=r001126 event=start
+2026-10-14T16:29:03Z scheduler INFO job=J03 run=r001126 event=finish status=success exit_code=0 duration_s=842
+2026-10-14T17:45:01Z scheduler INFO job=J11 run=r001129 event=start
+2026-10-14T17:59:59Z scheduler INFO job=J11 run=r001129 event=finish status=success exit_code=0 duration_s=898
+2026-10-15T00:15:02Z scheduler INFO job=J03 run=r001134 event=start
+2026-10-15T00:29:36Z scheduler INFO job=J03 run=r001134 event=finish status=success exit_code=0 duration_s=874
+2026-10-15T01:30:04Z scheduler INFO job=J21 run=r001133 event=start
+2026-10-15T01:40:19Z scheduler INFO job=J21 run=r001133 event=finish status=success exit_code=0 duration_s=615
+2026-10-15T02:00:04Z scheduler INFO job=J17 run=r001131 event=start
+2026-10-15T02:07:01Z scheduler ERROR job=J17 run=r001131 event=finish status=failed exit_code=2 duration_s=417
+2026-10-15T02:07:02Z scheduler WARN job=J17 run=r001131 event=retry_scheduled delay_s=1800
+2026-10-15T02:37:01Z scheduler INFO job=J17 run=r001132 event=start
+2026-10-15T02:48:43Z scheduler INFO job=J17 run=r001132 event=finish status=success exit_code=0 duration_s=702
+2026-10-15T04:00:04Z scheduler INFO job=J08 run=r001137 event=start
+2026-10-15T04:02:51Z scheduler INFO job=J08 run=r001137 event=finish status=success exit_code=0 duration_s=167
+2026-10-15T05:45:04Z scheduler INFO job=J11 run=r001138 event=start
+2026-10-15T05:49:10Z scheduler INFO job=J11 run=r001138 event=finish status=success exit_code=0 duration_s=246
+2026-10-15T07:00:01Z scheduler INFO job=J14 run=r001140 event=start
+2026-10-15T07:02:13Z scheduler INFO job=J14 run=r001140 event=finish status=success exit_code=0 duration_s=132
+2026-10-15T08:15:00Z scheduler INFO job=J03 run=r001135 event=start
+2026-10-15T08:24:56Z scheduler INFO job=J03 run=r001135 event=finish status=success exit_code=0 duration_s=596
+2026-10-15T12:00:00Z scheduler INFO heartbeat queue_depth=5 workers=4
+2026-10-15T16:15:03Z scheduler INFO job=J03 run=r001136 event=start
+2026-10-15T16:22:11Z scheduler INFO job=J03 run=r001136 event=finish status=success exit_code=0 duration_s=428
+2026-10-15T17:45:01Z scheduler INFO job=J11 run=r001139 event=start
+2026-10-15T17:53:18Z scheduler INFO job=J11 run=r001139 event=finish status=success exit_code=0 duration_s=497
+2026-10-16T00:15:03Z scheduler INFO job=J03 run=r001143 event=start
+2026-10-16T00:16:10Z scheduler INFO job=J03 run=r001143 event=finish status=success exit_code=0 duration_s=67
+2026-10-16T01:30:01Z scheduler INFO job=J21 run=r001142 event=start
+2026-10-16T01:44:24Z scheduler ERROR job=J21 run=r001142 event=finish status=failed exit_code=2 duration_s=863
+2026-10-16T01:44:26Z scheduler ERROR job=J21 run=r001142 event=notify_failed channel=email reason=smtp_timeout
+2026-10-16T02:00:02Z scheduler INFO job=J17 run=r001141 event=start
+2026-10-16T02:04:24Z scheduler INFO job=J17 run=r001141 event=finish status=success exit_code=0 duration_s=262
+2026-10-16T02:04:26Z scheduler ERROR job=J17 run=r001141 event=notify_failed channel=email reason=smtp_timeout
+2026-10-16T04:00:01Z scheduler INFO job=J08 run=r001146 event=start
+2026-10-16T04:11:19Z scheduler INFO job=J08 run=r001146 event=finish status=success exit_code=0 duration_s=678
+2026-10-16T05:45:02Z scheduler INFO job=J11 run=r001147 event=start
+2026-10-16T05:58:27Z scheduler INFO job=J11 run=r001147 event=finish status=success exit_code=0 duration_s=805
+2026-10-16T07:00:00Z scheduler INFO job=J14 run=r001149 event=start
+2026-10-16T07:05:30Z scheduler INFO job=J14 run=r001149 event=finish status=success exit_code=0 duration_s=330
+2026-10-16T08:15:01Z scheduler INFO job=J03 run=r001144 event=start
+2026-10-16T08:25:13Z scheduler INFO job=J03 run=r001144 event=finish status=success exit_code=0 duration_s=612
+2026-10-16T12:00:00Z scheduler INFO heartbeat queue_depth=4 workers=4
+2026-10-16T16:15:03Z scheduler INFO job=J03 run=r001145 event=start
+2026-10-16T16:27:42Z scheduler INFO job=J03 run=r001145 event=finish status=success exit_code=0 duration_s=759
+2026-10-16T17:45:02Z scheduler INFO job=J11 run=r001148 event=start
+2026-10-16T17:50:12Z scheduler INFO job=J11 run=r001148 event=finish status=success exit_code=0 duration_s=310
+2026-10-17T00:15:02Z scheduler INFO job=J03 run=r001152 event=start
+2026-10-17T00:17:35Z scheduler INFO job=J03 run=r001152 event=finish status=success exit_code=0 duration_s=153
+2026-10-17T01:30:04Z scheduler INFO job=J21 run=r001151 event=start
+2026-10-17T01:40:22Z scheduler INFO job=J21 run=r001151 event=finish status=success exit_code=0 duration_s=618
+2026-10-17T02:00:00Z scheduler INFO job=J17 run=r001150 event=start
+2026-10-17T02:12:04Z scheduler INFO job=J17 run=r001150 event=finish status=success exit_code=0 duration_s=724
+2026-10-17T04:00:00Z scheduler INFO job=J08 run=r001155 event=start
+2026-10-17T04:03:00Z scheduler INFO job=J08 run=r001155 event=finish status=success exit_code=0 duration_s=180
+2026-10-17T05:45:01Z scheduler INFO job=J11 run=r001156 event=start
+2026-10-17T05:55:58Z scheduler ERROR job=J11 run=r001156 event=finish status=failed exit_code=2 duration_s=657
+2026-10-17T07:00:03Z scheduler INFO job=J14 run=r001158 event=start
+2026-10-17T07:12:59Z scheduler INFO job=J14 run=r001158 event=finish status=success exit_code=0 duration_s=776
+2026-10-17T08:15:02Z scheduler INFO job=J03 run=r001153 event=start
+2026-10-17T08:19:27Z scheduler INFO job=J03 run=r001153 event=finish status=success exit_code=0 duration_s=265
+2026-10-17T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-10-17T16:15:03Z scheduler INFO job=J03 run=r001154 event=start
+2026-10-17T16:24:59Z scheduler INFO job=J03 run=r001154 event=finish status=success exit_code=0 duration_s=596
+2026-10-17T17:45:01Z scheduler INFO job=J11 run=r001157 event=start
+2026-10-17T17:45:58Z scheduler INFO job=J11 run=r001157 event=finish status=success exit_code=0 duration_s=57
+2026-10-18T00:15:00Z scheduler INFO job=J03 run=r001161 event=start
+2026-10-18T00:20:57Z scheduler INFO job=J03 run=r001161 event=finish status=success exit_code=0 duration_s=357
+2026-10-18T01:30:01Z scheduler INFO job=J21 run=r001160 event=start
+2026-10-18T01:33:51Z scheduler INFO job=J21 run=r001160 event=finish status=success exit_code=0 duration_s=230
+2026-10-18T02:00:01Z scheduler INFO job=J17 run=r001159 event=start
+2026-10-18T02:01:53Z scheduler INFO job=J17 run=r001159 event=finish status=success exit_code=0 duration_s=112
+2026-10-18T02:01:55Z scheduler ERROR job=J17 run=r001159 event=notify_failed channel=email reason=smtp_timeout
+2026-10-18T04:00:03Z scheduler INFO job=J08 run=r001164 event=start
+2026-10-18T04:05:34Z scheduler INFO job=J08 run=r001164 event=finish status=success exit_code=0 duration_s=331
+2026-10-18T05:45:04Z scheduler INFO job=J11 run=r001165 event=start
+2026-10-18T05:52:06Z scheduler INFO job=J11 run=r001165 event=finish status=success exit_code=0 duration_s=422
+2026-10-18T07:00:04Z scheduler INFO job=J14 run=r001167 event=start
+2026-10-18T07:09:47Z scheduler INFO job=J14 run=r001167 event=finish status=success exit_code=0 duration_s=583
+2026-10-18T08:15:00Z scheduler INFO job=J03 run=r001162 event=start
+2026-10-18T08:24:24Z scheduler INFO job=J03 run=r001162 event=finish status=success exit_code=0 duration_s=564
+2026-10-18T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-10-18T16:15:00Z scheduler INFO job=J03 run=r001163 event=start
+2026-10-18T16:27:31Z scheduler INFO job=J03 run=r001163 event=finish status=success exit_code=0 duration_s=751
+2026-10-18T17:45:00Z scheduler INFO job=J11 run=r001166 event=start
+2026-10-18T17:46:01Z scheduler INFO job=J11 run=r001166 event=finish status=success exit_code=0 duration_s=61
+2026-10-19T00:15:00Z scheduler INFO job=J03 run=r001170 event=start
+2026-10-19T00:25:12Z scheduler INFO job=J03 run=r001170 event=finish status=success exit_code=0 duration_s=612
+2026-10-19T01:30:03Z scheduler INFO job=J21 run=r001169 event=start
+2026-10-19T01:36:54Z scheduler INFO job=J21 run=r001169 event=finish status=success exit_code=0 duration_s=411
+2026-10-19T02:00:00Z scheduler INFO job=J17 run=r001168 event=start
+2026-10-19T02:11:32Z scheduler INFO job=J17 run=r001168 event=finish status=success exit_code=0 duration_s=692
+2026-10-19T04:00:00Z scheduler INFO job=J08 run=r001173 event=start
+2026-10-19T04:10:43Z scheduler INFO job=J08 run=r001173 event=finish status=success exit_code=0 duration_s=643
+2026-10-19T05:45:01Z scheduler INFO job=J11 run=r001174 event=start
+2026-10-19T05:56:51Z scheduler INFO job=J11 run=r001174 event=finish status=success exit_code=0 duration_s=710
+2026-10-19T07:00:04Z scheduler INFO job=J14 run=r001176 event=start
+2026-10-19T07:13:13Z scheduler INFO job=J14 run=r001176 event=finish status=success exit_code=0 duration_s=789
+2026-10-19T08:15:01Z scheduler INFO job=J03 run=r001171 event=start
+2026-10-19T08:26:38Z scheduler INFO job=J03 run=r001171 event=finish status=success exit_code=0 duration_s=697
+2026-10-19T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-10-19T16:15:01Z scheduler INFO job=J03 run=r001172 event=start
+2026-10-19T16:19:28Z scheduler INFO job=J03 run=r001172 event=finish status=success exit_code=0 duration_s=267
+2026-10-19T17:45:02Z scheduler INFO job=J11 run=r001175 event=start
+2026-10-19T17:46:01Z scheduler INFO job=J11 run=r001175 event=finish status=success exit_code=0 duration_s=59
+2026-10-20T00:15:02Z scheduler INFO job=J03 run=r001179 event=start
+2026-10-20T00:22:23Z scheduler INFO job=J03 run=r001179 event=finish status=success exit_code=0 duration_s=441
+2026-10-20T01:30:00Z scheduler INFO job=J21 run=r001178 event=start
+2026-10-20T01:32:17Z scheduler INFO job=J21 run=r001178 event=finish status=success exit_code=0 duration_s=137
+2026-10-20T01:32:19Z scheduler ERROR job=J21 run=r001178 event=notify_failed channel=email reason=smtp_timeout
+2026-10-20T02:00:01Z scheduler INFO job=J17 run=r001177 event=start
+2026-10-20T02:06:00Z scheduler INFO job=J17 run=r001177 event=finish status=success exit_code=0 duration_s=359
+2026-10-20T04:00:04Z scheduler INFO job=J08 run=r001182 event=start
+2026-10-20T04:02:21Z scheduler INFO job=J08 run=r001182 event=finish status=success exit_code=0 duration_s=137
+2026-10-20T05:45:01Z scheduler INFO job=J11 run=r001183 event=start
+2026-10-20T05:59:11Z scheduler INFO job=J11 run=r001183 event=finish status=success exit_code=0 duration_s=850
+2026-10-20T07:00:03Z scheduler INFO job=J14 run=r001185 event=start
+2026-10-20T07:07:18Z scheduler INFO job=J14 run=r001185 event=finish status=success exit_code=0 duration_s=435
+2026-10-20T08:15:04Z scheduler INFO job=J03 run=r001180 event=start
+2026-10-20T08:19:20Z scheduler ERROR job=J03 run=r001180 event=finish status=failed exit_code=137 duration_s=256
+2026-10-20T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-10-20T16:15:04Z scheduler INFO job=J03 run=r001181 event=start
+2026-10-20T16:21:50Z scheduler INFO job=J03 run=r001181 event=finish status=success exit_code=0 duration_s=406
+2026-10-20T17:45:00Z scheduler INFO job=J11 run=r001184 event=start
+2026-10-20T17:56:14Z scheduler INFO job=J11 run=r001184 event=finish status=success exit_code=0 duration_s=674
+2026-10-21T00:15:00Z scheduler INFO job=J03 run=r001188 event=start
+2026-10-21T00:19:48Z scheduler INFO job=J03 run=r001188 event=finish status=success exit_code=0 duration_s=288
+2026-10-21T01:30:03Z scheduler INFO job=J21 run=r001187 event=start
+2026-10-21T01:40:25Z scheduler INFO job=J21 run=r001187 event=finish status=success exit_code=0 duration_s=622
+2026-10-21T02:00:01Z scheduler INFO job=J17 run=r001186 event=start
+2026-10-21T02:07:10Z scheduler INFO job=J17 run=r001186 event=finish status=success exit_code=0 duration_s=429
+2026-10-21T02:07:12Z scheduler ERROR job=J17 run=r001186 event=notify_failed channel=email reason=smtp_timeout
+2026-10-21T04:00:00Z scheduler INFO job=J08 run=r001191 event=start
+2026-10-21T04:02:13Z scheduler INFO job=J08 run=r001191 event=finish status=success exit_code=0 duration_s=133
+2026-10-21T05:45:03Z scheduler INFO job=J11 run=r001192 event=start
+2026-10-21T05:46:25Z scheduler INFO job=J11 run=r001192 event=finish status=success exit_code=0 duration_s=82
+2026-10-21T07:00:00Z scheduler INFO job=J14 run=r001194 event=start
+2026-10-21T07:10:00Z scheduler INFO job=J14 run=r001194 event=finish status=success exit_code=0 duration_s=600
+2026-10-21T08:15:03Z scheduler INFO job=J03 run=r001189 event=start
+2026-10-21T08:21:32Z scheduler INFO job=J03 run=r001189 event=finish status=success exit_code=0 duration_s=389
+2026-10-21T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-10-21T16:15:01Z scheduler INFO job=J03 run=r001190 event=start
+2026-10-21T16:19:30Z scheduler INFO job=J03 run=r001190 event=finish status=success exit_code=0 duration_s=269
+2026-10-21T17:45:00Z scheduler INFO job=J11 run=r001193 event=start
+2026-10-21T17:51:19Z scheduler INFO job=J11 run=r001193 event=finish status=success exit_code=0 duration_s=379
+2026-10-22T00:15:04Z scheduler INFO job=J03 run=r001197 event=start
+2026-10-22T00:16:53Z scheduler INFO job=J03 run=r001197 event=finish status=success exit_code=0 duration_s=109
+2026-10-22T01:30:03Z scheduler INFO job=J21 run=r001196 event=start
+2026-10-22T01:44:31Z scheduler ERROR job=J21 run=r001196 event=finish status=failed exit_code=3 duration_s=868
+2026-10-22T02:00:04Z scheduler INFO job=J17 run=r001195 event=start
+2026-10-22T02:11:21Z scheduler INFO job=J17 run=r001195 event=finish status=success exit_code=0 duration_s=677
+2026-10-22T04:00:00Z scheduler INFO job=J08 run=r001200 event=start
+2026-10-22T04:11:48Z scheduler INFO job=J08 run=r001200 event=finish status=success exit_code=0 duration_s=708
+2026-10-22T05:45:03Z scheduler INFO job=J11 run=r001201 event=start
+2026-10-22T05:55:01Z scheduler INFO job=J11 run=r001201 event=finish status=success exit_code=0 duration_s=598
+2026-10-22T07:00:01Z scheduler INFO job=J14 run=r001203 event=start
+2026-10-22T07:00:49Z scheduler INFO job=J14 run=r001203 event=finish status=success exit_code=0 duration_s=48
+2026-10-22T08:15:04Z scheduler INFO job=J03 run=r001198 event=start
+2026-10-22T08:18:54Z scheduler INFO job=J03 run=r001198 event=finish status=success exit_code=0 duration_s=230
+2026-10-22T12:00:00Z scheduler INFO heartbeat queue_depth=4 workers=4
+2026-10-22T16:15:00Z scheduler INFO job=J03 run=r001199 event=start
+2026-10-22T16:16:38Z scheduler INFO job=J03 run=r001199 event=finish status=success exit_code=0 duration_s=98
+2026-10-22T17:45:00Z scheduler INFO job=J11 run=r001202 event=start
+2026-10-22T17:53:27Z scheduler INFO job=J11 run=r001202 event=finish status=success exit_code=0 duration_s=507
+2026-10-23T00:15:02Z scheduler INFO job=J03 run=r001207 event=start
+2026-10-23T00:21:25Z scheduler INFO job=J03 run=r001207 event=finish status=success exit_code=0 duration_s=383
+2026-10-23T01:30:03Z scheduler INFO job=J21 run=r001206 event=start
+2026-10-23T01:35:15Z scheduler INFO job=J21 run=r001206 event=finish status=success exit_code=0 duration_s=312
+2026-10-23T02:00:01Z scheduler INFO job=J17 run=r001204 event=start
+2026-10-23T02:14:43Z scheduler ERROR job=J17 run=r001204 event=finish status=failed exit_code=3 duration_s=882
+2026-10-23T02:14:44Z scheduler WARN job=J17 run=r001204 event=retry_scheduled delay_s=1800
+2026-10-23T02:44:43Z scheduler INFO job=J17 run=r001205 event=start
+2026-10-23T02:55:07Z scheduler INFO job=J17 run=r001205 event=finish status=success exit_code=0 duration_s=624
+2026-10-23T04:00:03Z scheduler INFO job=J08 run=r001210 event=start
+2026-10-23T04:14:06Z scheduler INFO job=J08 run=r001210 event=finish status=success exit_code=0 duration_s=843
+2026-10-23T05:45:00Z scheduler INFO job=J11 run=r001211 event=start
+2026-10-23T05:56:59Z scheduler INFO job=J11 run=r001211 event=finish status=success exit_code=0 duration_s=719
+2026-10-23T07:00:00Z scheduler INFO job=J14 run=r001213 event=start
+2026-10-23T07:01:51Z scheduler INFO job=J14 run=r001213 event=finish status=success exit_code=0 duration_s=111
+2026-10-23T08:15:04Z scheduler INFO job=J03 run=r001208 event=start
+2026-10-23T08:24:44Z scheduler INFO job=J03 run=r001208 event=finish status=success exit_code=0 duration_s=580
+2026-10-23T12:00:00Z scheduler INFO heartbeat queue_depth=4 workers=4
+2026-10-23T16:15:00Z scheduler INFO job=J03 run=r001209 event=start
+2026-10-23T16:21:03Z scheduler INFO job=J03 run=r001209 event=finish status=success exit_code=0 duration_s=363
+2026-10-23T17:45:03Z scheduler INFO job=J11 run=r001212 event=start
+2026-10-23T17:56:07Z scheduler INFO job=J11 run=r001212 event=finish status=success exit_code=0 duration_s=664
+2026-10-24T00:15:01Z scheduler INFO job=J03 run=r001216 event=start
+2026-10-24T00:15:55Z scheduler INFO job=J03 run=r001216 event=finish status=success exit_code=0 duration_s=54
+2026-10-24T01:30:03Z scheduler INFO job=J21 run=r001215 event=start
+2026-10-24T01:34:00Z scheduler INFO job=J21 run=r001215 event=finish status=success exit_code=0 duration_s=237
+2026-10-24T02:00:03Z scheduler INFO job=J17 run=r001214 event=start
+2026-10-24T02:06:19Z scheduler INFO job=J17 run=r001214 event=finish status=success exit_code=0 duration_s=376
+2026-10-24T04:00:04Z scheduler INFO job=J08 run=r001219 event=start
+2026-10-24T04:11:33Z scheduler INFO job=J08 run=r001219 event=finish status=success exit_code=0 duration_s=689
+2026-10-24T05:45:02Z scheduler INFO job=J11 run=r001220 event=start
+2026-10-24T05:50:04Z scheduler INFO job=J11 run=r001220 event=finish status=success exit_code=0 duration_s=302
+2026-10-24T07:00:03Z scheduler INFO job=J14 run=r001222 event=start
+2026-10-24T07:00:48Z scheduler INFO job=J14 run=r001222 event=finish status=success exit_code=0 duration_s=45
+2026-10-24T08:15:00Z scheduler INFO job=J03 run=r001217 event=start
+2026-10-24T08:27:49Z scheduler INFO job=J03 run=r001217 event=finish status=success exit_code=0 duration_s=769
+2026-10-24T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-10-24T16:15:00Z scheduler INFO job=J03 run=r001218 event=start
+2026-10-24T16:24:34Z scheduler INFO job=J03 run=r001218 event=finish status=success exit_code=0 duration_s=574
+2026-10-24T17:45:02Z scheduler INFO job=J11 run=r001221 event=start
+2026-10-24T17:46:07Z scheduler INFO job=J11 run=r001221 event=finish status=success exit_code=0 duration_s=65
+2026-10-25T00:15:00Z scheduler INFO job=J03 run=r001225 event=start
+2026-10-25T00:29:55Z scheduler INFO job=J03 run=r001225 event=finish status=success exit_code=0 duration_s=895
+2026-10-25T01:30:02Z scheduler INFO job=J21 run=r001224 event=start
+2026-10-25T01:40:22Z scheduler ERROR job=J21 run=r001224 event=finish status=failed exit_code=137 duration_s=620
+2026-10-25T02:00:01Z scheduler INFO job=J17 run=r001223 event=start
+2026-10-25T02:05:32Z scheduler INFO job=J17 run=r001223 event=finish status=success exit_code=0 duration_s=331
+2026-10-25T04:00:00Z scheduler INFO job=J08 run=r001228 event=start
+2026-10-25T04:08:22Z scheduler ERROR job=J08 run=r001228 event=finish status=failed exit_code=1 duration_s=502
+2026-10-25T04:08:23Z scheduler WARN job=J08 run=r001228 event=retry_scheduled delay_s=1800
+2026-10-25T04:38:22Z scheduler INFO job=J08 run=r001229 event=start
+2026-10-25T04:45:01Z scheduler INFO job=J08 run=r001229 event=finish status=success exit_code=0 duration_s=399
+2026-10-25T05:45:04Z scheduler INFO job=J11 run=r001230 event=start
+2026-10-25T05:47:09Z scheduler INFO job=J11 run=r001230 event=finish status=success exit_code=0 duration_s=125
+2026-10-25T07:00:04Z scheduler INFO job=J14 run=r001232 event=start
+2026-10-25T07:05:04Z scheduler INFO job=J14 run=r001232 event=finish status=success exit_code=0 duration_s=300
+2026-10-25T08:15:03Z scheduler INFO job=J03 run=r001226 event=start
+2026-10-25T08:19:05Z scheduler INFO job=J03 run=r001226 event=finish status=success exit_code=0 duration_s=242
+2026-10-25T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-10-25T16:15:03Z scheduler INFO job=J03 run=r001227 event=start
+2026-10-25T16:22:43Z scheduler INFO job=J03 run=r001227 event=finish status=success exit_code=0 duration_s=460
+2026-10-25T17:45:03Z scheduler INFO job=J11 run=r001231 event=start
+2026-10-25T17:50:36Z scheduler INFO job=J11 run=r001231 event=finish status=success exit_code=0 duration_s=333
+2026-10-26T00:15:03Z scheduler INFO job=J03 run=r001235 event=start
+2026-10-26T00:25:24Z scheduler INFO job=J03 run=r001235 event=finish status=success exit_code=0 duration_s=621
+2026-10-26T01:30:03Z scheduler INFO job=J21 run=r001234 event=start
+2026-10-26T01:35:59Z scheduler ERROR job=J21 run=r001234 event=finish status=failed exit_code=137 duration_s=356
+2026-10-26T02:00:01Z scheduler INFO job=J17 run=r001233 event=start
+2026-10-26T02:01:04Z scheduler INFO job=J17 run=r001233 event=finish status=success exit_code=0 duration_s=63
+2026-10-26T04:00:00Z scheduler INFO job=J08 run=r001238 event=start
+2026-10-26T04:09:17Z scheduler INFO job=J08 run=r001238 event=finish status=success exit_code=0 duration_s=557
+2026-10-26T05:45:03Z scheduler INFO job=J11 run=r001239 event=start
+2026-10-26T05:58:05Z scheduler INFO job=J11 run=r001239 event=finish status=success exit_code=0 duration_s=782
+2026-10-26T07:00:00Z scheduler INFO job=J14 run=r001241 event=start
+2026-10-26T07:08:04Z scheduler INFO job=J14 run=r001241 event=finish status=success exit_code=0 duration_s=484
+2026-10-26T08:15:02Z scheduler INFO job=J03 run=r001236 event=start
+2026-10-26T08:29:36Z scheduler INFO job=J03 run=r001236 event=finish status=success exit_code=0 duration_s=874
+2026-10-26T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-10-26T16:15:00Z scheduler INFO job=J03 run=r001237 event=start
+2026-10-26T16:27:38Z scheduler INFO job=J03 run=r001237 event=finish status=success exit_code=0 duration_s=758
+2026-10-26T17:45:00Z scheduler INFO job=J11 run=r001240 event=start
+2026-10-26T17:46:53Z scheduler INFO job=J11 run=r001240 event=finish status=success exit_code=0 duration_s=113
+2026-10-27T00:15:02Z scheduler INFO job=J03 run=r001245 event=start
+2026-10-27T00:18:11Z scheduler INFO job=J03 run=r001245 event=finish status=success exit_code=0 duration_s=189
+2026-10-27T01:30:03Z scheduler INFO job=J21 run=r001244 event=start
+2026-10-27T01:32:55Z scheduler INFO job=J21 run=r001244 event=finish status=success exit_code=0 duration_s=172
+2026-10-27T02:00:03Z scheduler INFO job=J17 run=r001242 event=start
+2026-10-27T02:05:19Z scheduler ERROR job=J17 run=r001242 event=finish status=failed exit_code=3 duration_s=316
+2026-10-27T02:05:20Z scheduler WARN job=J17 run=r001242 event=retry_scheduled delay_s=1800
+2026-10-27T02:35:19Z scheduler INFO job=J17 run=r001243 event=start
+2026-10-27T02:43:22Z scheduler INFO job=J17 run=r001243 event=finish status=success exit_code=0 duration_s=483
+2026-10-27T04:00:01Z scheduler INFO job=J08 run=r001248 event=start
+2026-10-27T04:01:52Z scheduler INFO job=J08 run=r001248 event=finish status=success exit_code=0 duration_s=111
+2026-10-27T05:45:00Z scheduler INFO job=J11 run=r001249 event=start
+2026-10-27T05:47:45Z scheduler INFO job=J11 run=r001249 event=finish status=success exit_code=0 duration_s=165
+2026-10-27T07:00:03Z scheduler INFO job=J14 run=r001251 event=start
+2026-10-27T07:06:09Z scheduler INFO job=J14 run=r001251 event=finish status=success exit_code=0 duration_s=366
+2026-10-27T08:15:00Z scheduler INFO job=J03 run=r001246 event=start
+2026-10-27T08:20:38Z scheduler INFO job=J03 run=r001246 event=finish status=success exit_code=0 duration_s=338
+2026-10-27T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-10-27T16:15:04Z scheduler INFO job=J03 run=r001247 event=start
+2026-10-27T16:20:19Z scheduler INFO job=J03 run=r001247 event=finish status=success exit_code=0 duration_s=315
+2026-10-27T17:45:02Z scheduler INFO job=J11 run=r001250 event=start
+2026-10-27T17:54:40Z scheduler INFO job=J11 run=r001250 event=finish status=success exit_code=0 duration_s=578
+2026-10-28T00:15:01Z scheduler INFO job=J03 run=r001255 event=start
+2026-10-28T00:28:52Z scheduler INFO job=J03 run=r001255 event=finish status=success exit_code=0 duration_s=831
+2026-10-28T01:30:01Z scheduler INFO job=J21 run=r001254 event=start
+2026-10-28T01:37:01Z scheduler INFO job=J21 run=r001254 event=finish status=success exit_code=0 duration_s=420
+2026-10-28T02:00:00Z scheduler INFO job=J17 run=r001252 event=start
+2026-10-28T02:07:36Z scheduler ERROR job=J17 run=r001252 event=finish status=failed exit_code=3 duration_s=456
+2026-10-28T02:07:37Z scheduler WARN job=J17 run=r001252 event=retry_scheduled delay_s=1800
+2026-10-28T02:37:36Z scheduler INFO job=J17 run=r001253 event=start
+2026-10-28T02:44:17Z scheduler INFO job=J17 run=r001253 event=finish status=success exit_code=0 duration_s=401
+2026-10-28T04:00:00Z scheduler INFO job=J08 run=r001258 event=start
+2026-10-28T04:05:27Z scheduler INFO job=J08 run=r001258 event=finish status=success exit_code=0 duration_s=327
+2026-10-28T05:45:02Z scheduler INFO job=J11 run=r001259 event=start
+2026-10-28T05:45:50Z scheduler INFO job=J11 run=r001259 event=finish status=success exit_code=0 duration_s=48
+2026-10-28T07:00:04Z scheduler INFO job=J14 run=r001261 event=start
+2026-10-28T07:01:06Z scheduler INFO job=J14 run=r001261 event=finish status=success exit_code=0 duration_s=62
+2026-10-28T08:15:04Z scheduler INFO job=J03 run=r001256 event=start
+2026-10-28T08:25:24Z scheduler INFO job=J03 run=r001256 event=finish status=success exit_code=0 duration_s=620
+2026-10-28T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-10-28T16:15:01Z scheduler INFO job=J03 run=r001257 event=start
+2026-10-28T16:27:51Z scheduler INFO job=J03 run=r001257 event=finish status=success exit_code=0 duration_s=770
+2026-10-28T17:45:01Z scheduler INFO job=J11 run=r001260 event=start
+2026-10-28T17:49:59Z scheduler INFO job=J11 run=r001260 event=finish status=success exit_code=0 duration_s=298
+2026-10-29T00:15:00Z scheduler INFO job=J03 run=r001264 event=start
+2026-10-29T00:28:51Z scheduler INFO job=J03 run=r001264 event=finish status=success exit_code=0 duration_s=831
+2026-10-29T01:30:04Z scheduler INFO job=J21 run=r001263 event=start
+2026-10-29T01:34:27Z scheduler ERROR job=J21 run=r001263 event=finish status=failed exit_code=2 duration_s=263
+2026-10-29T02:00:04Z scheduler INFO job=J17 run=r001262 event=start
+2026-10-29T02:10:03Z scheduler INFO job=J17 run=r001262 event=finish status=success exit_code=0 duration_s=599
+2026-10-29T04:00:01Z scheduler INFO job=J08 run=r001267 event=start
+2026-10-29T04:09:40Z scheduler INFO job=J08 run=r001267 event=finish status=success exit_code=0 duration_s=579
+2026-10-29T05:45:04Z scheduler INFO job=J11 run=r001268 event=start
+2026-10-29T05:50:49Z scheduler INFO job=J11 run=r001268 event=finish status=success exit_code=0 duration_s=345
+2026-10-29T07:00:03Z scheduler INFO job=J14 run=r001270 event=start
+2026-10-29T07:02:55Z scheduler INFO job=J14 run=r001270 event=finish status=success exit_code=0 duration_s=172
+2026-10-29T08:15:04Z scheduler INFO job=J03 run=r001265 event=start
+2026-10-29T08:25:37Z scheduler INFO job=J03 run=r001265 event=finish status=success exit_code=0 duration_s=633
+2026-10-29T12:00:00Z scheduler INFO heartbeat queue_depth=5 workers=4
+2026-10-29T16:15:00Z scheduler INFO job=J03 run=r001266 event=start
+2026-10-29T16:20:25Z scheduler INFO job=J03 run=r001266 event=finish status=success exit_code=0 duration_s=325
+2026-10-29T17:45:03Z scheduler INFO job=J11 run=r001269 event=start
+2026-10-29T17:53:24Z scheduler INFO job=J11 run=r001269 event=finish status=success exit_code=0 duration_s=501
+2026-10-30T00:15:00Z scheduler INFO job=J03 run=r001273 event=start
+2026-10-30T00:19:31Z scheduler INFO job=J03 run=r001273 event=finish status=success exit_code=0 duration_s=271
+2026-10-30T01:30:02Z scheduler INFO job=J21 run=r001272 event=start
+2026-10-30T01:41:23Z scheduler ERROR job=J21 run=r001272 event=finish status=failed exit_code=3 duration_s=681
+2026-10-30T02:00:02Z scheduler INFO job=J17 run=r001271 event=start
+2026-10-30T02:12:07Z scheduler INFO job=J17 run=r001271 event=finish status=success exit_code=0 duration_s=725
+2026-10-30T04:00:01Z scheduler INFO job=J08 run=r001276 event=start
+2026-10-30T04:03:14Z scheduler INFO job=J08 run=r001276 event=finish status=success exit_code=0 duration_s=193
+2026-10-30T05:45:00Z scheduler INFO job=J11 run=r001277 event=start
+2026-10-30T05:54:40Z scheduler INFO job=J11 run=r001277 event=finish status=success exit_code=0 duration_s=580
+2026-10-30T07:00:04Z scheduler INFO job=J14 run=r001279 event=start
+2026-10-30T07:13:29Z scheduler INFO job=J14 run=r001279 event=finish status=success exit_code=0 duration_s=805
+2026-10-30T08:15:00Z scheduler INFO job=J03 run=r001274 event=start
+2026-10-30T08:26:02Z scheduler INFO job=J03 run=r001274 event=finish status=success exit_code=0 duration_s=662
+2026-10-30T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-10-30T16:15:03Z scheduler INFO job=J03 run=r001275 event=start
+2026-10-30T16:15:43Z scheduler INFO job=J03 run=r001275 event=finish status=success exit_code=0 duration_s=40
+2026-10-30T17:45:03Z scheduler INFO job=J11 run=r001278 event=start
+2026-10-30T17:58:08Z scheduler INFO job=J11 run=r001278 event=finish status=success exit_code=0 duration_s=785
+2026-10-31T00:15:01Z scheduler INFO job=J03 run=r001282 event=start
+2026-10-31T00:16:21Z scheduler INFO job=J03 run=r001282 event=finish status=success exit_code=0 duration_s=80
+2026-10-31T01:30:01Z scheduler INFO job=J21 run=r001281 event=start
+2026-10-31T01:41:14Z scheduler INFO job=J21 run=r001281 event=finish status=success exit_code=0 duration_s=673
+2026-10-31T02:00:04Z scheduler INFO job=J17 run=r001280 event=start
+2026-10-31T02:03:51Z scheduler INFO job=J17 run=r001280 event=finish status=success exit_code=0 duration_s=227
+2026-10-31T02:03:53Z scheduler ERROR job=J17 run=r001280 event=notify_failed channel=email reason=smtp_timeout
+2026-10-31T04:00:00Z scheduler INFO job=J08 run=r001285 event=start
+2026-10-31T04:06:31Z scheduler INFO job=J08 run=r001285 event=finish status=success exit_code=0 duration_s=391
+2026-10-31T05:45:03Z scheduler INFO job=J11 run=r001286 event=start
+2026-10-31T05:52:27Z scheduler INFO job=J11 run=r001286 event=finish status=success exit_code=0 duration_s=444
+2026-10-31T07:00:03Z scheduler INFO job=J14 run=r001288 event=start
+2026-10-31T07:09:23Z scheduler INFO job=J14 run=r001288 event=finish status=success exit_code=0 duration_s=560
+2026-10-31T08:15:01Z scheduler INFO job=J03 run=r001283 event=start
+2026-10-31T08:26:43Z scheduler INFO job=J03 run=r001283 event=finish status=success exit_code=0 duration_s=702
+2026-10-31T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-10-31T16:15:01Z scheduler INFO job=J03 run=r001284 event=start
+2026-10-31T16:27:59Z scheduler INFO job=J03 run=r001284 event=finish status=success exit_code=0 duration_s=778
+2026-10-31T17:45:02Z scheduler INFO job=J11 run=r001287 event=start
+2026-10-31T17:59:36Z scheduler INFO job=J11 run=r001287 event=finish status=success exit_code=0 duration_s=874
+2026-11-01T00:15:02Z scheduler INFO job=J03 run=r001291 event=start
+2026-11-01T00:18:35Z scheduler ERROR job=J03 run=r001291 event=finish status=failed exit_code=3 duration_s=213
+2026-11-01T01:30:03Z scheduler INFO job=J21 run=r001290 event=start
+2026-11-01T01:44:52Z scheduler INFO job=J21 run=r001290 event=finish status=success exit_code=0 duration_s=889
+2026-11-01T02:00:03Z scheduler INFO job=J17 run=r001289 event=start
+2026-11-01T02:10:38Z scheduler INFO job=J17 run=r001289 event=finish status=success exit_code=0 duration_s=635
+2026-11-01T04:00:03Z scheduler INFO job=J08 run=r001294 event=start
+2026-11-01T04:02:30Z scheduler INFO job=J08 run=r001294 event=finish status=success exit_code=0 duration_s=147
+2026-11-01T05:45:04Z scheduler INFO job=J11 run=r001295 event=start
+2026-11-01T05:56:10Z scheduler INFO job=J11 run=r001295 event=finish status=success exit_code=0 duration_s=666
+2026-11-01T07:00:00Z scheduler INFO job=J14 run=r001297 event=start
+2026-11-01T07:09:31Z scheduler INFO job=J14 run=r001297 event=finish status=success exit_code=0 duration_s=571
+2026-11-01T08:15:04Z scheduler INFO job=J03 run=r001292 event=start
+2026-11-01T08:28:17Z scheduler INFO job=J03 run=r001292 event=finish status=success exit_code=0 duration_s=793
+2026-11-01T12:00:00Z scheduler INFO heartbeat queue_depth=3 workers=4
+2026-11-01T16:15:02Z scheduler INFO job=J03 run=r001293 event=start
+2026-11-01T16:27:25Z scheduler INFO job=J03 run=r001293 event=finish status=success exit_code=0 duration_s=743
+2026-11-01T17:45:03Z scheduler INFO job=J11 run=r001296 event=start
+2026-11-01T17:54:28Z scheduler ERROR job=J11 run=r001296 event=finish status=failed exit_code=2 duration_s=565
+2026-11-02T00:15:01Z scheduler INFO job=J03 run=r001300 event=start
+2026-11-02T00:18:41Z scheduler ERROR job=J03 run=r001300 event=finish status=failed exit_code=1 duration_s=220
+2026-11-02T01:30:04Z scheduler INFO job=J21 run=r001299 event=start
+2026-11-02T01:32:54Z scheduler INFO job=J21 run=r001299 event=finish status=success exit_code=0 duration_s=170
+2026-11-02T02:00:02Z scheduler INFO job=J17 run=r001298 event=start
+2026-11-02T02:08:57Z scheduler INFO job=J17 run=r001298 event=finish status=success exit_code=0 duration_s=535
+2026-11-02T04:00:01Z scheduler INFO job=J08 run=r001303 event=start
+2026-11-02T04:07:10Z scheduler INFO job=J08 run=r001303 event=finish status=success exit_code=0 duration_s=429
+2026-11-02T05:45:00Z scheduler INFO job=J11 run=r001304 event=start
+2026-11-02T05:49:35Z scheduler INFO job=J11 run=r001304 event=finish status=success exit_code=0 duration_s=275
+2026-11-02T07:00:03Z scheduler INFO job=J14 run=r001306 event=start
+2026-11-02T07:07:49Z scheduler INFO job=J14 run=r001306 event=finish status=success exit_code=0 duration_s=466
+2026-11-02T08:15:01Z scheduler INFO job=J03 run=r001301 event=start
+2026-11-02T08:24:04Z scheduler INFO job=J03 run=r001301 event=finish status=success exit_code=0 duration_s=543
+2026-11-02T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-11-02T16:15:01Z scheduler INFO job=J03 run=r001302 event=start
+2026-11-02T16:16:55Z scheduler INFO job=J03 run=r001302 event=finish status=success exit_code=0 duration_s=114
+2026-11-02T17:45:02Z scheduler INFO job=J11 run=r001305 event=start
+2026-11-02T17:47:06Z scheduler INFO job=J11 run=r001305 event=finish status=success exit_code=0 duration_s=124
+2026-11-03T00:15:02Z scheduler INFO job=J03 run=r001309 event=start
+2026-11-03T00:29:00Z scheduler INFO job=J03 run=r001309 event=finish status=success exit_code=0 duration_s=838
+2026-11-03T01:30:00Z scheduler INFO job=J21 run=r001308 event=start
+2026-11-03T01:39:40Z scheduler INFO job=J21 run=r001308 event=finish status=success exit_code=0 duration_s=580
+2026-11-03T02:00:00Z scheduler INFO job=J17 run=r001307 event=start
+2026-11-03T02:11:56Z scheduler INFO job=J17 run=r001307 event=finish status=success exit_code=0 duration_s=716
+2026-11-03T04:00:01Z scheduler INFO job=J08 run=r001312 event=start
+2026-11-03T04:09:00Z scheduler INFO job=J08 run=r001312 event=finish status=success exit_code=0 duration_s=539
+2026-11-03T05:45:04Z scheduler INFO job=J11 run=r001313 event=start
+2026-11-03T05:46:35Z scheduler ERROR job=J11 run=r001313 event=finish status=failed exit_code=137 duration_s=91
+2026-11-03T07:00:03Z scheduler INFO job=J14 run=r001315 event=start
+2026-11-03T07:05:53Z scheduler INFO job=J14 run=r001315 event=finish status=success exit_code=0 duration_s=350
+2026-11-03T08:15:01Z scheduler INFO job=J03 run=r001310 event=start
+2026-11-03T08:25:10Z scheduler INFO job=J03 run=r001310 event=finish status=success exit_code=0 duration_s=609
+2026-11-03T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-11-03T16:15:00Z scheduler INFO job=J03 run=r001311 event=start
+2026-11-03T16:26:24Z scheduler INFO job=J03 run=r001311 event=finish status=success exit_code=0 duration_s=684
+2026-11-03T17:45:03Z scheduler INFO job=J11 run=r001314 event=start
+2026-11-03T17:48:46Z scheduler INFO job=J11 run=r001314 event=finish status=success exit_code=0 duration_s=223
+2026-11-04T00:15:03Z scheduler INFO job=J03 run=r001318 event=start
+2026-11-04T00:24:56Z scheduler INFO job=J03 run=r001318 event=finish status=success exit_code=0 duration_s=593
+2026-11-04T01:30:02Z scheduler INFO job=J21 run=r001317 event=start
+2026-11-04T01:38:48Z scheduler ERROR job=J21 run=r001317 event=finish status=failed exit_code=3 duration_s=526
+2026-11-04T01:38:50Z scheduler ERROR job=J21 run=r001317 event=notify_failed channel=email reason=smtp_timeout
+2026-11-04T02:00:02Z scheduler INFO job=J17 run=r001316 event=start
+2026-11-04T02:09:32Z scheduler INFO job=J17 run=r001316 event=finish status=success exit_code=0 duration_s=570
+2026-11-04T04:00:00Z scheduler INFO job=J08 run=r001321 event=start
+2026-11-04T04:03:05Z scheduler INFO job=J08 run=r001321 event=finish status=success exit_code=0 duration_s=185
+2026-11-04T05:45:03Z scheduler INFO job=J11 run=r001322 event=start
+2026-11-04T05:47:44Z scheduler INFO job=J11 run=r001322 event=finish status=success exit_code=0 duration_s=161
+2026-11-04T07:00:03Z scheduler INFO job=J14 run=r001324 event=start
+2026-11-04T07:01:29Z scheduler INFO job=J14 run=r001324 event=finish status=success exit_code=0 duration_s=86
+2026-11-04T08:15:00Z scheduler INFO job=J03 run=r001319 event=start
+2026-11-04T08:17:08Z scheduler INFO job=J03 run=r001319 event=finish status=success exit_code=0 duration_s=128
+2026-11-04T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-11-04T16:15:02Z scheduler INFO job=J03 run=r001320 event=start
+2026-11-04T16:22:35Z scheduler INFO job=J03 run=r001320 event=finish status=success exit_code=0 duration_s=453
+2026-11-04T17:45:01Z scheduler INFO job=J11 run=r001323 event=start
+2026-11-04T17:46:36Z scheduler INFO job=J11 run=r001323 event=finish status=success exit_code=0 duration_s=95
+2026-11-05T00:15:03Z scheduler INFO job=J03 run=r001327 event=start
+2026-11-05T00:27:26Z scheduler INFO job=J03 run=r001327 event=finish status=success exit_code=0 duration_s=743
+2026-11-05T01:30:01Z scheduler INFO job=J21 run=r001326 event=start
+2026-11-05T01:42:00Z scheduler INFO job=J21 run=r001326 event=finish status=success exit_code=0 duration_s=719
+2026-11-05T02:00:03Z scheduler INFO job=J17 run=r001325 event=start
+2026-11-05T02:03:27Z scheduler INFO job=J17 run=r001325 event=finish status=success exit_code=0 duration_s=204
+2026-11-05T04:00:04Z scheduler INFO job=J08 run=r001330 event=start
+2026-11-05T04:06:19Z scheduler INFO job=J08 run=r001330 event=finish status=success exit_code=0 duration_s=375
+2026-11-05T05:45:03Z scheduler INFO job=J11 run=r001331 event=start
+2026-11-05T05:48:11Z scheduler INFO job=J11 run=r001331 event=finish status=success exit_code=0 duration_s=188
+2026-11-05T07:00:00Z scheduler INFO job=J14 run=r001333 event=start
+2026-11-05T07:03:55Z scheduler INFO job=J14 run=r001333 event=finish status=success exit_code=0 duration_s=235
+2026-11-05T08:15:04Z scheduler INFO job=J03 run=r001328 event=start
+2026-11-05T08:21:03Z scheduler INFO job=J03 run=r001328 event=finish status=success exit_code=0 duration_s=359
+2026-11-05T12:00:00Z scheduler INFO heartbeat queue_depth=3 workers=4
+2026-11-05T16:15:02Z scheduler INFO job=J03 run=r001329 event=start
+2026-11-05T16:15:55Z scheduler INFO job=J03 run=r001329 event=finish status=success exit_code=0 duration_s=53
+2026-11-05T17:45:00Z scheduler INFO job=J11 run=r001332 event=start
+2026-11-05T17:57:20Z scheduler INFO job=J11 run=r001332 event=finish status=success exit_code=0 duration_s=740
+2026-11-06T00:15:02Z scheduler INFO job=J03 run=r001336 event=start
+2026-11-06T00:18:35Z scheduler INFO job=J03 run=r001336 event=finish status=success exit_code=0 duration_s=213
+2026-11-06T01:30:03Z scheduler INFO job=J21 run=r001335 event=start
+2026-11-06T01:40:09Z scheduler INFO job=J21 run=r001335 event=finish status=success exit_code=0 duration_s=606
+2026-11-06T02:00:03Z scheduler INFO job=J17 run=r001334 event=start
+2026-11-06T02:08:56Z scheduler INFO job=J17 run=r001334 event=finish status=success exit_code=0 duration_s=533
+2026-11-06T04:00:03Z scheduler INFO job=J08 run=r001339 event=start
+2026-11-06T04:10:53Z scheduler INFO job=J08 run=r001339 event=finish status=success exit_code=0 duration_s=650
+2026-11-06T05:45:00Z scheduler INFO job=J11 run=r001340 event=start
+2026-11-06T05:51:41Z scheduler INFO job=J11 run=r001340 event=finish status=success exit_code=0 duration_s=401
+2026-11-06T07:00:04Z scheduler INFO job=J14 run=r001342 event=start
+2026-11-06T07:03:51Z scheduler INFO job=J14 run=r001342 event=finish status=success exit_code=0 duration_s=227
+2026-11-06T08:15:04Z scheduler INFO job=J03 run=r001337 event=start
+2026-11-06T08:27:21Z scheduler INFO job=J03 run=r001337 event=finish status=success exit_code=0 duration_s=737
+2026-11-06T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-11-06T16:15:02Z scheduler INFO job=J03 run=r001338 event=start
+2026-11-06T16:20:09Z scheduler INFO job=J03 run=r001338 event=finish status=success exit_code=0 duration_s=307
+2026-11-06T17:45:02Z scheduler INFO job=J11 run=r001341 event=start
+2026-11-06T17:48:55Z scheduler INFO job=J11 run=r001341 event=finish status=success exit_code=0 duration_s=233
+2026-11-07T00:15:02Z scheduler INFO job=J03 run=r001345 event=start
+2026-11-07T00:27:07Z scheduler INFO job=J03 run=r001345 event=finish status=success exit_code=0 duration_s=725
+2026-11-07T01:30:01Z scheduler INFO job=J21 run=r001344 event=start
+2026-11-07T01:33:09Z scheduler ERROR job=J21 run=r001344 event=finish status=failed exit_code=2 duration_s=188
+2026-11-07T02:00:02Z scheduler INFO job=J17 run=r001343 event=start
+2026-11-07T02:05:08Z scheduler INFO job=J17 run=r001343 event=finish status=success exit_code=0 duration_s=306
+2026-11-07T04:00:01Z scheduler INFO job=J08 run=r001348 event=start
+2026-11-07T04:06:07Z scheduler INFO job=J08 run=r001348 event=finish status=success exit_code=0 duration_s=366
+2026-11-07T05:45:02Z scheduler INFO job=J11 run=r001349 event=start
+2026-11-07T05:59:18Z scheduler INFO job=J11 run=r001349 event=finish status=success exit_code=0 duration_s=856
+2026-11-07T07:00:04Z scheduler INFO job=J14 run=r001351 event=start
+2026-11-07T07:06:12Z scheduler INFO job=J14 run=r001351 event=finish status=success exit_code=0 duration_s=368
+2026-11-07T08:15:00Z scheduler INFO job=J03 run=r001346 event=start
+2026-11-07T08:29:54Z scheduler INFO job=J03 run=r001346 event=finish status=success exit_code=0 duration_s=894
+2026-11-07T12:00:00Z scheduler INFO heartbeat queue_depth=3 workers=4
+2026-11-07T16:15:00Z scheduler INFO job=J03 run=r001347 event=start
+2026-11-07T16:19:57Z scheduler INFO job=J03 run=r001347 event=finish status=success exit_code=0 duration_s=297
+2026-11-07T17:45:01Z scheduler INFO job=J11 run=r001350 event=start
+2026-11-07T17:59:04Z scheduler INFO job=J11 run=r001350 event=finish status=success exit_code=0 duration_s=843
+2026-11-08T00:15:04Z scheduler INFO job=J03 run=r001354 event=start
+2026-11-08T00:26:28Z scheduler INFO job=J03 run=r001354 event=finish status=success exit_code=0 duration_s=684
+2026-11-08T01:30:03Z scheduler INFO job=J21 run=r001353 event=start
+2026-11-08T01:35:34Z scheduler ERROR job=J21 run=r001353 event=finish status=failed exit_code=2 duration_s=331
+2026-11-08T02:00:02Z scheduler INFO job=J17 run=r001352 event=start
+2026-11-08T02:04:49Z scheduler INFO job=J17 run=r001352 event=finish status=success exit_code=0 duration_s=287
+2026-11-08T04:00:00Z scheduler INFO job=J08 run=r001357 event=start
+2026-11-08T04:13:33Z scheduler INFO job=J08 run=r001357 event=finish status=success exit_code=0 duration_s=813
+2026-11-08T05:45:01Z scheduler INFO job=J11 run=r001358 event=start
+2026-11-08T05:59:57Z scheduler INFO job=J11 run=r001358 event=finish status=success exit_code=0 duration_s=896
+2026-11-08T07:00:03Z scheduler INFO job=J14 run=r001360 event=start
+2026-11-08T07:14:11Z scheduler INFO job=J14 run=r001360 event=finish status=success exit_code=0 duration_s=848
+2026-11-08T08:15:04Z scheduler INFO job=J03 run=r001355 event=start
+2026-11-08T08:29:08Z scheduler INFO job=J03 run=r001355 event=finish status=success exit_code=0 duration_s=844
+2026-11-08T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-11-08T16:15:03Z scheduler INFO job=J03 run=r001356 event=start
+2026-11-08T16:23:55Z scheduler INFO job=J03 run=r001356 event=finish status=success exit_code=0 duration_s=532
+2026-11-08T17:45:02Z scheduler INFO job=J11 run=r001359 event=start
+2026-11-08T17:47:46Z scheduler INFO job=J11 run=r001359 event=finish status=success exit_code=0 duration_s=164
+2026-11-09T00:15:01Z scheduler INFO job=J03 run=r001363 event=start
+2026-11-09T00:16:33Z scheduler INFO job=J03 run=r001363 event=finish status=success exit_code=0 duration_s=92
+2026-11-09T01:30:02Z scheduler INFO job=J21 run=r001362 event=start
+2026-11-09T01:43:00Z scheduler INFO job=J21 run=r001362 event=finish status=success exit_code=0 duration_s=778
+2026-11-09T02:00:02Z scheduler INFO job=J17 run=r001361 event=start
+2026-11-09T02:13:19Z scheduler INFO job=J17 run=r001361 event=finish status=success exit_code=0 duration_s=797
+2026-11-09T04:00:02Z scheduler INFO job=J08 run=r001366 event=start
+2026-11-09T04:05:22Z scheduler INFO job=J08 run=r001366 event=finish status=success exit_code=0 duration_s=320
+2026-11-09T05:45:01Z scheduler INFO job=J11 run=r001367 event=start
+2026-11-09T05:45:53Z scheduler INFO job=J11 run=r001367 event=finish status=success exit_code=0 duration_s=52
+2026-11-09T07:00:04Z scheduler INFO job=J14 run=r001369 event=start
+2026-11-09T07:07:04Z scheduler INFO job=J14 run=r001369 event=finish status=success exit_code=0 duration_s=420
+2026-11-09T08:15:04Z scheduler INFO job=J03 run=r001364 event=start
+2026-11-09T08:23:26Z scheduler INFO job=J03 run=r001364 event=finish status=success exit_code=0 duration_s=502
+2026-11-09T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-11-09T16:15:03Z scheduler INFO job=J03 run=r001365 event=start
+2026-11-09T16:24:37Z scheduler INFO job=J03 run=r001365 event=finish status=success exit_code=0 duration_s=574
+2026-11-09T17:45:00Z scheduler INFO job=J11 run=r001368 event=start
+2026-11-09T17:50:13Z scheduler INFO job=J11 run=r001368 event=finish status=success exit_code=0 duration_s=313
+2026-11-10T00:15:01Z scheduler INFO job=J03 run=r001372 event=start
+2026-11-10T00:23:42Z scheduler INFO job=J03 run=r001372 event=finish status=success exit_code=0 duration_s=521
+2026-11-10T01:30:03Z scheduler INFO job=J21 run=r001371 event=start
+2026-11-10T01:32:05Z scheduler INFO job=J21 run=r001371 event=finish status=success exit_code=0 duration_s=122
+2026-11-10T02:00:03Z scheduler INFO job=J17 run=r001370 event=start
+2026-11-10T02:14:48Z scheduler INFO job=J17 run=r001370 event=finish status=success exit_code=0 duration_s=885
+2026-11-10T04:00:03Z scheduler INFO job=J08 run=r001375 event=start
+2026-11-10T04:09:27Z scheduler INFO job=J08 run=r001375 event=finish status=success exit_code=0 duration_s=564
+2026-11-10T05:45:00Z scheduler INFO job=J11 run=r001376 event=start
+2026-11-10T05:59:08Z scheduler INFO job=J11 run=r001376 event=finish status=success exit_code=0 duration_s=848
+2026-11-10T07:00:02Z scheduler INFO job=J14 run=r001378 event=start
+2026-11-10T07:05:19Z scheduler INFO job=J14 run=r001378 event=finish status=success exit_code=0 duration_s=317
+2026-11-10T08:15:04Z scheduler INFO job=J03 run=r001373 event=start
+2026-11-10T08:16:01Z scheduler INFO job=J03 run=r001373 event=finish status=success exit_code=0 duration_s=57
+2026-11-10T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-11-10T16:15:00Z scheduler INFO job=J03 run=r001374 event=start
+2026-11-10T16:26:15Z scheduler INFO job=J03 run=r001374 event=finish status=success exit_code=0 duration_s=675
+2026-11-10T17:45:04Z scheduler INFO job=J11 run=r001377 event=start
+2026-11-10T17:52:49Z scheduler INFO job=J11 run=r001377 event=finish status=success exit_code=0 duration_s=465
+2026-11-11T00:15:02Z scheduler INFO job=J03 run=r001381 event=start
+2026-11-11T00:22:28Z scheduler INFO job=J03 run=r001381 event=finish status=success exit_code=0 duration_s=446
+2026-11-11T01:30:04Z scheduler INFO job=J21 run=r001380 event=start
+2026-11-11T01:40:43Z scheduler ERROR job=J21 run=r001380 event=finish status=failed exit_code=137 duration_s=639
+2026-11-11T02:00:03Z scheduler INFO job=J17 run=r001379 event=start
+2026-11-11T02:11:59Z scheduler INFO job=J17 run=r001379 event=finish status=success exit_code=0 duration_s=716
+2026-11-11T04:00:03Z scheduler INFO job=J08 run=r001384 event=start
+2026-11-11T04:03:28Z scheduler INFO job=J08 run=r001384 event=finish status=success exit_code=0 duration_s=205
+2026-11-11T05:45:03Z scheduler INFO job=J11 run=r001385 event=start
+2026-11-11T05:48:51Z scheduler INFO job=J11 run=r001385 event=finish status=success exit_code=0 duration_s=228
+2026-11-11T07:00:00Z scheduler INFO job=J14 run=r001387 event=start
+2026-11-11T07:10:23Z scheduler INFO job=J14 run=r001387 event=finish status=success exit_code=0 duration_s=623
+2026-11-11T08:15:03Z scheduler INFO job=J03 run=r001382 event=start
+2026-11-11T08:18:18Z scheduler INFO job=J03 run=r001382 event=finish status=success exit_code=0 duration_s=195
+2026-11-11T12:00:00Z scheduler INFO heartbeat queue_depth=5 workers=4
+2026-11-11T16:15:04Z scheduler INFO job=J03 run=r001383 event=start
+2026-11-11T16:17:58Z scheduler INFO job=J03 run=r001383 event=finish status=success exit_code=0 duration_s=174
+2026-11-11T17:45:02Z scheduler INFO job=J11 run=r001386 event=start
+2026-11-11T17:47:11Z scheduler INFO job=J11 run=r001386 event=finish status=success exit_code=0 duration_s=129
+2026-11-12T00:15:01Z scheduler INFO job=J03 run=r001390 event=start
+2026-11-12T00:28:37Z scheduler INFO job=J03 run=r001390 event=finish status=success exit_code=0 duration_s=816
+2026-11-12T01:30:02Z scheduler INFO job=J21 run=r001389 event=start
+2026-11-12T01:43:51Z scheduler INFO job=J21 run=r001389 event=finish status=success exit_code=0 duration_s=829
+2026-11-12T02:00:04Z scheduler INFO job=J17 run=r001388 event=start
+2026-11-12T02:06:48Z scheduler INFO job=J17 run=r001388 event=finish status=success exit_code=0 duration_s=404
+2026-11-12T04:00:00Z scheduler INFO job=J08 run=r001393 event=start
+2026-11-12T04:09:22Z scheduler INFO job=J08 run=r001393 event=finish status=success exit_code=0 duration_s=562
+2026-11-12T05:45:01Z scheduler INFO job=J11 run=r001394 event=start
+2026-11-12T05:51:07Z scheduler INFO job=J11 run=r001394 event=finish status=success exit_code=0 duration_s=366
+2026-11-12T07:00:02Z scheduler INFO job=J14 run=r001396 event=start
+2026-11-12T07:07:02Z scheduler INFO job=J14 run=r001396 event=finish status=success exit_code=0 duration_s=420
+2026-11-12T08:15:02Z scheduler INFO job=J03 run=r001391 event=start
+2026-11-12T08:26:13Z scheduler INFO job=J03 run=r001391 event=finish status=success exit_code=0 duration_s=671
+2026-11-12T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-11-12T16:15:03Z scheduler INFO job=J03 run=r001392 event=start
+2026-11-12T16:27:57Z scheduler INFO job=J03 run=r001392 event=finish status=success exit_code=0 duration_s=774
+2026-11-12T17:45:01Z scheduler INFO job=J11 run=r001395 event=start
+2026-11-12T17:48:35Z scheduler INFO job=J11 run=r001395 event=finish status=success exit_code=0 duration_s=214
+2026-11-13T00:15:04Z scheduler INFO job=J03 run=r001399 event=start
+2026-11-13T00:23:30Z scheduler INFO job=J03 run=r001399 event=finish status=success exit_code=0 duration_s=506
+2026-11-13T01:30:01Z scheduler INFO job=J21 run=r001398 event=start
+2026-11-13T01:40:54Z scheduler INFO job=J21 run=r001398 event=finish status=success exit_code=0 duration_s=653
+2026-11-13T01:40:56Z scheduler ERROR job=J21 run=r001398 event=notify_failed channel=email reason=smtp_timeout
+2026-11-13T02:00:00Z scheduler INFO job=J17 run=r001397 event=start
+2026-11-13T02:03:21Z scheduler INFO job=J17 run=r001397 event=finish status=success exit_code=0 duration_s=201
+2026-11-13T04:00:01Z scheduler INFO job=J08 run=r001402 event=start
+2026-11-13T04:05:35Z scheduler INFO job=J08 run=r001402 event=finish status=success exit_code=0 duration_s=334
+2026-11-13T05:45:00Z scheduler INFO job=J11 run=r001403 event=start
+2026-11-13T05:46:27Z scheduler INFO job=J11 run=r001403 event=finish status=success exit_code=0 duration_s=87
+2026-11-13T07:00:00Z scheduler INFO job=J14 run=r001405 event=start
+2026-11-13T07:14:26Z scheduler ERROR job=J14 run=r001405 event=finish status=failed exit_code=2 duration_s=866
+2026-11-13T08:15:04Z scheduler INFO job=J03 run=r001400 event=start
+2026-11-13T08:17:38Z scheduler INFO job=J03 run=r001400 event=finish status=success exit_code=0 duration_s=154
+2026-11-13T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-11-13T16:15:03Z scheduler INFO job=J03 run=r001401 event=start
+2026-11-13T16:29:26Z scheduler INFO job=J03 run=r001401 event=finish status=success exit_code=0 duration_s=863
+2026-11-13T17:45:03Z scheduler INFO job=J11 run=r001404 event=start
+2026-11-13T17:56:26Z scheduler INFO job=J11 run=r001404 event=finish status=success exit_code=0 duration_s=683
+2026-11-14T00:15:04Z scheduler INFO job=J03 run=r001408 event=start
+2026-11-14T00:28:30Z scheduler ERROR job=J03 run=r001408 event=finish status=failed exit_code=3 duration_s=806
+2026-11-14T01:30:00Z scheduler INFO job=J21 run=r001407 event=start
+2026-11-14T01:37:18Z scheduler INFO job=J21 run=r001407 event=finish status=success exit_code=0 duration_s=438
+2026-11-14T02:00:01Z scheduler INFO job=J17 run=r001406 event=start
+2026-11-14T02:14:21Z scheduler INFO job=J17 run=r001406 event=finish status=success exit_code=0 duration_s=860
+2026-11-14T04:00:04Z scheduler INFO job=J08 run=r001411 event=start
+2026-11-14T04:06:08Z scheduler INFO job=J08 run=r001411 event=finish status=success exit_code=0 duration_s=364
+2026-11-14T05:45:03Z scheduler INFO job=J11 run=r001412 event=start
+2026-11-14T05:54:35Z scheduler INFO job=J11 run=r001412 event=finish status=success exit_code=0 duration_s=572
+2026-11-14T07:00:01Z scheduler INFO job=J14 run=r001414 event=start
+2026-11-14T07:09:09Z scheduler INFO job=J14 run=r001414 event=finish status=success exit_code=0 duration_s=548
+2026-11-14T08:15:00Z scheduler INFO job=J03 run=r001409 event=start
+2026-11-14T08:29:18Z scheduler INFO job=J03 run=r001409 event=finish status=success exit_code=0 duration_s=858
+2026-11-14T12:00:00Z scheduler INFO heartbeat queue_depth=3 workers=4
+2026-11-14T16:15:02Z scheduler INFO job=J03 run=r001410 event=start
+2026-11-14T16:29:28Z scheduler INFO job=J03 run=r001410 event=finish status=success exit_code=0 duration_s=866
+2026-11-14T17:45:04Z scheduler INFO job=J11 run=r001413 event=start
+2026-11-14T17:57:40Z scheduler INFO job=J11 run=r001413 event=finish status=success exit_code=0 duration_s=756
+2026-11-15T00:15:04Z scheduler INFO job=J03 run=r001417 event=start
+2026-11-15T00:19:56Z scheduler INFO job=J03 run=r001417 event=finish status=success exit_code=0 duration_s=292
+2026-11-15T01:30:00Z scheduler INFO job=J21 run=r001416 event=start
+2026-11-15T01:30:49Z scheduler INFO job=J21 run=r001416 event=finish status=success exit_code=0 duration_s=49
+2026-11-15T02:00:00Z scheduler INFO job=J17 run=r001415 event=start
+2026-11-15T02:03:35Z scheduler INFO job=J17 run=r001415 event=finish status=success exit_code=0 duration_s=215
+2026-11-15T04:00:00Z scheduler INFO job=J08 run=r001420 event=start
+2026-11-15T04:13:41Z scheduler INFO job=J08 run=r001420 event=finish status=success exit_code=0 duration_s=821
+2026-11-15T05:45:02Z scheduler INFO job=J11 run=r001421 event=start
+2026-11-15T05:55:57Z scheduler INFO job=J11 run=r001421 event=finish status=success exit_code=0 duration_s=655
+2026-11-15T07:00:00Z scheduler INFO job=J14 run=r001423 event=start
+2026-11-15T07:04:46Z scheduler INFO job=J14 run=r001423 event=finish status=success exit_code=0 duration_s=286
+2026-11-15T08:15:04Z scheduler INFO job=J03 run=r001418 event=start
+2026-11-15T08:22:33Z scheduler INFO job=J03 run=r001418 event=finish status=success exit_code=0 duration_s=449
+2026-11-15T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-11-15T16:15:02Z scheduler INFO job=J03 run=r001419 event=start
+2026-11-15T16:20:51Z scheduler INFO job=J03 run=r001419 event=finish status=success exit_code=0 duration_s=349
+2026-11-15T17:45:02Z scheduler INFO job=J11 run=r001422 event=start
+2026-11-15T17:52:58Z scheduler INFO job=J11 run=r001422 event=finish status=success exit_code=0 duration_s=476
+2026-11-16T00:15:04Z scheduler INFO job=J03 run=r001426 event=start
+2026-11-16T00:24:25Z scheduler INFO job=J03 run=r001426 event=finish status=success exit_code=0 duration_s=561
+2026-11-16T01:30:02Z scheduler INFO job=J21 run=r001425 event=start
+2026-11-16T01:37:08Z scheduler INFO job=J21 run=r001425 event=finish status=success exit_code=0 duration_s=426
+2026-11-16T02:00:04Z scheduler INFO job=J17 run=r001424 event=start
+2026-11-16T02:08:19Z scheduler INFO job=J17 run=r001424 event=finish status=success exit_code=0 duration_s=495
+2026-11-16T04:00:02Z scheduler INFO job=J08 run=r001429 event=start
+2026-11-16T04:13:08Z scheduler INFO job=J08 run=r001429 event=finish status=success exit_code=0 duration_s=786
+2026-11-16T05:45:01Z scheduler INFO job=J11 run=r001430 event=start
+2026-11-16T05:55:42Z scheduler INFO job=J11 run=r001430 event=finish status=success exit_code=0 duration_s=641
+2026-11-16T07:00:04Z scheduler INFO job=J14 run=r001432 event=start
+2026-11-16T07:11:54Z scheduler INFO job=J14 run=r001432 event=finish status=success exit_code=0 duration_s=710
+2026-11-16T08:15:03Z scheduler INFO job=J03 run=r001427 event=start
+2026-11-16T08:21:23Z scheduler INFO job=J03 run=r001427 event=finish status=success exit_code=0 duration_s=380
+2026-11-16T12:00:00Z scheduler INFO heartbeat queue_depth=5 workers=4
+2026-11-16T16:15:00Z scheduler INFO job=J03 run=r001428 event=start
+2026-11-16T16:17:05Z scheduler INFO job=J03 run=r001428 event=finish status=success exit_code=0 duration_s=125
+2026-11-16T17:45:01Z scheduler INFO job=J11 run=r001431 event=start
+2026-11-16T17:45:50Z scheduler INFO job=J11 run=r001431 event=finish status=success exit_code=0 duration_s=49
+2026-11-17T00:15:04Z scheduler INFO job=J03 run=r001435 event=start
+2026-11-17T00:24:28Z scheduler INFO job=J03 run=r001435 event=finish status=success exit_code=0 duration_s=564
+2026-11-17T01:30:01Z scheduler INFO job=J21 run=r001434 event=start
+2026-11-17T01:31:13Z scheduler INFO job=J21 run=r001434 event=finish status=success exit_code=0 duration_s=72
+2026-11-17T02:00:04Z scheduler INFO job=J17 run=r001433 event=start
+2026-11-17T02:08:01Z scheduler INFO job=J17 run=r001433 event=finish status=success exit_code=0 duration_s=477
+2026-11-17T02:08:03Z scheduler ERROR job=J17 run=r001433 event=notify_failed channel=email reason=smtp_timeout
+2026-11-17T04:00:00Z scheduler INFO job=J08 run=r001438 event=start
+2026-11-17T04:06:31Z scheduler INFO job=J08 run=r001438 event=finish status=success exit_code=0 duration_s=391
+2026-11-17T05:45:04Z scheduler INFO job=J11 run=r001439 event=start
+2026-11-17T05:53:26Z scheduler INFO job=J11 run=r001439 event=finish status=success exit_code=0 duration_s=502
+2026-11-17T07:00:01Z scheduler INFO job=J14 run=r001441 event=start
+2026-11-17T07:00:54Z scheduler ERROR job=J14 run=r001441 event=finish status=failed exit_code=1 duration_s=53
+2026-11-17T08:15:02Z scheduler INFO job=J03 run=r001436 event=start
+2026-11-17T08:24:06Z scheduler INFO job=J03 run=r001436 event=finish status=success exit_code=0 duration_s=544
+2026-11-17T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-11-17T16:15:01Z scheduler INFO job=J03 run=r001437 event=start
+2026-11-17T16:20:37Z scheduler INFO job=J03 run=r001437 event=finish status=success exit_code=0 duration_s=336
+2026-11-17T17:45:00Z scheduler INFO job=J11 run=r001440 event=start
+2026-11-17T17:49:37Z scheduler INFO job=J11 run=r001440 event=finish status=success exit_code=0 duration_s=277
+2026-11-18T00:15:00Z scheduler INFO job=J03 run=r001444 event=start
+2026-11-18T00:16:10Z scheduler INFO job=J03 run=r001444 event=finish status=success exit_code=0 duration_s=70
+2026-11-18T01:30:00Z scheduler INFO job=J21 run=r001443 event=start
+2026-11-18T01:44:14Z scheduler INFO job=J21 run=r001443 event=finish status=success exit_code=0 duration_s=854
+2026-11-18T02:00:04Z scheduler INFO job=J17 run=r001442 event=start
+2026-11-18T02:12:58Z scheduler INFO job=J17 run=r001442 event=finish status=success exit_code=0 duration_s=774
+2026-11-18T04:00:03Z scheduler INFO job=J08 run=r001447 event=start
+2026-11-18T04:05:08Z scheduler INFO job=J08 run=r001447 event=finish status=success exit_code=0 duration_s=305
+2026-11-18T05:45:00Z scheduler INFO job=J11 run=r001448 event=start
+2026-11-18T05:48:03Z scheduler INFO job=J11 run=r001448 event=finish status=success exit_code=0 duration_s=183
+2026-11-18T07:00:02Z scheduler INFO job=J14 run=r001450 event=start
+2026-11-18T07:06:09Z scheduler INFO job=J14 run=r001450 event=finish status=success exit_code=0 duration_s=367
+2026-11-18T08:15:01Z scheduler INFO job=J03 run=r001445 event=start
+2026-11-18T08:28:23Z scheduler INFO job=J03 run=r001445 event=finish status=success exit_code=0 duration_s=802
+2026-11-18T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-11-18T16:15:01Z scheduler INFO job=J03 run=r001446 event=start
+2026-11-18T16:24:27Z scheduler INFO job=J03 run=r001446 event=finish status=success exit_code=0 duration_s=566
+2026-11-18T17:45:01Z scheduler INFO job=J11 run=r001449 event=start
+2026-11-18T17:53:26Z scheduler INFO job=J11 run=r001449 event=finish status=success exit_code=0 duration_s=505
+2026-11-19T00:15:01Z scheduler INFO job=J03 run=r001453 event=start
+2026-11-19T00:20:30Z scheduler INFO job=J03 run=r001453 event=finish status=success exit_code=0 duration_s=329
+2026-11-19T01:30:03Z scheduler INFO job=J21 run=r001452 event=start
+2026-11-19T01:44:54Z scheduler INFO job=J21 run=r001452 event=finish status=success exit_code=0 duration_s=891
+2026-11-19T02:00:02Z scheduler INFO job=J17 run=r001451 event=start
+2026-11-19T02:05:37Z scheduler INFO job=J17 run=r001451 event=finish status=success exit_code=0 duration_s=335
+2026-11-19T04:00:03Z scheduler INFO job=J08 run=r001456 event=start
+2026-11-19T04:00:47Z scheduler INFO job=J08 run=r001456 event=finish status=success exit_code=0 duration_s=44
+2026-11-19T05:45:00Z scheduler INFO job=J11 run=r001457 event=start
+2026-11-19T05:53:58Z scheduler INFO job=J11 run=r001457 event=finish status=success exit_code=0 duration_s=538
+2026-11-19T07:00:00Z scheduler INFO job=J14 run=r001459 event=start
+2026-11-19T07:04:36Z scheduler INFO job=J14 run=r001459 event=finish status=success exit_code=0 duration_s=276
+2026-11-19T08:15:04Z scheduler INFO job=J03 run=r001454 event=start
+2026-11-19T08:29:35Z scheduler INFO job=J03 run=r001454 event=finish status=success exit_code=0 duration_s=871
+2026-11-19T12:00:00Z scheduler INFO heartbeat queue_depth=5 workers=4
+2026-11-19T16:15:04Z scheduler INFO job=J03 run=r001455 event=start
+2026-11-19T16:29:34Z scheduler INFO job=J03 run=r001455 event=finish status=success exit_code=0 duration_s=870
+2026-11-19T17:45:02Z scheduler INFO job=J11 run=r001458 event=start
+2026-11-19T17:58:57Z scheduler INFO job=J11 run=r001458 event=finish status=success exit_code=0 duration_s=835
+2026-11-20T00:15:03Z scheduler INFO job=J03 run=r001462 event=start
+2026-11-20T00:17:34Z scheduler INFO job=J03 run=r001462 event=finish status=success exit_code=0 duration_s=151
+2026-11-20T01:30:00Z scheduler INFO job=J21 run=r001461 event=start
+2026-11-20T01:39:24Z scheduler INFO job=J21 run=r001461 event=finish status=success exit_code=0 duration_s=564
+2026-11-20T02:00:02Z scheduler INFO job=J17 run=r001460 event=start
+2026-11-20T02:00:49Z scheduler INFO job=J17 run=r001460 event=finish status=success exit_code=0 duration_s=47
+2026-11-20T04:00:00Z scheduler INFO job=J08 run=r001465 event=start
+2026-11-20T04:05:22Z scheduler ERROR job=J08 run=r001465 event=finish status=failed exit_code=2 duration_s=322
+2026-11-20T04:05:23Z scheduler WARN job=J08 run=r001465 event=retry_scheduled delay_s=1800
+2026-11-20T04:35:22Z scheduler INFO job=J08 run=r001466 event=start
+2026-11-20T04:46:08Z scheduler INFO job=J08 run=r001466 event=finish status=success exit_code=0 duration_s=646
+2026-11-20T05:45:01Z scheduler INFO job=J11 run=r001467 event=start
+2026-11-20T05:56:12Z scheduler INFO job=J11 run=r001467 event=finish status=success exit_code=0 duration_s=671
+2026-11-20T07:00:00Z scheduler INFO job=J14 run=r001469 event=start
+2026-11-20T07:11:05Z scheduler INFO job=J14 run=r001469 event=finish status=success exit_code=0 duration_s=665
+2026-11-20T08:15:04Z scheduler INFO job=J03 run=r001463 event=start
+2026-11-20T08:23:34Z scheduler INFO job=J03 run=r001463 event=finish status=success exit_code=0 duration_s=510
+2026-11-20T12:00:00Z scheduler INFO heartbeat queue_depth=6 workers=4
+2026-11-20T16:15:00Z scheduler INFO job=J03 run=r001464 event=start
+2026-11-20T16:25:38Z scheduler INFO job=J03 run=r001464 event=finish status=success exit_code=0 duration_s=638
+2026-11-20T17:45:01Z scheduler INFO job=J11 run=r001468 event=start
+2026-11-20T17:55:53Z scheduler INFO job=J11 run=r001468 event=finish status=success exit_code=0 duration_s=652
+2026-11-21T00:15:04Z scheduler INFO job=J03 run=r001472 event=start
+2026-11-21T00:29:06Z scheduler INFO job=J03 run=r001472 event=finish status=success exit_code=0 duration_s=842
+2026-11-21T01:30:00Z scheduler INFO job=J21 run=r001471 event=start
+2026-11-21T01:43:39Z scheduler INFO job=J21 run=r001471 event=finish status=success exit_code=0 duration_s=819
+2026-11-21T02:00:04Z scheduler INFO job=J17 run=r001470 event=start
+2026-11-21T02:04:30Z scheduler INFO job=J17 run=r001470 event=finish status=success exit_code=0 duration_s=266
+2026-11-21T04:00:00Z scheduler INFO job=J08 run=r001475 event=start
+2026-11-21T04:06:58Z scheduler INFO job=J08 run=r001475 event=finish status=success exit_code=0 duration_s=418
+2026-11-21T05:45:00Z scheduler INFO job=J11 run=r001476 event=start
+2026-11-21T05:46:24Z scheduler INFO job=J11 run=r001476 event=finish status=success exit_code=0 duration_s=84
+2026-11-21T07:00:04Z scheduler INFO job=J14 run=r001478 event=start
+2026-11-21T07:05:49Z scheduler INFO job=J14 run=r001478 event=finish status=success exit_code=0 duration_s=345
+2026-11-21T08:15:02Z scheduler INFO job=J03 run=r001473 event=start
+2026-11-21T08:16:30Z scheduler INFO job=J03 run=r001473 event=finish status=success exit_code=0 duration_s=88
+2026-11-21T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-11-21T16:15:00Z scheduler INFO job=J03 run=r001474 event=start
+2026-11-21T16:22:57Z scheduler INFO job=J03 run=r001474 event=finish status=success exit_code=0 duration_s=477
+2026-11-21T17:45:02Z scheduler INFO job=J11 run=r001477 event=start
+2026-11-21T17:53:04Z scheduler INFO job=J11 run=r001477 event=finish status=success exit_code=0 duration_s=482
+2026-11-22T00:15:00Z scheduler INFO job=J03 run=r001481 event=start
+2026-11-22T00:16:15Z scheduler ERROR job=J03 run=r001481 event=finish status=failed exit_code=2 duration_s=75
+2026-11-22T01:30:00Z scheduler INFO job=J21 run=r001480 event=start
+2026-11-22T01:40:55Z scheduler INFO job=J21 run=r001480 event=finish status=success exit_code=0 duration_s=655
+2026-11-22T01:40:57Z scheduler ERROR job=J21 run=r001480 event=notify_failed channel=email reason=smtp_timeout
+2026-11-22T02:00:02Z scheduler INFO job=J17 run=r001479 event=start
+2026-11-22T02:04:27Z scheduler INFO job=J17 run=r001479 event=finish status=success exit_code=0 duration_s=265
+2026-11-22T04:00:00Z scheduler INFO job=J08 run=r001484 event=start
+2026-11-22T04:04:07Z scheduler ERROR job=J08 run=r001484 event=finish status=failed exit_code=1 duration_s=247
+2026-11-22T04:04:08Z scheduler WARN job=J08 run=r001484 event=retry_scheduled delay_s=1800
+2026-11-22T04:34:07Z scheduler INFO job=J08 run=r001485 event=start
+2026-11-22T04:39:37Z scheduler INFO job=J08 run=r001485 event=finish status=success exit_code=0 duration_s=330
+2026-11-22T05:45:02Z scheduler INFO job=J11 run=r001486 event=start
+2026-11-22T05:54:10Z scheduler INFO job=J11 run=r001486 event=finish status=success exit_code=0 duration_s=548
+2026-11-22T07:00:01Z scheduler INFO job=J14 run=r001488 event=start
+2026-11-22T07:02:13Z scheduler INFO job=J14 run=r001488 event=finish status=success exit_code=0 duration_s=132
+2026-11-22T08:15:04Z scheduler INFO job=J03 run=r001482 event=start
+2026-11-22T08:26:10Z scheduler INFO job=J03 run=r001482 event=finish status=success exit_code=0 duration_s=666
+2026-11-22T12:00:00Z scheduler INFO heartbeat queue_depth=5 workers=4
+2026-11-22T16:15:04Z scheduler INFO job=J03 run=r001483 event=start
+2026-11-22T16:19:05Z scheduler INFO job=J03 run=r001483 event=finish status=success exit_code=0 duration_s=241
+2026-11-22T17:45:04Z scheduler INFO job=J11 run=r001487 event=start
+2026-11-22T17:58:41Z scheduler INFO job=J11 run=r001487 event=finish status=success exit_code=0 duration_s=817
+2026-11-23T00:15:00Z scheduler INFO job=J03 run=r001491 event=start
+2026-11-23T00:20:13Z scheduler INFO job=J03 run=r001491 event=finish status=success exit_code=0 duration_s=313
+2026-11-23T01:30:04Z scheduler INFO job=J21 run=r001490 event=start
+2026-11-23T01:32:15Z scheduler INFO job=J21 run=r001490 event=finish status=success exit_code=0 duration_s=131
+2026-11-23T02:00:01Z scheduler INFO job=J17 run=r001489 event=start
+2026-11-23T02:13:48Z scheduler INFO job=J17 run=r001489 event=finish status=success exit_code=0 duration_s=827
+2026-11-23T04:00:03Z scheduler INFO job=J08 run=r001494 event=start
+2026-11-23T04:09:23Z scheduler INFO job=J08 run=r001494 event=finish status=success exit_code=0 duration_s=560
+2026-11-23T05:45:04Z scheduler INFO job=J11 run=r001495 event=start
+2026-11-23T05:46:25Z scheduler INFO job=J11 run=r001495 event=finish status=success exit_code=0 duration_s=81
+2026-11-23T07:00:01Z scheduler INFO job=J14 run=r001497 event=start
+2026-11-23T07:12:20Z scheduler INFO job=J14 run=r001497 event=finish status=success exit_code=0 duration_s=739
+2026-11-23T08:15:03Z scheduler INFO job=J03 run=r001492 event=start
+2026-11-23T08:16:09Z scheduler INFO job=J03 run=r001492 event=finish status=success exit_code=0 duration_s=66
+2026-11-23T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-11-23T16:15:00Z scheduler INFO job=J03 run=r001493 event=start
+2026-11-23T16:20:27Z scheduler INFO job=J03 run=r001493 event=finish status=success exit_code=0 duration_s=327
+2026-11-23T17:45:01Z scheduler INFO job=J11 run=r001496 event=start
+2026-11-23T17:51:51Z scheduler INFO job=J11 run=r001496 event=finish status=success exit_code=0 duration_s=410
+2026-11-24T00:15:04Z scheduler INFO job=J03 run=r001500 event=start
+2026-11-24T00:17:48Z scheduler INFO job=J03 run=r001500 event=finish status=success exit_code=0 duration_s=164
+2026-11-24T01:30:00Z scheduler INFO job=J21 run=r001499 event=start
+2026-11-24T01:34:21Z scheduler ERROR job=J21 run=r001499 event=finish status=failed exit_code=137 duration_s=261
+2026-11-24T02:00:03Z scheduler INFO job=J17 run=r001498 event=start
+2026-11-24T02:03:44Z scheduler INFO job=J17 run=r001498 event=finish status=success exit_code=0 duration_s=221
+2026-11-24T04:00:02Z scheduler INFO job=J08 run=r001503 event=start
+2026-11-24T04:07:26Z scheduler ERROR job=J08 run=r001503 event=finish status=failed exit_code=2 duration_s=444
+2026-11-24T04:07:27Z scheduler WARN job=J08 run=r001503 event=retry_scheduled delay_s=1800
+2026-11-24T04:37:26Z scheduler INFO job=J08 run=r001504 event=start
+2026-11-24T04:43:31Z scheduler INFO job=J08 run=r001504 event=finish status=success exit_code=0 duration_s=365
+2026-11-24T05:45:00Z scheduler INFO job=J11 run=r001505 event=start
+2026-11-24T05:49:44Z scheduler INFO job=J11 run=r001505 event=finish status=success exit_code=0 duration_s=284
+2026-11-24T07:00:01Z scheduler INFO job=J14 run=r001507 event=start
+2026-11-24T07:03:37Z scheduler INFO job=J14 run=r001507 event=finish status=success exit_code=0 duration_s=216
+2026-11-24T08:15:01Z scheduler INFO job=J03 run=r001501 event=start
+2026-11-24T08:18:17Z scheduler INFO job=J03 run=r001501 event=finish status=success exit_code=0 duration_s=196
+2026-11-24T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-11-24T16:15:00Z scheduler INFO job=J03 run=r001502 event=start
+2026-11-24T16:17:44Z scheduler INFO job=J03 run=r001502 event=finish status=success exit_code=0 duration_s=164
+2026-11-24T17:45:04Z scheduler INFO job=J11 run=r001506 event=start
+2026-11-24T17:59:04Z scheduler INFO job=J11 run=r001506 event=finish status=success exit_code=0 duration_s=840
+2026-11-25T00:15:00Z scheduler INFO job=J03 run=r001510 event=start
+2026-11-25T00:29:47Z scheduler INFO job=J03 run=r001510 event=finish status=success exit_code=0 duration_s=887
+2026-11-25T01:30:02Z scheduler INFO job=J21 run=r001509 event=start
+2026-11-25T01:38:41Z scheduler ERROR job=J21 run=r001509 event=finish status=failed exit_code=137 duration_s=519
+2026-11-25T02:00:01Z scheduler INFO job=J17 run=r001508 event=start
+2026-11-25T02:07:29Z scheduler INFO job=J17 run=r001508 event=finish status=success exit_code=0 duration_s=448
+2026-11-25T04:00:00Z scheduler INFO job=J08 run=r001513 event=start
+2026-11-25T04:09:03Z scheduler INFO job=J08 run=r001513 event=finish status=success exit_code=0 duration_s=543
+2026-11-25T05:45:01Z scheduler INFO job=J11 run=r001514 event=start
+2026-11-25T05:50:22Z scheduler INFO job=J11 run=r001514 event=finish status=success exit_code=0 duration_s=321
+2026-11-25T07:00:04Z scheduler INFO job=J14 run=r001516 event=start
+2026-11-25T07:04:43Z scheduler INFO job=J14 run=r001516 event=finish status=success exit_code=0 duration_s=279
+2026-11-25T08:15:01Z scheduler INFO job=J03 run=r001511 event=start
+2026-11-25T08:29:46Z scheduler INFO job=J03 run=r001511 event=finish status=success exit_code=0 duration_s=885
+2026-11-25T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-11-25T16:15:00Z scheduler INFO job=J03 run=r001512 event=start
+2026-11-25T16:26:19Z scheduler INFO job=J03 run=r001512 event=finish status=success exit_code=0 duration_s=679
+2026-11-25T17:45:03Z scheduler INFO job=J11 run=r001515 event=start
+2026-11-25T17:46:17Z scheduler INFO job=J11 run=r001515 event=finish status=success exit_code=0 duration_s=74
+2026-11-26T00:15:02Z scheduler INFO job=J03 run=r001519 event=start
+2026-11-26T00:28:12Z scheduler ERROR job=J03 run=r001519 event=finish status=failed exit_code=2 duration_s=790
+2026-11-26T01:30:03Z scheduler INFO job=J21 run=r001518 event=start
+2026-11-26T01:43:42Z scheduler INFO job=J21 run=r001518 event=finish status=success exit_code=0 duration_s=819
+2026-11-26T02:00:03Z scheduler INFO job=J17 run=r001517 event=start
+2026-11-26T02:07:50Z scheduler INFO job=J17 run=r001517 event=finish status=success exit_code=0 duration_s=467
+2026-11-26T04:00:01Z scheduler INFO job=J08 run=r001522 event=start
+2026-11-26T04:02:19Z scheduler INFO job=J08 run=r001522 event=finish status=success exit_code=0 duration_s=138
+2026-11-26T05:45:01Z scheduler INFO job=J11 run=r001523 event=start
+2026-11-26T05:53:28Z scheduler INFO job=J11 run=r001523 event=finish status=success exit_code=0 duration_s=507
+2026-11-26T07:00:03Z scheduler INFO job=J14 run=r001525 event=start
+2026-11-26T07:04:50Z scheduler INFO job=J14 run=r001525 event=finish status=success exit_code=0 duration_s=287
+2026-11-26T08:15:03Z scheduler INFO job=J03 run=r001520 event=start
+2026-11-26T08:15:44Z scheduler INFO job=J03 run=r001520 event=finish status=success exit_code=0 duration_s=41
+2026-11-26T12:00:00Z scheduler INFO heartbeat queue_depth=0 workers=4
+2026-11-26T16:15:02Z scheduler INFO job=J03 run=r001521 event=start
+2026-11-26T16:17:04Z scheduler INFO job=J03 run=r001521 event=finish status=success exit_code=0 duration_s=122
+2026-11-26T17:45:03Z scheduler INFO job=J11 run=r001524 event=start
+2026-11-26T17:48:34Z scheduler INFO job=J11 run=r001524 event=finish status=success exit_code=0 duration_s=211
+2026-11-27T00:15:01Z scheduler INFO job=J03 run=r001528 event=start
+2026-11-27T00:16:01Z scheduler INFO job=J03 run=r001528 event=finish status=success exit_code=0 duration_s=60
+2026-11-27T01:30:00Z scheduler INFO job=J21 run=r001527 event=start
+2026-11-27T01:38:21Z scheduler INFO job=J21 run=r001527 event=finish status=success exit_code=0 duration_s=501
+2026-11-27T02:00:02Z scheduler INFO job=J17 run=r001526 event=start
+2026-11-27T02:05:54Z scheduler INFO job=J17 run=r001526 event=finish status=success exit_code=0 duration_s=352
+2026-11-27T04:00:02Z scheduler INFO job=J08 run=r001531 event=start
+2026-11-27T04:03:12Z scheduler INFO job=J08 run=r001531 event=finish status=success exit_code=0 duration_s=190
+2026-11-27T05:45:03Z scheduler INFO job=J11 run=r001532 event=start
+2026-11-27T05:50:48Z scheduler INFO job=J11 run=r001532 event=finish status=success exit_code=0 duration_s=345
+2026-11-27T07:00:01Z scheduler INFO job=J14 run=r001534 event=start
+2026-11-27T07:14:45Z scheduler INFO job=J14 run=r001534 event=finish status=success exit_code=0 duration_s=884
+2026-11-27T08:15:04Z scheduler INFO job=J03 run=r001529 event=start
+2026-11-27T08:23:37Z scheduler INFO job=J03 run=r001529 event=finish status=success exit_code=0 duration_s=513
+2026-11-27T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-11-27T16:15:01Z scheduler INFO job=J03 run=r001530 event=start
+2026-11-27T16:25:13Z scheduler INFO job=J03 run=r001530 event=finish status=success exit_code=0 duration_s=612
+2026-11-27T17:45:04Z scheduler INFO job=J11 run=r001533 event=start
+2026-11-27T17:51:59Z scheduler INFO job=J11 run=r001533 event=finish status=success exit_code=0 duration_s=415
+2026-11-28T00:15:04Z scheduler INFO job=J03 run=r001537 event=start
+2026-11-28T00:23:33Z scheduler INFO job=J03 run=r001537 event=finish status=success exit_code=0 duration_s=509
+2026-11-28T01:30:00Z scheduler INFO job=J21 run=r001536 event=start
+2026-11-28T01:34:42Z scheduler INFO job=J21 run=r001536 event=finish status=success exit_code=0 duration_s=282
+2026-11-28T02:00:02Z scheduler INFO job=J17 run=r001535 event=start
+2026-11-28T02:11:32Z scheduler INFO job=J17 run=r001535 event=finish status=success exit_code=0 duration_s=690
+2026-11-28T04:00:04Z scheduler INFO job=J08 run=r001540 event=start
+2026-11-28T04:08:51Z scheduler INFO job=J08 run=r001540 event=finish status=success exit_code=0 duration_s=527
+2026-11-28T05:45:03Z scheduler INFO job=J11 run=r001541 event=start
+2026-11-28T05:46:53Z scheduler INFO job=J11 run=r001541 event=finish status=success exit_code=0 duration_s=110
+2026-11-28T07:00:04Z scheduler INFO job=J14 run=r001543 event=start
+2026-11-28T07:08:08Z scheduler INFO job=J14 run=r001543 event=finish status=success exit_code=0 duration_s=484
+2026-11-28T08:15:01Z scheduler INFO job=J03 run=r001538 event=start
+2026-11-28T08:27:45Z scheduler INFO job=J03 run=r001538 event=finish status=success exit_code=0 duration_s=764
+2026-11-28T12:00:00Z scheduler INFO heartbeat queue_depth=3 workers=4
+2026-11-28T16:15:01Z scheduler INFO job=J03 run=r001539 event=start
+2026-11-28T16:25:39Z scheduler INFO job=J03 run=r001539 event=finish status=success exit_code=0 duration_s=638
+2026-11-28T17:45:02Z scheduler INFO job=J11 run=r001542 event=start
+2026-11-28T17:48:05Z scheduler INFO job=J11 run=r001542 event=finish status=success exit_code=0 duration_s=183
+2026-11-29T00:15:02Z scheduler INFO job=J03 run=r001546 event=start
+2026-11-29T00:26:00Z scheduler INFO job=J03 run=r001546 event=finish status=success exit_code=0 duration_s=658
+2026-11-29T01:30:01Z scheduler INFO job=J21 run=r001545 event=start
+2026-11-29T01:43:29Z scheduler INFO job=J21 run=r001545 event=finish status=success exit_code=0 duration_s=808
+2026-11-29T01:43:31Z scheduler ERROR job=J21 run=r001545 event=notify_failed channel=email reason=smtp_timeout
+2026-11-29T02:00:03Z scheduler INFO job=J17 run=r001544 event=start
+2026-11-29T02:00:48Z scheduler INFO job=J17 run=r001544 event=finish status=success exit_code=0 duration_s=45
+2026-11-29T04:00:04Z scheduler INFO job=J08 run=r001549 event=start
+2026-11-29T04:11:48Z scheduler INFO job=J08 run=r001549 event=finish status=success exit_code=0 duration_s=704
+2026-11-29T05:45:02Z scheduler INFO job=J11 run=r001550 event=start
+2026-11-29T05:57:51Z scheduler INFO job=J11 run=r001550 event=finish status=success exit_code=0 duration_s=769
+2026-11-29T07:00:02Z scheduler INFO job=J14 run=r001552 event=start
+2026-11-29T07:08:17Z scheduler INFO job=J14 run=r001552 event=finish status=success exit_code=0 duration_s=495
+2026-11-29T08:15:01Z scheduler INFO job=J03 run=r001547 event=start
+2026-11-29T08:21:27Z scheduler INFO job=J03 run=r001547 event=finish status=success exit_code=0 duration_s=386
+2026-11-29T12:00:00Z scheduler INFO heartbeat queue_depth=1 workers=4
+2026-11-29T16:15:01Z scheduler INFO job=J03 run=r001548 event=start
+2026-11-29T16:25:29Z scheduler INFO job=J03 run=r001548 event=finish status=success exit_code=0 duration_s=628
+2026-11-29T17:45:01Z scheduler INFO job=J11 run=r001551 event=start
+2026-11-29T17:48:03Z scheduler INFO job=J11 run=r001551 event=finish status=success exit_code=0 duration_s=182
+2026-11-30T00:15:02Z scheduler INFO job=J03 run=r001555 event=start
+2026-11-30T00:24:02Z scheduler INFO job=J03 run=r001555 event=finish status=success exit_code=0 duration_s=540
+2026-11-30T01:30:01Z scheduler INFO job=J21 run=r001554 event=start
+2026-11-30T01:36:39Z scheduler INFO job=J21 run=r001554 event=finish status=success exit_code=0 duration_s=398
+2026-11-30T02:00:01Z scheduler INFO job=J17 run=r001553 event=start
+2026-11-30T02:02:37Z scheduler INFO job=J17 run=r001553 event=finish status=success exit_code=0 duration_s=156
+2026-11-30T04:00:00Z scheduler INFO job=J08 run=r001558 event=start
+2026-11-30T04:03:34Z scheduler INFO job=J08 run=r001558 event=finish status=success exit_code=0 duration_s=214
+2026-11-30T05:45:03Z scheduler INFO job=J11 run=r001559 event=start
+2026-11-30T05:48:45Z scheduler INFO job=J11 run=r001559 event=finish status=success exit_code=0 duration_s=222
+2026-11-30T07:00:00Z scheduler INFO job=J14 run=r001561 event=start
+2026-11-30T07:13:21Z scheduler INFO job=J14 run=r001561 event=finish status=success exit_code=0 duration_s=801
+2026-11-30T08:15:03Z scheduler INFO job=J03 run=r001556 event=start
+2026-11-30T08:16:37Z scheduler INFO job=J03 run=r001556 event=finish status=success exit_code=0 duration_s=94
+2026-11-30T12:00:00Z scheduler INFO heartbeat queue_depth=2 workers=4
+2026-11-30T16:15:03Z scheduler INFO job=J03 run=r001557 event=start
+2026-11-30T16:17:50Z scheduler ERROR job=J03 run=r001557 event=finish status=failed exit_code=137 duration_s=167
+2026-11-30T17:45:00Z scheduler INFO job=J11 run=r001560 event=start
+2026-11-30T17:54:46Z scheduler INFO job=J11 run=r001560 event=finish status=success exit_code=0 duration_s=586

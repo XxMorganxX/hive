@@ -1,0 +1,360 @@
+01/Nov/2026:00:00:02 +0100 restic[1]: snapshot started
+01/Nov/2026:00:04:32 +0100 restic[1]: scanned 12135 files
+01/Nov/2026:00:09:02 +0100 restic[1]: snapshot finished, status=error (repository locked)
+01/Nov/2026:04:00:41 +0100 restic[2]: snapshot started
+01/Nov/2026:04:28:41 +0100 restic[2]: scanned 23432 files
+01/Nov/2026:04:56:41 +0100 restic[2]: snapshot finished, status=success
+01/Nov/2026:08:00:23 +0100 restic[3]: snapshot started
+01/Nov/2026:08:46:53 +0100 restic[3]: scanned 81344 files
+01/Nov/2026:09:33:23 +0100 restic[3]: snapshot finished, status=success
+01/Nov/2026:12:00:29 +0100 restic[4]: snapshot started
+01/Nov/2026:12:37:29 +0100 restic[4]: scanned 38439 files
+01/Nov/2026:13:14:29 +0100 restic[4]: snapshot finished, status=success
+01/Nov/2026:16:00:24 +0100 restic[5]: snapshot started
+01/Nov/2026:16:23:54 +0100 restic[5]: scanned 47447 files
+01/Nov/2026:16:47:24 +0100 restic[5]: snapshot finished, status=success
+01/Nov/2026:20:00:35 +0100 restic[6]: snapshot started
+01/Nov/2026:20:47:05 +0100 restic[6]: scanned 33489 files
+01/Nov/2026:21:33:35 +0100 restic[6]: snapshot finished, status=success
+02/Nov/2026:00:00:05 +0100 restic[7]: snapshot started
+02/Nov/2026:00:47:35 +0100 restic[7]: scanned 35092 files
+02/Nov/2026:01:35:05 +0100 restic[7]: snapshot finished, status=error (snapshot timeout)
+02/Nov/2026:04:00:02 +0100 restic[8]: snapshot started
+02/Nov/2026:04:26:02 +0100 restic[8]: scanned 84957 files
+02/Nov/2026:04:52:02 +0100 restic[8]: snapshot finished, status=success
+02/Nov/2026:08:00:00 +0100 restic[9]: snapshot started
+02/Nov/2026:08:41:30 +0100 restic[9]: scanned 48451 files
+02/Nov/2026:09:23:00 +0100 restic[9]: snapshot finished, status=success
+02/Nov/2026:12:00:05 +0100 restic[10]: snapshot started
+02/Nov/2026:12:19:05 +0100 restic[10]: scanned 41470 files
+02/Nov/2026:12:38:05 +0100 restic[10]: snapshot finished, status=success
+02/Nov/2026:16:00:06 +0100 restic[11]: snapshot started
+02/Nov/2026:16:17:36 +0100 restic[11]: scanned 73988 files
+02/Nov/2026:16:35:06 +0100 restic[11]: snapshot finished, status=success
+02/Nov/2026:20:00:22 +0100 restic[12]: snapshot started
+02/Nov/2026:20:12:52 +0100 restic[12]: scanned 11625 files
+02/Nov/2026:20:25:22 +0100 restic[12]: snapshot finished, status=success
+03/Nov/2026:00:00:12 +0100 restic[13]: snapshot started
+03/Nov/2026:00:11:42 +0100 restic[13]: scanned 67840 files
+03/Nov/2026:00:23:12 +0100 restic[13]: snapshot finished, status=success
+03/Nov/2026:04:00:43 +0100 restic[14]: snapshot started
+03/Nov/2026:04:05:43 +0100 restic[14]: scanned 18335 files
+03/Nov/2026:04:10:43 +0100 restic[14]: snapshot finished, status=success
+03/Nov/2026:08:00:29 +0100 restic[15]: snapshot started
+03/Nov/2026:08:26:29 +0100 restic[15]: scanned 80279 files
+03/Nov/2026:08:52:29 +0100 restic[15]: snapshot finished, status=success
+03/Nov/2026:12:00:30 +0100 restic[16]: snapshot started
+03/Nov/2026:12:31:30 +0100 restic[16]: scanned 37803 files
+03/Nov/2026:13:02:30 +0100 restic[16]: snapshot finished, status=success
+03/Nov/2026:16:00:18 +0100 restic[17]: snapshot started
+03/Nov/2026:16:47:48 +0100 restic[17]: scanned 50434 files
+03/Nov/2026:17:35:18 +0100 restic[17]: snapshot finished, status=success
+03/Nov/2026:20:00:08 +0100 restic[18]: snapshot started
+03/Nov/2026:20:32:38 +0100 restic[18]: scanned 25554 files
+03/Nov/2026:21:05:08 +0100 restic[18]: snapshot finished, status=success
+04/Nov/2026:00:00:13 +0100 restic[19]: snapshot started
+04/Nov/2026:00:39:43 +0100 restic[19]: scanned 76116 files
+04/Nov/2026:01:19:13 +0100 restic[19]: snapshot finished, status=success
+04/Nov/2026:04:00:48 +0100 restic[20]: snapshot started
+04/Nov/2026:04:25:18 +0100 restic[20]: scanned 81478 files
+04/Nov/2026:04:49:48 +0100 restic[20]: snapshot finished, status=success
+04/Nov/2026:08:00:10 +0100 restic[21]: snapshot started
+04/Nov/2026:08:18:40 +0100 restic[21]: scanned 52192 files
+04/Nov/2026:08:37:10 +0100 restic[21]: snapshot finished, status=success
+04/Nov/2026:12:00:24 +0100 restic[22]: snapshot started
+04/Nov/2026:12:07:54 +0100 restic[22]: scanned 6256 files
+04/Nov/2026:12:15:24 +0100 restic[22]: snapshot finished, status=error (connection reset by peer)
+04/Nov/2026:16:00:38 +0100 restic[23]: snapshot started
+04/Nov/2026:16:30:38 +0100 restic[23]: scanned 16621 files
+04/Nov/2026:17:00:38 +0100 restic[23]: snapshot finished, status=error (permission denied on /srv/data)
+04/Nov/2026:20:00:41 +0100 restic[24]: snapshot started
+04/Nov/2026:20:19:41 +0100 restic[24]: scanned 45932 files
+04/Nov/2026:20:38:41 +0100 restic[24]: snapshot finished, status=success
+05/Nov/2026:00:00:44 +0100 restic[25]: snapshot started
+05/Nov/2026:00:35:44 +0100 restic[25]: scanned 29974 files
+05/Nov/2026:01:10:44 +0100 restic[25]: snapshot finished, status=success
+05/Nov/2026:04:00:07 +0100 restic[26]: snapshot started
+05/Nov/2026:04:38:37 +0100 restic[26]: scanned 71006 files
+05/Nov/2026:05:17:07 +0100 restic[26]: snapshot finished, status=success
+05/Nov/2026:08:00:27 +0100 restic[27]: snapshot started
+05/Nov/2026:08:05:57 +0100 restic[27]: scanned 60564 files
+05/Nov/2026:08:11:27 +0100 restic[27]: snapshot finished, status=success
+05/Nov/2026:12:00:25 +0100 restic[28]: snapshot started
+05/Nov/2026:12:33:25 +0100 restic[28]: scanned 31249 files
+05/Nov/2026:13:06:25 +0100 restic[28]: snapshot finished, status=success
+05/Nov/2026:16:00:42 +0100 restic[29]: snapshot started
+05/Nov/2026:16:29:12 +0100 restic[29]: scanned 28867 files
+05/Nov/2026:16:57:42 +0100 restic[29]: snapshot finished, status=success
+05/Nov/2026:20:00:35 +0100 restic[30]: snapshot started
+05/Nov/2026:20:20:05 +0100 restic[30]: scanned 88866 files
+05/Nov/2026:20:39:35 +0100 restic[30]: snapshot finished, status=success
+06/Nov/2026:00:00:49 +0100 restic[31]: snapshot started
+06/Nov/2026:00:33:19 +0100 restic[31]: scanned 31783 files
+06/Nov/2026:01:05:49 +0100 restic[31]: snapshot finished, status=success
+06/Nov/2026:04:00:36 +0100 restic[32]: snapshot started
+06/Nov/2026:04:18:36 +0100 restic[32]: scanned 45910 files
+06/Nov/2026:04:36:36 +0100 restic[32]: snapshot finished, status=error (repository locked)
+06/Nov/2026:08:00:41 +0100 restic[33]: snapshot started
+06/Nov/2026:08:38:11 +0100 restic[33]: scanned 78103 files
+06/Nov/2026:09:15:41 +0100 restic[33]: snapshot finished, status=success
+06/Nov/2026:12:00:21 +0100 restic[34]: snapshot started
+06/Nov/2026:12:13:51 +0100 restic[34]: scanned 56082 files
+06/Nov/2026:12:27:21 +0100 restic[34]: snapshot finished, status=success
+06/Nov/2026:16:00:15 +0100 restic[35]: snapshot started
+06/Nov/2026:16:20:45 +0100 restic[35]: scanned 65807 files
+06/Nov/2026:16:41:15 +0100 restic[35]: snapshot finished, status=success
+06/Nov/2026:20:00:10 +0100 restic[36]: snapshot started
+06/Nov/2026:20:41:40 +0100 restic[36]: scanned 8877 files
+06/Nov/2026:21:23:10 +0100 restic[36]: snapshot finished, status=success
+07/Nov/2026:00:00:35 +0100 restic[37]: snapshot started
+07/Nov/2026:00:28:05 +0100 restic[37]: scanned 55266 files
+07/Nov/2026:00:55:35 +0100 restic[37]: snapshot finished, status=success
+07/Nov/2026:04:00:42 +0100 restic[38]: snapshot started
+07/Nov/2026:04:18:42 +0100 restic[38]: scanned 23404 files
+07/Nov/2026:04:36:42 +0100 restic[38]: snapshot finished, status=success
+07/Nov/2026:08:00:25 +0100 restic[39]: snapshot started
+07/Nov/2026:08:26:55 +0100 restic[39]: scanned 45868 files
+07/Nov/2026:08:53:25 +0100 restic[39]: snapshot finished, status=success
+07/Nov/2026:12:00:28 +0100 restic[40]: snapshot started
+07/Nov/2026:12:17:28 +0100 restic[40]: scanned 61142 files
+07/Nov/2026:12:34:28 +0100 restic[40]: snapshot finished, status=success
+07/Nov/2026:16:00:05 +0100 restic[41]: snapshot started
+07/Nov/2026:16:04:35 +0100 restic[41]: scanned 67144 files
+07/Nov/2026:16:09:05 +0100 restic[41]: snapshot finished, status=success
+07/Nov/2026:20:00:40 +0100 restic[42]: snapshot started
+07/Nov/2026:20:30:40 +0100 restic[42]: scanned 85963 files
+07/Nov/2026:21:00:40 +0100 restic[42]: snapshot finished, status=error (repository locked)
+08/Nov/2026:00:00:06 +0100 restic[43]: snapshot started
+08/Nov/2026:00:14:06 +0100 restic[43]: scanned 27694 files
+08/Nov/2026:00:28:06 +0100 restic[43]: snapshot finished, status=error (repository locked)
+08/Nov/2026:04:00:04 +0100 restic[44]: snapshot started
+08/Nov/2026:04:23:04 +0100 restic[44]: scanned 56525 files
+08/Nov/2026:04:46:04 +0100 restic[44]: snapshot finished, status=success
+08/Nov/2026:08:00:26 +0100 restic[45]: snapshot started
+08/Nov/2026:08:45:56 +0100 restic[45]: scanned 48964 files
+08/Nov/2026:09:31:26 +0100 restic[45]: snapshot finished, status=success
+08/Nov/2026:12:00:02 +0100 restic[46]: snapshot started
+08/Nov/2026:12:28:02 +0100 restic[46]: scanned 56169 files
+08/Nov/2026:12:56:02 +0100 restic[46]: snapshot finished, status=success
+08/Nov/2026:16:00:26 +0100 restic[47]: snapshot started
+08/Nov/2026:16:21:26 +0100 restic[47]: scanned 85789 files
+08/Nov/2026:16:42:26 +0100 restic[47]: snapshot finished, status=success
+08/Nov/2026:20:00:20 +0100 restic[48]: snapshot started
+08/Nov/2026:20:22:50 +0100 restic[48]: scanned 30725 files
+08/Nov/2026:20:45:20 +0100 restic[48]: snapshot finished, status=success
+09/Nov/2026:00:00:08 +0100 restic[49]: snapshot started
+09/Nov/2026:00:15:08 +0100 restic[49]: scanned 22889 files
+09/Nov/2026:00:30:08 +0100 restic[49]: snapshot finished, status=success
+09/Nov/2026:04:00:12 +0100 restic[50]: snapshot started
+09/Nov/2026:04:31:12 +0100 restic[50]: scanned 39535 files
+09/Nov/2026:05:02:12 +0100 restic[50]: snapshot finished, status=error (connection reset by peer)
+09/Nov/2026:08:00:33 +0100 restic[51]: snapshot started
+09/Nov/2026:08:21:33 +0100 restic[51]: scanned 62774 files
+09/Nov/2026:08:42:33 +0100 restic[51]: snapshot finished, status=success
+09/Nov/2026:12:00:41 +0100 restic[52]: snapshot started
+09/Nov/2026:12:40:41 +0100 restic[52]: scanned 65324 files
+09/Nov/2026:13:20:41 +0100 restic[52]: snapshot finished, status=success
+09/Nov/2026:16:00:09 +0100 restic[53]: snapshot started
+09/Nov/2026:16:45:39 +0100 restic[53]: scanned 56689 files
+09/Nov/2026:17:31:09 +0100 restic[53]: snapshot finished, status=success
+09/Nov/2026:20:00:03 +0100 restic[54]: snapshot started
+09/Nov/2026:20:25:03 +0100 restic[54]: scanned 82748 files
+09/Nov/2026:20:50:03 +0100 restic[54]: snapshot finished, status=success
+10/Nov/2026:00:00:12 +0100 restic[55]: snapshot started
+10/Nov/2026:00:36:42 +0100 restic[55]: scanned 8208 files
+10/Nov/2026:01:13:12 +0100 restic[55]: snapshot finished, status=success
+10/Nov/2026:04:00:44 +0100 restic[56]: snapshot started
+10/Nov/2026:04:22:44 +0100 restic[56]: scanned 32410 files
+10/Nov/2026:04:44:44 +0100 restic[56]: snapshot finished, status=success
+10/Nov/2026:08:00:14 +0100 restic[57]: snapshot started
+10/Nov/2026:08:38:14 +0100 restic[57]: scanned 24263 files
+10/Nov/2026:09:16:14 +0100 restic[57]: snapshot finished, status=error (repository locked)
+10/Nov/2026:12:00:38 +0100 restic[58]: snapshot started
+10/Nov/2026:12:17:08 +0100 restic[58]: scanned 27120 files
+10/Nov/2026:12:33:38 +0100 restic[58]: snapshot finished, status=error (repository locked)
+10/Nov/2026:16:00:17 +0100 restic[59]: snapshot started
+10/Nov/2026:16:46:47 +0100 restic[59]: scanned 6053 files
+10/Nov/2026:17:33:17 +0100 restic[59]: snapshot finished, status=error (repository locked)
+10/Nov/2026:20:00:26 +0100 restic[60]: snapshot started
+10/Nov/2026:20:08:26 +0100 restic[60]: scanned 16941 files
+10/Nov/2026:20:16:26 +0100 restic[60]: snapshot finished, status=error (snapshot timeout)
+11/Nov/2026:00:00:40 +0100 restic[61]: snapshot started
+11/Nov/2026:00:43:10 +0100 restic[61]: scanned 6943 files
+11/Nov/2026:01:25:40 +0100 restic[61]: snapshot finished, status=success
+11/Nov/2026:04:00:24 +0100 restic[62]: snapshot started
+11/Nov/2026:04:40:54 +0100 restic[62]: scanned 58999 files
+11/Nov/2026:05:21:24 +0100 restic[62]: snapshot finished, status=success
+11/Nov/2026:08:00:45 +0100 restic[63]: snapshot started
+11/Nov/2026:08:08:45 +0100 restic[63]: scanned 39063 files
+11/Nov/2026:08:16:45 +0100 restic[63]: snapshot finished, status=success
+11/Nov/2026:12:00:33 +0100 restic[64]: snapshot started
+11/Nov/2026:12:28:03 +0100 restic[64]: scanned 12716 files
+11/Nov/2026:12:55:33 +0100 restic[64]: snapshot finished, status=success
+11/Nov/2026:16:00:14 +0100 restic[65]: snapshot started
+11/Nov/2026:16:42:14 +0100 restic[65]: scanned 64491 files
+11/Nov/2026:17:24:14 +0100 restic[65]: snapshot finished, status=success
+11/Nov/2026:20:00:06 +0100 restic[66]: snapshot started
+11/Nov/2026:20:39:36 +0100 restic[66]: scanned 70444 files
+11/Nov/2026:21:19:06 +0100 restic[66]: snapshot finished, status=success
+12/Nov/2026:00:00:10 +0100 restic[67]: snapshot started
+12/Nov/2026:00:14:10 +0100 restic[67]: scanned 47351 files
+12/Nov/2026:00:28:10 +0100 restic[67]: snapshot finished, status=success
+12/Nov/2026:04:00:34 +0100 restic[68]: snapshot started
+12/Nov/2026:04:38:34 +0100 restic[68]: scanned 41542 files
+12/Nov/2026:05:16:34 +0100 restic[68]: snapshot finished, status=success
+12/Nov/2026:08:00:11 +0100 restic[69]: snapshot started
+12/Nov/2026:08:43:41 +0100 restic[69]: scanned 84051 files
+12/Nov/2026:09:27:11 +0100 restic[69]: snapshot finished, status=success
+12/Nov/2026:12:00:11 +0100 restic[70]: snapshot started
+12/Nov/2026:12:05:41 +0100 restic[70]: scanned 88487 files
+12/Nov/2026:12:11:11 +0100 restic[70]: snapshot finished, status=success
+12/Nov/2026:16:00:25 +0100 restic[71]: snapshot started
+12/Nov/2026:16:38:55 +0100 restic[71]: scanned 20746 files
+12/Nov/2026:17:17:25 +0100 restic[71]: snapshot finished, status=success
+12/Nov/2026:20:00:34 +0100 restic[72]: snapshot started
+12/Nov/2026:20:40:34 +0100 restic[72]: scanned 65120 files
+12/Nov/2026:21:20:34 +0100 restic[72]: snapshot finished, status=success
+13/Nov/2026:00:00:50 +0100 restic[73]: snapshot started
+13/Nov/2026:00:25:20 +0100 restic[73]: scanned 59616 files
+13/Nov/2026:00:49:50 +0100 restic[73]: snapshot finished, status=success
+13/Nov/2026:04:00:09 +0100 restic[74]: snapshot started
+13/Nov/2026:04:29:09 +0100 restic[74]: scanned 35332 files
+13/Nov/2026:04:58:09 +0100 restic[74]: snapshot finished, status=success
+13/Nov/2026:08:00:05 +0100 restic[75]: snapshot started
+13/Nov/2026:08:12:35 +0100 restic[75]: scanned 69592 files
+13/Nov/2026:08:25:05 +0100 restic[75]: snapshot finished, status=success
+13/Nov/2026:12:00:18 +0100 restic[76]: snapshot started
+13/Nov/2026:12:31:18 +0100 restic[76]: scanned 56017 files
+13/Nov/2026:13:02:18 +0100 restic[76]: snapshot finished, status=success
+13/Nov/2026:16:00:22 +0100 restic[77]: snapshot started
+13/Nov/2026:16:11:22 +0100 restic[77]: scanned 87941 files
+13/Nov/2026:16:22:22 +0100 restic[77]: snapshot finished, status=success
+13/Nov/2026:20:00:15 +0100 restic[78]: snapshot started
+13/Nov/2026:20:15:45 +0100 restic[78]: scanned 65357 files
+13/Nov/2026:20:31:15 +0100 restic[78]: snapshot finished, status=success
+14/Nov/2026:00:00:17 +0100 restic[79]: snapshot started
+14/Nov/2026:00:40:47 +0100 restic[79]: scanned 39340 files
+14/Nov/2026:01:21:17 +0100 restic[79]: snapshot finished, status=error (repository locked)
+14/Nov/2026:04:00:01 +0100 restic[80]: snapshot started
+14/Nov/2026:04:23:31 +0100 restic[80]: scanned 63710 files
+14/Nov/2026:04:47:01 +0100 restic[80]: snapshot finished, status=success
+14/Nov/2026:08:00:03 +0100 restic[81]: snapshot started
+14/Nov/2026:08:13:33 +0100 restic[81]: scanned 79970 files
+14/Nov/2026:08:27:03 +0100 restic[81]: snapshot finished, status=error (repository locked)
+14/Nov/2026:12:00:24 +0100 restic[82]: snapshot started
+14/Nov/2026:12:25:54 +0100 restic[82]: scanned 32033 files
+14/Nov/2026:12:51:24 +0100 restic[82]: snapshot finished, status=success
+14/Nov/2026:16:00:30 +0100 restic[83]: snapshot started
+14/Nov/2026:16:16:00 +0100 restic[83]: scanned 31578 files
+14/Nov/2026:16:31:30 +0100 restic[83]: snapshot finished, status=success
+14/Nov/2026:20:00:32 +0100 restic[84]: snapshot started
+14/Nov/2026:20:44:02 +0100 restic[84]: scanned 21552 files
+14/Nov/2026:21:27:32 +0100 restic[84]: snapshot finished, status=success
+15/Nov/2026:00:00:37 +0100 restic[85]: snapshot started
+15/Nov/2026:00:23:37 +0100 restic[85]: scanned 77056 files
+15/Nov/2026:00:46:37 +0100 restic[85]: snapshot finished, status=success
+15/Nov/2026:04:00:11 +0100 restic[86]: snapshot started
+15/Nov/2026:04:29:11 +0100 restic[86]: scanned 57733 files
+15/Nov/2026:04:58:11 +0100 restic[86]: snapshot finished, status=success
+15/Nov/2026:08:00:36 +0100 restic[87]: snapshot started
+15/Nov/2026:08:32:06 +0100 restic[87]: scanned 20234 files
+15/Nov/2026:09:03:36 +0100 restic[87]: snapshot finished, status=success
+15/Nov/2026:12:00:17 +0100 restic[88]: snapshot started
+15/Nov/2026:12:37:17 +0100 restic[88]: scanned 25118 files
+15/Nov/2026:13:14:17 +0100 restic[88]: snapshot finished, status=success
+15/Nov/2026:16:00:47 +0100 restic[89]: snapshot started
+15/Nov/2026:16:34:47 +0100 restic[89]: scanned 22206 files
+15/Nov/2026:17:08:47 +0100 restic[89]: snapshot finished, status=success
+15/Nov/2026:20:00:28 +0100 restic[90]: snapshot started
+15/Nov/2026:20:37:28 +0100 restic[90]: scanned 76094 files
+15/Nov/2026:21:14:28 +0100 restic[90]: snapshot finished, status=success
+16/Nov/2026:00:00:38 +0100 restic[91]: snapshot started
+16/Nov/2026:00:13:08 +0100 restic[91]: scanned 10038 files
+16/Nov/2026:00:25:38 +0100 restic[91]: snapshot finished, status=error (permission denied on /srv/data)
+16/Nov/2026:04:00:33 +0100 restic[92]: snapshot started
+16/Nov/2026:04:28:33 +0100 restic[92]: scanned 56154 files
+16/Nov/2026:04:56:33 +0100 restic[92]: snapshot finished, status=success
+16/Nov/2026:08:00:12 +0100 restic[93]: snapshot started
+16/Nov/2026:08:40:42 +0100 restic[93]: scanned 39550 files
+16/Nov/2026:09:21:12 +0100 restic[93]: snapshot finished, status=success
+16/Nov/2026:12:00:01 +0100 restic[94]: snapshot started
+16/Nov/2026:12:27:31 +0100 restic[94]: scanned 41534 files
+16/Nov/2026:12:55:01 +0100 restic[94]: snapshot finished, status=success
+16/Nov/2026:16:00:46 +0100 restic[95]: snapshot started
+16/Nov/2026:16:33:46 +0100 restic[95]: scanned 87906 files
+16/Nov/2026:17:06:46 +0100 restic[95]: snapshot finished, status=success
+16/Nov/2026:20:00:17 +0100 restic[96]: snapshot started
+16/Nov/2026:20:26:47 +0100 restic[96]: scanned 60543 files
+16/Nov/2026:20:53:17 +0100 restic[96]: snapshot finished, status=success
+17/Nov/2026:00:00:06 +0100 restic[97]: snapshot started
+17/Nov/2026:00:28:36 +0100 restic[97]: scanned 68084 files
+17/Nov/2026:00:57:06 +0100 restic[97]: snapshot finished, status=success
+17/Nov/2026:04:00:10 +0100 restic[98]: snapshot started
+17/Nov/2026:04:24:40 +0100 restic[98]: scanned 20104 files
+17/Nov/2026:04:49:10 +0100 restic[98]: snapshot finished, status=success
+17/Nov/2026:08:00:30 +0100 restic[99]: snapshot started
+17/Nov/2026:08:34:00 +0100 restic[99]: scanned 28521 files
+17/Nov/2026:09:07:30 +0100 restic[99]: snapshot finished, status=success
+17/Nov/2026:12:00:31 +0100 restic[100]: snapshot started
+17/Nov/2026:12:33:31 +0100 restic[100]: scanned 31473 files
+17/Nov/2026:13:06:31 +0100 restic[100]: snapshot finished, status=error (permission denied on /srv/data)
+17/Nov/2026:16:00:36 +0100 restic[101]: snapshot started
+17/Nov/2026:16:47:06 +0100 restic[101]: scanned 40262 files
+17/Nov/2026:17:33:36 +0100 restic[101]: snapshot finished, status=success
+17/Nov/2026:20:00:32 +0100 restic[102]: snapshot started
+17/Nov/2026:20:11:02 +0100 restic[102]: scanned 18331 files
+17/Nov/2026:20:21:32 +0100 restic[102]: snapshot finished, status=success
+18/Nov/2026:00:00:19 +0100 restic[103]: snapshot started
+18/Nov/2026:00:35:49 +0100 restic[103]: scanned 51327 files
+18/Nov/2026:01:11:19 +0100 restic[103]: snapshot finished, status=success
+18/Nov/2026:04:00:24 +0100 restic[104]: snapshot started
+18/Nov/2026:04:35:24 +0100 restic[104]: scanned 46872 files
+18/Nov/2026:05:10:24 +0100 restic[104]: snapshot finished, status=error (no space left on device)
+18/Nov/2026:08:00:43 +0100 restic[105]: snapshot started
+18/Nov/2026:08:35:43 +0100 restic[105]: scanned 32687 files
+18/Nov/2026:09:10:43 +0100 restic[105]: snapshot finished, status=success
+18/Nov/2026:12:00:30 +0100 restic[106]: snapshot started
+18/Nov/2026:12:22:00 +0100 restic[106]: scanned 52627 files
+18/Nov/2026:12:43:30 +0100 restic[106]: snapshot finished, status=success
+18/Nov/2026:16:00:33 +0100 restic[107]: snapshot started
+18/Nov/2026:16:46:03 +0100 restic[107]: scanned 29942 files
+18/Nov/2026:17:31:33 +0100 restic[107]: snapshot finished, status=success
+18/Nov/2026:20:00:44 +0100 restic[108]: snapshot started
+18/Nov/2026:20:06:44 +0100 restic[108]: scanned 34752 files
+18/Nov/2026:20:12:44 +0100 restic[108]: snapshot finished, status=success
+19/Nov/2026:00:00:24 +0100 restic[109]: snapshot started
+19/Nov/2026:00:18:24 +0100 restic[109]: scanned 41034 files
+19/Nov/2026:00:36:24 +0100 restic[109]: snapshot finished, status=success
+19/Nov/2026:04:00:47 +0100 restic[110]: snapshot started
+19/Nov/2026:04:11:47 +0100 restic[110]: scanned 42829 files
+19/Nov/2026:04:22:47 +0100 restic[110]: snapshot finished, status=success
+19/Nov/2026:08:00:20 +0100 restic[111]: snapshot started
+19/Nov/2026:08:40:50 +0100 restic[111]: scanned 36684 files
+19/Nov/2026:09:21:20 +0100 restic[111]: snapshot finished, status=success
+19/Nov/2026:12:00:07 +0100 restic[112]: snapshot started
+19/Nov/2026:12:26:07 +0100 restic[112]: scanned 50206 files
+19/Nov/2026:12:52:07 +0100 restic[112]: snapshot finished, status=success
+19/Nov/2026:16:00:20 +0100 restic[113]: snapshot started
+19/Nov/2026:16:17:20 +0100 restic[113]: scanned 68285 files
+19/Nov/2026:16:34:20 +0100 restic[113]: snapshot finished, status=success
+19/Nov/2026:20:00:07 +0100 restic[114]: snapshot started
+19/Nov/2026:20:14:07 +0100 restic[114]: scanned 13738 files
+19/Nov/2026:20:28:07 +0100 restic[114]: snapshot finished, status=success
+20/Nov/2026:00:00:26 +0100 restic[115]: snapshot started
+20/Nov/2026:00:12:56 +0100 restic[115]: scanned 21681 files
+20/Nov/2026:00:25:26 +0100 restic[115]: snapshot finished, status=error (repository locked)
+20/Nov/2026:04:00:21 +0100 restic[116]: snapshot started
+20/Nov/2026:04:35:21 +0100 restic[116]: scanned 26883 files
+20/Nov/2026:05:10:21 +0100 restic[116]: snapshot finished, status=success
+20/Nov/2026:08:00:22 +0100 restic[117]: snapshot started
+20/Nov/2026:08:15:52 +0100 restic[117]: scanned 61392 files
+20/Nov/2026:08:31:22 +0100 restic[117]: snapshot finished, status=success
+20/Nov/2026:12:00:40 +0100 restic[118]: snapshot started
+20/Nov/2026:12:39:40 +0100 restic[118]: scanned 27742 files
+20/Nov/2026:13:18:40 +0100 restic[118]: snapshot finished, status=success
+20/Nov/2026:16:00:50 +0100 restic[119]: snapshot started
+20/Nov/2026:16:05:50 +0100 restic[119]: scanned 33883 files
+20/Nov/2026:16:10:50 +0100 restic[119]: snapshot finished, status=error (permission denied on /srv/data)
+20/Nov/2026:20:00:24 +0100 restic[120]: snapshot started
+20/Nov/2026:20:24:54 +0100 restic[120]: scanned 14451 files
+20/Nov/2026:20:49:24 +0100 restic[120]: snapshot finished, status=success

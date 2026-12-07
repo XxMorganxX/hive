@@ -1,0 +1,29 @@
+id = "compare_semver"
+split = "validation"
+difficulty = "medium"
+theme = "parsing"
+function = "compare_semver"
+description = """
+`compare_semver(a: str, b: str) -> int` compares two Semantic Versioning 2.0.0 version strings by precedence.
+
+Every input is a valid version of the form `MAJOR.MINOR.PATCH`, optionally followed by `-PRERELEASE`, \
+optionally followed by `+BUILD`. MAJOR, MINOR and PATCH are non-negative integers without leading zeros. \
+PRERELEASE and BUILD are each one or more dot-separated identifiers made of ASCII letters, digits and \
+hyphens. The pre-release starts at the first `-` after PATCH, and the build starts at the first `+`; \
+identifiers may themselves contain hyphens (`1.0.0-x-y` has the single pre-release identifier `x-y`), \
+and a build may contain hyphens too.
+
+Precedence:
+
+1. Compare MAJOR, then MINOR, then PATCH numerically.
+2. If those are equal, a version without a pre-release is greater than one with a pre-release: \
+`2.0.0-rc.1` < `2.0.0`.
+3. If both have a pre-release, compare their identifiers left to right. An identifier made only of digits \
+is numeric and compares numerically (`rc.9` < `rc.10`). Any other identifier compares by ASCII value, \
+character by character. A numeric identifier is always lower than a non-numeric one. The first identifier \
+that differs decides. If every identifier of the shorter pre-release equals the corresponding one of \
+the longer, the longer pre-release is greater (`alpha` < `alpha.1`).
+4. BUILD is ignored completely: versions that differ only in build metadata are equal.
+
+Return the `int` `-1` if `a` has lower precedence than `b`, `0` if equal, and `1` if greater.
+"""

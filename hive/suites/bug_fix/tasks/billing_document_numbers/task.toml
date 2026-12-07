@@ -1,0 +1,15 @@
+id = "billing_document_numbers"
+split = "validation"
+difficulty = "hard"
+theme = "shared_state"
+entry = "billing.py"
+function = "issue_documents"
+symptom = """
+Accounts payable is rejecting our invoices because several of them carry the same number. In a batch with \
+more than one invoice, every invoice comes out with the batch's first invoice number, and credit notes repeat \
+their first number in the same way. A batch with just one document of each kind looks right.
+
+Every document must take the next number of its own sequence, as the code's docstrings describe, including \
+the kinds that share a sequence and the kinds that have their own, and numbering must restart at 1 for each \
+batch.
+"""

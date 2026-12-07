@@ -1,0 +1,8 @@
+# api-gateway
+
+team = "fulfilment"
+port = 7000
+
+[deploy]
+replicas = 6
+memory_mb = 2048

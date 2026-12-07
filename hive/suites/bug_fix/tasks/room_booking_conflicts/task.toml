@@ -1,0 +1,13 @@
+id = "room_booking_conflicts"
+split = "heldout"
+difficulty = "easy"
+theme = "ordering_boundaries"
+entry = "bookings.py"
+function = "find_conflicts"
+symptom = """
+The office manager runs `find_conflicts` every evening on the next day's room bookings, and it keeps reporting \
+clashes that aren't real. A meeting in the Atrium from 13:00 to 14:00 followed by another in the Atrium from \
+14:00 to 14:45 is flagged as a conflict, although the first group leaves as the second arrives. Bookings that \
+really do overlap, even by a single minute, must still be reported, and bookings in different rooms never \
+conflict.
+"""

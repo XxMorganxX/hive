@@ -1,0 +1,7 @@
+id = "cdn_tenant_bandwidth"
+split = "search"
+difficulty = "medium"
+theme = "logs"
+question = "Which tenant was billed for the most CDN bandwidth in October 2026, across both CDN providers? Give the tenant's name as written in the tenant config."
+answers = ["Tidewater Games"]
+numeric = false

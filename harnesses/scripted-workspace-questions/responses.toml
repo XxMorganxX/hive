@@ -1,0 +1,13 @@
+# TEST DOUBLE, not a real agent: the scripted adapter replays these canned outputs
+# verbatim and calls no model. This seed exists so `hive run` can exercise the whole
+# loop with zero spend.
+#
+# It is deliberately mid-range on the search split: incident_error_count is answered
+# correctly and upload_quota_overage incorrectly (it forgot to skip service accounts).
+# Only search-split task ids appear here (P7; tests/test_experiments.py checks it).
+
+default = "ANSWER: unknown"
+
+[responses]
+"incident_error_count" = "Window from deploys.csv, tag pay-api from config/services.toml, both log files.\nANSWER: 29"
+"upload_quota_overage" = "Summed October puts per team against plans.ini quotas.\nANSWER: 432"

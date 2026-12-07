@@ -1,0 +1,116 @@
+{
+  "accounts": [
+    {
+      "id": "AC-1001",
+      "name": "Linden Street Laundry",
+      "tariff": "commercial",
+      "meters": [
+        {
+          "meter_id": "M-3301",
+          "multiplier": 1,
+          "installed": "2021-04-12",
+          "removed": null,
+          "initial_register": 0.0
+        },
+        {
+          "meter_id": "M-3307",
+          "multiplier": 20,
+          "installed": "2019-02-03",
+          "removed": "2026-10-17",
+          "initial_register": 0.0
+        },
+        {
+          "meter_id": "M-3412",
+          "multiplier": 20,
+          "installed": "2026-10-17",
+          "removed": null,
+          "initial_register": 3.5
+        }
+      ]
+    },
+    {
+      "id": "AC-1002",
+      "name": "Linden Street Bakery",
+      "tariff": "commercial",
+      "meters": [
+        {
+          "meter_id": "M-3302",
+          "multiplier": 1,
+          "installed": "2020-08-01",
+          "removed": null,
+          "initial_register": 0.0
+        }
+      ]
+    },
+    {
+      "id": "AC-1003",
+      "name": "Birch Court Apartments",
+      "tariff": "residential",
+      "meters": [
+        {
+          "meter_id": "M-3420",
+          "multiplier": 1,
+          "installed": "2018-05-20",
+          "removed": null,
+          "initial_register": 0.0
+        },
+        {
+          "meter_id": "M-3421",
+          "multiplier": 1,
+          "installed": "2018-05-20",
+          "removed": null,
+          "initial_register": 0.0
+        },
+        {
+          "meter_id": "M-3422",
+          "multiplier": 1,
+          "installed": "2018-05-20",
+          "removed": null,
+          "initial_register": 0.0
+        },
+        {
+          "meter_id": "M-3423",
+          "multiplier": 1,
+          "installed": "2018-05-20",
+          "removed": null,
+          "initial_register": 0.0
+        }
+      ]
+    },
+    {
+      "id": "AC-1004",
+      "name": "Quayside Cold Storage",
+      "tariff": "commercial",
+      "meters": [
+        {
+          "meter_id": "M-3350",
+          "multiplier": 40,
+          "installed": "2022-01-15",
+          "removed": null,
+          "initial_register": 0.0
+        },
+        {
+          "meter_id": "M-3351",
+          "multiplier": 40,
+          "installed": "2022-01-15",
+          "removed": null,
+          "initial_register": 0.0
+        }
+      ]
+    },
+    {
+      "id": "AC-1005",
+      "name": "Linden Street Library",
+      "tariff": "commercial",
+      "meters": [
+        {
+          "meter_id": "M-3310",
+          "multiplier": 1,
+          "installed": "2017-11-30",
+          "removed": null,
+          "initial_register": 0.0
+        }
+      ]
+    }
+  ]
+}

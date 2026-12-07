@@ -1,0 +1,7 @@
+# notifications
+
+team = "discovery"
+port = 7080
+
+[deploy]
+memory_mb = 2048

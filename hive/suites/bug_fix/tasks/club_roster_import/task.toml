@@ -1,0 +1,16 @@
+id = "club_roster_import"
+split = "search"
+difficulty = "easy"
+theme = "parsing"
+entry = "roster.py"
+function = "import_roster"
+symptom = """
+Importing the sign-up sheet loses members. The sheet is exported as tab-separated text, and after an \
+import the volunteer coordinator found that most people with a two-part name, such as Katherine Johnson, \
+were counted as rejected rows, and so were people who had left an optional column such as the team \
+blank. Members with one-word names and every column filled in are imported correctly.
+
+The export separates fields with exactly one tab, so an empty field shows up as two tabs in a row or as \
+a tab at the end of the line, and spaces inside a field are part of its value. The function docstrings \
+describe the import rules.
+"""

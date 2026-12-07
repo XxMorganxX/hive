@@ -1,0 +1,16 @@
+id = "print_page_selection"
+split = "heldout"
+difficulty = "hard"
+theme = "parsing"
+entry = "print_job.py"
+function = "pages_to_print"
+symptom = """
+The print dialog sends the wrong pages when the user asks to skip some. Selecting pages "1-12" and skipping \
+"5-8" should print pages 1 to 4 and 9 to 12, but the job prints pages 1 to 5 and 8 to 12, so pages 5 and 8 come \
+out although they were skipped. Skipping one page, like "3", has no effect at all. Some selections also lose \
+pages before anything is skipped, and the page list shown in the dialog sometimes splits a run of consecutive \
+pages into two items. A selection of plain ranges such as "1-5, 20-30" with nothing skipped is handled \
+correctly.
+
+Page ranges are inclusive at both ends everywhere in this program, as its documentation says.
+"""

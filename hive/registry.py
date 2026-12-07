@@ -35,6 +35,8 @@ BUILTINS: dict[str, dict[str, str]] = {
     "suite": {
         "exact_answer": "hive.suites.exact_answer:ExactAnswerSuite",
         "python_functions": "hive.suites.python_functions:PythonFunctionsSuite",
+        "bug_fix": "hive.suites.bug_fix:BugFixSuite",
+        "workspace_questions": "hive.suites.workspace_questions:WorkspaceQuestionsSuite",
     },
     "overseer": {
         "claude_code": "hive.overseers.claude_code:ClaudeCodeOverseer",

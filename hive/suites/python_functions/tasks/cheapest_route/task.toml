@@ -1,0 +1,26 @@
+id = "cheapest_route"
+split = "validation"
+difficulty = "hard"
+theme = "graphs_grids"
+function = "cheapest_route"
+description = """
+`cheapest_route(edges: list[list], start: str, goal: str) -> list | None` finds the cheapest route through a \
+directed graph, with fixed rules for breaking ties.
+
+Each entry of `edges` is `[source, target, cost]`: a one-way edge from the node named `source` to the node \
+named `target` (both strings) costing `cost`, a non-negative `int`. Costs may be `0`. The same pair of nodes \
+may be joined by several edges with different costs, and the graph may contain cycles. A route is a list of \
+nodes where each consecutive pair is joined by an edge in that direction; its cost is the sum of the edge costs \
+it uses, taking the cheapest edge between each consecutive pair.
+
+Choose the route from `start` to `goal` by these rules, in order:
+
+1. the lowest total cost;
+2. among routes with that cost, the fewest edges;
+3. among those, the route that is smallest as a list of node names, comparing node by node from the start \
+with ordinary Python string comparison (`<` on `str`).
+
+Return `[total_cost, route]`, where `route` is the list of node names from `start` to `goal`. If \
+`start == goal`, return `[0, [start]]`, even when that name appears in no edge. If no route exists, return \
+`None`.
+"""

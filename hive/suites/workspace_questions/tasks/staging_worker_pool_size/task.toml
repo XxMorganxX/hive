@@ -1,0 +1,7 @@
+id = "staging_worker_pool_size"
+split = "validation"
+difficulty = "easy"
+theme = "config"
+question = "What is the effective worker pool size for the staging environment?"
+answers = ["6"]
+numeric = true

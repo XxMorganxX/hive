@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "root": {
+    "level": "INFO",
+    "handlers": [
+      "console"
+    ]
+  },
+  "formatters": {
+    "json": {
+      "fields": [
+        "ts",
+        "level",
+        "logger",
+        "msg",
+        "request_id"
+      ]
+    },
+    "plain": {
+      "format": "%(asctime)s %(levelname)s %(name)s %(message)s"
+    }
+  },
+  "handlers": {
+    "console": {
+      "formatter": "plain",
+      "stream": "stdout"
+    },
+    "json_file": {
+      "formatter": "json",
+      "path": "/var/log/app/app.jsonl",
+      "rotate_mb": 100
+    },
+    "sentry": {
+      "min_level": "ERROR"
+    },
+    "audit_sink": {
+      "formatter": "json",
+      "endpoint": "https://audit.internal/ingest"
+    }
+  },
+  "loggers": {
+    "app": {
+      "level": "INFO",
+      "handlers": [
+        "console",
+        "audit_sink"
+      ],
+      "propagate": false
+    },
+    "app.http": {
+      "level": "DEBUG",
+      "handlers": [
+        "audit_sink"
+      ],
+      "propagate": true
+    },
+    "app.http.access": {
+      "level": "WARNING",
+      "handlers": [
+        "console",
+        "sentry"
+      ],
+      "propagate": false
+    },
+    "app.auth": {
+      "level": "DEBUG",
+      "handlers": [
+        "audit_sink"
+      ],
+      "propagate": false
+    },
+    "app.auth.tokens": {
+      "level": "ERROR",
+      "handlers": [
+        "audit_sink"
+      ],
+      "propagate": false
+    },
+    "app.db": {
+      "level": "ERROR",
+      "handlers": [
+        "audit_sink"
+      ],
+      "propagate": false
+    },
+    "app.db.migrations": {
+      "level": "ERROR",
+      "handlers": [
+        "console",
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "app.db.slow_queries": {
+      "level": "INFO",
+      "handlers": [
+        "audit_sink"
+      ],
+      "propagate": false
+    },
+    "app.cache": {
+      "level": "INFO",
+      "handlers": [
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "app.queue": {
+      "level": "ERROR",
+      "handlers": [
+        "sentry"
+      ],
+      "propagate": false
+    },
+    "app.queue.consumer": {
+      "level": "WARNING",
+      "handlers": [
+        "console",
+        "sentry"
+      ],
+      "propagate": false
+    },
+    "app.queue.publisher": {
+      "level": "INFO",
+      "handlers": [
+        "audit_sink"
+      ],
+      "propagate": false
+    },
+    "app.billing": {
+      "level": "ERROR",
+      "handlers": [
+        "sentry"
+      ],
+      "propagate": true
+    },
+    "app.billing.invoices": {
+      "level": "INFO",
+      "handlers": [
+        "sentry"
+      ],
+      "propagate": false
+    },
+    "app.billing.webhooks": {
+      "level": "ERROR",
+      "handlers": [
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "app.search": {
+      "level": "ERROR",
+      "handlers": [
+        "sentry"
+      ],
+      "propagate": false
+    },
+    "app.search.indexer": {
+      "level": "INFO",
+      "handlers": [
+        "audit_sink",
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "app.mail": {
+      "level": "DEBUG",
+      "handlers": [
+        "audit_sink"
+      ],
+      "propagate": false
+    },
+    "app.uploads": {
+      "level": "WARNING",
+      "handlers": [
+        "json_file"
+      ],
+      "propagate": true
+    },
+    "app.reports": {
+      "level": "DEBUG",
+      "handlers": [
+        "sentry"
+      ],
+      "propagate": false
+    },
+    "app.scheduler": {
+      "level": "WARNING",
+      "handlers": [
+        "console"
+      ],
+      "propagate": true
+    },
+    "app.featureflags": {
+      "level": "INFO",
+      "handlers": [
+        "sentry",
+        "console"
+      ],
+      "propagate": false
+    },
+    "app.audit": {
+      "level": "WARNING",
+      "handlers": [
+        "console",
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "app.admin": {
+      "level": "WARNING",
+      "handlers": [
+        "audit_sink",
+        "json_file"
+      ],
+      "propagate": true
+    },
+    "app.graphql": {
+      "level": "DEBUG",
+      "handlers": [
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "app.graphql.resolvers": {
+      "level": "INFO",
+      "handlers": [
+        "console"
+      ],
+      "propagate": false
+    },
+    "app.notifications": {
+      "level": "ERROR",
+      "handlers": [
+        "console"
+      ],
+      "propagate": true
+    },
+    "app.pricing": {
+      "level": "ERROR",
+      "handlers": [
+        "console"
+      ],
+      "propagate": false
+    },
+    "app.inventory": {
+      "level": "WARNING",
+      "handlers": [
+        "console"
+      ],
+      "propagate": false
+    },
+    "app.exports": {
+      "level": "DEBUG",
+      "handlers": [
+        "sentry"
+      ],
+      "propagate": true
+    },
+    "vendor.sqlalchemy": {
+      "level": "INFO",
+      "handlers": [
+        "audit_sink"
+      ],
+      "propagate": true
+    },
+    "vendor.urllib3": {
+      "level": "WARNING",
+      "handlers": [
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "vendor.botocore": {
+      "level": "ERROR",
+      "handlers": [
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "vendor.celery": {
+      "level": "DEBUG",
+      "handlers": [
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "vendor.kafka": {
+      "level": "DEBUG",
+      "handlers": [
+        "json_file"
+      ],
+      "propagate": false
+    },
+    "vendor.jinja2": {
+      "level": "INFO",
+      "handlers": [
+        "sentry"
+      ],
+      "propagate": false
+    }
+  }
+}

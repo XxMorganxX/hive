@@ -1,0 +1,15 @@
+[
+  {"args": [{"closed": {"open": "opened", "lock": "locked"}, "opened": {"close": "closed"}, "locked": {"unlock": "closed"}}, "closed", []], "kwargs": {}, "expected": ["closed"]},
+  {"args": [{"closed": {"open": "opened", "lock": "locked"}, "opened": {"close": "closed"}, "locked": {"unlock": "closed"}}, "closed", ["open", "close", "lock", "unlock"]], "kwargs": {}, "expected": ["closed", "opened", "closed", "locked", "closed"]},
+  {"args": [{"closed": {"open": "opened", "lock": "locked"}, "opened": {"close": "closed"}, "locked": {"unlock": "closed"}}, "closed", ["close", "open", "open", "lock"]], "kwargs": {}, "expected": ["closed", "closed", "opened", "opened", "opened"]},
+  {"args": [{"closed": {"open": "opened", "lock": "locked"}, "opened": {"close": "closed"}, "locked": {"unlock": "closed"}}, "locked", ["open", "unlock", "open"]], "kwargs": {}, "expected": ["locked", "locked", "closed", "opened"]},
+  {"args": [{"new": {"pay": "paid", "cancel": "cancelled"}, "paid": {"ship": "shipped", "refund": "refunded"}, "shipped": {"deliver": "delivered"}}, "new", ["pay", "ship", "deliver", "refund", "pay"]], "kwargs": {}, "expected": ["new", "paid", "shipped", "delivered"]},
+  {"args": [{"new": {"pay": "paid", "cancel": "cancelled"}, "paid": {"ship": "shipped", "refund": "refunded"}, "shipped": {"deliver": "delivered"}}, "new", ["cancel", "pay", "ship"]], "kwargs": {}, "expected": ["new", "cancelled"]},
+  {"args": [{"new": {"pay": "paid", "cancel": "cancelled"}, "paid": {"ship": "shipped", "refund": "refunded"}, "shipped": {"deliver": "delivered"}}, "delivered", ["pay"]], "kwargs": {}, "expected": ["delivered"]},
+  {"args": [{"new": {"pay": "paid", "cancel": "cancelled"}, "paid": {"ship": "shipped", "refund": "refunded"}, "shipped": {"deliver": "delivered"}}, "paid", ["deliver", "ship", "ship"]], "kwargs": {}, "expected": ["paid", "paid", "shipped", "shipped"]},
+  {"args": [{"red": {"tick": "green"}, "green": {"tick": "yellow"}, "yellow": {"tick": "red"}}, "red", ["tick", "tick", "tick", "tick", "tick", "tick", "tick"]], "kwargs": {}, "expected": ["red", "green", "yellow", "red", "green", "yellow", "red", "green"]},
+  {"args": [{"red": {"tick": "green"}, "green": {"tick": "yellow"}, "yellow": {"tick": "red"}}, "red", ["Tick", "tick", "TICK"]], "kwargs": {}, "expected": ["red", "red", "green", "green"]},
+  {"args": [{}, "idle", ["go", "stop"]], "kwargs": {}, "expected": ["idle"]},
+  {"args": [{"a": {}}, "a", ["x", "y"]], "kwargs": {}, "expected": ["a", "a", "a"]},
+  {"args": [{"a": {"go": "b"}, "b": {"go": "a", "end": "z"}}, "a", ["go", "go", "go", "end", "go", "go"]], "kwargs": {}, "expected": ["a", "b", "a", "b", "z"]}
+]

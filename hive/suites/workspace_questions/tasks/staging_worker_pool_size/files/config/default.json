@@ -1,0 +1,87 @@
+{
+  "service": {
+    "name": "ledger-sync",
+    "port": 7300,
+    "shutdown_grace_seconds": 25
+  },
+  "database": {
+    "host": "pg.internal",
+    "port": 5432,
+    "name": "ledger",
+    "pool_size": 12,
+    "pool_timeout_seconds": 5,
+    "replica": {
+      "host": "pg-ro.internal",
+      "pool_size": 8
+    }
+  },
+  "queue": {
+    "broker": "amqp://mq.internal:5672",
+    "exchange": "ledger.events",
+    "prefetch": 20,
+    "dead_letter": {
+      "enabled": true,
+      "max_redeliveries": 6
+    }
+  },
+  "worker": {
+    "pool_size": 6,
+    "max_tasks_per_child": 500,
+    "task_timeout_seconds": 90,
+    "queues": [
+      "ledger.default",
+      "ledger.reconcile"
+    ],
+    "heartbeat_seconds": 15,
+    "autoscale": {
+      "enabled": false,
+      "min": 2,
+      "max": 10
+    }
+  },
+  "scheduler": {
+    "pool_size": 2,
+    "tick_seconds": 30,
+    "timezone": "UTC"
+  },
+  "http_client": {
+    "connect_timeout_ms": 1500,
+    "read_timeout_ms": 8000,
+    "max_connections": 64,
+    "retries": {
+      "count": 3,
+      "backoff_ms": 250
+    }
+  },
+  "exporters": {
+    "statsd": {
+      "host": "statsd.internal",
+      "port": 8125,
+      "prefix": "ledger_sync"
+    },
+    "tracing": {
+      "enabled": true,
+      "sample_rate": 0.05
+    }
+  },
+  "reconcile": {
+    "batch_size": 1000,
+    "lookback_days": 3,
+    "currencies": [
+      "USD",
+      "EUR",
+      "GBP",
+      "JPY",
+      "CAD"
+    ]
+  },
+  "logging": {
+    "level": "info",
+    "json": true,
+    "redact_fields": [
+      "iban",
+      "card_number",
+      "account_holder"
+    ]
+  }
+}

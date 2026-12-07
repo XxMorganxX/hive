@@ -1,0 +1,19 @@
+[
+  {"args": [{}, {}], "kwargs": {}, "expected": {}},
+  {"args": [{"a": 1, "b": 2}, {}], "kwargs": {}, "expected": {"a": 1, "b": 2}},
+  {"args": [{}, {"a": 1, "b": {"c": 2}}], "kwargs": {}, "expected": {"a": 1, "b": {"c": 2}}},
+  {"args": [{"a": 1, "b": 2}, {"b": 3, "c": 4}], "kwargs": {}, "expected": {"a": 1, "b": 3, "c": 4}},
+  {"args": [{"db": {"host": "h", "port": 5432}}, {"db": {"port": 6543, "user": "app"}}], "kwargs": {}, "expected": {"db": {"host": "h", "port": 6543, "user": "app"}}},
+  {"args": [{"a": 1, "b": 2}, {"a": null}], "kwargs": {}, "expected": {"b": 2}},
+  {"args": [{"a": 1}, {"missing": null}], "kwargs": {}, "expected": {"a": 1}},
+  {"args": [{"x": {"y": {"z": 1, "w": 2}}}, {"x": {"y": {"w": null, "v": 3}}}], "kwargs": {}, "expected": {"x": {"y": {"z": 1, "v": 3}}}},
+  {"args": [{"tags": ["a", "b"]}, {"tags": ["c"]}], "kwargs": {}, "expected": {"tags": ["c"]}},
+  {"args": [{"a": 5}, {"a": {"b": 1}}], "kwargs": {}, "expected": {"a": {"b": 1}}},
+  {"args": [{"a": {"b": 1}}, {"a": 7}], "kwargs": {}, "expected": {"a": 7}},
+  {"args": [{"keep": null, "n": 1}, {"n": 2}], "kwargs": {}, "expected": {"keep": null, "n": 2}},
+  {"args": [{"svc": {"opts": {"retry": 3}}}, {"svc": {"opts": null, "name": "s"}}], "kwargs": {}, "expected": {"svc": {"name": "s"}}},
+  {"args": [{"a": 1}, {"new": {"x": null, "y": 2, "z": {"q": null}}}], "kwargs": {}, "expected": {"a": 1, "new": {"y": 2, "z": {}}}},
+  {"args": [{"a": {"b": {"c": 1}}, "d": [1, {"e": 2}]}, {"a": {"b": {"c": {"deep": true}}}, "d": [3]}], "kwargs": {}, "expected": {"a": {"b": {"c": {"deep": true}}}, "d": [3]}},
+  {"args": [{"a": "x", "b": {"c": false}}, {"b": {"c": 0}, "a": ""}], "kwargs": {}, "expected": {"a": "", "b": {"c": 0}}},
+  {"args": [{"a": 5, "b": 1}, {"a": {"x": null, "y": [null]}}], "kwargs": {}, "expected": {"a": {"y": [null]}, "b": 1}}
+]

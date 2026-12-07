@@ -1,0 +1,13 @@
+room_id,building,floor,capacity
+HS-4,Harborside,3,60
+LV-2,Lakeview,2,200
+HS-2,Harborside,1,40
+AX-2,Annex,1,80
+LV-5,Lakeview,2,60
+HS-1,Harborside,2,200
+LV-1,Lakeview,2,40
+LV-4,Lakeview,1,200
+AX-1,Annex,1,120
+LV-3,Lakeview,1,120
+HS-3,Harborside,1,40
+AX-3,Annex,2,80

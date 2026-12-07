@@ -1,0 +1,17 @@
+id = "league_table_tiebreaks"
+split = "search"
+difficulty = "hard"
+theme = "ordering_boundaries"
+entry = "standings.py"
+function = "final_table"
+symptom = """
+The league secretary checked the final table by hand, and our order of the clubs that finished level on \
+points is wrong whenever three or more of them are level. This season three clubs finished on 10 points. \
+The rules say to settle their order with a mini-table of the matches among the clubs that are level, and \
+the secretary's working puts those three clubs in a different order from the one we published. Sometimes \
+the published order of a three-way tie even changes when the same results are listed in a different order. \
+Tables where no more than two clubs are level on points agree with the secretary's.
+
+The tie-breaking rules are the ones in the docstring of `final_table`, and they must be applied exactly as \
+written for ties between any number of teams.
+"""

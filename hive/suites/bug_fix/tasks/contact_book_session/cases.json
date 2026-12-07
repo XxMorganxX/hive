@@ -1,0 +1,1007 @@
+[
+  {
+    "args": [
+      [
+        {
+          "id": "c1",
+          "name": "Ana Ruiz",
+          "emails": [
+            "ana@home.test"
+          ]
+        }
+      ],
+      [
+        [
+          "set",
+          "c1",
+          "name",
+          "Ana R. Ruiz"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "saved",
+          "c1"
+        ],
+        [
+          "dirty"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "c1"
+      ],
+      [
+        "c1"
+      ],
+      {
+        "id": "c1",
+        "name": "Ana R. Ruiz",
+        "emails": [
+          "ana@home.test"
+        ]
+      },
+      []
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "c1",
+          "name": "Ana Ruiz",
+          "emails": [
+            "ana@home.test"
+          ]
+        }
+      ],
+      [
+        [
+          "append",
+          "c1",
+          "emails",
+          "ana@work.test"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "saved",
+          "c1"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "c1"
+      ],
+      [
+        "c1"
+      ],
+      {
+        "id": "c1",
+        "name": "Ana Ruiz",
+        "emails": [
+          "ana@home.test",
+          "ana@work.test"
+        ]
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "c2",
+          "name": "Ben Okafor",
+          "phone": {
+            "home": "555-0101"
+          }
+        }
+      ],
+      [
+        [
+          "put",
+          "c2",
+          "phone",
+          "mobile",
+          "555-0199"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "c2"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "c2"
+      ],
+      {
+        "id": "c2",
+        "name": "Ben Okafor",
+        "phone": {
+          "home": "555-0101"
+        }
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "c3",
+          "name": "Cleo Park",
+          "emails": []
+        }
+      ],
+      [
+        [
+          "set",
+          "c3",
+          "name",
+          "Cleo Park-Lee"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "c3"
+        ],
+        [
+          "dirty"
+        ]
+      ]
+    ],
+    "expected": [
+      {
+        "id": "c3",
+        "name": "Cleo Park",
+        "emails": []
+      },
+      []
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "c4",
+          "name": "Dev Shah",
+          "emails": [
+            "dev@a.test"
+          ]
+        },
+        {
+          "id": "c5",
+          "name": "Eli Stone",
+          "emails": [
+            "eli@b.test"
+          ]
+        }
+      ],
+      [
+        [
+          "set",
+          "c5",
+          "name",
+          "Eli Stone Jr"
+        ],
+        [
+          "append",
+          "c4",
+          "emails",
+          "dev@c.test"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "saved",
+          "c4"
+        ],
+        [
+          "saved",
+          "c5"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "c4",
+        "c5"
+      ],
+      [
+        "c4",
+        "c5"
+      ],
+      {
+        "id": "c4",
+        "name": "Dev Shah",
+        "emails": [
+          "dev@a.test",
+          "dev@c.test"
+        ]
+      },
+      {
+        "id": "c5",
+        "name": "Eli Stone Jr",
+        "emails": [
+          "eli@b.test"
+        ]
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "c6",
+          "name": "Fay Wong",
+          "emails": [
+            "fay@a.test"
+          ]
+        }
+      ],
+      [
+        [
+          "set",
+          "c6",
+          "name",
+          "Fay W."
+        ],
+        [
+          "commit"
+        ],
+        [
+          "append",
+          "c6",
+          "emails",
+          "fay@b.test"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "saved",
+          "c6"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "c6"
+      ],
+      [
+        "c6"
+      ],
+      [
+        "c6"
+      ],
+      {
+        "id": "c6",
+        "name": "Fay W.",
+        "emails": [
+          "fay@a.test",
+          "fay@b.test"
+        ]
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "c7",
+          "name": "Gus Ito",
+          "tags": [
+            "vip"
+          ]
+        }
+      ],
+      [
+        [
+          "set",
+          "c7",
+          "name",
+          "Gus I."
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "append",
+          "c7",
+          "tags",
+          "press"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "c7"
+        ],
+        [
+          "dirty"
+        ]
+      ]
+    ],
+    "expected": [
+      {
+        "id": "c7",
+        "name": "Gus Ito",
+        "tags": [
+          "vip"
+        ]
+      },
+      []
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "c8",
+          "name": "Hana Berg",
+          "address": {
+            "city": "Oslo",
+            "lines": [
+              "Storgata 1"
+            ]
+          }
+        }
+      ],
+      [
+        [
+          "put",
+          "c8",
+          "address",
+          "city",
+          "Bergen"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "saved",
+          "c8"
+        ],
+        [
+          "put",
+          "c8",
+          "address",
+          "city",
+          "Tromso"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "c8"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "c8"
+      ],
+      {
+        "id": "c8",
+        "name": "Hana Berg",
+        "address": {
+          "city": "Bergen",
+          "lines": [
+            "Storgata 1"
+          ]
+        }
+      },
+      {
+        "id": "c8",
+        "name": "Hana Berg",
+        "address": {
+          "city": "Bergen",
+          "lines": [
+            "Storgata 1"
+          ]
+        }
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "c9",
+          "name": "Ivo Marx",
+          "emails": [
+            "ivo@a.test"
+          ]
+        }
+      ],
+      [
+        [
+          "dirty"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "c9"
+        ],
+        [
+          "saved",
+          "c9"
+        ]
+      ]
+    ],
+    "expected": [
+      [],
+      [],
+      {
+        "id": "c9",
+        "name": "Ivo Marx",
+        "emails": [
+          "ivo@a.test"
+        ]
+      },
+      {
+        "id": "c9",
+        "name": "Ivo Marx",
+        "emails": [
+          "ivo@a.test"
+        ]
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "d1",
+          "name": "Jin Cho",
+          "emails": [
+            "jin@a.test"
+          ]
+        }
+      ],
+      [
+        [
+          "append",
+          "d1",
+          "emails",
+          "jin@b.test"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "d1"
+        ],
+        [
+          "append",
+          "d1",
+          "emails",
+          "jin@c.test"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "saved",
+          "d1"
+        ]
+      ]
+    ],
+    "expected": [
+      {
+        "id": "d1",
+        "name": "Jin Cho",
+        "emails": [
+          "jin@a.test"
+        ]
+      },
+      [
+        "d1"
+      ],
+      {
+        "id": "d1",
+        "name": "Jin Cho",
+        "emails": [
+          "jin@a.test",
+          "jin@c.test"
+        ]
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "d2",
+          "name": "Kim Lund",
+          "emails": [
+            "kim@a.test"
+          ]
+        }
+      ],
+      [
+        [
+          "append",
+          "d2",
+          "emails",
+          "kim@b.test"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "append",
+          "d2",
+          "emails",
+          "kim@c.test"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "d2"
+        ],
+        [
+          "saved",
+          "d2"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "d2"
+      ],
+      {
+        "id": "d2",
+        "name": "Kim Lund",
+        "emails": [
+          "kim@a.test",
+          "kim@b.test"
+        ]
+      },
+      {
+        "id": "d2",
+        "name": "Kim Lund",
+        "emails": [
+          "kim@a.test",
+          "kim@b.test"
+        ]
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "d3",
+          "name": "Lea Moss",
+          "phone": {
+            "work": "555-0110"
+          }
+        },
+        {
+          "id": "d4",
+          "name": "Max Rowe",
+          "phone": {}
+        }
+      ],
+      [
+        [
+          "set",
+          "d3",
+          "name",
+          "Lea Moss-Kay"
+        ],
+        [
+          "put",
+          "d4",
+          "phone",
+          "home",
+          "555-0144"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "show",
+          "d3"
+        ],
+        [
+          "show",
+          "d4"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "d3",
+        "d4"
+      ],
+      [],
+      {
+        "id": "d3",
+        "name": "Lea Moss",
+        "phone": {
+          "work": "555-0110"
+        }
+      },
+      {
+        "id": "d4",
+        "name": "Max Rowe",
+        "phone": {}
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "d5",
+          "name": "Nia Holt",
+          "emails": [
+            "nia@a.test"
+          ]
+        }
+      ],
+      [
+        [
+          "set",
+          "d5",
+          "emails",
+          [
+            "nia@new.test"
+          ]
+        ],
+        [
+          "commit"
+        ],
+        [
+          "append",
+          "d5",
+          "emails",
+          "nia@extra.test"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "d5"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "d5"
+      ],
+      [
+        "d5"
+      ],
+      {
+        "id": "d5",
+        "name": "Nia Holt",
+        "emails": [
+          "nia@new.test"
+        ]
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "d6",
+          "name": "Oz Petit",
+          "address": {
+            "city": "Lyon",
+            "lines": [
+              "1 rue A"
+            ]
+          }
+        }
+      ],
+      [
+        [
+          "set",
+          "d6",
+          "name",
+          "Oz P."
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "put",
+          "d6",
+          "address",
+          "city",
+          "Nice"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "saved",
+          "d6"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "d6"
+      ],
+      [
+        "d6"
+      ],
+      {
+        "id": "d6",
+        "name": "Oz Petit",
+        "address": {
+          "city": "Nice",
+          "lines": [
+            "1 rue A"
+          ]
+        }
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "e1",
+          "name": "Pia Lind",
+          "emails": [
+            "pia@a.test"
+          ]
+        }
+      ],
+      [
+        [
+          "set",
+          "e1",
+          "name",
+          "Pia L."
+        ],
+        [
+          "set",
+          "e1",
+          "name",
+          "Pia Lind"
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "saved",
+          "e1"
+        ]
+      ]
+    ],
+    "expected": [
+      [],
+      [],
+      {
+        "id": "e1",
+        "name": "Pia Lind",
+        "emails": [
+          "pia@a.test"
+        ]
+      }
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "e2",
+          "name": "Quin Ford",
+          "city": "Leeds"
+        },
+        {
+          "id": "e3",
+          "name": "Rui Faro",
+          "city": "Porto"
+        }
+      ],
+      [
+        [
+          "set",
+          "e2",
+          "city",
+          "York"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "set",
+          "e3",
+          "city",
+          "Braga"
+        ],
+        [
+          "set",
+          "e2",
+          "city",
+          "Hull"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "e2"
+        ],
+        [
+          "show",
+          "e3"
+        ],
+        [
+          "saved",
+          "e2"
+        ],
+        [
+          "dirty"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "e2"
+      ],
+      {
+        "id": "e2",
+        "name": "Quin Ford",
+        "city": "York"
+      },
+      {
+        "id": "e3",
+        "name": "Rui Faro",
+        "city": "Porto"
+      },
+      {
+        "id": "e2",
+        "name": "Quin Ford",
+        "city": "York"
+      },
+      []
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "e4",
+          "name": "Sol Vega",
+          "emails": [
+            "sol@a.test"
+          ]
+        }
+      ],
+      [
+        [
+          "set",
+          "e4",
+          "emails",
+          [
+            "sol@b.test",
+            "sol@c.test"
+          ]
+        ],
+        [
+          "dirty"
+        ],
+        [
+          "rollback"
+        ],
+        [
+          "show",
+          "e4"
+        ],
+        [
+          "set",
+          "e4",
+          "nickname",
+          "Sunny"
+        ],
+        [
+          "commit"
+        ],
+        [
+          "saved",
+          "e4"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "e4"
+      ],
+      {
+        "id": "e4",
+        "name": "Sol Vega",
+        "emails": [
+          "sol@a.test"
+        ]
+      },
+      [
+        "e4"
+      ],
+      {
+        "id": "e4",
+        "name": "Sol Vega",
+        "emails": [
+          "sol@a.test"
+        ],
+        "nickname": "Sunny"
+      }
+    ],
+    "kwargs": {}
+  }
+]

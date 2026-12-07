@@ -1,0 +1,8 @@
+# reports
+
+team = "discovery"
+port = 7180
+
+[deploy]
+replicas = 4
+cpu_millicores = 250

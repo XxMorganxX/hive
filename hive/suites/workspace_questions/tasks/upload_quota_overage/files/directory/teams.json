@@ -1,0 +1,44 @@
+{
+  "teams": [
+    {
+      "id": "t01",
+      "name": "Atlas",
+      "plan": "growth"
+    },
+    {
+      "id": "t02",
+      "name": "Borealis",
+      "plan": "starter"
+    },
+    {
+      "id": "t03",
+      "name": "Cinder",
+      "plan": "growth"
+    },
+    {
+      "id": "t04",
+      "name": "Dunlin",
+      "plan": "scale"
+    },
+    {
+      "id": "t05",
+      "name": "Ember",
+      "plan": "starter"
+    },
+    {
+      "id": "t06",
+      "name": "Fjord",
+      "plan": "growth"
+    },
+    {
+      "id": "t07",
+      "name": "Gannet",
+      "plan": "starter"
+    },
+    {
+      "id": "t08",
+      "name": "Halcyon",
+      "plan": "scale"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[project]
+name = "acme-cli"
+version = "3.2.0"
+requires-python = ">=3.10"
+dependencies = []
+license = "MIT"

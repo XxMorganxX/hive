@@ -1,0 +1,10 @@
+id = "translator_monthly_invoice"
+split = "heldout"
+difficulty = "medium"
+theme = "finance"
+question = """
+What is the November 2026 invoice total for the translator Ines Moreau under the billing terms in the \
+notes? Give the amount in euros, rounded to two decimal places.
+"""
+answers = ["7639.22"]
+numeric = true

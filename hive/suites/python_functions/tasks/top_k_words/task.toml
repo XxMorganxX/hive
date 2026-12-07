@@ -1,5 +1,7 @@
 id = "top_k_words"
 split = "heldout"
+difficulty = "medium"
+theme = "text"
 function = "top_k_words"
 description = """
 `top_k_words(text: str, k: int) -> list[tuple[str, int]]` returns the `k` most frequent words with their counts.

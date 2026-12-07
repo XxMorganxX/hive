@@ -1,0 +1,4 @@
+[project]
+name = "accounting-core"
+version = "4.4.5"
+requires-python = ">=3.11"

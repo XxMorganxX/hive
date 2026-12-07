@@ -3,7 +3,7 @@
 Two kinds:
 
 - **Base images**, pulled and pinned by digest: the Python image that runs the egress sidecar
-  (hive/sandbox/egress.py) and stdlib verifiers such as python_functions' hidden-case runner.
+  (hive/sandbox/egress.py) and stdlib verifiers such as the hidden-case runner (hive/suites/hidden_cases/).
 - **Framework images**, built locally by scripts/build-images.sh from a Dockerfile in docker/
   and a small set of input files: Pi from docker/pi/ (its package-lock.json pins every npm
   package), Deep Agents and Strands from docker/python-framework/ with the same

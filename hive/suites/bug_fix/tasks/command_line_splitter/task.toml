@@ -1,0 +1,17 @@
+id = "command_line_splitter"
+split = "search"
+difficulty = "hard"
+theme = "parsing"
+entry = "cmdline.py"
+function = "split_command"
+symptom = """
+Saved commands in the job runner get the wrong arguments when an argument is only partly quoted. A user \
+saved `deploy --label="night build" --force` and the job received `--label=` and `night build` as two \
+separate arguments, where a shell gives the single argument `--label=night build`. Writing an apostrophe \
+the usual shell way, by closing the single quote, adding a quoted apostrophe and reopening it, breaks \
+the same way. Arguments that are entirely quoted, entirely unquoted or that use backslash escapes are \
+split correctly.
+
+`split_command` follows POSIX shell word splitting for the quoting forms its docstring lists: quoted and \
+unquoted pieces with no unquoted whitespace between them make up one argument.
+"""

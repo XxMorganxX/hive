@@ -1,0 +1,22 @@
+id = "calendar_difference"
+split = "search"
+difficulty = "hard"
+theme = "dates_intervals"
+function = "calendar_difference"
+description = """
+`calendar_difference(start: str, end: str) -> list[int]` returns the time from `start` to `end` as whole \
+years, months and days, the way an age or a contract term is stated.
+
+Both arguments are valid Gregorian dates written `"YYYY-MM-DD"`, with `start` on or before `end`. Use this \
+exact rule:
+
+1. Define `shift(start, k)` for `k >= 0` as the date `k` calendar months after `start`: move the month \
+forward `k` times (carrying into the year), keep the day of the month, and if that day does not exist in the \
+target month, use the last day of the target month instead. The shift is always computed from `start` \
+itself, never from an earlier shifted date. For example, shifting `2025-01-31` by 1 gives `2025-02-28`, and \
+by 2 gives `2025-03-31`.
+2. Let `M` be the largest `k >= 0` with `shift(start, k)` on or before `end`.
+3. The answer is `[M // 12, M % 12, D]`, where `D` is the number of days from `shift(start, M)` to `end`.
+
+Return a list of three non-negative integers: years, months, days. Equal dates give `[0, 0, 0]`.
+"""

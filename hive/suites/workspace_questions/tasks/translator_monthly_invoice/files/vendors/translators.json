@@ -1,0 +1,67 @@
+{
+  "translators": [
+    {
+      "id": "TR-11",
+      "name": "Ines Moreau",
+      "rates_eur_per_word": {
+        "en-fr": 0.09,
+        "en-de": 0.14,
+        "de-en": 0.14
+      }
+    },
+    {
+      "id": "TR-18",
+      "name": "Jonas Brandt",
+      "rates_eur_per_word": {
+        "en-de": 0.14,
+        "de-en": 0.13,
+        "en-fr": 0.14
+      }
+    },
+    {
+      "id": "TR-25",
+      "name": "Lucia Pardo",
+      "rates_eur_per_word": {
+        "en-es": 0.11,
+        "en-de": 0.14,
+        "en-it": 0.14
+      }
+    },
+    {
+      "id": "TR-32",
+      "name": "Ines Morel",
+      "rates_eur_per_word": {
+        "en-de": 0.12,
+        "en-es": 0.12,
+        "de-en": 0.13
+      }
+    },
+    {
+      "id": "TR-39",
+      "name": "Kenji Sato",
+      "rates_eur_per_word": {
+        "en-de": 0.09,
+        "en-fr": 0.13,
+        "en-es": 0.13
+      }
+    },
+    {
+      "id": "TR-46",
+      "name": "Marta Rossi",
+      "rates_eur_per_word": {
+        "en-de": 0.09,
+        "en-es": 0.1,
+        "en-it": 0.12
+      }
+    },
+    {
+      "id": "TR-53",
+      "name": "Ole Lund",
+      "rates_eur_per_word": {
+        "en-fr": 0.12,
+        "de-en": 0.12,
+        "fr-en": 0.13
+      }
+    }
+  ]
+}

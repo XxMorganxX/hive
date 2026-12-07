@@ -1,0 +1,23 @@
+# Local development overrides.
+
+# Sessions for regular (non-admin) users.
+[session]
+timeout_minutes = 720
+secure_cookie = false
+
+# Sessions for the /admin console. Shorter-lived on purpose.
+[admin_session]
+require_2fa = false
+timeout_minutes = 720
+
+[database]
+host = "localhost"
+pool_size = 2
+ssl_mode = "disable"
+
+[cache]
+host = "localhost"
+
+[logging]
+level = "debug"
+format = "text"

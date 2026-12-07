@@ -1,0 +1,12 @@
+[project]
+name = "acme-auth"
+version = "0.14.5"
+dependencies = [
+    "orjson>=3.10",
+    "click>=8.1",
+    "wirefmt~=1.8",
+    "boto3>=1.34",
+    "rich>=13",
+    "tenacity>=8.2",
+    "acme-common",
+]

@@ -1,0 +1,15 @@
+id = "text_message_parts"
+split = "heldout"
+difficulty = "hard"
+theme = "output_encoding"
+entry = "message_parts.py"
+function = "split_message"
+symptom = """
+Long notifications are being rejected by the SMS carrier. A notification too long for one message is sent as \
+numbered parts, each ending in a suffix like " (2/7)", and the carrier refuses any part longer than its limit. \
+Notifications that need up to nine parts go through, but once a notification needs ten or more parts, some of \
+its parts come out longer than the limit and the carrier rejects them.
+
+The parts must follow the splitting rules in the code's documentation exactly, including how many parts there \
+are and how much text each one carries, for notifications of any length.
+"""

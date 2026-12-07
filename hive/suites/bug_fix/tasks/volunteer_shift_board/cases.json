@@ -1,0 +1,703 @@
+[
+  {
+    "args": [
+      {
+        "sat-am": 3
+      },
+      [
+        [
+          "sign",
+          "sat-am",
+          "Rosa"
+        ],
+        [
+          "sign",
+          "sat-am",
+          "Ade"
+        ],
+        [
+          "status",
+          "sat-am"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        {
+          "signed": 2,
+          "left": 1
+        }
+      ],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "sat-am": 2
+      },
+      [
+        [
+          "sign",
+          "sat-am",
+          "Rosa"
+        ],
+        [
+          "sign",
+          "sat-am",
+          "Ade"
+        ],
+        [
+          "sign",
+          "sat-am",
+          "Mei"
+        ],
+        [
+          "sign",
+          "sat-am",
+          "Rosa"
+        ],
+        [
+          "door",
+          "sat-am"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Ade",
+          "Rosa"
+        ]
+      ],
+      "refused": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "sun-pm": 4
+      },
+      [
+        [
+          "sign",
+          "sun-pm",
+          "Tom"
+        ],
+        [
+          "sign",
+          "sun-pm",
+          "Bea"
+        ],
+        [
+          "withdraw",
+          "sun-pm",
+          "Zed"
+        ],
+        [
+          "withdraw",
+          "sun-pm",
+          "Tom"
+        ],
+        [
+          "sign",
+          "sun-pm",
+          "Cal"
+        ],
+        [
+          "sign",
+          "sun-pm",
+          "Tom"
+        ],
+        [
+          "briefing",
+          "sun-pm",
+          "Cal"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Cal",
+          "Bea",
+          "Tom"
+        ]
+      ],
+      "refused": [
+        2
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "sat-am": 2
+      },
+      [
+        [
+          "sign",
+          "mon-am",
+          "Ivy"
+        ],
+        [
+          "door",
+          "mon-am"
+        ],
+        [
+          "briefing",
+          "mon-am",
+          "Ivy"
+        ],
+        [
+          "status",
+          "mon-am"
+        ],
+        [
+          "sign",
+          "sat-am",
+          "Ivy"
+        ],
+        [
+          "briefing",
+          "sat-am",
+          "Noor"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [],
+        null,
+        null,
+        null
+      ],
+      "refused": [
+        0
+      ]
+    }
+  },
+  {
+    "args": [
+      {},
+      []
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "fri-pm": 3
+      },
+      [
+        [
+          "sign",
+          "fri-pm",
+          "Otto"
+        ],
+        [
+          "sign",
+          "fri-pm",
+          "Lena"
+        ],
+        [
+          "sign",
+          "fri-pm",
+          "Abe"
+        ],
+        [
+          "status",
+          "fri-pm"
+        ],
+        [
+          "withdraw",
+          "fri-pm",
+          "Lena"
+        ],
+        [
+          "status",
+          "fri-pm"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        {
+          "signed": 3,
+          "left": 0
+        },
+        {
+          "signed": 2,
+          "left": 1
+        }
+      ],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "sat-pm": 5
+      },
+      [
+        [
+          "sign",
+          "sat-pm",
+          "Wen"
+        ],
+        [
+          "sign",
+          "sat-pm",
+          "Ken"
+        ],
+        [
+          "door",
+          "sat-pm"
+        ],
+        [
+          "sign",
+          "sat-pm",
+          "Ana"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Ken",
+          "Wen"
+        ]
+      ],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "sat-pm": 5
+      },
+      [
+        [
+          "sign",
+          "sat-pm",
+          "Wen"
+        ],
+        [
+          "sign",
+          "sat-pm",
+          "Ken"
+        ],
+        [
+          "sign",
+          "sat-pm",
+          "Hal"
+        ],
+        [
+          "door",
+          "sat-pm"
+        ],
+        [
+          "briefing",
+          "sat-pm",
+          "Ken"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Hal",
+          "Ken",
+          "Wen"
+        ],
+        [
+          "Ken",
+          "Wen",
+          "Hal"
+        ]
+      ],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "sun-am": 4
+      },
+      [
+        [
+          "sign",
+          "sun-am",
+          "Pia"
+        ],
+        [
+          "sign",
+          "sun-am",
+          "Gus"
+        ],
+        [
+          "sign",
+          "sun-am",
+          "Dov"
+        ],
+        [
+          "briefing",
+          "sun-am",
+          "Dov"
+        ],
+        [
+          "briefing",
+          "sun-am",
+          "Gus"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Dov",
+          "Pia",
+          "Gus"
+        ],
+        [
+          "Gus",
+          "Pia",
+          "Dov"
+        ]
+      ],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "sun-am": 4
+      },
+      [
+        [
+          "sign",
+          "sun-am",
+          "Pia"
+        ],
+        [
+          "sign",
+          "sun-am",
+          "Gus"
+        ],
+        [
+          "briefing",
+          "sun-am",
+          "Gus"
+        ],
+        [
+          "withdraw",
+          "sun-am",
+          "Gus"
+        ],
+        [
+          "status",
+          "sun-am"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Gus",
+          "Pia"
+        ],
+        {
+          "signed": 1,
+          "left": 3
+        }
+      ],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "wed-pm": 3
+      },
+      [
+        [
+          "sign",
+          "wed-pm",
+          "Uli"
+        ],
+        [
+          "sign",
+          "wed-pm",
+          "Fen"
+        ],
+        [
+          "door",
+          "wed-pm"
+        ],
+        [
+          "sign",
+          "wed-pm",
+          "Bo"
+        ],
+        [
+          "door",
+          "wed-pm"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Fen",
+          "Uli"
+        ],
+        [
+          "Bo",
+          "Fen",
+          "Uli"
+        ]
+      ],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "thu-am": 4
+      },
+      [
+        [
+          "sign",
+          "thu-am",
+          "Sol"
+        ],
+        [
+          "sign",
+          "thu-am",
+          "Ari"
+        ],
+        [
+          "sign",
+          "thu-am",
+          "Nan"
+        ],
+        [
+          "briefing",
+          "thu-am",
+          "Nan"
+        ],
+        [
+          "door",
+          "thu-am"
+        ],
+        [
+          "status",
+          "thu-am"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Nan",
+          "Sol",
+          "Ari"
+        ],
+        [
+          "Ari",
+          "Nan",
+          "Sol"
+        ],
+        {
+          "signed": 3,
+          "left": 1
+        }
+      ],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "tue-am": 2,
+        "tue-pm": 2
+      },
+      [
+        [
+          "sign",
+          "tue-am",
+          "Yan"
+        ],
+        [
+          "door",
+          "tue-am"
+        ],
+        [
+          "sign",
+          "tue-pm",
+          "Eda"
+        ],
+        [
+          "sign",
+          "tue-pm",
+          "Yan"
+        ],
+        [
+          "door",
+          "tue-pm"
+        ],
+        [
+          "sign",
+          "tue-am",
+          "Lou"
+        ],
+        [
+          "briefing",
+          "tue-am",
+          "Yan"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Yan"
+        ],
+        [
+          "Eda",
+          "Yan"
+        ],
+        [
+          "Yan",
+          "Lou"
+        ]
+      ],
+      "refused": []
+    }
+  },
+  {
+    "args": [
+      {
+        "mon-pm": 2
+      },
+      [
+        [
+          "sign",
+          "mon-pm",
+          "Jo"
+        ],
+        [
+          "sign",
+          "mon-pm",
+          "Cy"
+        ],
+        [
+          "door",
+          "mon-pm"
+        ],
+        [
+          "withdraw",
+          "mon-pm",
+          "Jo"
+        ],
+        [
+          "sign",
+          "mon-pm",
+          "Max"
+        ],
+        [
+          "sign",
+          "mon-pm",
+          "Dee"
+        ],
+        [
+          "status",
+          "mon-pm"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Cy",
+          "Jo"
+        ],
+        {
+          "signed": 2,
+          "left": 0
+        }
+      ],
+      "refused": [
+        5
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "fri-am": 3
+      },
+      [
+        [
+          "sign",
+          "fri-am",
+          "Kai"
+        ],
+        [
+          "briefing",
+          "fri-am",
+          "Kai"
+        ],
+        [
+          "sign",
+          "fri-am",
+          "Rae"
+        ],
+        [
+          "sign",
+          "fri-am",
+          "Bex"
+        ],
+        [
+          "briefing",
+          "fri-am",
+          "Bex"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "printed": [
+        [
+          "Kai"
+        ],
+        [
+          "Bex",
+          "Kai",
+          "Rae"
+        ]
+      ],
+      "refused": []
+    }
+  }
+]

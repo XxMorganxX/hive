@@ -1,0 +1,16 @@
+id = "mail_relay_settings"
+split = "search"
+difficulty = "hard"
+theme = "parsing"
+entry = "settings.py"
+function = "parse_settings"
+symptom = """
+Quoted values in the mail relay's settings file are being cut short or rejected. An operator wrote \
+`footer = "Sent by ops ; do not reply"` and the relay reported that line as invalid, and \
+`banner = "Build #42 is live"` was rejected the same way. Quoting a value is supposed to protect \
+everything inside it, `#` and `;` included. Quoted values without those characters, quoted values \
+followed by a comment, and unquoted values with or without comments are all read correctly.
+
+The file format, including where an inline comment can start and how quoted values and their \
+escapes work, is described in the module docstring of the settings reader.
+"""

@@ -1,0 +1,16 @@
+id = "cash_register_change"
+split = "search"
+difficulty = "medium"
+theme = "money_numbers"
+entry = "register.py"
+function = "make_change"
+symptom = """
+Cashiers say the till sometimes shorts customers a cent. A customer who paid $10 for a $6.40 sale was \
+told to get $3.59 back and was handed three ones, two quarters, a nickel and four pennies, instead of \
+$3.60 as three ones, two quarters and a dime. It happens for some prices and not others. With penny-free \
+rounding turned on, the till still tells cashiers to hand out pennies, which those stores don't stock. Most \
+sales, including every sale paid with the exact amount, come out right.
+
+The till must hand back exactly the change described in the docstring of `make_change`, to the cent, for \
+every amount the terminal can send.
+"""

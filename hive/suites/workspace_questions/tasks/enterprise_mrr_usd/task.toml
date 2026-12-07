@@ -1,0 +1,10 @@
+id = "enterprise_mrr_usd"
+split = "search"
+difficulty = "hard"
+theme = "finance"
+question = """
+What was the Enterprise segment's monthly recurring revenue on 2026-09-30, as finance defines MRR in \
+the notes? Give it in US dollars, rounded to two decimal places.
+"""
+answers = ["383353.26"]
+numeric = true

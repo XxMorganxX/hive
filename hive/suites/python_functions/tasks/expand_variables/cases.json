@@ -1,0 +1,21 @@
+[
+  {"args": ["hello $name!", {"name": "Ada"}], "kwargs": {}, "expected": "hello Ada!"},
+  {"args": ["${greeting}, world", {"greeting": "Hi"}], "kwargs": {}, "expected": "Hi, world"},
+  {"args": ["$missing|", {}], "kwargs": {}, "expected": "|"},
+  {"args": ["cost: $$5", {}], "kwargs": {}, "expected": "cost: $5"},
+  {"args": ["${pre}fix vs $prefix", {"pre": "X", "prefix": "Y"}], "kwargs": {}, "expected": "Xfix vs Y"},
+  {"args": ["$xy_z-w", {"xy_z": "1", "xy": "2"}], "kwargs": {}, "expected": "1-w"},
+  {"args": ["${user:-guest}", {}], "kwargs": {}, "expected": "guest"},
+  {"args": ["${user:-guest}", {"user": ""}], "kwargs": {}, "expected": "guest"},
+  {"args": ["${user:-guest}", {"user": "root"}], "kwargs": {}, "expected": "root"},
+  {"args": ["${a:-${b:-deep}}", {}], "kwargs": {}, "expected": "deep"},
+  {"args": ["${a:-${b:-deep}}", {"b": "mid"}], "kwargs": {}, "expected": "mid"},
+  {"args": ["${x:-pre $y post}!", {"y": "Y"}], "kwargs": {}, "expected": "pre Y post!"},
+  {"args": ["${x:-$$}", {}], "kwargs": {}, "expected": "$"},
+  {"args": ["$ 1 $9 $- end$", {}], "kwargs": {}, "expected": "$ 1 $9 $- end$"},
+  {"args": ["{literal} braces}", {"literal": "no"}], "kwargs": {}, "expected": "{literal} braces}"},
+  {"args": ["$v", {"v": "$w", "w": "nope"}], "kwargs": {}, "expected": "$w"},
+  {"args": ["${p:-a}${q:-b}c", {"q": "Q"}], "kwargs": {}, "expected": "aQc"},
+  {"args": ["${a:-${b}x}y", {"b": "B"}], "kwargs": {}, "expected": "Bxy"},
+  {"args": ["${a:-}z", {}], "kwargs": {}, "expected": "z"}
+]

@@ -1,0 +1,1 @@
+**Accuracy.** Each trial scores 1.0 if the answer parsed from its final `ANSWER:` line matches an accepted answer after normalization, and 0.0 otherwise. A candidate's score is the mean over tasks and trials, with errored trials counted as 0. Higher is better.

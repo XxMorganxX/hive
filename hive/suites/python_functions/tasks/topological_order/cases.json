@@ -1,0 +1,16 @@
+[
+  {"args": [[], []], "kwargs": {}, "expected": []},
+  {"args": [["solo"], []], "kwargs": {}, "expected": ["solo"]},
+  {"args": [["pear", "apple", "mango"], []], "kwargs": {}, "expected": ["apple", "mango", "pear"]},
+  {"args": [["deploy", "build", "test"], [["build", "test"], ["test", "deploy"]]], "kwargs": {}, "expected": ["build", "test", "deploy"]},
+  {"args": [["zeta", "beta", "alpha", "gamma"], [["zeta", "alpha"], ["beta", "gamma"]]], "kwargs": {}, "expected": ["beta", "gamma", "zeta", "alpha"]},
+  {"args": [["c", "b", "a", "d"], [["c", "a"], ["c", "b"], ["d", "c"]]], "kwargs": {}, "expected": ["d", "c", "a", "b"]},
+  {"args": [["lint", "compile"], [["lint", "compile"], ["lint", "compile"], ["lint", "compile"]]], "kwargs": {}, "expected": ["lint", "compile"]},
+  {"args": [["x", "y", "z"], [["x", "y"], ["y", "z"], ["z", "x"]]], "kwargs": {}, "expected": null},
+  {"args": [["loop", "other"], [["loop", "loop"]]], "kwargs": {}, "expected": null},
+  {"args": [["m", "n", "o", "p"], [["m", "n"], ["o", "p"], ["p", "o"]]], "kwargs": {}, "expected": null},
+  {"args": [["beta", "Alpha", "Zulu", "apple"], []], "kwargs": {}, "expected": ["Alpha", "Zulu", "apple", "beta"]},
+  {"args": [["t10", "t2", "t1", "t3"], [["t3", "t1"]]], "kwargs": {}, "expected": ["t10", "t2", "t3", "t1"]},
+  {"args": [["wash", "dry", "fold", "iron", "sort", "pack", "label"], [["sort", "wash"], ["wash", "dry"], ["dry", "fold"], ["dry", "iron"], ["iron", "pack"], ["fold", "pack"], ["label", "pack"]]], "kwargs": {}, "expected": ["label", "sort", "wash", "dry", "fold", "iron", "pack"]},
+  {"args": [], "kwargs": {"tasks": ["k", "h", "e", "b", "j", "g", "d", "a", "i", "f", "c"], "dependencies": [["k", "a"], ["j", "b"], ["i", "c"], ["h", "d"], ["a", "e"], ["b", "e"], ["g", "f"], ["e", "f"], ["c", "f"], ["d", "k"]]}, "expected": ["g", "h", "d", "i", "c", "j", "b", "k", "a", "e", "f"]}
+]

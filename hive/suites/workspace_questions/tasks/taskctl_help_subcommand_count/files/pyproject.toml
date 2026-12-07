@@ -1,0 +1,19 @@
+[project]
+name = "taskctl"
+version = "4.3.0"
+requires-python = ">=3.11"
+
+[project.scripts]
+taskctl = "taskctl.main:app"
+
+[tool.taskctl]
+# Command modules loaded at startup. experimental and migrate_v1 ship but are not loaded.
+command_modules = [
+    "taskctl.commands.tasks",
+    "taskctl.commands.projects",
+    "taskctl.commands.labels",
+    "taskctl.commands.time",
+    "taskctl.commands.sync",
+    "taskctl.commands.config",
+    "taskctl.commands.auth",
+]

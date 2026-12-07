@@ -1,0 +1,17 @@
+id = "editor_event_hooks"
+split = "search"
+difficulty = "hard"
+theme = "shared_state"
+entry = "replay.py"
+function = "replay"
+symptom = """
+Plug-in authors report that the editor's event bus calls the wrong listeners when listeners change the \
+subscriptions while an event is being delivered. The clearest case: a plug-in registers a one-time listener \
+for an event, followed by an ordinary listener for the same event. The first time the event fires, the \
+one-time listener runs but the ordinary listener after it does not. Other reports describe a listener that \
+was added during delivery being called by that same delivery, and listeners being skipped after an earlier \
+listener unsubscribed something.
+
+The bus is meant to follow the DOM Standard's dispatch rules for EventTarget, as its docstring lists them. \
+Make every emit follow all of those rules, whatever the listeners subscribe or unsubscribe while it runs.
+"""

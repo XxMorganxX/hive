@@ -1,0 +1,32 @@
+# Code owners for the monorepo.
+#
+# Each line is a path pattern followed by the owning team. Patterns starting with "/" are
+# relative to the repository root; a pattern ending in "/" covers everything under that
+# directory. When several patterns match a file, the LAST matching pattern in this file
+# takes precedence.
+
+*                                   @acme/platform-leads
+*.md                                @acme/tech-writers
+*.toml                              @acme/build-infra
+
+/packages/accounting-core/          @acme/finance-platform
+/packages/billing/                  @acme/billing-squad
+/packages/payments-gateway/         @acme/payments-core
+/packages/reporting/                @acme/insights
+/packages/customer-portal/          @acme/web-experience
+/packages/notifications/            @acme/messaging
+/packages/shared-utils/             @acme/platform-leads
+/packages/tax-engine/               @acme/tax-compliance
+
+# Finer-grained ownership inside packages.
+/packages/accounting-core/src/accounting_core/journal/          @acme/journal-team
+/packages/accounting-core/src/accounting_core/reconciliation/   @acme/ledger-ops
+/packages/accounting-core/src/accounting_core/fx/               @acme/treasury
+/packages/billing/src/billing/ledger/                           @acme/finance-platform
+/packages/billing/src/billing/dunning/                          @acme/collections
+/packages/payments-gateway/src/payments_gateway/webhooks/       @acme/integrations
+/packages/reporting/src/reporting/exports/                      @acme/data-eng
+/packages/tax-engine/src/tax_engine/filings/                    @acme/tax-filings
+
+# Tests are reviewed by the QA guild in every package.
+/packages/*/tests/                  @acme/qa-guild

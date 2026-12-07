@@ -1,0 +1,61 @@
+# pi-workspace-questions-null: the null-control arm of pi-workspace-questions.toml on the workspace_questions suite (P9).
+# Identical to pi-workspace-questions.toml but for the name and [overseer] kind: the null overseer re-proposes
+# the incumbent unchanged, so the gap between the two arms is what the overseer adds over chance.
+# Every tunable for this experiment lives here; relative paths resolve against this file.
+#
+# [experiment]  name of the run directory, the seed harness, and where run outputs go
+# [model]       the frozen model under test, its reasoning effort and its price table (never part of a
+#               candidate, P3); every model call goes through HIVE's gateway, which computes cost from
+#               the prices (P12) and reads the key from OPENAI_API_KEY
+# [agent]       settings for the agent adapter the seed names (here Pi): pinned version, per-trial timeout
+# [suite]       which evaluation suite to score on
+# [evaluation]  trials per task (k) and how many trials run at once
+# [loop]        generations to search, the promotion margin, and the hard dollar cap for the whole run (P12)
+# [overseer]    the improvement strategy and its settings, including its own per-proposal dollar cap,
+#               plus the controller's brief, citation and scope settings (kept equal to the
+#               claude_code arm's so the two arms differ only in the overseer)
+# [execution]   where trials run: "docker" puts each trial in its own container whose only network
+#               path is the model gateway (build the images first: scripts/build-images.sh)
+
+[experiment]
+name = "pi-workspace-questions-null"
+seed_candidate = "../harnesses/pi-baseline"
+output_dir = "../experience"
+
+[model]
+provider = "openai"
+id = "gpt-5-nano"
+thinking = "low"
+prices = { input = 0.05, output = 0.40, cache_read = 0.005 }  # USD per million tokens for gpt-5-nano
+
+[agent]
+pi_version = "0.75.3"
+timeout_s = 300
+
+[suite]
+name = "workspace_questions"
+
+[evaluation]
+trials_per_task = 3
+concurrency = 4
+
+[loop]
+generations = 5
+promotion_margin = 0.05
+max_usd = 8.0
+
+[overseer]
+kind = "null"
+
+# The controller's own [overseer] keys (the plug-in never sees them): the children of the last
+# N generations go into the brief with their diffs and traces, capped in bytes; a changed child
+# whose RATIONALE.md cites no existing evidence is rejected unscored; and scopes = [] keeps one
+# unscoped proposal per generation (list scopes, e.g. ["topology", "single_agent"], for one
+# proposal each; the null control must then run with the same list).
+attempt_evidence_generations = 2
+attempt_evidence_max_bytes = 50_000_000
+require_citations = true
+scopes = []
+
+[execution]
+backend = "docker"

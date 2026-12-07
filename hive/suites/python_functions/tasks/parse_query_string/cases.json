@@ -1,0 +1,17 @@
+[
+  {"args": ["a=1&b=2"], "kwargs": {}, "expected": {"a": ["1"], "b": ["2"]}},
+  {"args": ["?a=1&a=2&b=3"], "kwargs": {}, "expected": {"a": ["1", "2"], "b": ["3"]}},
+  {"args": [""], "kwargs": {}, "expected": {}},
+  {"args": ["?"], "kwargs": {}, "expected": {}},
+  {"args": ["flag&x=1"], "kwargs": {}, "expected": {"flag": [""], "x": ["1"]}},
+  {"args": ["x=&y="], "kwargs": {}, "expected": {"x": [""], "y": [""]}},
+  {"args": ["&&a=1&&"], "kwargs": {}, "expected": {"a": ["1"]}},
+  {"args": ["q=hello+world&lang=en"], "kwargs": {}, "expected": {"q": ["hello world"], "lang": ["en"]}},
+  {"args": ["name=J%C3%BCrgen&city=K%c3%b6ln"], "kwargs": {}, "expected": {"name": ["Jürgen"], "city": ["Köln"]}},
+  {"args": ["expr=a%3Db%26c"], "kwargs": {}, "expected": {"expr": ["a=b&c"]}},
+  {"args": ["eq=a=b=c"], "kwargs": {}, "expected": {"eq": ["a=b=c"]}},
+  {"args": ["pct=100%&bad=%zz&ok=%41"], "kwargs": {}, "expected": {"pct": ["100%"], "bad": ["%zz"], "ok": ["A"]}},
+  {"args": ["=empty&first+key=v"], "kwargs": {}, "expected": {"": ["empty"], "first key": ["v"]}},
+  {"args": ["plus=%2B&space=%20"], "kwargs": {}, "expected": {"plus": ["+"], "space": [" "]}},
+  {"args": ["??x=1"], "kwargs": {}, "expected": {"?x": ["1"]}}
+]

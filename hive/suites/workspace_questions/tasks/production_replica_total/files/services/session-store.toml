@@ -1,0 +1,7 @@
+# session-store
+
+team = "discovery"
+port = 7190
+
+[deploy]
+cpu_millicores = 250

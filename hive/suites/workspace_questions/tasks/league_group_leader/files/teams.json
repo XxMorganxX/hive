@@ -1,0 +1,125 @@
+{
+  "season": "2026",
+  "teams": [
+    {
+      "id": "T14",
+      "name": "Ashford Rovers",
+      "group": "A"
+    },
+    {
+      "id": "T17",
+      "name": "Brookvale Town",
+      "group": "A"
+    },
+    {
+      "id": "T18",
+      "name": "Carrow Athletic",
+      "group": "A"
+    },
+    {
+      "id": "T19",
+      "name": "Dunmore United",
+      "group": "A"
+    },
+    {
+      "id": "T21",
+      "name": "Elmstead FC",
+      "group": "A"
+    },
+    {
+      "id": "T24",
+      "name": "Fenwick City",
+      "group": "A"
+    },
+    {
+      "id": "T25",
+      "name": "Glenrock Wanderers",
+      "group": "A"
+    },
+    {
+      "id": "T27",
+      "name": "Hollins Park",
+      "group": "A"
+    },
+    {
+      "id": "T30",
+      "name": "Harbor United",
+      "group": "B"
+    },
+    {
+      "id": "T31",
+      "name": "Ironbridge FC",
+      "group": "B"
+    },
+    {
+      "id": "T33",
+      "name": "Juniper Vale",
+      "group": "B"
+    },
+    {
+      "id": "T37",
+      "name": "Kestrel Town",
+      "group": "B"
+    },
+    {
+      "id": "T40",
+      "name": "Larkspur Athletic",
+      "group": "B"
+    },
+    {
+      "id": "T42",
+      "name": "Millbrook Rangers",
+      "group": "B"
+    },
+    {
+      "id": "T43",
+      "name": "Northgate Albion",
+      "group": "B"
+    },
+    {
+      "id": "T46",
+      "name": "Oakhurst Celtic",
+      "group": "B"
+    },
+    {
+      "id": "T47",
+      "name": "Pennant Rovers",
+      "group": "C"
+    },
+    {
+      "id": "T49",
+      "name": "Quarry Lane",
+      "group": "C"
+    },
+    {
+      "id": "T53",
+      "name": "Redwater City",
+      "group": "C"
+    },
+    {
+      "id": "T54",
+      "name": "Saltmarsh FC",
+      "group": "C"
+    },
+    {
+      "id": "T57",
+      "name": "Thornbury Town",
+      "group": "C"
+    },
+    {
+      "id": "T61",
+      "name": "Upton Wells",
+      "group": "C"
+    },
+    {
+      "id": "T62",
+      "name": "Valemont Athletic",
+      "group": "C"
+    },
+    {
+      "id": "T64",
+      "name": "Westerly United",
+      "group": "C"
+    }
+  ]
+}

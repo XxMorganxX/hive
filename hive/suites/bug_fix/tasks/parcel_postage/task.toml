@@ -1,0 +1,14 @@
+id = "parcel_postage"
+split = "search"
+difficulty = "easy"
+theme = "money_numbers"
+entry = "postage.py"
+function = "quote"
+symptom = """
+Customers are being overcharged for some parcels. The published rate card says a parcel of up to and including \
+250 g ships at the 250 g rate, but a parcel weighing exactly 250 g is quoted at the price of the next band up. \
+The same happens at the other band limits. Parcels a gram lighter than a limit, and parcels between limits, are \
+quoted correctly, and so are the surcharges for heavy parcels.
+
+Quotes must follow the rate card in the module's documentation for every weight it accepts.
+"""

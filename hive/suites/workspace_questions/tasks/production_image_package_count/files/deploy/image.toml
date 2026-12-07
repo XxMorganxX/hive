@@ -1,0 +1,5 @@
+# Build settings for the production container image.
+[image]
+base = "debian-slim"
+python = "3.12"
+extras = ["postgres", "s3"]

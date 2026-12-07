@@ -1,0 +1,14 @@
+id = "support_chat_presence"
+split = "heldout"
+difficulty = "medium"
+theme = "dates_times"
+entry = "presence.py"
+function = "presence_report"
+symptom = """
+The support dashboard's online-time report is wrong on busy days. One agent who was signed in for \
+the whole afternoon was credited with a few minutes, another agent's two separate sessions were \
+shown as one long one, and an agent who dropped and reconnected in the same minute lost the rest of \
+her day. On quiet days, when each agent signs in and out once, the report is right.
+
+Make `presence_report` follow the rules in the code's docstrings for every day's events.
+"""

@@ -1,0 +1,8 @@
+# tax-calc
+
+team = "fulfilment"
+port = 7150
+
+[deploy]
+cpu_millicores = 250
+memory_mb = 1024

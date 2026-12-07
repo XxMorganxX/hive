@@ -1,0 +1,15 @@
+id = "newsletter_audience"
+split = "search"
+difficulty = "easy"
+theme = "shared_state"
+entry = "audience.py"
+function = "build_audience"
+symptom = """
+Several readers who unsubscribed last month still received this week's newsletter, and a few addresses that \
+were on the suppression list got it too. It isn't every such contact: most unsubscribed and suppressed \
+contacts are correctly left out, and the ones that slip through seem to sit right after another contact who \
+was also left out. The `dropped` count is too low by the same number.
+
+Every contact that the docstrings say should be left out must be left out, wherever it sits in the list, and \
+everyone else must stay in their original order.
+"""

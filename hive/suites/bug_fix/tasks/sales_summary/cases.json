@@ -1,0 +1,198 @@
+[
+  {
+    "args": [
+      "order_id,product,quantity,unit_price\nA1,Mug,2,8.50\nA1,Tea towel,1,4.25\nA2,Mug,1,8.50\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 2,
+      "skipped": 0,
+      "products": {
+        "Mug": {
+          "quantity": 3,
+          "revenue": 25.5
+        },
+        "Tea towel": {
+          "quantity": 1,
+          "revenue": 4.25
+        }
+      }
+    }
+  },
+  {
+    "args": [
+      "product,unit_price,order_id,quantity\nCandle,12.00,B7,3\nCandle,12.00,B8,0\nSoap,abc,B8,2\nSoap,3.10,B9,4\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 2,
+      "skipped": 2,
+      "products": {
+        "Candle": {
+          "quantity": 3,
+          "revenue": 36.0
+        },
+        "Soap": {
+          "quantity": 4,
+          "revenue": 12.4
+        }
+      }
+    }
+  },
+  {
+    "args": [
+      "order_id,product,quantity,unit_price\n\nC1,Notebook,5,2.99\n\nC2,Pen,10,0.45\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 2,
+      "skipped": 0,
+      "products": {
+        "Notebook": {
+          "quantity": 5,
+          "revenue": 14.95
+        },
+        "Pen": {
+          "quantity": 10,
+          "revenue": 4.5
+        }
+      }
+    }
+  },
+  {
+    "args": [
+      "order_id,product,quantity,unit_price\nD1,\"Plates, set of 4\",1,24.00\nD2,Bowl,2,6.00\nD3,\"Plates, set of 4\",2,24.00\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 3,
+      "skipped": 0,
+      "products": {
+        "Bowl": {
+          "quantity": 2,
+          "revenue": 12.0
+        },
+        "Plates, set of 4": {
+          "quantity": 3,
+          "revenue": 72.0
+        }
+      }
+    }
+  },
+  {
+    "args": [
+      "order_id,product,quantity,unit_price\nE1,\"12\"\" pizza stone\",1,30.00\nE2,\"12\"\" pizza stone\",1,30.00\nE2,Peel,1,15.50\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 2,
+      "skipped": 0,
+      "products": {
+        "12\" pizza stone": {
+          "quantity": 2,
+          "revenue": 60.0
+        },
+        "Peel": {
+          "quantity": 1,
+          "revenue": 15.5
+        }
+      }
+    }
+  },
+  {
+    "args": [
+      "order_id,product,quantity,unit_price\nF1,\"Gift box\nwith ribbon\",3,5.00\nF2,Card,2,1.25\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 2,
+      "skipped": 0,
+      "products": {
+        "Card": {
+          "quantity": 2,
+          "revenue": 2.5
+        },
+        "Gift box\nwith ribbon": {
+          "quantity": 3,
+          "revenue": 15.0
+        }
+      }
+    }
+  },
+  {
+    "args": [
+      "order_id,product,quantity,unit_price\nG1,\"Salt, sea \"\"flaky\"\"\",4,3.75\nG2,\"Salt, sea \"\"flaky\"\"\",-1,3.75\nG3,Pepper,1,2.20\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 2,
+      "skipped": 1,
+      "products": {
+        "Pepper": {
+          "quantity": 1,
+          "revenue": 2.2
+        },
+        "Salt, sea \"flaky\"": {
+          "quantity": 4,
+          "revenue": 15.0
+        }
+      }
+    }
+  },
+  {
+    "args": [
+      "order_id,product,quantity,unit_price\n\"H1\",Lamp,1,40.00\n\"H2\",\"Lamp\",2,40.00\nH3,\"Bulb, warm\",6,1.99\nH3,Shade,1,abc\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 3,
+      "skipped": 1,
+      "products": {
+        "Bulb, warm": {
+          "quantity": 6,
+          "revenue": 11.94
+        },
+        "Lamp": {
+          "quantity": 3,
+          "revenue": 120.0
+        }
+      }
+    }
+  },
+  {
+    "args": [
+      "order_id,product,quantity,unit_price\nJ1,Tape,3,1.10\nJ2,Tape,3,1.10\nJ3,Tape,3,1.10\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 3,
+      "skipped": 0,
+      "products": {
+        "Tape": {
+          "quantity": 9,
+          "revenue": 9.9
+        }
+      }
+    }
+  },
+  {
+    "args": [
+      "order_id,product,quantity,unit_price\nK1,\"Frame, 10x15 \"\"oak\"\"\nboxed\",2,9.95\nK2,\"Frame, 10x15 \"\"oak\"\"\nboxed\",1,9.95\nK3,Hook,4,0.30\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "orders": 3,
+      "skipped": 0,
+      "products": {
+        "Frame, 10x15 \"oak\"\nboxed": {
+          "quantity": 3,
+          "revenue": 29.85
+        },
+        "Hook": {
+          "quantity": 4,
+          "revenue": 1.2
+        }
+      }
+    }
+  }
+]

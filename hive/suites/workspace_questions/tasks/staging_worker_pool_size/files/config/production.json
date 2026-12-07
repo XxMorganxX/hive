@@ -1,0 +1,28 @@
+{
+  "database": {
+    "host": "pg.prod.internal",
+    "pool_size": 48,
+    "replica": {
+      "host": "pg-ro.prod.internal",
+      "pool_size": 32
+    }
+  },
+  "queue": {
+    "broker": "amqp://mq.prod.internal:5672",
+    "prefetch": 50
+  },
+  "worker": {
+    "pool_size": 32,
+    "queues": [
+      "ledger.default",
+      "ledger.reconcile",
+      "ledger.priority"
+    ]
+  },
+  "scheduler": {
+    "pool_size": 4
+  },
+  "http_client": {
+    "max_connections": 256
+  }
+}

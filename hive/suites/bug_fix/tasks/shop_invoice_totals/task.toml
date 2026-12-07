@@ -1,0 +1,16 @@
+id = "shop_invoice_totals"
+split = "validation"
+difficulty = "medium"
+theme = "money_numbers"
+entry = "invoice.py"
+function = "invoice_total"
+symptom = """
+The bookkeeper reconciles every invoice by hand, and some of them come out one cent lower than her \
+figures. It only happens when an amount lands exactly on half a cent: a line of one item at 4.005 \
+was billed at 4.00 instead of 4.01, and on some invoices the tax is a cent short in the same way. \
+Credit lines are affected too, coming out a cent smaller than they should. Invoices whose amounts \
+never land on half a cent always match.
+
+The shop's rule, written in the code's docstrings, is to round to the nearest cent with an exact \
+half cent rounded away from zero. Make `invoice_total` follow it everywhere.
+"""

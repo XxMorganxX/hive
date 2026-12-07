@@ -1,0 +1,22 @@
+{
+  "database": {
+    "host": "localhost",
+    "pool_size": 1,
+    "replica": {
+      "host": "localhost",
+      "pool_size": 1
+    }
+  },
+  "queue": {
+    "broker": "memory://"
+  },
+  "worker": {
+    "pool_size": 1,
+    "task_timeout_seconds": 5
+  },
+  "exporters": {
+    "tracing": {
+      "enabled": false
+    }
+  }
+}

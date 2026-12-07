@@ -1,0 +1,8 @@
+# webhooks
+
+team = "growth"
+port = 7170
+
+[deploy]
+replicas = 1
+memory_mb = 256

@@ -1,0 +1,15 @@
+id = "weekly_timesheet_totals"
+split = "heldout"
+difficulty = "medium"
+theme = "dates_times"
+entry = "timesheets.py"
+function = "weekly_totals"
+symptom = """
+Payroll found hours booked to weeks that do not exist. Time logged over the New Year shows up under \
+a week numbered 00, and some hours worked in the last days of December are filed under the old year \
+when payroll's calendar puts them in week 1 of the new year. Hours logged in the middle of the year \
+are always filed under the right week.
+
+Weeks are ISO 8601 weeks: they start on Monday, and week 1 of a year is the week that contains the \
+year's first Thursday. Make `weekly_totals` file every entry under its ISO week.
+"""

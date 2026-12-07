@@ -1,0 +1,10 @@
+id = "production_image_package_count"
+split = "search"
+difficulty = "hard"
+theme = "code"
+question = """
+How many packages are installed into the production container image of the ledgerd project? Count direct \
+and transitive dependencies, each distinct package once, and do not count ledgerd itself.
+"""
+answers = ["35"]
+numeric = true

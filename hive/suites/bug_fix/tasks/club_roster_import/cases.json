@@ -1,0 +1,306 @@
+[
+  {
+    "args": [
+      "name\temail\tteam\tphone\nAda\tada@example.org\tred\t555-0101\nLinus\tLINUS@Example.org\tblue\t555-0102\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Ada",
+          "email": "ada@example.org",
+          "team": "red",
+          "phone": "555-0101"
+        },
+        {
+          "name": "Linus",
+          "email": "linus@example.org",
+          "team": "blue",
+          "phone": "555-0102"
+        }
+      ],
+      "rejected": 0,
+      "teams": {
+        "blue": 1,
+        "red": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "Email\tName\n bob@example.com \tBob\nnot-an-email\tCarol\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Bob",
+          "email": "bob@example.com",
+          "team": "unassigned",
+          "phone": null
+        }
+      ],
+      "rejected": 1,
+      "teams": {
+        "unassigned": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\tphone\nAda\tada@example.org\tred\t555-0101\n\n   \nAda\tada@example.org\tgreen\t555-0199\nEve\teve@example\tred\t555-0103\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Ada",
+          "email": "ada@example.org",
+          "team": "green",
+          "phone": "555-0199"
+        }
+      ],
+      "rejected": 1,
+      "teams": {
+        "green": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\nZed\tzed@example.net\r\nYan\tyan@example.net\r\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Zed",
+          "email": "zed@example.net",
+          "team": "unassigned",
+          "phone": null
+        },
+        {
+          "name": "Yan",
+          "email": "yan@example.net",
+          "team": "unassigned",
+          "phone": null
+        }
+      ],
+      "rejected": 0,
+      "teams": {
+        "unassigned": 2
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\tphone\nGrace Hopper\tgrace@example.org\tred\t555-0110\nAlan\talan@example.org\tblue\t555-0111\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Grace Hopper",
+          "email": "grace@example.org",
+          "team": "red",
+          "phone": "555-0110"
+        },
+        {
+          "name": "Alan",
+          "email": "alan@example.org",
+          "team": "blue",
+          "phone": "555-0111"
+        }
+      ],
+      "rejected": 0,
+      "teams": {
+        "blue": 1,
+        "red": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\tphone\nAna\tana@example.org\t\t555-0120\nBo\tbo@example.org\tblue\t\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Ana",
+          "email": "ana@example.org",
+          "team": "unassigned",
+          "phone": "555-0120"
+        },
+        {
+          "name": "Bo",
+          "email": "bo@example.org",
+          "team": "blue",
+          "phone": null
+        }
+      ],
+      "rejected": 0,
+      "teams": {
+        "blue": 1,
+        "unassigned": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\tphone\nAna\tana@example.org\t\t\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Ana",
+          "email": "ana@example.org",
+          "team": "unassigned",
+          "phone": null
+        }
+      ],
+      "rejected": 0,
+      "teams": {
+        "unassigned": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\tphone\nMary Ann Evans\tmae@example.org\tgreen team\t+44 20 7946 0000\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Mary Ann Evans",
+          "email": "mae@example.org",
+          "team": "green team",
+          "phone": "+44 20 7946 0000"
+        }
+      ],
+      "rejected": 0,
+      "teams": {
+        "green team": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\tphone\n\tghost@example.org\tred\t555-0130\nKai\tkai@example.org\tred\t555-0131\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Kai",
+          "email": "kai@example.org",
+          "team": "red",
+          "phone": "555-0131"
+        }
+      ],
+      "rejected": 1,
+      "teams": {
+        "red": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "phone\tname\tnotes\temail\n555-0140\tJo March\tlikes long walks\tjo@example.org\n\tBeth\t\tbeth@example.org\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Jo March",
+          "email": "jo@example.org",
+          "team": "unassigned",
+          "phone": "555-0140"
+        },
+        {
+          "name": "Beth",
+          "email": "beth@example.org",
+          "team": "unassigned",
+          "phone": null
+        }
+      ],
+      "rejected": 0,
+      "teams": {
+        "unassigned": 2
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\tphone\nAna\tana@example.org\tred\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [],
+      "rejected": 1,
+      "teams": {}
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\tphone\n  Sam Lee  \t sam@example.org\t blue \t 555-0150 \nSam Lee\tSAM@example.org\t\t555-0151\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Sam Lee",
+          "email": "sam@example.org",
+          "team": "unassigned",
+          "phone": "555-0151"
+        }
+      ],
+      "rejected": 0,
+      "teams": {
+        "unassigned": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\nPat\tpat@example.org\tred\tEXTRA\nRo\tro@example.org\t\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Ro",
+          "email": "ro@example.org",
+          "team": "unassigned",
+          "phone": null
+        }
+      ],
+      "rejected": 1,
+      "teams": {
+        "unassigned": 1
+      }
+    }
+  },
+  {
+    "args": [
+      "name\temail\tteam\tphone\nLu\tlu @example.org\tred\t555-0160\nMo\tmo@example.org\tred\t555-0161\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "members": [
+        {
+          "name": "Mo",
+          "email": "mo@example.org",
+          "team": "red",
+          "phone": "555-0161"
+        }
+      ],
+      "rejected": 1,
+      "teams": {
+        "red": 1
+      }
+    }
+  }
+]

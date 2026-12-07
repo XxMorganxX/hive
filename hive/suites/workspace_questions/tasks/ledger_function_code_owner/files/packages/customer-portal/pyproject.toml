@@ -1,0 +1,4 @@
+[project]
+name = "customer-portal"
+version = "1.0.8"
+requires-python = ">=3.11"

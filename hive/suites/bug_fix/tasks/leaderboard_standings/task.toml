@@ -1,0 +1,16 @@
+id = "leaderboard_standings"
+split = "search"
+difficulty = "easy"
+theme = "ordering_boundaries"
+entry = "leaderboard.py"
+function = "standings"
+symptom = """
+Players are complaining about the contest leaderboard. When two players end the week on the same best score, \
+the one who got there later is listed above the one who got there first, and when two players reached the same \
+score at the same moment they come out in reverse alphabetical order. For example, if Priya scored 80 on Monday \
+and Tom scored 80 on Thursday, Tom appears above Priya. Players whose best scores differ are listed correctly, \
+and the shared ranks look right.
+
+The contest rules are the ones in the docstring of `standings`: highest best score first, then whoever reached \
+it first, then by name.
+"""

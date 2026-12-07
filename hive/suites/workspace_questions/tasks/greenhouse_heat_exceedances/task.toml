@@ -1,0 +1,10 @@
+id = "greenhouse_heat_exceedances"
+split = "search"
+difficulty = "easy"
+theme = "logs"
+question = """
+How many temperature readings from the sensors in the North house's tomato zone were above that zone's \
+maximum temperature?
+"""
+answers = ["38"]
+numeric = true

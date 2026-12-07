@@ -1,0 +1,11 @@
+id = "reportgen_startup_module_count"
+split = "validation"
+difficulty = "hard"
+theme = "code"
+question = """
+When the `reportgen` command starts, how many of the project's own modules have been loaded by the time \
+its main function is called? Count module files, including the entry module itself, but do not count \
+`__init__.py` files.
+"""
+answers = ["15"]
+numeric = true

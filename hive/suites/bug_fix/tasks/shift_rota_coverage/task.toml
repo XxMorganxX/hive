@@ -1,0 +1,15 @@
+id = "shift_rota_coverage"
+split = "search"
+difficulty = "medium"
+theme = "dates_times"
+entry = "coverage.py"
+function = "coverage_report"
+symptom = """
+The rota check for the care home says nobody is on duty in the early hours, although the night \
+nurse works from late evening until the morning every day. The report lists the whole stretch from \
+midnight until the day shift starts as a gap, the covered minutes are too low, and the peak \
+staffing is too low on days when two night shifts overlap after midnight. Rotas made only of \
+daytime shifts are reported correctly.
+
+Make `coverage_report` handle shifts that run past midnight the way its docstrings describe.
+"""

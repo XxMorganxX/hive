@@ -1,0 +1,19 @@
+id = "pivot_sum"
+split = "search"
+difficulty = "medium"
+theme = "nested_data"
+function = "pivot_sum"
+description = """
+`pivot_sum(records: list[dict], row_key: str, column_key: str, value_key: str) -> dict[str, dict[str, int]]` \
+builds a pivot table of summed values.
+
+Each record is a dict. A record is **used** when it has all three keys `row_key`, `column_key` and \
+`value_key`, its row and column values are strings, and its value is an `int` (a `bool` does not count as an \
+int); every other record is skipped entirely. For the used records, the result maps each row value to a dict \
+that maps each column value to the sum of the values of the used records with that row and that column.
+
+The table is complete: every row in the result has an entry for every column value that appears in any used \
+record, with `0` where that row has no records for that column. A row or column that appears only in skipped \
+records does not appear at all. Row and column values are compared exactly (case-sensitive). With no used \
+records, return `{}`. Key order does not matter.
+"""

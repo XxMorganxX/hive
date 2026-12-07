@@ -1,5 +1,7 @@
 id = "slugify"
 split = "search"
+difficulty = "easy"
+theme = "text"
 function = "slugify"
 description = """
 `slugify(text: str) -> str` turns arbitrary text into a URL slug.

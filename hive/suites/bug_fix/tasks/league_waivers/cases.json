@@ -1,0 +1,674 @@
+[
+  {
+    "args": [
+      [
+        "Owls",
+        "Foxes"
+      ],
+      [
+        [
+          "sign",
+          "Owls",
+          "Ada"
+        ],
+        [
+          "sign",
+          "Foxes",
+          "Bo"
+        ],
+        [
+          "sign",
+          "Owls",
+          "Cy"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Owls": [
+          "Ada",
+          "Cy"
+        ],
+        "Foxes": [
+          "Bo"
+        ]
+      },
+      "rejected": []
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Owls",
+        "Foxes"
+      ],
+      [
+        [
+          "sign",
+          "Owls",
+          "Dee"
+        ],
+        [
+          "sign",
+          "Foxes",
+          "Dee"
+        ],
+        [
+          "sign",
+          "Bears",
+          "Eli"
+        ],
+        [
+          "waive",
+          "Foxes",
+          "Dee"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Owls": [
+          "Dee"
+        ],
+        "Foxes": []
+      },
+      "rejected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Owls",
+        "Foxes"
+      ],
+      [
+        [
+          "sign",
+          "Owls",
+          "Fay"
+        ],
+        [
+          "waive",
+          "Owls",
+          "Fay"
+        ],
+        [
+          "sign",
+          "Foxes",
+          "Fay"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Owls": [],
+        "Foxes": [
+          "Fay"
+        ]
+      },
+      "rejected": []
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Owls",
+        "Foxes"
+      ],
+      [
+        [
+          "sign",
+          "Owls",
+          "Gus"
+        ],
+        [
+          "waive",
+          "Owls",
+          "Gus"
+        ],
+        [
+          "sign",
+          "Owls",
+          "Gus"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Owls": [],
+        "Foxes": []
+      },
+      "rejected": [
+        2
+      ]
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Lynx"
+      ],
+      [
+        [
+          "sign",
+          "Lynx",
+          "P1"
+        ],
+        [
+          "sign",
+          "Lynx",
+          "P2"
+        ],
+        [
+          "sign",
+          "Lynx",
+          "P3"
+        ],
+        [
+          "sign",
+          "Lynx",
+          "P4"
+        ],
+        [
+          "sign",
+          "Lynx",
+          "P5"
+        ],
+        [
+          "sign",
+          "Lynx",
+          "P6"
+        ],
+        [
+          "waive",
+          "Lynx",
+          "P2"
+        ],
+        [
+          "sign",
+          "Lynx",
+          "P6"
+        ],
+        [
+          "sign",
+          "Lynx",
+          "P2"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Lynx": [
+          "P1",
+          "P3",
+          "P4",
+          "P5",
+          "P6"
+        ]
+      },
+      "rejected": [
+        5,
+        8
+      ]
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Owls",
+        "Foxes",
+        "Hawks"
+      ],
+      [
+        [
+          "sign",
+          "Owls",
+          "Hal"
+        ],
+        [
+          "sign",
+          "Foxes",
+          "Ivy"
+        ],
+        [
+          "trade",
+          "Owls",
+          "Hal",
+          "Foxes",
+          "Ivy"
+        ],
+        [
+          "trade",
+          "Owls",
+          "Hal",
+          "Foxes",
+          "Ivy"
+        ],
+        [
+          "trade",
+          "Owls",
+          "Ivy",
+          "Owls",
+          "Ivy"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Owls": [
+          "Ivy"
+        ],
+        "Foxes": [
+          "Hal"
+        ],
+        "Hawks": []
+      },
+      "rejected": [
+        3,
+        4
+      ]
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Owls",
+        "Foxes",
+        "Hawks"
+      ],
+      [
+        [
+          "sign",
+          "Owls",
+          "Jo"
+        ],
+        [
+          "waive",
+          "Owls",
+          "Jo"
+        ],
+        [
+          "sign",
+          "Foxes",
+          "Jo"
+        ],
+        [
+          "waive",
+          "Foxes",
+          "Jo"
+        ],
+        [
+          "sign",
+          "Hawks",
+          "Jo"
+        ],
+        [
+          "sign",
+          "Owls",
+          "Jo"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Owls": [],
+        "Foxes": [],
+        "Hawks": [
+          "Jo"
+        ]
+      },
+      "rejected": [
+        5
+      ]
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Owls",
+        "Foxes"
+      ],
+      [
+        [
+          "sign",
+          "Owls",
+          "Kai"
+        ],
+        [
+          "sign",
+          "Foxes",
+          "Lu"
+        ],
+        [
+          "waive",
+          "Owls",
+          "Kai"
+        ],
+        [
+          "trade",
+          "Foxes",
+          "Lu",
+          "Owls",
+          "Kai"
+        ],
+        [
+          "sign",
+          "Foxes",
+          "Kai"
+        ],
+        [
+          "sign",
+          "Owls",
+          "Lu"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Owls": [],
+        "Foxes": [
+          "Lu",
+          "Kai"
+        ]
+      },
+      "rejected": [
+        3,
+        5
+      ]
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Owls",
+        "Foxes"
+      ],
+      [
+        [
+          "sign",
+          "Owls",
+          "Mo"
+        ],
+        [
+          "sign",
+          "Foxes",
+          "Ned"
+        ],
+        [
+          "trade",
+          "Owls",
+          "Mo",
+          "Foxes",
+          "Ned"
+        ],
+        [
+          "waive",
+          "Foxes",
+          "Mo"
+        ],
+        [
+          "sign",
+          "Owls",
+          "Mo"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Owls": [
+          "Ned",
+          "Mo"
+        ],
+        "Foxes": []
+      },
+      "rejected": []
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "North",
+        "South"
+      ],
+      [
+        [
+          "sign",
+          "North",
+          "Oz"
+        ],
+        [
+          "sign",
+          "North",
+          "Pia"
+        ],
+        [
+          "waive",
+          "North",
+          "Oz"
+        ],
+        [
+          "waive",
+          "North",
+          "Pia"
+        ],
+        [
+          "sign",
+          "South",
+          "Pia"
+        ],
+        [
+          "sign",
+          "South",
+          "Oz"
+        ],
+        [
+          "sign",
+          "North",
+          "Quin"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "North": [
+          "Quin"
+        ],
+        "South": [
+          "Pia",
+          "Oz"
+        ]
+      },
+      "rejected": []
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Owls"
+      ],
+      [
+        [
+          "waive",
+          "Owls",
+          "Rex"
+        ],
+        [
+          "fire",
+          "Owls",
+          "Rex"
+        ],
+        [
+          "sign",
+          "Owls",
+          "Rex"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Owls": [
+          "Rex"
+        ]
+      },
+      "rejected": [
+        0,
+        1
+      ]
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "Red",
+        "Blue",
+        "Gold"
+      ],
+      [
+        [
+          "sign",
+          "Red",
+          "Sam"
+        ],
+        [
+          "sign",
+          "Blue",
+          "Tia"
+        ],
+        [
+          "waive",
+          "Red",
+          "Sam"
+        ],
+        [
+          "sign",
+          "Gold",
+          "Sam"
+        ],
+        [
+          "trade",
+          "Gold",
+          "Sam",
+          "Blue",
+          "Tia"
+        ],
+        [
+          "waive",
+          "Blue",
+          "Sam"
+        ],
+        [
+          "sign",
+          "Red",
+          "Sam"
+        ],
+        [
+          "sign",
+          "Gold",
+          "Sam"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "Red": [],
+        "Blue": [],
+        "Gold": [
+          "Tia",
+          "Sam"
+        ]
+      },
+      "rejected": [
+        6
+      ]
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        "East",
+        "West"
+      ],
+      [
+        [
+          "sign",
+          "East",
+          "Uma"
+        ],
+        [
+          "sign",
+          "East",
+          "Vic"
+        ],
+        [
+          "sign",
+          "East",
+          "Wes"
+        ],
+        [
+          "waive",
+          "East",
+          "Vic"
+        ],
+        [
+          "sign",
+          "East",
+          "Xan"
+        ],
+        [
+          "sign",
+          "West",
+          "Vic"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {
+        "East": [
+          "Uma",
+          "Wes",
+          "Xan"
+        ],
+        "West": [
+          "Vic"
+        ]
+      },
+      "rejected": []
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [],
+      [
+        [
+          "sign",
+          "Owls",
+          "Yul"
+        ]
+      ]
+    ],
+    "expected": {
+      "rosters": {},
+      "rejected": [
+        0
+      ]
+    },
+    "kwargs": {}
+  }
+]

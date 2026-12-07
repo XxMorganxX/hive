@@ -1,0 +1,7 @@
+id = "fleet_backup_failures"
+split = "search"
+difficulty = "medium"
+theme = "logs"
+question = "How many production backup runs failed during the week covered by the weekly backup review?"
+answers = ["16"]
+numeric = true

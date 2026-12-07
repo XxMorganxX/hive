@@ -1,0 +1,14 @@
+id = "budget_sheet_formulas"
+split = "search"
+difficulty = "easy"
+theme = "shared_state"
+entry = "sheet.py"
+function = "run_sheet"
+symptom = """
+The budget sheet shows stale totals. When a cell that a formula refers to directly changes, that formula's \
+cell updates as expected. But a total that is built from other formulas keeps its old value: with \
+`T1 = S1 + S2` and `S1 = R1 + R2`, changing `R1` updates `S1` while `T1` still shows the old figure, \
+even though the sheet promises that every value equals a fresh evaluation of all the formulas.
+
+Every cell's value must be correct after any sequence of changes, however the formulas are chained.
+"""

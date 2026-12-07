@@ -1,0 +1,25 @@
+id = "weekly_recurrence_dates"
+split = "heldout"
+difficulty = "hard"
+theme = "dates_intervals"
+function = "weekly_recurrence_dates"
+description = """
+`weekly_recurrence_dates(start: str, weekdays: list[int], interval_weeks: int, count: int, skip: list[str]) \
+-> list[str]` lists the dates of a recurring weekly meeting, like a calendar's "every 2 weeks on Monday and \
+Thursday" rule.
+
+- `start` is a valid date written `"YYYY-MM-DD"`.
+- `weekdays` lists the days the meeting happens, as integers with 0 = Monday through 6 = Sunday. It is \
+non-empty and may be unsorted or contain duplicates.
+- `interval_weeks` is at least 1. `count` is at least 0. `skip` is a list of `"YYYY-MM-DD"` dates and may \
+be empty.
+
+Weeks run from Monday to Sunday. Number them from the week that contains `start`, which is week 0. The \
+meeting happens in weeks 0, `interval_weeks`, `2 * interval_weeks` and so on, on each listed weekday of \
+those weeks, but never on a date before `start`. So with `start` on a Wednesday, a Monday meeting's first \
+occurrence is in week `interval_weeks`, because week 0's Monday is before `start`.
+
+A date in `skip` is cancelled: leave it out, and do not count it toward `count`. A `skip` date that is not an \
+occurrence has no effect. Return the first `count` remaining occurrences in ascending order, as \
+`"YYYY-MM-DD"` strings.
+"""

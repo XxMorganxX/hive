@@ -1,0 +1,160 @@
+[
+  {
+    "args": [
+      "Hello {{name}}, thanks for your order!"
+    ],
+    "kwargs": {
+      "values": {
+        "name": "Priya"
+      }
+    },
+    "expected": "Hello Priya, thanks for your order!"
+  },
+  {
+    "args": [
+      "Order {{ order_id }} ships on {{date}}."
+    ],
+    "kwargs": {
+      "values": {
+        "order_id": 10442,
+        "date": "3 May"
+      }
+    },
+    "expected": "Order 10442 ships on 3 May."
+  },
+  {
+    "args": [
+      "From: {{shop}}"
+    ],
+    "kwargs": {
+      "values": {
+        "shop": "Barnes & Daughters"
+      }
+    },
+    "expected": "From: Barnes &amp; Daughters"
+  },
+  {
+    "args": [
+      "Hi {{name}}{{missing}}!"
+    ],
+    "kwargs": {
+      "values": {
+        "name": "Tomás",
+        "missing": null
+      }
+    },
+    "expected": "Hi Tomás!"
+  },
+  {
+    "args": [
+      "<p>{{{table}}}</p>"
+    ],
+    "kwargs": {
+      "values": {
+        "table": "<tr><td>Mug</td><td>2</td></tr>"
+      }
+    },
+    "expected": "<p><tr><td>Mug</td><td>2</td></tr></p>"
+  },
+  {
+    "args": [
+      "Note: {{note}}"
+    ],
+    "kwargs": {
+      "values": {
+        "note": "Please knock & wait"
+      }
+    },
+    "expected": "Note: Please knock &amp; wait"
+  },
+  {
+    "args": [
+      "Note: {{note}}"
+    ],
+    "kwargs": {
+      "values": {
+        "note": "Ring twice <then> wait"
+      }
+    },
+    "expected": "Note: Ring twice &lt;then&gt; wait"
+  },
+  {
+    "args": [
+      "Dear {{name}},"
+    ],
+    "kwargs": {
+      "values": {
+        "name": "Siobhán O'Connell"
+      }
+    },
+    "expected": "Dear Siobhán O&#x27;Connell,"
+  },
+  {
+    "args": [
+      "<a title=\"{{label}}\">x</a>"
+    ],
+    "kwargs": {
+      "values": {
+        "label": "say \"hi\" & go"
+      }
+    },
+    "expected": "<a title=\"say &quot;hi&quot; &amp; go\">x</a>"
+  },
+  {
+    "args": [
+      "{{a}} vs {{{a}}}"
+    ],
+    "kwargs": {
+      "values": {
+        "a": "<b>&</b>"
+      }
+    },
+    "expected": "&lt;b&gt;&amp;&lt;/b&gt; vs <b>&</b>"
+  },
+  {
+    "args": [
+      "Comment: {{c}}"
+    ],
+    "kwargs": {
+      "values": {
+        "c": "5 > 3 && 2 < 4"
+      }
+    },
+    "expected": "Comment: 5 &gt; 3 &amp;&amp; 2 &lt; 4"
+  },
+  {
+    "args": [
+      "Code {{code}}"
+    ],
+    "kwargs": {
+      "values": {
+        "code": "&lt; is already an entity"
+      }
+    },
+    "expected": "Code &amp;lt; is already an entity"
+  },
+  {
+    "args": [
+      "{{x}}{{y}}{{z}}"
+    ],
+    "kwargs": {
+      "values": {
+        "x": "'",
+        "y": "\"",
+        "z": ">"
+      }
+    },
+    "expected": "&#x27;&quot;&gt;"
+  },
+  {
+    "args": [
+      "Total: {{total}}"
+    ],
+    "kwargs": {
+      "values": {
+        "total": 12.5
+      }
+    },
+    "expected": "Total: 12.5"
+  }
+]

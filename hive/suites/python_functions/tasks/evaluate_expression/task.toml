@@ -1,0 +1,32 @@
+id = "evaluate_expression"
+split = "heldout"
+difficulty = "hard"
+theme = "parsing"
+function = "evaluate_expression"
+description = """
+`evaluate_expression(expression: str) -> int` evaluates an integer arithmetic expression written in ordinary \
+infix notation.
+
+**Tokens.** Non-negative decimal integer literals (such as `0`, `7`, `120`), the binary operators `+`, `-`, \
+`*`, `/`, `%` and `^`, the unary operators `-` and `+`, and the parentheses `(` and `)`. Spaces may appear \
+anywhere between tokens, or not at all. A `-` or `+` is unary when it comes at the start of the expression, \
+right after `(`, or right after another operator; otherwise it is binary.
+
+**Precedence**, from loosest to tightest binding:
+
+1. binary `+` and `-`, left-associative;
+2. `*`, `/` and `%`, left-associative;
+3. unary `-` and `+`, which may be repeated (`--3` is `3`);
+4. `^` (power), right-associative, so `2 ^ 3 ^ 2` is `2 ^ 9`.
+
+Because `^` binds tighter than unary minus, `-2 ^ 2` is `-(2 ^ 2)`, which is `-4`, while `(-2) ^ 2` is `4`. \
+The right operand of `^` is a literal, a parenthesized expression or another power, never starts with a \
+unary operator, and is never negative.
+
+**Division.** `/` is integer division that truncates toward zero, so `-9 / 4` is `-2`. `%` is the matching \
+remainder, `a % b == a - b * (a / b)` with that truncating `/`, so its sign follows the left operand: \
+`-9 % 4` is `-1` and `9 % -4` is `1`.
+
+Inputs are always well formed and never divide or take a remainder by zero. Results can be large; Python \
+integers have no size limit. Return the value as an `int`.
+"""

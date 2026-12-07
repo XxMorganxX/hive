@@ -1,0 +1,17 @@
+id = "ring_buffer_lookup"
+split = "search"
+difficulty = "medium"
+theme = "ordering_boundaries"
+entry = "ring_lookup.py"
+function = "locate"
+symptom = """
+Our telemetry service keeps recent messages in a ring buffer, and a support tool looks messages up in a snapshot \
+of it by sequence number. Some messages that are plainly in the snapshot are reported as missing. It seems to \
+depend on where the buffer happened to wrap around when the snapshot was taken and on which message is asked \
+for: the same message is found in one snapshot and reported missing in another that holds it at a different \
+slot. The wrongly missing messages we have seen so far were each the oldest message in their \
+snapshot. Messages that really are missing are always reported as missing.
+
+Every message in the snapshot must be found, at its slot and with its correct position counted from the oldest \
+message, for any wrap-around point.
+"""

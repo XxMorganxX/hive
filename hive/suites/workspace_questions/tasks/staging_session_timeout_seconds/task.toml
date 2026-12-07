@@ -1,0 +1,7 @@
+id = "staging_session_timeout_seconds"
+split = "search"
+difficulty = "easy"
+theme = "config"
+question = "In the staging environment, how long is the session timeout for regular (non-admin) user sessions? Give the answer as a whole number of seconds."
+answers = ["2700"]
+numeric = true

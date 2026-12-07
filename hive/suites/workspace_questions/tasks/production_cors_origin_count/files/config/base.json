@@ -1,0 +1,81 @@
+{
+  "server": {
+    "port": 8443,
+    "behind_proxy": true,
+    "request_body_limit_kb": 512
+  },
+  "cors": {
+    "allowed_origins": [
+      "https://app.tidewater.example",
+      "https://admin.tidewater.example",
+      "https://docs.tidewater.example",
+      "https://status.tidewater.example",
+      "https://partners.tidewater.example",
+      "https://localhost:3000",
+      "https://localhost:5173",
+      "https://127.0.0.1:3000",
+      "https://preview.tidewater.dev",
+      "https://storybook.tidewater.dev",
+      "https://qa.tidewater.dev",
+      "https://sandbox.tidewater.dev",
+      "https://embed.tidewater.example",
+      "https://beta.tidewater.example"
+    ],
+    "allowed_methods": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS"
+    ],
+    "allowed_headers": [
+      "Authorization",
+      "Content-Type",
+      "X-Request-Id",
+      "X-Client-Version"
+    ],
+    "expose_headers": [
+      "X-Request-Id",
+      "Retry-After"
+    ],
+    "allow_credentials": true,
+    "max_age_seconds": 600
+  },
+  "csp": {
+    "default_src": [
+      "'self'"
+    ],
+    "img_src": [
+      "'self'",
+      "data:",
+      "https://cdn.tidewater.example"
+    ],
+    "script_src": [
+      "'self'",
+      "https://cdn.tidewater.example"
+    ],
+    "frame_ancestors": [
+      "'self'"
+    ]
+  },
+  "auth": {
+    "issuer": "https://login.tidewater.example",
+    "audience": "tidewater-api",
+    "leeway_seconds": 30,
+    "trusted_redirects": [
+      "https://app.tidewater.example/callback",
+      "http://localhost:3000/callback"
+    ]
+  },
+  "rate_limit": {
+    "anonymous_per_minute": 60,
+    "authenticated_per_minute": 1200,
+    "burst": 40
+  },
+  "features": {
+    "graphql": true,
+    "bulk_export": false,
+    "webhooks_v2": true
+  }
+}

@@ -1,0 +1,7 @@
+id = "webhook_exhausted_deliveries"
+split = "heldout"
+difficulty = "medium"
+theme = "logs"
+question = "How many webhook events were exhausted, meaning every delivery attempt allowed by the dispatcher's configuration failed?"
+answers = ["75"]
+numeric = true

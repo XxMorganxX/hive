@@ -1,0 +1,24 @@
+id = "get_by_path"
+split = "search"
+difficulty = "medium"
+theme = "nested_data"
+function = "get_by_path"
+description = """
+`get_by_path(data, path: str, default=None)` looks up a value inside nested dicts and lists by a path string.
+
+`data` is built from dicts with string keys, lists, and plain values. The path is a sequence of steps:
+
+- a **key step** is a run of one or more characters other than `.`, `[` and `]`; steps after the first \
+are introduced by a `.`, as in `server.port`;
+- an **index step** is `[n]`, where `n` is an integer written in decimal with an optional leading `-`; it \
+follows a key step or another index step directly, with no `.`, as in `users[0].name` or `grid[1][-1]`. A \
+path may also start with an index step, as in `[2].id`.
+
+Apply the steps from left to right. A key step needs the current value to be a dict containing that key \
+(keys are matched exactly, case-sensitively, and digits are not treated as indexes, so `a.0` looks up the \
+key `"0"`). An index step needs the current value to be a list, and uses Python indexing, so `-1` is the \
+last element; an index step on a dict fails even if the dict has a matching key. If any step fails (missing \
+key, wrong type, index out of range), return `default`. The empty path `""` returns `data` itself. A value \
+that is found is returned even when it is `None`, `0`, `False` or empty. Paths are always well formed. \
+`default` may be passed by keyword.
+"""

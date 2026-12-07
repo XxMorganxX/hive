@@ -1,0 +1,19 @@
+[
+  {"args": ["", "abc"], "kwargs": {}, "expected": ""},
+  {"args": ["xyz", ""], "kwargs": {}, "expected": ""},
+  {"args": ["abc", "def"], "kwargs": {}, "expected": ""},
+  {"args": ["same", "same"], "kwargs": {}, "expected": "same"},
+  {"args": ["cab", "acb"], "kwargs": {}, "expected": "ab"},
+  {"args": ["dcba", "abcd"], "kwargs": {}, "expected": "a"},
+  {"args": ["bxaxc", "axbxc"], "kwargs": {}, "expected": "axc"},
+  {"args": ["Ab", "bA"], "kwargs": {}, "expected": "A"},
+  {"args": ["zyxabc", "abczyx"], "kwargs": {}, "expected": "abc"},
+  {"args": ["banana", "atana"], "kwargs": {}, "expected": "aana"},
+  {"args": ["AGGTAB", "GXTXAYB"], "kwargs": {}, "expected": "GTAB"},
+  {"args": ["mississippi", "pmisssiip"], "kwargs": {}, "expected": "missiip"},
+  {"args": ["bbbbbaabbbcbcc", "bcbabbbcbcacc"], "kwargs": {}, "expected": "bbabbbcbcc"},
+  {"args": ["bdcacbabbcccacabad", "ccbdbdbcdbccabcb"], "kwargs": {}, "expected": "ccbbbcccacb"},
+  {"args": ["atgacatctgtcggctaagtggcagcagtatttgatctcgaccgcactgaccgcgatgcc", "gcgtagacacgagattaatacacttctaccaacttgctagactcgcatcttcgga"], "kwargs": {}, "expected": "agacacggtaatacatttaccacgcagaccgcatcc"},
+  {"args": ["aBBBABBBbaabBABBABababbABbAbaaAbbbAabAAB", "AaBaaaAbabaBbaabAaabBAAABaaabBaaBAAbbBbbBBbaB"], "kwargs": {}, "expected": "aBABbaabABABaabBaaAbbbaB"},
+  {"args": [], "kwargs": {"a": "the quick brown fox", "b": "a lazy dog quietly naps"}, "expected": " qui n"}
+]

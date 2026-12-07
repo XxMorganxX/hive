@@ -1,0 +1,410 @@
+[
+  {
+    "args": [
+      [
+        {
+          "email": "ana@north.test"
+        },
+        {
+          "email": " Ben@North.test "
+        },
+        {
+          "email": "cara@south.test"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "recipients": [
+        "ana@north.test",
+        "ben@north.test",
+        "cara@south.test"
+      ],
+      "dropped": 0,
+      "domains": {
+        "north.test": 2,
+        "south.test": 1
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "dev@north.test"
+        },
+        {
+          "email": "eve@north.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "finn@south.test"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "recipients": [
+        "dev@north.test",
+        "finn@south.test"
+      ],
+      "dropped": 1,
+      "domains": {
+        "north.test": 1,
+        "south.test": 1
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "gia@north.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "hal@north.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "ida@south.test"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "recipients": [
+        "ida@south.test"
+      ],
+      "dropped": 2,
+      "domains": {
+        "south.test": 1
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "jon@north.test"
+        },
+        {
+          "email": "kim@south.test"
+        },
+        {
+          "email": "lea@south.test"
+        }
+      ],
+      [
+        "KIM@south.test",
+        "lea@south.test"
+      ]
+    ],
+    "expected": {
+      "recipients": [
+        "jon@north.test"
+      ],
+      "dropped": 2,
+      "domains": {
+        "north.test": 1
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "max@east.test",
+          "bounces": 3
+        },
+        {
+          "email": "nia@east.test",
+          "bounces": 2
+        },
+        {
+          "email": "oli@east.test",
+          "bounces": 5
+        },
+        {
+          "email": "pam@east.test"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "recipients": [
+        "nia@east.test",
+        "pam@east.test"
+      ],
+      "dropped": 2,
+      "domains": {
+        "east.test": 2
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "quinn@"
+        },
+        {
+          "email": "@west.test"
+        },
+        {
+          "email": "rae@west"
+        },
+        {
+          "email": "sol@west.test."
+        },
+        {
+          "email": "tam@a@west.test"
+        },
+        {
+          "email": "uli@west.test"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "recipients": [
+        "uli@west.test"
+      ],
+      "dropped": 5,
+      "domains": {
+        "west.test": 1
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "vic@north.test",
+          "unsubscribed": false,
+          "bounces": 0
+        },
+        {
+          "email": "wyn@south.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "xia@east.test"
+        },
+        {
+          "email": "yan@east.test",
+          "bounces": 4
+        },
+        {
+          "email": "zed@north.test"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "recipients": [
+        "vic@north.test",
+        "xia@east.test",
+        "zed@north.test"
+      ],
+      "dropped": 2,
+      "domains": {
+        "north.test": 2,
+        "east.test": 1
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [],
+      [
+        "ana@north.test"
+      ]
+    ],
+    "expected": {
+      "recipients": [],
+      "dropped": 0,
+      "domains": {}
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "al@x.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "bo@x.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "cy@x.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "di@x.test",
+          "unsubscribed": true
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "recipients": [],
+      "dropped": 4,
+      "domains": {}
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "ed@y.test"
+        },
+        {
+          "email": "flo@y.test",
+          "bounces": 3
+        },
+        {
+          "email": "gus@y.test"
+        },
+        {
+          "email": "hana@z.test"
+        }
+      ],
+      [
+        " GUS@Y.TEST"
+      ]
+    ],
+    "expected": {
+      "recipients": [
+        "ed@y.test",
+        "hana@z.test"
+      ],
+      "dropped": 2,
+      "domains": {
+        "y.test": 1,
+        "z.test": 1
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "ivo@m.test"
+        },
+        {
+          "email": "ivo@m.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "jade@.test"
+        },
+        {
+          "email": "kai@m.test"
+        },
+        {
+          "email": "lux@m.test"
+        }
+      ],
+      [
+        "lux@m.test"
+      ]
+    ],
+    "expected": {
+      "recipients": [
+        "ivo@m.test",
+        "kai@m.test"
+      ],
+      "dropped": 3,
+      "domains": {
+        "m.test": 2
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "mo@p.test"
+        },
+        {
+          "email": "nell@q.test"
+        },
+        {
+          "email": "ora@p.test"
+        }
+      ],
+      [
+        "someone@else.test"
+      ]
+    ],
+    "expected": {
+      "recipients": [
+        "mo@p.test",
+        "nell@q.test",
+        "ora@p.test"
+      ],
+      "dropped": 0,
+      "domains": {
+        "p.test": 2,
+        "q.test": 1
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        {
+          "email": "pia@r.test",
+          "bounces": 2
+        },
+        {
+          "email": "rey@r.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "sky@r.test"
+        },
+        {
+          "email": "tod@s.test",
+          "bounces": 9
+        },
+        {
+          "email": "ula@s.test",
+          "unsubscribed": true
+        },
+        {
+          "email": "val@s.test"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "recipients": [
+        "pia@r.test",
+        "sky@r.test",
+        "val@s.test"
+      ],
+      "dropped": 3,
+      "domains": {
+        "r.test": 2,
+        "s.test": 1
+      }
+    },
+    "kwargs": {}
+  }
+]

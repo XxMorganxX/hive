@@ -1,0 +1,398 @@
+[
+  {
+    "args": [
+      []
+    ],
+    "kwargs": {},
+    "expected": {
+      "sorted": [],
+      "counts": {
+        "number": 0,
+        "text": 0,
+        "boolean": 0,
+        "blank": 0
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        3,
+        1.5,
+        10,
+        -2,
+        0
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "sorted": [
+        -2,
+        0,
+        1.5,
+        3,
+        10
+      ],
+      "counts": {
+        "number": 5,
+        "text": 0,
+        "boolean": 0,
+        "blank": 0
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        "pear",
+        "Apple",
+        "banana",
+        "apple"
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "sorted": [
+        "Apple",
+        "apple",
+        "banana",
+        "pear"
+      ],
+      "counts": {
+        "number": 0,
+        "text": 4,
+        "boolean": 0,
+        "blank": 0
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        5,
+        "note",
+        null,
+        2,
+        "  ",
+        "Alpha",
+        2.0
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "sorted": [
+        2,
+        2.0,
+        5,
+        "Alpha",
+        "note",
+        null,
+        "  "
+      ],
+      "counts": {
+        "number": 3,
+        "text": 2,
+        "boolean": 0,
+        "blank": 2
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        5,
+        "note",
+        null,
+        2,
+        "  ",
+        "Alpha",
+        2.0
+      ]
+    ],
+    "kwargs": {
+      "descending": true
+    },
+    "expected": {
+      "sorted": [
+        "note",
+        "Alpha",
+        5,
+        2,
+        2.0,
+        null,
+        "  "
+      ],
+      "counts": {
+        "number": 3,
+        "text": 2,
+        "boolean": 0,
+        "blank": 2
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        true,
+        0,
+        false,
+        1,
+        2
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "sorted": [
+        0,
+        1,
+        2,
+        false,
+        true
+      ],
+      "counts": {
+        "number": 3,
+        "text": 0,
+        "boolean": 2,
+        "blank": 0
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        true,
+        0,
+        false,
+        1,
+        2
+      ]
+    ],
+    "kwargs": {
+      "descending": true
+    },
+    "expected": {
+      "sorted": [
+        true,
+        false,
+        2,
+        1,
+        0
+      ],
+      "counts": {
+        "number": 3,
+        "text": 0,
+        "boolean": 2,
+        "blank": 0
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        "yes",
+        true,
+        3,
+        null,
+        false,
+        "No",
+        0.5,
+        ""
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "sorted": [
+        0.5,
+        3,
+        "No",
+        "yes",
+        false,
+        true,
+        null,
+        ""
+      ],
+      "counts": {
+        "number": 2,
+        "text": 2,
+        "boolean": 2,
+        "blank": 2
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        "yes",
+        true,
+        3,
+        null,
+        false,
+        "No",
+        0.5,
+        ""
+      ]
+    ],
+    "kwargs": {
+      "descending": true
+    },
+    "expected": {
+      "sorted": [
+        true,
+        false,
+        "yes",
+        "No",
+        3,
+        0.5,
+        null,
+        ""
+      ],
+      "counts": {
+        "number": 2,
+        "text": 2,
+        "boolean": 2,
+        "blank": 2
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "sorted": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "counts": {
+        "number": 0,
+        "text": 0,
+        "boolean": 4,
+        "blank": 0
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        null,
+        "",
+        "x"
+      ]
+    ],
+    "kwargs": {
+      "descending": true
+    },
+    "expected": {
+      "sorted": [
+        "x",
+        null,
+        ""
+      ],
+      "counts": {
+        "number": 0,
+        "text": 1,
+        "boolean": 0,
+        "blank": 2
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        1,
+        true,
+        1.0,
+        "1",
+        false,
+        0
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "sorted": [
+        0,
+        1,
+        1.0,
+        "1",
+        false,
+        true
+      ],
+      "counts": {
+        "number": 3,
+        "text": 1,
+        "boolean": 2,
+        "blank": 0
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        7,
+        7.0,
+        "Seven",
+        "seven",
+        true,
+        true
+      ]
+    ],
+    "kwargs": {
+      "descending": true
+    },
+    "expected": {
+      "sorted": [
+        true,
+        true,
+        "Seven",
+        "seven",
+        7,
+        7.0
+      ],
+      "counts": {
+        "number": 2,
+        "text": 2,
+        "boolean": 2,
+        "blank": 0
+      }
+    }
+  },
+  {
+    "args": [
+      [
+        12,
+        "TBC",
+        4,
+        "tbc",
+        null,
+        8
+      ]
+    ],
+    "kwargs": {
+      "descending": true
+    },
+    "expected": {
+      "sorted": [
+        "TBC",
+        "tbc",
+        12,
+        8,
+        4,
+        null
+      ],
+      "counts": {
+        "number": 3,
+        "text": 2,
+        "boolean": 0,
+        "blank": 1
+      }
+    }
+  }
+]

@@ -1,0 +1,7 @@
+id = "tenant_storage_quota_total"
+split = "heldout"
+difficulty = "hard"
+theme = "config"
+question = "Under the storage quota policy in the notes, what is the combined storage quota, in GB, of all tenants that hold a quota? Give a whole number of GB."
+answers = ["41410"]
+numeric = true

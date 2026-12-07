@@ -1,0 +1,19 @@
+id = "is_valid_ipv4"
+split = "search"
+difficulty = "easy"
+theme = "parsing"
+function = "is_valid_ipv4"
+description = """
+`is_valid_ipv4(text: str) -> bool` reports whether a string is an IPv4 address in strict dotted-decimal form.
+
+The string is valid exactly when all of these hold:
+
+- It consists of exactly four parts separated by single dots `.`, with nothing before the first part or \
+after the last (no spaces, no trailing dot, no newline).
+- Each part is one to three ASCII digits `0`-`9` and nothing else: no sign, no spaces, no letters, \
+no other Unicode digits.
+- Each part's value is from 0 to 255.
+- A part has no leading zero unless the part is exactly `0`: `0` is valid, `00` and `07` are not.
+
+Return the `bool` `True` or `False`.
+"""

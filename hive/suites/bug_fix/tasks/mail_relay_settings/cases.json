@@ -1,0 +1,288 @@
+[
+  {
+    "args": [
+      "# relay settings\nhost = smtp.internal\nport = 2525\n\n[limits]\nmax_size = 10M ; per message\nRate=50/min\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "host": "smtp.internal",
+          "port": "2525"
+        },
+        "limits": {
+          "max_size": "10M",
+          "rate": "50/min"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "[auth]\nuser = relay-bot\npassword = \"s3cret pass\"   # rotated monthly\nmode=plain\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "auth": {
+          "user": "relay-bot",
+          "password": "s3cret pass",
+          "mode": "plain"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "color=#fff\nlink = a.example/x#top\nempty =\nonly = ; just a comment\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "color": "#fff",
+          "link": "a.example/x#top",
+          "empty": "",
+          "only": ""
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "[a]\nx = 1\n[ b ]\ny = 2\n[a]\nx = 3\nz = 4\n[]\nnot a setting\n = novalue\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "a": {
+          "x": "3",
+          "z": "4"
+        },
+        "b": {
+          "y": "2"
+        }
+      },
+      "errors": [
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  {
+    "args": [
+      "name = \"unterminated\nquote = \"ok\" trailing\nsize = 5\" screen\nwin = C:\\temp\\new\r\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "size": "5\" screen",
+          "win": "C:\\temp\\new"
+        }
+      },
+      "errors": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "args": [
+      "greeting = \"  padded  \"\nescaped = \"say \\\"hi\\\"\"\n[empty]\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "greeting": "  padded  ",
+          "escaped": "say \"hi\""
+        },
+        "empty": {}
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "footer = \"Questions? Reply ; we read everything\"\nsig = plain\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "footer": "Questions? Reply ; we read everything",
+          "sig": "plain"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "subject_prefix = \"[ticket #\" # used by the help desk\nretries = 3\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "subject_prefix": "[ticket #",
+          "retries": "3"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "[routing]\nmatch = \"*.example.org # internal\"\nfallback = \"relay2 ;backup\" ; second relay\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "routing": {
+          "match": "*.example.org # internal",
+          "fallback": "relay2 ;backup"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "path = \"C:\\\\mail\\\\\" # Windows share\nquoted = \"a \\\"#1\\\" b\" ; note\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "path": "C:\\mail\\",
+          "quoted": "a \"#1\" b"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "motd = \"Maintenance tonight; expect delays\"\nlevel = info\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "motd": "Maintenance tonight; expect delays",
+          "level": "info"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "tag = \"x ;y\"z\nbad = \"#open\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {},
+      "errors": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "args": [
+      "[headers]\nx-note = \"a\\\\\" ; then\ny = \"one # two ; three\"\n# end\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "headers": {
+          "x-note": "a\\",
+          "y": "one # two ; three"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "\ttabbed\t=\t\"keep\ttabs # here\"\t#c\nn=1\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "tabbed": "keep\ttabs # here",
+          "n": "1"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "[templates]\ntitle = \"the \\\"best\\\" ; really\"\nquip = \"he said \\\"no # way\\\" twice\" # quoted\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "templates": {
+          "title": "the \"best\" ; really",
+          "quip": "he said \"no # way\" twice"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "warn = \"a \\\"b\\\"\" ; c\nraw = it's \"fine\" # ok\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "warn": "a \"b\"",
+          "raw": "it's \"fine\""
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "reply_to = \"ops@example.org\" # replies reach \"ops\", not the bot\nlevel = warn\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "": {
+          "reply_to": "ops@example.org",
+          "level": "warn"
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "args": [
+      "[notice]\ntext = \"Closed ; back at 9\" ; was \"Open all day\"\nshow = yes ;\"always\"\n"
+    ],
+    "kwargs": {},
+    "expected": {
+      "sections": {
+        "notice": {
+          "text": "Closed ; back at 9",
+          "show": "yes"
+        }
+      },
+      "errors": []
+    }
+  }
+]

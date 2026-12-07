@@ -1,0 +1,651 @@
+[
+  {
+    "args": [
+      "import os\nimport sys\n\ndef main():\n    return 1\n",
+      [
+        [
+          17,
+          "unused import 'sys'"
+        ],
+        [
+          7,
+          "unused import 'os'"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 6,
+      "findings": [
+        {
+          "line": 1,
+          "column": 8,
+          "message": "unused import 'os'",
+          "source_line": "import os"
+        },
+        {
+          "line": 2,
+          "column": 8,
+          "message": "unused import 'sys'",
+          "source_line": "import sys"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "x = 1\ny =  2\n",
+      [
+        [
+          10,
+          "two spaces after '='"
+        ],
+        [
+          13,
+          "file ends with a blank line"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 3,
+      "findings": [
+        {
+          "line": 2,
+          "column": 5,
+          "message": "two spaces after '='",
+          "source_line": "y =  2"
+        },
+        {
+          "line": 3,
+          "column": 1,
+          "message": "file ends with a blank line",
+          "source_line": ""
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "",
+      [
+        [
+          0,
+          "empty file"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 1,
+      "findings": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "empty file",
+          "source_line": ""
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "def f():\n\treturn 0\n",
+      []
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 3,
+      "findings": []
+    }
+  },
+  {
+    "args": [
+      "a = 1\fb = 2\nc = 3 d = 4\u000be = 5\n",
+      [
+        [
+          6,
+          "form feed inside a line"
+        ],
+        [
+          18,
+          "line separator in source"
+        ],
+        [
+          24,
+          "vertical tab"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 3,
+      "findings": [
+        {
+          "line": 1,
+          "column": 7,
+          "message": "form feed inside a line",
+          "source_line": "a = 1\fb = 2"
+        },
+        {
+          "line": 2,
+          "column": 7,
+          "message": "line separator in source",
+          "source_line": "c = 3 d = 4\u000be = 5"
+        },
+        {
+          "line": 2,
+          "column": 13,
+          "message": "vertical tab",
+          "source_line": "c = 3 d = 4\u000be = 5"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "first\nsecond\nthird",
+      [
+        [
+          15,
+          "typo"
+        ],
+        [
+          6,
+          "typo"
+        ],
+        [
+          4,
+          "typo"
+        ],
+        [
+          6,
+          "duplicate check"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 3,
+      "findings": [
+        {
+          "line": 1,
+          "column": 5,
+          "message": "typo",
+          "source_line": "first"
+        },
+        {
+          "line": 2,
+          "column": 1,
+          "message": "typo",
+          "source_line": "second"
+        },
+        {
+          "line": 2,
+          "column": 1,
+          "message": "duplicate check",
+          "source_line": "second"
+        },
+        {
+          "line": 3,
+          "column": 3,
+          "message": "typo",
+          "source_line": "third"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "\nvalue = 3\n",
+      [
+        [
+          0,
+          "leading blank line"
+        ],
+        [
+          9,
+          "magic number"
+        ],
+        [
+          10,
+          "line end"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 3,
+      "findings": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "leading blank line",
+          "source_line": ""
+        },
+        {
+          "line": 2,
+          "column": 9,
+          "message": "magic number",
+          "source_line": "value = 3"
+        },
+        {
+          "line": 2,
+          "column": 10,
+          "message": "line end",
+          "source_line": "value = 3"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "café = 'ü'\nnaïve = 1\n",
+      [
+        [
+          7,
+          "use double quotes"
+        ],
+        [
+          19,
+          "magic number"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 3,
+      "findings": [
+        {
+          "line": 1,
+          "column": 8,
+          "message": "use double quotes",
+          "source_line": "café = 'ü'"
+        },
+        {
+          "line": 2,
+          "column": 9,
+          "message": "magic number",
+          "source_line": "naïve = 1"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "import os\r\nimport sys\r\n\r\ndef main():\r\n    pass\r\n",
+      [
+        [
+          18,
+          "unused import 'sys'"
+        ],
+        [
+          42,
+          "empty function body"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 6,
+      "findings": [
+        {
+          "line": 2,
+          "column": 8,
+          "message": "unused import 'sys'",
+          "source_line": "import sys"
+        },
+        {
+          "line": 5,
+          "column": 5,
+          "message": "empty function body",
+          "source_line": "    pass"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "total = 0\r\nfor item in items:\r\n    total += item\r\n",
+      [
+        [
+          29,
+          "line too long"
+        ],
+        [
+          30,
+          "line end"
+        ],
+        [
+          50,
+          "end of file"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 4,
+      "findings": [
+        {
+          "line": 2,
+          "column": 19,
+          "message": "line too long",
+          "source_line": "for item in items:"
+        },
+        {
+          "line": 2,
+          "column": 20,
+          "message": "line end",
+          "source_line": "for item in items:"
+        },
+        {
+          "line": 4,
+          "column": 1,
+          "message": "end of file",
+          "source_line": ""
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "name = 'x'\r\nprint(name)",
+      [
+        [
+          12,
+          "print call"
+        ],
+        [
+          22,
+          "missing comma"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 2,
+      "findings": [
+        {
+          "line": 2,
+          "column": 1,
+          "message": "print call",
+          "source_line": "print(name)"
+        },
+        {
+          "line": 2,
+          "column": 11,
+          "message": "missing comma",
+          "source_line": "print(name)"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "import os\rimport sys\r\rdef main():\r    return 1\r",
+      [
+        [
+          17,
+          "unused import 'sys'"
+        ],
+        [
+          38,
+          "missing docstring"
+        ],
+        [
+          7,
+          "unused import 'os'"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 6,
+      "findings": [
+        {
+          "line": 1,
+          "column": 8,
+          "message": "unused import 'os'",
+          "source_line": "import os"
+        },
+        {
+          "line": 2,
+          "column": 8,
+          "message": "unused import 'sys'",
+          "source_line": "import sys"
+        },
+        {
+          "line": 5,
+          "column": 5,
+          "message": "missing docstring",
+          "source_line": "    return 1"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "a=1\rb=2\rc=3",
+      [
+        [
+          8,
+          "missing spaces around '='"
+        ],
+        [
+          0,
+          "missing spaces around '='"
+        ],
+        [
+          4,
+          "missing spaces around '='"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 3,
+      "findings": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "missing spaces around '='",
+          "source_line": "a=1"
+        },
+        {
+          "line": 2,
+          "column": 1,
+          "message": "missing spaces around '='",
+          "source_line": "b=2"
+        },
+        {
+          "line": 3,
+          "column": 1,
+          "message": "missing spaces around '='",
+          "source_line": "c=3"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "\r\rlast = True\r",
+      [
+        [
+          2,
+          "trailing blank lines"
+        ],
+        [
+          14,
+          "end of file"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 4,
+      "findings": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "trailing blank lines",
+          "source_line": "last = True"
+        },
+        {
+          "line": 4,
+          "column": 1,
+          "message": "end of file",
+          "source_line": ""
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "one = 1\ntwo = 2\r\nthree = 3\rfour = 4\n",
+      [
+        [
+          27,
+          "unsorted"
+        ],
+        [
+          17,
+          "unsorted"
+        ],
+        [
+          8,
+          "unsorted"
+        ],
+        [
+          6,
+          "magic number"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 5,
+      "findings": [
+        {
+          "line": 1,
+          "column": 7,
+          "message": "magic number",
+          "source_line": "one = 1"
+        },
+        {
+          "line": 2,
+          "column": 1,
+          "message": "unsorted",
+          "source_line": "two = 2"
+        },
+        {
+          "line": 3,
+          "column": 1,
+          "message": "unsorted",
+          "source_line": "three = 3"
+        },
+        {
+          "line": 4,
+          "column": 1,
+          "message": "unsorted",
+          "source_line": "four = 4"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "alpha\n\rbeta\r\r\ngamma\r\n\ndelta",
+      [
+        [
+          7,
+          "check"
+        ],
+        [
+          14,
+          "check"
+        ],
+        [
+          26,
+          "check"
+        ],
+        [
+          13,
+          "inside terminator"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 7,
+      "findings": [
+        {
+          "line": 3,
+          "column": 1,
+          "message": "check",
+          "source_line": "beta"
+        },
+        {
+          "line": 4,
+          "column": 2,
+          "message": "inside terminator",
+          "source_line": ""
+        },
+        {
+          "line": 5,
+          "column": 1,
+          "message": "check",
+          "source_line": "gamma"
+        },
+        {
+          "line": 7,
+          "column": 5,
+          "message": "check",
+          "source_line": "delta"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "if ok:\r\n\tgo()\f\r    stop()\n",
+      [
+        [
+          19,
+          "inconsistent indentation"
+        ],
+        [
+          9,
+          "tab indentation"
+        ],
+        [
+          19,
+          "unknown name 'stop'"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "lines": 4,
+      "findings": [
+        {
+          "line": 2,
+          "column": 2,
+          "message": "tab indentation",
+          "source_line": "\tgo()\f"
+        },
+        {
+          "line": 3,
+          "column": 5,
+          "message": "inconsistent indentation",
+          "source_line": "    stop()"
+        },
+        {
+          "line": 3,
+          "column": 5,
+          "message": "unknown name 'stop'",
+          "source_line": "    stop()"
+        }
+      ]
+    }
+  }
+]

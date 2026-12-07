@@ -1,0 +1,2869 @@
+{
+  "conference": "DataWorks 2026",
+  "sessions": [
+    {
+      "id": "S365",
+      "title": "Cache design: workshop",
+      "room": "AX-2",
+      "start_utc": "2026-11-11T14:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S323",
+      "title": "Vector search: lessons learned",
+      "room": "LV-2",
+      "start_utc": "2026-11-11T14:30:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S391",
+      "title": "Data contracts: a case study",
+      "room": "LV-5",
+      "start_utc": "2026-11-11T14:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S453",
+      "title": "Streaming joins: lessons learned",
+      "room": "LV-4",
+      "start_utc": "2026-11-11T14:30:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S536",
+      "title": "Lakehouse ops: workshop",
+      "room": "AX-3",
+      "start_utc": "2026-11-11T14:45:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S516",
+      "title": "Backfills: panel",
+      "room": "HS-3",
+      "start_utc": "2026-11-11T14:45:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S433",
+      "title": "Lakehouse ops: workshop",
+      "room": "LV-1",
+      "start_utc": "2026-11-11T14:45:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S417",
+      "title": "Index tuning: lessons learned",
+      "room": "HS-1",
+      "start_utc": "2026-11-11T14:45:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S346",
+      "title": "Columnar storage: a case study",
+      "room": "HS-2",
+      "start_utc": "2026-11-11T14:45:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S476",
+      "title": "Vector search: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-11T15:00:00Z",
+      "duration_min": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": "S497",
+      "title": "Vector search: workshop",
+      "room": "LV-3",
+      "start_utc": "2026-11-11T15:00:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S366",
+      "title": "Cache design: lessons learned",
+      "room": "AX-2",
+      "start_utc": "2026-11-11T15:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S393",
+      "title": "Query planners: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-11T15:30:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S518",
+      "title": "Vector search: deep dive",
+      "room": "HS-3",
+      "start_utc": "2026-11-11T15:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S302",
+      "title": "Columnar storage: panel",
+      "room": "HS-4",
+      "start_utc": "2026-11-11T15:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S349",
+      "title": "Lakehouse ops: a case study",
+      "room": "HS-2",
+      "start_utc": "2026-11-11T15:40:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S418",
+      "title": "CDC pipelines: workshop",
+      "room": "HS-1",
+      "start_utc": "2026-11-11T15:45:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S324",
+      "title": "CDC pipelines: panel",
+      "room": "LV-2",
+      "start_utc": "2026-11-11T15:50:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S369",
+      "title": "Index tuning: lessons learned",
+      "room": "AX-2",
+      "start_utc": "2026-11-11T15:55:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S456",
+      "title": "Data contracts: panel",
+      "room": "LV-4",
+      "start_utc": "2026-11-11T16:00:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S539",
+      "title": "Lakehouse ops: deep dive",
+      "room": "AX-3",
+      "start_utc": "2026-11-11T16:00:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S519",
+      "title": "Cost models: a case study",
+      "room": "HS-3",
+      "start_utc": "2026-11-11T16:25:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S305",
+      "title": "CDC pipelines: lessons learned",
+      "room": "HS-4",
+      "start_utc": "2026-11-11T16:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S498",
+      "title": "Schema drift: panel",
+      "room": "LV-3",
+      "start_utc": "2026-11-11T16:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S542",
+      "title": "Cost models: workshop",
+      "room": "AX-3",
+      "start_utc": "2026-11-11T16:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S434",
+      "title": "Vector search: a case study",
+      "room": "LV-1",
+      "start_utc": "2026-11-11T16:35:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S327",
+      "title": "Vector search: lessons learned",
+      "room": "LV-2",
+      "start_utc": "2026-11-11T16:45:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S478",
+      "title": "Cache design: panel",
+      "room": "AX-1",
+      "start_utc": "2026-11-11T16:45:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S350",
+      "title": "Schema drift: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-11T16:55:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S395",
+      "title": "Data contracts: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-11T17:00:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S420",
+      "title": "Streaming joins: deep dive",
+      "room": "HS-1",
+      "start_utc": "2026-11-11T17:15:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S501",
+      "title": "CDC pipelines: workshop",
+      "room": "LV-3",
+      "start_utc": "2026-11-11T17:25:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S352",
+      "title": "Index tuning: a case study",
+      "room": "HS-2",
+      "start_utc": "2026-11-11T17:45:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S371",
+      "title": "Index tuning: lessons learned",
+      "room": "AX-2",
+      "start_utc": "2026-11-11T17:45:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S480",
+      "title": "Schema drift: panel",
+      "room": "AX-1",
+      "start_utc": "2026-11-11T17:45:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S545",
+      "title": "Data contracts: a case study",
+      "room": "AX-3",
+      "start_utc": "2026-11-11T17:55:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S520",
+      "title": "Cost models: deep dive",
+      "room": "HS-3",
+      "start_utc": "2026-11-11T17:55:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S459",
+      "title": "CDC pipelines: deep dive",
+      "room": "LV-4",
+      "start_utc": "2026-11-11T18:00:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S435",
+      "title": "Data contracts: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-11T18:05:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S502",
+      "title": "Index tuning: deep dive",
+      "room": "LV-3",
+      "start_utc": "2026-11-11T18:15:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S306",
+      "title": "Lakehouse ops: a case study",
+      "room": "HS-4",
+      "start_utc": "2026-11-11T18:15:00Z",
+      "duration_min": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": "S330",
+      "title": "Lakehouse ops: deep dive",
+      "room": "LV-2",
+      "start_utc": "2026-11-11T18:15:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S396",
+      "title": "Data contracts: lessons learned",
+      "room": "LV-5",
+      "start_utc": "2026-11-11T18:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S548",
+      "title": "Backfills: lessons learned",
+      "room": "AX-3",
+      "start_utc": "2026-11-11T18:40:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S505",
+      "title": "Cost models: workshop",
+      "room": "LV-3",
+      "start_utc": "2026-11-11T18:40:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S374",
+      "title": "Query planners: workshop",
+      "room": "AX-2",
+      "start_utc": "2026-11-11T18:40:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S307",
+      "title": "Backfills: deep dive",
+      "room": "HS-4",
+      "start_utc": "2026-11-11T19:00:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S438",
+      "title": "Cost models: workshop",
+      "room": "LV-1",
+      "start_utc": "2026-11-11T19:00:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S481",
+      "title": "Index tuning: lessons learned",
+      "room": "AX-1",
+      "start_utc": "2026-11-11T19:05:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S523",
+      "title": "Streaming joins: deep dive",
+      "room": "HS-3",
+      "start_utc": "2026-11-11T19:10:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S377",
+      "title": "Query planners: workshop",
+      "room": "AX-2",
+      "start_utc": "2026-11-11T19:25:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S460",
+      "title": "Data contracts: workshop",
+      "room": "LV-4",
+      "start_utc": "2026-11-11T19:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S440",
+      "title": "Columnar storage: deep dive",
+      "room": "LV-1",
+      "start_utc": "2026-11-11T19:30:00Z",
+      "duration_min": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": "S331",
+      "title": "Lakehouse ops: workshop",
+      "room": "LV-2",
+      "start_utc": "2026-11-11T19:40:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S421",
+      "title": "Cache design: deep dive",
+      "room": "HS-1",
+      "start_utc": "2026-11-11T19:45:00Z",
+      "duration_min": 30,
+      "status": "cancelled"
+    },
+    {
+      "id": "S354",
+      "title": "Lakehouse ops: workshop",
+      "room": "HS-2",
+      "start_utc": "2026-11-11T19:45:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S551",
+      "title": "Vector search: deep dive",
+      "room": "AX-3",
+      "start_utc": "2026-11-11T19:55:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S508",
+      "title": "Columnar storage: deep dive",
+      "room": "LV-3",
+      "start_utc": "2026-11-11T20:00:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S463",
+      "title": "Data contracts: workshop",
+      "room": "LV-4",
+      "start_utc": "2026-11-11T20:10:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S357",
+      "title": "Backfills: lessons learned",
+      "room": "HS-2",
+      "start_utc": "2026-11-11T20:10:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S399",
+      "title": "Streaming joins: workshop",
+      "room": "LV-5",
+      "start_utc": "2026-11-11T20:15:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S309",
+      "title": "Index tuning: deep dive",
+      "room": "HS-4",
+      "start_utc": "2026-11-11T20:15:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S524",
+      "title": "Index tuning: workshop",
+      "room": "HS-3",
+      "start_utc": "2026-11-11T20:25:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S484",
+      "title": "Streaming joins: panel",
+      "room": "AX-1",
+      "start_utc": "2026-11-11T20:35:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S442",
+      "title": "Vector search: deep dive",
+      "room": "LV-1",
+      "start_utc": "2026-11-11T20:45:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S466",
+      "title": "Cost models: a case study",
+      "room": "LV-4",
+      "start_utc": "2026-11-11T20:55:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S334",
+      "title": "Cache design: lessons learned",
+      "room": "LV-2",
+      "start_utc": "2026-11-11T21:05:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S423",
+      "title": "Vector search: a case study",
+      "room": "HS-1",
+      "start_utc": "2026-11-11T21:15:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S312",
+      "title": "Cache design: lessons learned",
+      "room": "HS-4",
+      "start_utc": "2026-11-11T21:15:00Z",
+      "duration_min": 90,
+      "status": "cancelled"
+    },
+    {
+      "id": "S380",
+      "title": "Columnar storage: panel",
+      "room": "AX-2",
+      "start_utc": "2026-11-11T21:15:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S553",
+      "title": "Schema drift: panel",
+      "room": "AX-3",
+      "start_utc": "2026-11-11T21:20:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S468",
+      "title": "Columnar storage: lessons learned",
+      "room": "LV-4",
+      "start_utc": "2026-11-11T21:20:00Z",
+      "duration_min": 25,
+      "status": "cancelled"
+    },
+    {
+      "id": "S527",
+      "title": "Schema drift: workshop",
+      "room": "HS-3",
+      "start_utc": "2026-11-11T21:45:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S402",
+      "title": "Streaming joins: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-11T21:45:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S469",
+      "title": "Data contracts: panel",
+      "room": "LV-4",
+      "start_utc": "2026-11-11T22:00:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S510",
+      "title": "Cost models: workshop",
+      "room": "LV-3",
+      "start_utc": "2026-11-11T22:00:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S358",
+      "title": "Vector search: deep dive",
+      "room": "HS-2",
+      "start_utc": "2026-11-11T22:10:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S383",
+      "title": "Streaming joins: a case study",
+      "room": "AX-2",
+      "start_utc": "2026-11-11T22:15:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S444",
+      "title": "Backfills: lessons learned",
+      "room": "LV-1",
+      "start_utc": "2026-11-11T22:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S487",
+      "title": "Schema drift: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-11T22:35:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S405",
+      "title": "Cache design: deep dive",
+      "room": "LV-5",
+      "start_utc": "2026-11-11T22:35:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S424",
+      "title": "CDC pipelines: deep dive",
+      "room": "HS-1",
+      "start_utc": "2026-11-11T22:35:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S528",
+      "title": "Query planners: deep dive",
+      "room": "HS-3",
+      "start_utc": "2026-11-11T22:45:00Z",
+      "duration_min": 90,
+      "status": "cancelled"
+    },
+    {
+      "id": "S315",
+      "title": "Cost models: panel",
+      "room": "HS-4",
+      "start_utc": "2026-11-11T22:45:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S555",
+      "title": "Index tuning: deep dive",
+      "room": "AX-3",
+      "start_utc": "2026-11-11T22:50:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S359",
+      "title": "Backfills: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-11T22:50:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S336",
+      "title": "Data contracts: a case study",
+      "room": "LV-2",
+      "start_utc": "2026-11-11T23:05:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S386",
+      "title": "Data contracts: deep dive",
+      "room": "AX-2",
+      "start_utc": "2026-11-11T23:15:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S511",
+      "title": "Streaming joins: lessons learned",
+      "room": "LV-3",
+      "start_utc": "2026-11-11T23:15:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S425",
+      "title": "Streaming joins: workshop",
+      "room": "HS-1",
+      "start_utc": "2026-11-11T23:20:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S408",
+      "title": "CDC pipelines: a case study",
+      "room": "LV-5",
+      "start_utc": "2026-11-11T23:20:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S447",
+      "title": "Streaming joins: workshop",
+      "room": "LV-1",
+      "start_utc": "2026-11-11T23:45:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S360",
+      "title": "Schema drift: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-11T23:55:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S490",
+      "title": "Schema drift: a case study",
+      "room": "AX-1",
+      "start_utc": "2026-11-11T23:55:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S410",
+      "title": "CDC pipelines: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T00:10:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S318",
+      "title": "Columnar storage: a case study",
+      "room": "HS-4",
+      "start_utc": "2026-11-12T00:15:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S339",
+      "title": "Data contracts: panel",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T00:20:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S513",
+      "title": "Query planners: deep dive",
+      "room": "LV-3",
+      "start_utc": "2026-11-12T00:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S531",
+      "title": "Query planners: panel",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T00:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S470",
+      "title": "Index tuning: deep dive",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T00:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S428",
+      "title": "Columnar storage: workshop",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T00:35:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S389",
+      "title": "Columnar storage: lessons learned",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T00:40:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S557",
+      "title": "Streaming joins: workshop",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T00:50:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S411",
+      "title": "Columnar storage: a case study",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T00:50:00Z",
+      "duration_min": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": "S361",
+      "title": "Schema drift: lessons learned",
+      "room": "HS-2",
+      "start_utc": "2026-11-12T01:00:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S532",
+      "title": "Query planners: workshop",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T01:15:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S341",
+      "title": "Cost models: workshop",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T01:20:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S491",
+      "title": "Columnar storage: a case study",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T01:25:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S559",
+      "title": "Schema drift: panel",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T01:30:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S450",
+      "title": "Data contracts: workshop",
+      "room": "LV-1",
+      "start_utc": "2026-11-12T01:30:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S320",
+      "title": "Columnar storage: deep dive",
+      "room": "HS-4",
+      "start_utc": "2026-11-12T01:35:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S514",
+      "title": "Columnar storage: workshop",
+      "room": "LV-3",
+      "start_utc": "2026-11-12T01:45:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S430",
+      "title": "Vector search: workshop",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T02:05:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S493",
+      "title": "Cache design: workshop",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T02:05:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S414",
+      "title": "Query planners: deep dive",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T02:05:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S534",
+      "title": "Cost models: deep dive",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T02:10:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S390",
+      "title": "Cost models: panel",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T02:10:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S473",
+      "title": "Lakehouse ops: panel",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T02:15:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S344",
+      "title": "Cost models: a case study",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T02:20:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S494",
+      "title": "Lakehouse ops: lessons learned",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T02:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S475",
+      "title": "Data contracts: a case study",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T02:40:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S364",
+      "title": "Columnar storage: lessons learned",
+      "room": "HS-2",
+      "start_utc": "2026-11-12T03:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S431",
+      "title": "Index tuning: panel",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T03:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S578",
+      "title": "Data contracts: a case study",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T14:30:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S701",
+      "title": "Vector search: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T14:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S668",
+      "title": "CDC pipelines: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-12T14:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S650",
+      "title": "CDC pipelines: workshop",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T14:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S638",
+      "title": "Cache design: deep dive",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T14:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S720",
+      "title": "Streaming joins: panel",
+      "room": "LV-3",
+      "start_utc": "2026-11-12T14:45:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S704",
+      "title": "CDC pipelines: workshop",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T14:55:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S739",
+      "title": "Schema drift: a case study",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T15:00:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S561",
+      "title": "Columnar storage: a case study",
+      "room": "HS-4",
+      "start_utc": "2026-11-12T15:00:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S600",
+      "title": "Lakehouse ops: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-12T15:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S616",
+      "title": "Streaming joins: a case study",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T15:00:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S652",
+      "title": "Query planners: a case study",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T15:15:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S580",
+      "title": "Data contracts: deep dive",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T15:20:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S752",
+      "title": "CDC pipelines: a case study",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T15:30:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S639",
+      "title": "CDC pipelines: lessons learned",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T15:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S686",
+      "title": "Columnar storage: lessons learned",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T15:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S581",
+      "title": "Cost models: lessons learned",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T15:50:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S603",
+      "title": "Data contracts: deep dive",
+      "room": "HS-2",
+      "start_utc": "2026-11-12T15:55:00Z",
+      "duration_min": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": "S669",
+      "title": "Data contracts: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-12T15:55:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S722",
+      "title": "Vector search: a case study",
+      "room": "LV-3",
+      "start_utc": "2026-11-12T16:00:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S654",
+      "title": "Backfills: deep dive",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T16:05:00Z",
+      "duration_min": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": "S753",
+      "title": "Lakehouse ops: deep dive",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T16:20:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S687",
+      "title": "Schema drift: workshop",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T16:30:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S619",
+      "title": "Cost models: workshop",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T16:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S741",
+      "title": "Query planners: lessons learned",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T16:30:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S605",
+      "title": "Streaming joins: a case study",
+      "room": "HS-2",
+      "start_utc": "2026-11-12T16:40:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S705",
+      "title": "Cost models: workshop",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T16:40:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S640",
+      "title": "Lakehouse ops: deep dive",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T16:45:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S563",
+      "title": "Streaming joins: a case study",
+      "room": "HS-4",
+      "start_utc": "2026-11-12T17:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S671",
+      "title": "Index tuning: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-12T17:10:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S582",
+      "title": "Columnar storage: panel",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T17:20:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S656",
+      "title": "Streaming joins: deep dive",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T17:20:00Z",
+      "duration_min": 30,
+      "status": "cancelled"
+    },
+    {
+      "id": "S620",
+      "title": "Streaming joins: workshop",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T17:25:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S756",
+      "title": "Index tuning: a case study",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T17:35:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S723",
+      "title": "Schema drift: panel",
+      "room": "LV-3",
+      "start_utc": "2026-11-12T17:45:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S642",
+      "title": "Columnar storage: deep dive",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T17:45:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S565",
+      "title": "Cost models: a case study",
+      "room": "HS-4",
+      "start_utc": "2026-11-12T17:55:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S742",
+      "title": "Data contracts: a case study",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T18:00:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S657",
+      "title": "Streaming joins: lessons learned",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T18:05:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S606",
+      "title": "Backfills: deep dive",
+      "room": "HS-2",
+      "start_utc": "2026-11-12T18:25:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S622",
+      "title": "Data contracts: lessons learned",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T18:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S706",
+      "title": "Schema drift: a case study",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T18:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S689",
+      "title": "Lakehouse ops: a case study",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T18:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S674",
+      "title": "Cost models: deep dive",
+      "room": "LV-1",
+      "start_utc": "2026-11-12T18:40:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S643",
+      "title": "Cost models: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T18:50:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S757",
+      "title": "Lakehouse ops: panel",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T18:50:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S567",
+      "title": "Lakehouse ops: panel",
+      "room": "HS-4",
+      "start_utc": "2026-11-12T18:55:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S725",
+      "title": "Backfills: a case study",
+      "room": "LV-3",
+      "start_utc": "2026-11-12T19:00:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S658",
+      "title": "Vector search: lessons learned",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T19:05:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S584",
+      "title": "Streaming joins: panel",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T19:05:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S690",
+      "title": "Streaming joins: a case study",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T19:30:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S625",
+      "title": "Data contracts: workshop",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T19:45:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S709",
+      "title": "Index tuning: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T19:55:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S743",
+      "title": "Backfills: a case study",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T20:00:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S587",
+      "title": "Vector search: a case study",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T20:05:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S760",
+      "title": "CDC pipelines: panel",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T20:10:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S568",
+      "title": "Streaming joins: workshop",
+      "room": "HS-4",
+      "start_utc": "2026-11-12T20:15:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S607",
+      "title": "Columnar storage: lessons learned",
+      "room": "HS-2",
+      "start_utc": "2026-11-12T20:25:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S676",
+      "title": "Lakehouse ops: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-12T20:25:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S627",
+      "title": "Columnar storage: panel",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T20:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S761",
+      "title": "Cache design: panel",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T20:40:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S744",
+      "title": "Backfills: workshop",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T20:45:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S645",
+      "title": "Streaming joins: workshop",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T20:50:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S659",
+      "title": "Cost models: deep dive",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T20:50:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S678",
+      "title": "Schema drift: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-12T20:55:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S629",
+      "title": "Cost models: a case study",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T21:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S728",
+      "title": "Cache design: workshop",
+      "room": "LV-3",
+      "start_utc": "2026-11-12T21:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S691",
+      "title": "Backfills: workshop",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T21:20:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S589",
+      "title": "Query planners: workshop",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T21:25:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S746",
+      "title": "CDC pipelines: panel",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T21:30:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S762",
+      "title": "Vector search: workshop",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T21:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S692",
+      "title": "Cost models: a case study",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T21:45:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S647",
+      "title": "Index tuning: workshop",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T21:50:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S661",
+      "title": "Query planners: lessons learned",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T21:50:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S592",
+      "title": "Cache design: panel",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T21:55:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S710",
+      "title": "Data contracts: panel",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T21:55:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S569",
+      "title": "Lakehouse ops: panel",
+      "room": "HS-4",
+      "start_utc": "2026-11-12T22:05:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S764",
+      "title": "Index tuning: a case study",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T22:15:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S713",
+      "title": "CDC pipelines: workshop",
+      "room": "AX-1",
+      "start_utc": "2026-11-12T22:20:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S729",
+      "title": "Query planners: workshop",
+      "room": "LV-3",
+      "start_utc": "2026-11-12T22:25:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S609",
+      "title": "Cost models: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-12T22:25:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S632",
+      "title": "Data contracts: workshop",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T22:25:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S679",
+      "title": "CDC pipelines: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-12T22:45:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S747",
+      "title": "Index tuning: lessons learned",
+      "room": "HS-3",
+      "start_utc": "2026-11-12T22:50:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S765",
+      "title": "Data contracts: deep dive",
+      "room": "AX-3",
+      "start_utc": "2026-11-12T23:00:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S695",
+      "title": "Cost models: lessons learned",
+      "room": "LV-4",
+      "start_utc": "2026-11-12T23:15:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S648",
+      "title": "Columnar storage: deep dive",
+      "room": "LV-5",
+      "start_utc": "2026-11-12T23:15:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S633",
+      "title": "Schema drift: workshop",
+      "room": "AX-2",
+      "start_utc": "2026-11-12T23:25:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S570",
+      "title": "Lakehouse ops: a case study",
+      "room": "HS-4",
+      "start_utc": "2026-11-12T23:25:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S594",
+      "title": "Data contracts: lessons learned",
+      "room": "LV-2",
+      "start_utc": "2026-11-12T23:45:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S732",
+      "title": "Cost models: workshop",
+      "room": "LV-3",
+      "start_utc": "2026-11-12T23:45:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S664",
+      "title": "Vector search: a case study",
+      "room": "HS-1",
+      "start_utc": "2026-11-12T23:50:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S612",
+      "title": "Streaming joins: lessons learned",
+      "room": "HS-2",
+      "start_utc": "2026-11-12T23:55:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S767",
+      "title": "Data contracts: lessons learned",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T00:15:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S715",
+      "title": "Cache design: workshop",
+      "room": "AX-1",
+      "start_utc": "2026-11-13T00:20:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S596",
+      "title": "CDC pipelines: a case study",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T00:25:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S573",
+      "title": "Data contracts: panel",
+      "room": "HS-4",
+      "start_utc": "2026-11-13T00:25:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S681",
+      "title": "Columnar storage: workshop",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T00:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S768",
+      "title": "Vector search: lessons learned",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T00:40:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S748",
+      "title": "Vector search: a case study",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T00:50:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S649",
+      "title": "Index tuning: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-13T01:05:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S634",
+      "title": "Schema drift: deep dive",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T01:10:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S665",
+      "title": "Vector search: panel",
+      "room": "HS-1",
+      "start_utc": "2026-11-13T01:10:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S735",
+      "title": "Lakehouse ops: deep dive",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T01:10:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S697",
+      "title": "Cache design: lessons learned",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T01:15:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S718",
+      "title": "Streaming joins: panel",
+      "room": "AX-1",
+      "start_utc": "2026-11-13T01:15:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S684",
+      "title": "Query planners: deep dive",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T01:25:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S635",
+      "title": "Data contracts: panel",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T01:50:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S750",
+      "title": "Data contracts: workshop",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T01:50:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S576",
+      "title": "Cost models: a case study",
+      "room": "HS-4",
+      "start_utc": "2026-11-13T01:55:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S737",
+      "title": "Vector search: panel",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T02:10:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S771",
+      "title": "Lakehouse ops: workshop",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T02:25:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S598",
+      "title": "Columnar storage: a case study",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T02:25:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S614",
+      "title": "CDC pipelines: a case study",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T02:25:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S698",
+      "title": "Query planners: panel",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T02:35:00Z",
+      "duration_min": 50,
+      "status": "cancelled"
+    },
+    {
+      "id": "S885",
+      "title": "CDC pipelines: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T14:30:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S970",
+      "title": "Index tuning: panel",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T14:30:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S792",
+      "title": "CDC pipelines: a case study",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T14:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S871",
+      "title": "Streaming joins: lessons learned",
+      "room": "HS-1",
+      "start_utc": "2026-11-13T14:45:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S930",
+      "title": "Index tuning: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-13T14:45:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S990",
+      "title": "Columnar storage: a case study",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T14:45:00Z",
+      "duration_min": 50,
+      "status": "cancelled"
+    },
+    {
+      "id": "S773",
+      "title": "CDC pipelines: lessons learned",
+      "room": "HS-4",
+      "start_utc": "2026-11-13T15:00:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S953",
+      "title": "Index tuning: workshop",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T15:00:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S849",
+      "title": "Columnar storage: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-13T15:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S912",
+      "title": "Schema drift: deep dive",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T15:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S833",
+      "title": "Index tuning: lessons learned",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T15:00:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S887",
+      "title": "Query planners: a case study",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T15:20:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S973",
+      "title": "CDC pipelines: panel",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T15:25:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S852",
+      "title": "Columnar storage: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-13T15:25:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S814",
+      "title": "Cache design: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T15:30:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S913",
+      "title": "Index tuning: a case study",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T15:40:00Z",
+      "duration_min": 25,
+      "status": "cancelled"
+    },
+    {
+      "id": "S933",
+      "title": "Lakehouse ops: a case study",
+      "room": "AX-1",
+      "start_utc": "2026-11-13T15:40:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S872",
+      "title": "Data contracts: a case study",
+      "room": "HS-1",
+      "start_utc": "2026-11-13T15:50:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S795",
+      "title": "Index tuning: workshop",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T16:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S855",
+      "title": "Schema drift: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-13T16:10:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S835",
+      "title": "Columnar storage: a case study",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T16:30:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S815",
+      "title": "Backfills: deep dive",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T16:30:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S954",
+      "title": "Cache design: deep dive",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T16:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S914",
+      "title": "Backfills: panel",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T16:35:00Z",
+      "duration_min": 25,
+      "status": "cancelled"
+    },
+    {
+      "id": "S992",
+      "title": "Cache design: lessons learned",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T16:35:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S974",
+      "title": "Streaming joins: panel",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T16:45:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S776",
+      "title": "Query planners: deep dive",
+      "room": "HS-4",
+      "start_utc": "2026-11-13T16:45:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S796",
+      "title": "Streaming joins: workshop",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T16:55:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S936",
+      "title": "Data contracts: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-13T16:55:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S916",
+      "title": "Columnar storage: workshop",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T17:00:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S856",
+      "title": "Columnar storage: panel",
+      "room": "LV-5",
+      "start_utc": "2026-11-13T17:10:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S890",
+      "title": "Query planners: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T17:20:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S817",
+      "title": "Cost models: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T17:30:00Z",
+      "duration_min": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": "S956",
+      "title": "Data contracts: lessons learned",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T17:30:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S917",
+      "title": "Streaming joins: a case study",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T17:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S799",
+      "title": "CDC pipelines: workshop",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T17:50:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S837",
+      "title": "Backfills: lessons learned",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T17:50:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S874",
+      "title": "Index tuning: workshop",
+      "room": "HS-1",
+      "start_utc": "2026-11-13T17:50:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S994",
+      "title": "CDC pipelines: a case study",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T18:05:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S977",
+      "title": "Data contracts: workshop",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T18:10:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S819",
+      "title": "Streaming joins: workshop",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T18:15:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S937",
+      "title": "Columnar storage: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-13T18:20:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S957",
+      "title": "Query planners: deep dive",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T18:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S919",
+      "title": "Index tuning: workshop",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T18:30:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S892",
+      "title": "Vector search: workshop",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T18:35:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S778",
+      "title": "Backfills: a case study",
+      "room": "HS-4",
+      "start_utc": "2026-11-13T18:45:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S875",
+      "title": "Columnar storage: panel",
+      "room": "HS-1",
+      "start_utc": "2026-11-13T18:45:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S821",
+      "title": "Data contracts: deep dive",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T19:00:00Z",
+      "duration_min": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": "S858",
+      "title": "CDC pipelines: workshop",
+      "room": "LV-5",
+      "start_utc": "2026-11-13T19:00:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S978",
+      "title": "Vector search: a case study",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T19:10:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S838",
+      "title": "Query planners: deep dive",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T19:20:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S801",
+      "title": "Backfills: a case study",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T19:20:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S958",
+      "title": "Data contracts: panel",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T19:30:00Z",
+      "duration_min": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": "S997",
+      "title": "Data contracts: panel",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T19:35:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S876",
+      "title": "Backfills: a case study",
+      "room": "HS-1",
+      "start_utc": "2026-11-13T19:35:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S895",
+      "title": "Index tuning: lessons learned",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T19:50:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S981",
+      "title": "Vector search: a case study",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T19:50:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S841",
+      "title": "Backfills: a case study",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T20:00:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S939",
+      "title": "Lakehouse ops: a case study",
+      "room": "AX-1",
+      "start_utc": "2026-11-13T20:10:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S824",
+      "title": "Cache design: a case study",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T20:15:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S959",
+      "title": "Streaming joins: a case study",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T20:15:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S921",
+      "title": "Schema drift: panel",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T20:15:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S781",
+      "title": "Vector search: panel",
+      "room": "HS-4",
+      "start_utc": "2026-11-13T20:15:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S861",
+      "title": "Streaming joins: lessons learned",
+      "room": "LV-5",
+      "start_utc": "2026-11-13T20:30:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S898",
+      "title": "Columnar storage: lessons learned",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T20:35:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S879",
+      "title": "Cost models: panel",
+      "room": "HS-1",
+      "start_utc": "2026-11-13T20:35:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S998",
+      "title": "Vector search: panel",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T20:50:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S804",
+      "title": "Vector search: panel",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T21:05:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S983",
+      "title": "Query planners: lessons learned",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T21:05:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S960",
+      "title": "Cost models: lessons learned",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T21:10:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S1000",
+      "title": "Schema drift: deep dive",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T21:15:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S843",
+      "title": "Backfills: workshop",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T21:15:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S825",
+      "title": "Columnar storage: deep dive",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T21:30:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S901",
+      "title": "Lakehouse ops: lessons learned",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T21:40:00Z",
+      "duration_min": 30,
+      "status": "cancelled"
+    },
+    {
+      "id": "S805",
+      "title": "CDC pipelines: panel",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T21:50:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S880",
+      "title": "Vector search: workshop",
+      "room": "HS-1",
+      "start_utc": "2026-11-13T21:50:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S942",
+      "title": "Streaming joins: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-13T21:55:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S862",
+      "title": "Index tuning: lessons learned",
+      "room": "LV-5",
+      "start_utc": "2026-11-13T22:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S984",
+      "title": "Cost models: deep dive",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T22:05:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S783",
+      "title": "Vector search: deep dive",
+      "room": "HS-4",
+      "start_utc": "2026-11-13T22:15:00Z",
+      "duration_min": 90,
+      "status": "cancelled"
+    },
+    {
+      "id": "S923",
+      "title": "Backfills: deep dive",
+      "room": "LV-4",
+      "start_utc": "2026-11-13T22:15:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S962",
+      "title": "Cache design: deep dive",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T22:25:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S845",
+      "title": "Columnar storage: a case study",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T22:30:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S904",
+      "title": "Query planners: panel",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T22:40:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S864",
+      "title": "Query planners: deep dive",
+      "room": "LV-5",
+      "start_utc": "2026-11-13T22:55:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S826",
+      "title": "Index tuning: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T23:00:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S806",
+      "title": "Streaming joins: panel",
+      "room": "LV-2",
+      "start_utc": "2026-11-13T23:05:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S964",
+      "title": "Data contracts: deep dive",
+      "room": "LV-3",
+      "start_utc": "2026-11-13T23:05:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S1003",
+      "title": "Index tuning: a case study",
+      "room": "AX-3",
+      "start_utc": "2026-11-13T23:15:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S945",
+      "title": "Columnar storage: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-13T23:20:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S905",
+      "title": "Data contracts: a case study",
+      "room": "LV-1",
+      "start_utc": "2026-11-13T23:40:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S882",
+      "title": "Schema drift: a case study",
+      "room": "HS-1",
+      "start_utc": "2026-11-13T23:50:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S985",
+      "title": "Schema drift: workshop",
+      "room": "HS-3",
+      "start_utc": "2026-11-13T23:50:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S846",
+      "title": "Cache design: a case study",
+      "room": "AX-2",
+      "start_utc": "2026-11-13T23:50:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S828",
+      "title": "Query planners: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-13T23:55:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S1006",
+      "title": "Columnar storage: a case study",
+      "room": "AX-3",
+      "start_utc": "2026-11-14T00:00:00Z",
+      "duration_min": 90,
+      "status": "cancelled"
+    },
+    {
+      "id": "S807",
+      "title": "Cache design: deep dive",
+      "room": "LV-2",
+      "start_utc": "2026-11-14T00:05:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S784",
+      "title": "Columnar storage: a case study",
+      "room": "HS-4",
+      "start_utc": "2026-11-14T00:15:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S966",
+      "title": "Index tuning: panel",
+      "room": "LV-3",
+      "start_utc": "2026-11-14T00:20:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S947",
+      "title": "Backfills: workshop",
+      "room": "AX-1",
+      "start_utc": "2026-11-14T00:25:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S908",
+      "title": "Lakehouse ops: deep dive",
+      "room": "LV-1",
+      "start_utc": "2026-11-14T00:35:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S787",
+      "title": "Query planners: deep dive",
+      "room": "HS-4",
+      "start_utc": "2026-11-14T00:40:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S924",
+      "title": "Index tuning: a case study",
+      "room": "LV-4",
+      "start_utc": "2026-11-14T00:45:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S830",
+      "title": "Backfills: panel",
+      "room": "HS-2",
+      "start_utc": "2026-11-14T00:50:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S988",
+      "title": "CDC pipelines: lessons learned",
+      "room": "HS-3",
+      "start_utc": "2026-11-14T00:50:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S884",
+      "title": "Lakehouse ops: a case study",
+      "room": "HS-1",
+      "start_utc": "2026-11-14T01:05:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S809",
+      "title": "Cache design: deep dive",
+      "room": "LV-2",
+      "start_utc": "2026-11-14T01:05:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S950",
+      "title": "Schema drift: workshop",
+      "room": "AX-1",
+      "start_utc": "2026-11-14T01:10:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S867",
+      "title": "Columnar storage: a case study",
+      "room": "LV-5",
+      "start_utc": "2026-11-14T01:25:00Z",
+      "duration_min": 30,
+      "status": "scheduled"
+    },
+    {
+      "id": "S926",
+      "title": "CDC pipelines: workshop",
+      "room": "LV-4",
+      "start_utc": "2026-11-14T01:35:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S911",
+      "title": "Vector search: a case study",
+      "room": "LV-1",
+      "start_utc": "2026-11-14T01:50:00Z",
+      "duration_min": 60,
+      "status": "scheduled"
+    },
+    {
+      "id": "S831",
+      "title": "Lakehouse ops: a case study",
+      "room": "HS-2",
+      "start_utc": "2026-11-14T01:50:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S848",
+      "title": "CDC pipelines: panel",
+      "room": "AX-2",
+      "start_utc": "2026-11-14T01:50:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S969",
+      "title": "Columnar storage: lessons learned",
+      "room": "LV-3",
+      "start_utc": "2026-11-14T01:50:00Z",
+      "duration_min": 50,
+      "status": "scheduled"
+    },
+    {
+      "id": "S868",
+      "title": "Backfills: a case study",
+      "room": "LV-5",
+      "start_utc": "2026-11-14T01:55:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": "S1008",
+      "title": "Columnar storage: workshop",
+      "room": "AX-3",
+      "start_utc": "2026-11-14T02:00:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S952",
+      "title": "Cache design: deep dive",
+      "room": "AX-1",
+      "start_utc": "2026-11-14T02:05:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S812",
+      "title": "Columnar storage: deep dive",
+      "room": "LV-2",
+      "start_utc": "2026-11-14T02:05:00Z",
+      "duration_min": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": "S790",
+      "title": "Backfills: panel",
+      "room": "HS-4",
+      "start_utc": "2026-11-14T02:10:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    },
+    {
+      "id": "S929",
+      "title": "Schema drift: a case study",
+      "room": "LV-4",
+      "start_utc": "2026-11-14T03:05:00Z",
+      "duration_min": 25,
+      "status": "scheduled"
+    }
+  ]
+}

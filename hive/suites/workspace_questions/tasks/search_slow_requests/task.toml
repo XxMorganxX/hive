@@ -1,0 +1,7 @@
+id = "search_slow_requests"
+split = "search"
+difficulty = "easy"
+theme = "logs"
+question = "How many requests to the search API were slow, by the latency threshold configured for search?"
+answers = ["68"]
+numeric = true

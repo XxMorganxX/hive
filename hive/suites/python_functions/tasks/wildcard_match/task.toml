@@ -1,0 +1,20 @@
+id = "wildcard_match"
+split = "heldout"
+difficulty = "medium"
+theme = "escapes_patterns"
+function = "wildcard_match"
+description = """
+`wildcard_match(pattern: str, text: str) -> bool` reports whether the whole of `text` matches a wildcard pattern.
+
+The pattern language:
+
+- `?` matches exactly one character, any character.
+- `*` matches any sequence of characters, including the empty sequence.
+- A backslash `\\` makes the next pattern character literal: `\\*` matches only `*`, `\\?` only `?`, and \
+`\\\\` only a single backslash. A backslash that is the last character of the pattern matches a literal backslash.
+- Every other character matches only itself. There are no character classes: `[`, `]`, `{`, `}`, `!` \
+and `^` are ordinary characters.
+
+Matching is case-sensitive and must cover the entire text, not a part of it. An empty pattern matches \
+only the empty text. Return the `bool` `True` or `False`.
+"""

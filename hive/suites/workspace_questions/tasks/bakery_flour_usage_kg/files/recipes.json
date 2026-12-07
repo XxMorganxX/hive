@@ -1,0 +1,90 @@
+{
+  "recipes": [
+    {
+      "id": "R01",
+      "name": "country sourdough",
+      "batch_yield": 60,
+      "ingredients": {
+        "flour_g": 9000,
+        "water_g": 6800,
+        "salt_g": 190
+      }
+    },
+    {
+      "id": "R02",
+      "name": "seeded rye",
+      "batch_yield": 48,
+      "ingredients": {
+        "flour_g": 7200,
+        "water_g": 5900,
+        "salt_g": 160,
+        "seeds_g": 900
+      }
+    },
+    {
+      "id": "R03",
+      "name": "baguette",
+      "batch_yield": 24,
+      "ingredients": {
+        "flour_g": 10000,
+        "water_g": 6900,
+        "salt_g": 200,
+        "yeast_g": 60
+      }
+    },
+    {
+      "id": "R04",
+      "name": "brioche",
+      "batch_yield": 48,
+      "ingredients": {
+        "flour_g": 5000,
+        "butter_g": 2500,
+        "eggs": 30,
+        "sugar_g": 600
+      }
+    },
+    {
+      "id": "R05",
+      "name": "focaccia",
+      "batch_yield": 24,
+      "ingredients": {
+        "flour_g": 6000,
+        "water_g": 4800,
+        "olive_oil_g": 400,
+        "salt_g": 140
+      }
+    },
+    {
+      "id": "R06",
+      "name": "cinnamon buns",
+      "batch_yield": 24,
+      "ingredients": {
+        "flour_g": 4500,
+        "butter_g": 1100,
+        "sugar_g": 900,
+        "milk_g": 2000
+      }
+    },
+    {
+      "id": "R07",
+      "name": "oat cookies",
+      "batch_yield": 48,
+      "ingredients": {
+        "flour_g": 2400,
+        "oats_g": 3000,
+        "butter_g": 1800,
+        "sugar_g": 1500
+      }
+    },
+    {
+      "id": "R08",
+      "name": "spelt loaf",
+      "batch_yield": 60,
+      "ingredients": {
+        "flour_g": 8000,
+        "water_g": 6000,
+        "salt_g": 170
+      }
+    }
+  ]
+}

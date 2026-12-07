@@ -1,0 +1,130 @@
+[
+  {
+    "args": [
+      0
+    ],
+    "kwargs": {},
+    "expected": "$0.00"
+  },
+  {
+    "args": [
+      7
+    ],
+    "kwargs": {},
+    "expected": "$0.07"
+  },
+  {
+    "args": [
+      1999
+    ],
+    "kwargs": {},
+    "expected": "$19.99"
+  },
+  {
+    "args": [
+      123456
+    ],
+    "kwargs": {},
+    "expected": "$1,234.56"
+  },
+  {
+    "args": [
+      100000000
+    ],
+    "kwargs": {
+      "currency": "EUR"
+    },
+    "expected": "€1,000,000.00"
+  },
+  {
+    "args": [
+      987654321
+    ],
+    "kwargs": {
+      "currency": "CHF"
+    },
+    "expected": "9,876,543.21 CHF"
+  },
+  {
+    "args": [
+      -100
+    ],
+    "kwargs": {},
+    "expected": "-$1.00"
+  },
+  {
+    "args": [
+      -2500
+    ],
+    "kwargs": {
+      "currency": "GBP"
+    },
+    "expected": "-£25.00"
+  },
+  {
+    "args": [
+      -1
+    ],
+    "kwargs": {},
+    "expected": "-$0.01"
+  },
+  {
+    "args": [
+      -99
+    ],
+    "kwargs": {
+      "currency": "EUR"
+    },
+    "expected": "-€0.99"
+  },
+  {
+    "args": [
+      -123456
+    ],
+    "kwargs": {},
+    "expected": "-$1,234.56"
+  },
+  {
+    "args": [
+      -10000
+    ],
+    "kwargs": {},
+    "expected": "-$100.00"
+  },
+  {
+    "args": [
+      -5025
+    ],
+    "kwargs": {
+      "currency": "CHF"
+    },
+    "expected": "-50.25 CHF"
+  },
+  {
+    "args": [
+      -123456789
+    ],
+    "kwargs": {
+      "currency": "GBP"
+    },
+    "expected": "-£1,234,567.89"
+  },
+  {
+    "args": [
+      -100050
+    ],
+    "kwargs": {
+      "currency": "JPY"
+    },
+    "expected": "-¥1,000.50"
+  },
+  {
+    "args": [
+      31415
+    ],
+    "kwargs": {
+      "currency": "SEK"
+    },
+    "expected": "314.15 SEK"
+  }
+]

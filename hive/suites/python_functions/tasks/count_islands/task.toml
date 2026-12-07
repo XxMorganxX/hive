@@ -1,0 +1,14 @@
+id = "count_islands"
+split = "search"
+difficulty = "easy"
+theme = "graphs_grids"
+function = "count_islands"
+description = """
+`count_islands(grid: list[str]) -> int` counts the islands on a map.
+
+The map is a list of rows, each a string of the same length. The character `#` is land and `.` is water; no \
+other characters appear. An island is a maximal group of land cells joined through their four horizontal and \
+vertical neighbours (up, down, left, right). Cells that touch only diagonally are not joined, so \
+`["#.", ".#"]` holds two islands. The map does not wrap around its edges. A map with no rows, rows of length \
+zero, or no land returns `0`. Maps are at most 30 rows by 30 columns. Return the count as an `int`.
+"""

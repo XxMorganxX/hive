@@ -1,0 +1,23 @@
+id = "expand_number_ranges"
+split = "search"
+difficulty = "medium"
+theme = "parsing"
+function = "expand_number_ranges"
+description = """
+`expand_number_ranges(spec: str) -> list[int]` expands a list of numbers and ranges, such as a page selection \
+`"1-3,7,10-20/5"`, into the numbers it names.
+
+`spec` is a sequence of items separated by commas. Spaces around an item are ignored, and an item that is \
+empty (or only spaces) is skipped, so `""` and `" , "` name no numbers. Every number in `spec` is a \
+non-negative decimal integer and may have leading zeros. An item is one of:
+
+- `N`: the single number `N`.
+- `A-B`: every integer from `A` to `B` inclusive. `A` may be greater than `B`; the range then counts down \
+from `A` to `B` and names the same numbers.
+- `A-B/S`: a stepped range, with `S` at least 1. It starts at `A` and moves toward `B` in steps of `S`, \
+stopping before it would pass `B`. `B` is named only when the steps land on it exactly. Direction matters: \
+`"1-10/4"` names 1, 5 and 9, while `"10-1/4"` names 10, 6 and 2.
+
+Spaces never appear inside an item, only around it. Return every number named by any item, once each, in \
+ascending order.
+"""

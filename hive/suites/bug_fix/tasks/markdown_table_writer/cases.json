@@ -1,0 +1,272 @@
+[
+  {
+    "args": [
+      [
+        "Name",
+        "Version"
+      ],
+      [
+        [
+          "hive",
+          "0.4.1"
+        ],
+        [
+          "pi-agent",
+          "2.0"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": "| Name     | Version |\n| -------- | ------- |\n| hive     | 0.4.1   |\n| pi-agent | 2.0     |"
+  },
+  {
+    "args": [
+      [
+        "Change",
+        "PRs"
+      ],
+      [
+        [
+          "Faster loader",
+          12
+        ],
+        [
+          "Docs",
+          null
+        ]
+      ]
+    ],
+    "kwargs": {
+      "align": [
+        "left",
+        "right"
+      ]
+    },
+    "expected": "| Change        | PRs |\n| ------------- | --: |\n| Faster loader |  12 |\n| Docs          |     |"
+  },
+  {
+    "args": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        [
+          "x"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": "| A   | B   |\n| --- | --- |\n| x   |     |"
+  },
+  {
+    "args": [
+      [
+        "Option",
+        "Default",
+        "Notes"
+      ],
+      [
+        [
+          "--timeout",
+          30,
+          "seconds"
+        ],
+        [
+          "--retries",
+          3
+        ]
+      ]
+    ],
+    "kwargs": {
+      "align": [
+        "left",
+        "right",
+        "left"
+      ]
+    },
+    "expected": "| Option    | Default | Notes   |\n| --------- | ------: | ------- |\n| --timeout |      30 | seconds |\n| --retries |       3 |         |"
+  },
+  {
+    "args": [
+      [
+        "Name"
+      ],
+      []
+    ],
+    "kwargs": {},
+    "expected": "| Name |\n| ---- |"
+  },
+  {
+    "args": [
+      [
+        "Command",
+        "Purpose"
+      ],
+      [
+        [
+          "cut -d, -f1 | sort -u",
+          "unique ids"
+        ],
+        [
+          "ls",
+          "list"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": "| Command                | Purpose    |\n| ---------------------- | ---------- |\n| cut -d, -f1 \\| sort -u | unique ids |\n| ls                     | list       |"
+  },
+  {
+    "args": [
+      [
+        "Flag",
+        "Effect"
+      ],
+      [
+        [
+          "-a|-b",
+          "either"
+        ],
+        [
+          "--long-flag-name",
+          "x"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": "| Flag             | Effect |\n| ---------------- | ------ |\n| -a\\|-b           | either |\n| --long-flag-name | x      |"
+  },
+  {
+    "args": [
+      [
+        "Step",
+        "Detail"
+      ],
+      [
+        [
+          "1",
+          "first line\nsecond line"
+        ],
+        [
+          "2",
+          "short"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": "| Step | Detail                    |\n| ---- | ------------------------- |\n| 1    | first line<br>second line |\n| 2    | short                     |"
+  },
+  {
+    "args": [
+      [
+        "Key",
+        "Value"
+      ],
+      [
+        [
+          "windows",
+          "a\r\nb"
+        ],
+        [
+          "mac",
+          "c\rd"
+        ]
+      ]
+    ],
+    "kwargs": {
+      "align": [
+        "right",
+        "left"
+      ]
+    },
+    "expected": "|     Key | Value  |\n| ------: | ------ |\n| windows | a<br>b |\n|     mac | c<br>d |"
+  },
+  {
+    "args": [
+      [
+        "Pipes | in header",
+        "n"
+      ],
+      [
+        [
+          "plain",
+          1
+        ],
+        [
+          "a|b|c",
+          22
+        ]
+      ]
+    ],
+    "kwargs": {
+      "align": [
+        "left",
+        "right"
+      ]
+    },
+    "expected": "| Pipes \\| in header |   n |\n| ------------------ | --: |\n| plain              |   1 |\n| a\\|b\\|c            |  22 |"
+  },
+  {
+    "args": [
+      [
+        "x"
+      ],
+      [
+        [
+          "|"
+        ],
+        [
+          "||"
+        ],
+        [
+          "ab"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": "| x    |\n| ---- |\n| \\|   |\n| \\|\\| |\n| ab   |"
+  },
+  {
+    "args": [
+      [
+        "Expr",
+        "Result"
+      ],
+      [
+        [
+          "True | False",
+          true
+        ],
+        [
+          "1|2",
+          3
+        ]
+      ]
+    ],
+    "kwargs": {
+      "align": [
+        "right",
+        "right"
+      ]
+    },
+    "expected": "|          Expr | Result |\n| ------------: | -----: |\n| True \\| False |   True |\n|          1\\|2 |      3 |"
+  },
+  {
+    "args": [
+      [
+        "Note"
+      ],
+      [
+        [
+          "line one\nline two | more"
+        ],
+        [
+          null
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": "| Note                         |\n| ---------------------------- |\n| line one<br>line two \\| more |\n|                              |"
+  }
+]

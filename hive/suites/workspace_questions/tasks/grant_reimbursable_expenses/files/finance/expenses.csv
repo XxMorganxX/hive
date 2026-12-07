@@ -1,0 +1,258 @@
+expense_id,date,staff_id,category,description,amount,currency,charged_to
+E5303,2026-08-25,P-117,equipment,USB hub,258.05,GBP,NSF-2231
+E5304,2026-08-26,P-126,meals,working dinner,23.41,CAD,DOE-0907
+E5306,2026-08-26,P-140,travel,train ticket,71.43,USD,DOE-0907
+E5309,2026-08-26,P-104,equipment,external SSD,31.64,USD,DOE-0907
+E5312,2026-08-27,P-140,meals,coffee and snack,47.19,USD,DOE-0907
+E5314,2026-08-27,P-152,entertainment,concert tickets with collaborators,238.33,USD,NSF-2231
+E5316,2026-08-27,P-104,travel,flight change fee,106.48,USD,NSF-2231
+E5317,2026-08-27,P-121,entertainment,drinks reception,226.11,USD,NSF-2231
+E5320,2026-08-28,P-121,lodging,guesthouse,95.86,CAD,DOE-0907
+E5322,2026-08-29,P-117,meals,lunch,24.60,USD,NSF-2231
+E5325,2026-08-29,P-133,equipment,USB hub,152.10,EUR,NSF-2231
+E5326,2026-08-29,P-104,entertainment,team outing,109.88,EUR,NSF-2231
+E5328,2026-08-29,P-152,meals,lunch,41.42,EUR,NSF-2231
+E5331,2026-08-29,P-117,meals,working dinner,43.05,USD,NSF-2231
+E5333,2026-08-30,P-152,lodging,"hotel, 1 night",183.63,USD,NSF-2231
+E5334,2026-08-30,P-104,lodging,"hotel, 2 nights",202.46,EUR,NSF-2231
+E5337,2026-08-30,P-126,travel,train ticket,135.28,USD,NSF-2231
+E5338,2026-08-30,P-133,travel,rental car,242.92,USD,DOE-0907
+E5339,2026-08-31,P-104,meals,dinner,64.94,CAD,NSF-2231
+E5340,2026-08-31,P-117,entertainment,concert tickets with collaborators,219.44,USD,NSF-2231
+E5341,2026-08-31,P-126,travel,bus pass,66.63,CAD,DOE-0907
+E5344,2026-08-31,P-126,meals,coffee and snack,9.00,EUR,NSF-2231
+E5345,2026-09-01,P-133,conference_fees,workshop registration,434.61,GBP,NSF-2231
+E5347,2026-09-01,P-152,entertainment,team outing,119.76,USD,DOE-0907
+E5348,2026-09-01,P-104,equipment,lab notebook pack,34.03,GBP,DOE-0907
+E5349,2026-09-02,P-152,meals,coffee and snack,71.66,EUR,DOE-0907
+E5351,2026-09-02,P-152,meals,lunch,35.52,EUR,NSF-2231
+E5354,2026-09-02,P-117,meals,working dinner,16.09,EUR,DOE-0907
+E5356,2026-09-02,P-133,travel,bus pass,257.73,USD,NSF-2231
+E5359,2026-09-03,P-140,lodging,"hotel, 1 night",341.75,EUR,NSF-2231
+E5362,2026-09-03,P-152,lodging,guesthouse,155.02,GBP,DOE-0907
+E5365,2026-09-04,P-121,travel,taxi to airport,147.02,USD,NSF-2231
+E5366,2026-09-04,P-117,equipment,soldering kit,159.73,USD,NSF-2231
+E5367,2026-09-04,P-117,travel,bus pass,33.51,USD,NSF-2231
+E5370,2026-09-04,P-126,meals,breakfast,71.41,GBP,NSF-2231
+E5371,2026-09-04,P-126,meals,dinner,28.70,GBP,DOE-0907
+E5374,2026-09-04,P-104,travel,taxi to airport,308.33,USD,DOE-0907
+E5375,2026-09-05,P-126,meals,breakfast,17.78,USD,NSF-2231
+E5377,2026-09-05,P-126,meals,coffee and snack,37.70,USD,DOE-0907
+E5379,2026-09-05,P-104,meals,lunch,49.44,EUR,NSF-2231
+E5382,2026-09-05,P-104,meals,coffee and snack,11.22,EUR,NSF-2231
+E5384,2026-09-05,P-117,travel,bus pass,243.05,GBP,NSF-2231
+E5386,2026-09-05,P-133,travel,taxi to airport,48.42,USD,NSF-2231
+E5387,2026-09-06,P-104,travel,train ticket,327.72,CAD,DOE-0907
+E5390,2026-09-06,P-104,equipment,lab notebook pack,145.79,USD,NSF-2231
+E5392,2026-09-06,P-133,meals,breakfast,63.29,CAD,DOE-0907
+E5394,2026-09-06,P-152,travel,train ticket,400.10,CAD,NSF-2231
+E5397,2026-09-06,P-104,lodging,"hotel, 1 night",263.87,GBP,NSF-2231
+E5398,2026-09-07,P-140,meals,breakfast,50.96,USD,NSF-2231
+E5401,2026-09-07,P-140,meals,breakfast,47.41,USD,NSF-2231
+E5402,2026-09-08,P-126,equipment,external SSD,291.04,USD,NSF-2231
+E5404,2026-09-08,P-133,travel,bus pass,98.74,EUR,NSF-2231
+E5407,2026-09-09,P-133,meals,breakfast,49.93,USD,NSF-2231
+E5410,2026-09-09,P-133,meals,coffee and snack,43.28,USD,DOE-0907
+E5411,2026-09-09,P-133,meals,coffee and snack,60.47,USD,NSF-2231
+E5413,2026-09-09,P-133,meals,lunch,26.14,EUR,NSF-2231
+E5415,2026-09-09,P-133,meals,lunch,46.24,EUR,NSF-2231
+E5418,2026-09-10,P-133,travel,taxi to airport,165.72,GBP,NSF-2231
+E5420,2026-09-11,P-117,meals,lunch,63.07,EUR,NSF-2231
+E5422,2026-09-11,P-117,travel,taxi to airport,229.46,EUR,NSF-2231
+E5424,2026-09-11,P-117,travel,rental car,334.07,GBP,DOE-0907
+E5427,2026-09-12,P-133,meals,breakfast,68.59,EUR,NSF-2231
+E5430,2026-09-12,P-117,lodging,"hotel, 2 nights",170.56,USD,NSF-2231
+E5432,2026-09-12,P-140,lodging,"hotel, 2 nights",191.50,USD,NSF-2231
+E5433,2026-09-12,P-117,meals,working dinner,37.34,USD,NSF-2231
+E5435,2026-09-12,P-152,travel,flight change fee,303.63,USD,NSF-2231
+E5438,2026-09-13,P-117,meals,breakfast,74.50,USD,NSF-2231
+E5439,2026-09-13,P-117,meals,coffee and snack,51.02,USD,NSF-2231
+E5442,2026-09-13,P-126,meals,working dinner,63.01,USD,NSF-2231
+E5444,2026-09-13,P-133,meals,coffee and snack,45.81,USD,NSF-2231
+E5446,2026-09-13,P-133,meals,dinner,8.78,CAD,NSF-2231
+E5447,2026-09-14,P-133,meals,lunch,70.41,USD,DOE-0907
+E5449,2026-09-14,P-133,meals,lunch,45.43,USD,NSF-2231
+E5452,2026-09-15,P-140,meals,breakfast,34.36,USD,NSF-2231
+E5455,2026-09-15,P-140,meals,coffee and snack,45.41,USD,NSF-2231
+E5458,2026-09-15,P-104,travel,bus pass,207.75,EUR,NSF-2231
+E5459,2026-09-15,P-117,meals,coffee and snack,72.55,CAD,NSF-2231
+E5460,2026-09-15,P-117,travel,bus pass,326.45,CAD,DOE-0907
+E5462,2026-09-16,P-117,meals,lunch,9.37,USD,DOE-0907
+E5464,2026-09-16,P-152,equipment,soldering kit,146.19,USD,NSF-2231
+E5467,2026-09-17,P-133,meals,breakfast,66.40,USD,NSF-2231
+E5469,2026-09-17,P-133,travel,flight change fee,332.17,USD,NSF-2231
+E5471,2026-09-17,P-133,equipment,lab notebook pack,240.36,USD,NSF-2231
+E5473,2026-09-17,P-126,travel,bus pass,100.96,USD,DOE-0907
+E5476,2026-09-18,P-133,travel,rental car,327.26,CAD,NSF-2231
+E5478,2026-09-18,P-152,lodging,"hotel, 1 night",111.07,USD,NSF-2231
+E5479,2026-09-19,P-104,meals,lunch,41.43,USD,DOE-0907
+E5481,2026-09-19,P-104,meals,working dinner,54.58,USD,NSF-2231
+E5482,2026-09-19,P-152,entertainment,drinks reception,38.48,EUR,NSF-2231
+E5484,2026-09-19,P-104,travel,bus pass,265.45,USD,NSF-2231
+E5486,2026-09-20,P-140,meals,coffee and snack,16.66,USD,NSF-2231
+E5489,2026-09-20,P-140,meals,breakfast,33.45,USD,NSF-2231
+E5490,2026-09-20,P-133,meals,working dinner,11.63,USD,NSF-2231
+E5492,2026-09-20,P-152,equipment,lab notebook pack,292.20,CAD,NSF-2231
+E5494,2026-09-20,P-126,travel,rental car,91.68,USD,NSF-2231
+E5496,2026-09-20,P-152,equipment,external SSD,246.84,USD,NSF-2231
+E5498,2026-09-21,P-104,meals,coffee and snack,36.42,USD,DOE-0907
+E5500,2026-09-21,P-104,meals,coffee and snack,49.00,USD,DOE-0907
+E5502,2026-09-21,P-126,lodging,guesthouse,340.80,USD,DOE-0907
+E5503,2026-09-21,P-104,travel,flight change fee,247.67,USD,DOE-0907
+E5506,2026-09-21,P-133,travel,train ticket,170.93,USD,DOE-0907
+E5509,2026-09-21,P-133,travel,train ticket,52.72,CAD,NSF-2231
+E5510,2026-09-22,P-126,travel,bus pass,222.96,USD,NSF-2231
+E5511,2026-09-22,P-140,lodging,"hotel, 2 nights",150.20,USD,DOE-0907
+E5514,2026-09-23,P-126,conference_fees,conference registration,305.50,USD,DOE-0907
+E5516,2026-09-23,P-133,travel,rental car,319.38,GBP,NSF-2231
+E5519,2026-09-23,P-133,lodging,"hotel, 1 night",174.18,CAD,DOE-0907
+E5521,2026-09-23,P-133,entertainment,team outing,220.46,EUR,DOE-0907
+E5523,2026-09-24,P-133,meals,coffee and snack,68.65,USD,DOE-0907
+E5526,2026-09-24,P-133,meals,coffee and snack,26.40,USD,NSF-2231
+E5528,2026-09-24,P-126,meals,working dinner,68.31,USD,NSF-2231
+E5529,2026-09-24,P-126,meals,coffee and snack,35.25,USD,NSF-2231
+E5532,2026-09-24,P-152,meals,dinner,31.42,USD,NSF-2231
+E5534,2026-09-25,P-104,travel,bus pass,175.84,EUR,NSF-2231
+E5536,2026-09-25,P-133,lodging,guesthouse,296.04,CAD,NSF-2231
+E5537,2026-09-25,P-133,conference_fees,workshop registration,314.82,USD,NSF-2231
+E5540,2026-09-25,P-104,meals,working dinner,58.94,USD,NSF-2231
+E5542,2026-09-26,P-133,meals,breakfast,29.89,USD,NSF-2231
+E5544,2026-09-26,P-133,meals,lunch,50.05,USD,NSF-2231
+E5547,2026-09-26,P-152,meals,lunch,59.51,USD,NSF-2231
+E5548,2026-09-27,P-133,entertainment,concert tickets with collaborators,179.08,USD,NSF-2231
+E5549,2026-09-27,P-126,travel,bus pass,397.96,USD,NSF-2231
+E5551,2026-09-27,P-133,meals,breakfast,63.01,USD,NSF-2231
+E5554,2026-09-27,P-133,meals,lunch,64.09,USD,NSF-2231
+E5557,2026-09-28,P-133,meals,coffee and snack,27.81,USD,NSF-2231
+E5559,2026-09-28,P-133,travel,taxi to airport,137.05,USD,NSF-2231
+E5560,2026-09-28,P-104,lodging,"hotel, 1 night",335.87,USD,NSF-2231
+E5561,2026-09-28,P-104,meals,working dinner,52.85,EUR,NSF-2231
+E5563,2026-09-28,P-104,meals,lunch,8.69,EUR,NSF-2231
+E5566,2026-09-28,P-117,meals,breakfast,63.09,USD,DOE-0907
+E5567,2026-09-29,P-126,lodging,guesthouse,259.48,EUR,NSF-2231
+E5568,2026-09-29,P-104,lodging,"hotel, 1 night",330.94,EUR,DOE-0907
+E5569,2026-09-29,P-152,lodging,guesthouse,195.25,USD,DOE-0907
+E5571,2026-09-29,P-104,equipment,USB hub,100.12,USD,NSF-2231
+E5574,2026-09-30,P-104,lodging,guesthouse,178.87,USD,DOE-0907
+E5575,2026-09-30,P-133,equipment,lab notebook pack,286.14,GBP,DOE-0907
+E5576,2026-09-30,P-152,meals,dinner,67.29,EUR,NSF-2231
+E5577,2026-09-30,P-152,meals,dinner,20.40,EUR,NSF-2231
+E5580,2026-09-30,P-104,travel,train ticket,94.99,USD,NSF-2231
+E5582,2026-09-30,P-104,meals,breakfast,53.30,USD,NSF-2231
+E5585,2026-09-30,P-104,meals,coffee and snack,51.32,USD,NSF-2231
+E5588,2026-10-01,P-126,travel,taxi to airport,50.54,GBP,DOE-0907
+E5590,2026-10-01,P-121,meals,dinner,31.06,USD,DOE-0907
+E5592,2026-10-02,P-152,lodging,"hotel, 2 nights",201.12,USD,NSF-2231
+E5593,2026-10-02,P-133,meals,dinner,18.00,USD,NSF-2231
+E5594,2026-10-02,P-140,travel,taxi to airport,352.60,USD,DOE-0907
+E5595,2026-10-02,P-140,entertainment,team outing,35.43,USD,NSF-2231
+E5596,2026-10-03,P-152,travel,bus pass,370.15,USD,DOE-0907
+E5597,2026-10-03,P-133,meals,lunch,39.79,USD,NSF-2231
+E5599,2026-10-03,P-133,meals,dinner,24.85,USD,DOE-0907
+E5602,2026-10-04,P-133,conference_fees,workshop registration,380.74,EUR,NSF-2231
+E5603,2026-10-05,P-133,travel,train ticket,341.32,USD,DOE-0907
+E5605,2026-10-05,P-126,lodging,guesthouse,233.46,USD,DOE-0907
+E5607,2026-10-05,P-140,equipment,external SSD,102.38,USD,DOE-0907
+E5608,2026-10-05,P-140,travel,flight change fee,263.44,EUR,DOE-0907
+E5611,2026-10-05,P-140,equipment,lab notebook pack,271.57,USD,DOE-0907
+E5614,2026-10-06,P-133,conference_fees,workshop registration,479.08,CAD,DOE-0907
+E5615,2026-10-06,P-126,meals,working dinner,59.10,USD,NSF-2231
+E5617,2026-10-07,P-104,entertainment,concert tickets with collaborators,248.37,EUR,NSF-2231
+E5619,2026-10-07,P-104,meals,coffee and snack,55.59,USD,NSF-2231
+E5622,2026-10-07,P-104,meals,dinner,59.32,USD,DOE-0907
+E5625,2026-10-07,P-121,equipment,soldering kit,282.08,CAD,DOE-0907
+E5628,2026-10-08,P-133,travel,bus pass,161.78,USD,DOE-0907
+E5631,2026-10-08,P-152,meals,breakfast,71.45,USD,NSF-2231
+E5632,2026-10-08,P-152,meals,breakfast,37.09,USD,DOE-0907
+E5633,2026-10-09,P-133,travel,bus pass,299.68,USD,DOE-0907
+E5636,2026-10-09,P-117,lodging,"hotel, 2 nights",148.78,GBP,NSF-2231
+E5639,2026-10-09,P-133,travel,bus pass,353.66,GBP,NSF-2231
+E5640,2026-10-09,P-117,travel,bus pass,64.55,USD,NSF-2231
+E5641,2026-10-09,P-140,travel,flight change fee,12.33,EUR,NSF-2231
+E5643,2026-10-10,P-104,entertainment,drinks reception,57.56,EUR,DOE-0907
+E5644,2026-10-11,P-152,entertainment,drinks reception,76.44,EUR,NSF-2231
+E5646,2026-10-11,P-140,travel,flight change fee,359.09,USD,NSF-2231
+E5647,2026-10-11,P-126,meals,working dinner,39.13,EUR,NSF-2231
+E5649,2026-10-11,P-126,travel,rental car,228.12,USD,NSF-2231
+E5650,2026-10-12,P-104,travel,bus pass,117.18,USD,NSF-2231
+E5653,2026-10-12,P-140,travel,bus pass,400.49,USD,NSF-2231
+E5655,2026-10-12,P-133,meals,lunch,55.40,EUR,DOE-0907
+E5657,2026-10-12,P-133,meals,working dinner,58.97,EUR,DOE-0907
+E5660,2026-10-13,P-152,lodging,"hotel, 1 night",315.49,CAD,NSF-2231
+E5661,2026-10-13,P-152,equipment,external SSD,57.69,USD,NSF-2231
+E5662,2026-10-13,P-104,meals,breakfast,56.30,EUR,NSF-2231
+E5664,2026-10-13,P-104,meals,coffee and snack,25.59,EUR,DOE-0907
+E5667,2026-10-13,P-133,meals,lunch,44.85,USD,DOE-0907
+E5670,2026-10-13,P-133,meals,lunch,33.62,USD,NSF-2231
+E5672,2026-10-13,P-133,equipment,USB hub,30.12,GBP,NSF-2231
+E5675,2026-10-14,P-152,meals,dinner,49.58,USD,NSF-2231
+E5678,2026-10-14,P-117,lodging,"hotel, 2 nights",180.34,USD,NSF-2231
+E5680,2026-10-15,P-117,lodging,"hotel, 2 nights",135.82,USD,NSF-2231
+E5682,2026-10-15,P-133,lodging,"hotel, 2 nights",225.63,USD,NSF-2231
+E5685,2026-10-15,P-133,conference_fees,conference registration,582.41,USD,NSF-2231
+E5687,2026-10-15,P-117,meals,dinner,60.00,GBP,DOE-0907
+E5689,2026-10-15,P-117,meals,lunch,35.30,GBP,DOE-0907
+E5691,2026-10-16,P-104,meals,coffee and snack,58.76,USD,NSF-2231
+E5692,2026-10-16,P-104,meals,dinner,43.15,USD,NSF-2231
+E5694,2026-10-16,P-117,conference_fees,workshop registration,495.84,USD,NSF-2231
+E5695,2026-10-16,P-104,meals,breakfast,56.67,USD,NSF-2231
+E5696,2026-10-16,P-104,meals,dinner,46.51,USD,NSF-2231
+E5698,2026-10-16,P-104,travel,train ticket,118.78,USD,DOE-0907
+E5699,2026-10-17,P-140,meals,working dinner,43.40,USD,DOE-0907
+E5700,2026-10-17,P-140,meals,lunch,62.89,USD,DOE-0907
+E5703,2026-10-17,P-140,equipment,soldering kit,242.31,GBP,NSF-2231
+E5706,2026-10-17,P-133,meals,dinner,54.51,EUR,NSF-2231
+E5707,2026-10-18,P-133,meals,lunch,26.49,EUR,DOE-0907
+E5708,2026-10-18,P-140,meals,dinner,59.05,CAD,DOE-0907
+E5711,2026-10-18,P-140,meals,lunch,16.29,CAD,NSF-2231
+E5714,2026-10-18,P-152,lodging,guesthouse,249.16,USD,NSF-2231
+E5715,2026-10-19,P-140,conference_fees,conference registration,571.73,USD,NSF-2231
+E5718,2026-10-19,P-133,meals,dinner,9.18,USD,NSF-2231
+E5719,2026-10-19,P-133,meals,lunch,16.65,USD,NSF-2231
+E5722,2026-10-19,P-140,lodging,guesthouse,249.26,CAD,NSF-2231
+E5725,2026-10-19,P-133,travel,train ticket,411.10,USD,NSF-2231
+E5726,2026-10-19,P-152,conference_fees,workshop registration,537.59,USD,DOE-0907
+E5728,2026-10-20,P-133,lodging,"hotel, 2 nights",282.47,USD,NSF-2231
+E5730,2026-10-20,P-140,meals,dinner,73.54,CAD,NSF-2231
+E5732,2026-10-20,P-140,meals,lunch,60.72,CAD,DOE-0907
+E5733,2026-10-20,P-104,lodging,"hotel, 2 nights",321.34,GBP,NSF-2231
+E5736,2026-10-21,P-152,lodging,guesthouse,234.56,EUR,NSF-2231
+E5737,2026-10-21,P-126,entertainment,drinks reception,191.76,EUR,DOE-0907
+E5739,2026-10-21,P-126,entertainment,team outing,170.23,EUR,NSF-2231
+E5740,2026-10-21,P-133,travel,flight change fee,226.82,USD,NSF-2231
+E5741,2026-10-22,P-104,lodging,"hotel, 1 night",163.73,USD,DOE-0907
+E5742,2026-10-22,P-126,lodging,"hotel, 2 nights",336.71,USD,DOE-0907
+E5744,2026-10-22,P-126,travel,train ticket,412.07,CAD,DOE-0907
+E5745,2026-10-22,P-140,travel,bus pass,142.54,EUR,NSF-2231
+E5748,2026-10-23,P-117,lodging,"hotel, 1 night",118.32,USD,DOE-0907
+E5749,2026-10-23,P-126,meals,lunch,69.07,EUR,NSF-2231
+E5750,2026-10-23,P-126,meals,breakfast,63.18,EUR,NSF-2231
+E5751,2026-10-24,P-140,travel,train ticket,326.35,USD,NSF-2231
+E5754,2026-10-24,P-140,meals,working dinner,42.29,EUR,NSF-2231
+E5755,2026-10-24,P-140,conference_fees,workshop registration,321.36,USD,NSF-2231
+E5757,2026-10-25,P-140,equipment,soldering kit,116.85,USD,NSF-2231
+E5760,2026-10-26,P-133,equipment,external SSD,84.79,USD,NSF-2231
+E5763,2026-10-26,P-152,meals,coffee and snack,23.31,GBP,NSF-2231
+E5765,2026-10-26,P-104,meals,coffee and snack,16.83,GBP,NSF-2231
+E5768,2026-10-26,P-104,meals,coffee and snack,31.28,GBP,DOE-0907
+E5770,2026-10-27,P-121,lodging,"hotel, 2 nights",132.64,EUR,DOE-0907
+E5771,2026-10-28,P-152,meals,breakfast,65.73,USD,NSF-2231
+E5772,2026-10-28,P-152,meals,dinner,51.76,USD,NSF-2231
+E5774,2026-10-29,P-140,travel,flight change fee,387.68,USD,DOE-0907
+E5775,2026-10-29,P-133,travel,rental car,406.56,USD,NSF-2231
+E5777,2026-10-30,P-117,travel,train ticket,170.21,USD,NSF-2231
+E5780,2026-10-30,P-126,travel,bus pass,218.82,USD,NSF-2231
+E5781,2026-10-31,P-133,meals,coffee and snack,49.77,EUR,DOE-0907
+E5784,2026-11-01,P-117,meals,lunch,31.17,CAD,NSF-2231
+E5785,2026-11-01,P-117,meals,coffee and snack,56.05,CAD,NSF-2231
+E5787,2026-11-01,P-140,meals,dinner,23.12,EUR,NSF-2231
+E5789,2026-11-01,P-133,lodging,"hotel, 2 nights",148.99,USD,NSF-2231
+E5791,2026-11-02,P-152,equipment,external SSD,98.98,USD,NSF-2231
+E5792,2026-11-03,P-104,entertainment,concert tickets with collaborators,82.14,USD,NSF-2231
+E5795,2026-11-04,P-126,meals,lunch,48.91,EUR,DOE-0907
+E5796,2026-11-04,P-126,meals,dinner,17.00,EUR,NSF-2231
+E5798,2026-11-04,P-133,lodging,guesthouse,171.22,USD,NSF-2231
+E5799,2026-11-05,P-117,equipment,soldering kit,200.61,USD,NSF-2231
+E5801,2026-11-05,P-126,meals,lunch,17.02,CAD,NSF-2231
+E5803,2026-11-06,P-140,meals,working dinner,24.68,EUR,NSF-2231
+E5806,2026-11-06,P-152,travel,train ticket,330.26,EUR,NSF-2231

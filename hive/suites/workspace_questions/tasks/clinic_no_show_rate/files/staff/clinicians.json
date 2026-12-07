@@ -1,0 +1,76 @@
+{
+  "clinicians": [
+    {
+      "id": "C20",
+      "name": "Dr. A. Mensah",
+      "department": "Dermatology",
+      "room": "A130"
+    },
+    {
+      "id": "C23",
+      "name": "Dr. L. Fischer",
+      "department": "Cardiology",
+      "room": "A112"
+    },
+    {
+      "id": "C26",
+      "name": "Dr. K. Sato",
+      "department": "Pediatrics",
+      "room": "A119"
+    },
+    {
+      "id": "C29",
+      "name": "Dr. P. Haddad",
+      "department": "Orthopedics",
+      "room": "A126"
+    },
+    {
+      "id": "C32",
+      "name": "Dr. M. Reyes",
+      "department": "Dermatology",
+      "room": "A126"
+    },
+    {
+      "id": "C35",
+      "name": "Dr. J. Quinn",
+      "department": "Cardiology",
+      "room": "C129"
+    },
+    {
+      "id": "C38",
+      "name": "Dr. S. Iyer",
+      "department": "Pediatrics",
+      "room": "A112"
+    },
+    {
+      "id": "C41",
+      "name": "Dr. T. Novak",
+      "department": "Orthopedics",
+      "room": "A107"
+    },
+    {
+      "id": "C44",
+      "name": "Dr. E. Rossi",
+      "department": "Dermatology",
+      "room": "A102"
+    },
+    {
+      "id": "C47",
+      "name": "Dr. O. Brandt",
+      "department": "Cardiology",
+      "room": "A137"
+    },
+    {
+      "id": "C50",
+      "name": "Dr. N. Kim",
+      "department": "Pediatrics",
+      "room": "B104"
+    },
+    {
+      "id": "C53",
+      "name": "Dr. B. Ortiz",
+      "department": "Orthopedics",
+      "room": "A110"
+    }
+  ]
+}

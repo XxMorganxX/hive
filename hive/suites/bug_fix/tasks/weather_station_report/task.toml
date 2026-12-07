@@ -1,0 +1,15 @@
+id = "weather_station_report"
+split = "heldout"
+difficulty = "easy"
+theme = "money_numbers"
+entry = "report.py"
+function = "station_summary"
+symptom = """
+The daily weather summary is wrong for some of our stations. The hill-top station logs in degrees \
+Fahrenheit, and on a mild spring day it showed a mean of over 40 °C and was left off the frost list \
+although it had been below freezing overnight. Stations that log in Celsius or in kelvin are \
+summarized correctly.
+
+Make `station_summary` convert every reading to Celsius correctly, using the standard formulas \
+given in the code's docstrings.
+"""

@@ -1,0 +1,1068 @@
+Nov  2 00:05:39 bastion sshd[20493]: Failed password for praman from 10.20.9.41 port 60738 ssh2
+Nov  2 00:08:05 bastion sshd[21670]: Failed password for cmoreau from 10.20.8.10 port 49872 ssh2
+Nov  2 00:23:57 bastion sshd[26959]: Invalid user admin from 198.51.100.9 port 47937
+Nov  2 00:23:59 bastion sshd[26959]: Failed password for invalid user admin from 198.51.100.9 port 52197 ssh2
+Nov  2 01:26:50 bastion sshd[25618]: Invalid user admin from 203.0.113.5 port 54240
+Nov  2 01:26:52 bastion sshd[25618]: Failed password for invalid user admin from 203.0.113.5 port 61000 ssh2
+Nov  2 01:30:24 bastion sshd[27936]: Invalid user oracle from 203.0.113.131 port 55793
+Nov  2 01:30:26 bastion sshd[27936]: Failed password for invalid user oracle from 203.0.113.131 port 40410 ssh2
+Nov  2 01:52:35 bastion sshd[23037]: Failed publickey for tbergstrom from 10.20.1.192 port 42754 ssh2: ED25519 SHA256:a0571dd641f0c813
+Nov  2 01:52:57 bastion sshd[20990]: Failed password for tbergstrom from 10.20.1.192 port 51538 ssh2
+Nov  2 02:02:00 bastion sshd[28547]: Invalid user ubuntu from 203.0.113.5 port 55315
+Nov  2 02:02:02 bastion sshd[28547]: Failed password for invalid user ubuntu from 203.0.113.5 port 64300 ssh2
+Nov  2 02:05:02 bastion sshd[30230]: Accepted publickey for cmoreau from 10.20.8.10 port 60221 ssh2: ED25519 SHA256:7e4784727c20e853
+Nov  2 02:05:03 bastion sshd[30230]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  2 02:10:43 bastion sudo:   cmoreau : TTY=pts/4 ; PWD=/home/cmoreau ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  2 02:15:55 bastion sshd[29327]: Accepted publickey for praman from 10.20.9.41 port 43805 ssh2: ED25519 SHA256:dcecf8b4e6e0e560
+Nov  2 02:15:56 bastion sshd[29327]: pam_unix(sshd:session): session opened for user praman(uid=1001) by (uid=0)
+Nov  2 02:17:40 bastion sudo:   praman : TTY=pts/1 ; PWD=/home/praman ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  2 02:25:10 bastion CRON[31676]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  2 02:37:25 bastion sshd[30230]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  2 02:38:59 bastion sshd[21299]: Failed password for dsilva from 10.20.8.180 port 51115 ssh2
+Nov  2 02:42:08 bastion sshd[29327]: pam_unix(sshd:session): session closed for user praman
+Nov  2 02:47:23 bastion sshd[31069]: Accepted publickey for bosei from 10.20.7.195 port 51432 ssh2: ED25519 SHA256:4cdbf2ed845b8439
+Nov  2 02:47:24 bastion sshd[31069]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  2 02:48:26 bastion sshd[20289]: Failed password for praman from 10.20.9.41 port 51992 ssh2
+Nov  2 02:56:19 bastion sudo:   bosei : TTY=pts/0 ; PWD=/home/bosei ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  2 03:52:41 bastion sshd[24357]: Failed password for root from 198.51.100.9 port 47789 ssh2
+Nov  2 04:04:50 bastion sshd[31069]: pam_unix(sshd:session): session closed for user bosei
+Nov  2 04:41:31 bastion CRON[31582]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  2 04:45:04 bastion sshd[25475]: Failed password for root from 203.0.113.200 port 57597 ssh2
+Nov  2 04:56:53 bastion sshd[25018]: Failed password for root from 203.0.113.44 port 54020 ssh2
+Nov  2 05:14:11 bastion sshd[27823]: Invalid user oracle from 203.0.113.17 port 57235
+Nov  2 05:14:13 bastion sshd[27823]: Failed password for invalid user oracle from 203.0.113.17 port 52475 ssh2
+Nov  2 05:38:15 bastion sshd[22815]: Failed publickey for tbergstrom from 10.20.1.192 port 54363 ssh2: ED25519 SHA256:16d195deacd0e040
+Nov  2 05:41:41 bastion CRON[31957]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  2 06:18:21 bastion sshd[21765]: Failed password for cmoreau from 10.20.8.10 port 50784 ssh2
+Nov  2 06:36:36 bastion sshd[28118]: Invalid user oracle from 203.0.113.44 port 57119
+Nov  2 06:36:38 bastion sshd[28118]: Failed password for invalid user oracle from 203.0.113.44 port 40418 ssh2
+Nov  2 06:55:04 bastion sshd[30416]: Accepted publickey for rkhan from 10.20.3.169 port 46579 ssh2: ED25519 SHA256:558007bcca101d69
+Nov  2 06:55:05 bastion sshd[30416]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  2 06:56:35 bastion sudo:   rkhan : TTY=pts/4 ; PWD=/home/rkhan ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  2 07:36:34 bastion sshd[22466]: Failed password for vpetrov from 10.20.2.212 port 46185 ssh2
+Nov  2 07:58:36 bastion CRON[31806]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  2 08:01:18 bastion sshd[20759]: Failed password for aokafor from 10.20.4.206 port 42964 ssh2
+Nov  2 08:02:54 bastion sshd[28923]: Invalid user deploy from 198.51.100.77 port 51853
+Nov  2 08:02:56 bastion sshd[28923]: Failed password for invalid user deploy from 198.51.100.77 port 49585 ssh2
+Nov  2 08:05:08 bastion sshd[26474]: Invalid user admin from 203.0.113.88 port 44435
+Nov  2 08:05:10 bastion sshd[26474]: Failed password for invalid user admin from 203.0.113.88 port 58447 ssh2
+Nov  2 08:09:41 bastion sshd[30416]: pam_unix(sshd:session): session closed for user rkhan
+Nov  2 08:13:19 bastion sshd[23077]: Failed publickey for tbergstrom from 10.20.1.192 port 51204 ssh2: ED25519 SHA256:8d9a5283d40bd5ed
+Nov  2 08:32:25 bastion sshd[29813]: Accepted publickey for tbergstrom from 10.20.1.192 port 61762 ssh2: ED25519 SHA256:b3e0430c1e997384
+Nov  2 08:32:26 bastion sshd[29813]: pam_unix(sshd:session): session opened for user tbergstrom(uid=1004) by (uid=0)
+Nov  2 08:34:05 bastion sshd[23606]: Failed password for root from 203.0.113.131 port 42007 ssh2
+Nov  2 08:34:38 bastion sshd[30750]: Accepted publickey for ewalsh from 10.20.4.157 port 56699 ssh2: ED25519 SHA256:d129c4e1c84e6df0
+Nov  2 08:34:39 bastion sshd[30750]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  2 08:35:33 bastion sshd[20996]: Failed password for tbergstrom from 10.20.1.192 port 54625 ssh2
+Nov  2 08:48:54 bastion sshd[20123]: Failed password for mkowalski from 10.20.4.239 port 63315 ssh2
+Nov  2 09:08:16 bastion sshd[29890]: Accepted publickey for dsilva from 10.20.8.180 port 47795 ssh2: ED25519 SHA256:12fdfbb45eb0bf7e
+Nov  2 09:08:17 bastion sshd[29890]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  2 09:11:32 bastion sudo:   dsilva : TTY=pts/2 ; PWD=/home/dsilva ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  2 09:15:29 bastion sshd[23816]: Failed password for root from 203.0.113.17 port 41884 ssh2
+Nov  2 09:31:08 bastion sshd[30750]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  2 09:45:41 bastion sshd[27079]: Invalid user test from 203.0.113.131 port 47600
+Nov  2 09:45:43 bastion sshd[27079]: Failed password for invalid user test from 203.0.113.131 port 41665 ssh2
+Nov  2 10:02:26 bastion sshd[29813]: pam_unix(sshd:session): session closed for user tbergstrom
+Nov  2 10:03:54 bastion sshd[30103]: Accepted publickey for hnakamura from 10.20.3.119 port 59960 ssh2: ED25519 SHA256:4cc8dee505d65165
+Nov  2 10:03:55 bastion sshd[30103]: pam_unix(sshd:session): session opened for user hnakamura(uid=1006) by (uid=0)
+Nov  2 10:05:14 bastion sudo:   hnakamura : TTY=pts/3 ; PWD=/home/hnakamura ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  2 10:14:45 bastion sshd[28566]: Invalid user ubuntu from 203.0.113.200 port 54189
+Nov  2 10:14:47 bastion sshd[28566]: Failed password for invalid user ubuntu from 203.0.113.200 port 42538 ssh2
+Nov  2 10:16:17 bastion sshd[22009]: Failed password for ewalsh from 10.20.4.157 port 48294 ssh2
+Nov  2 10:19:02 bastion sshd[30103]: pam_unix(sshd:session): session closed for user hnakamura
+Nov  2 10:25:41 bastion sshd[30823]: Accepted publickey for ewalsh from 10.20.4.157 port 50530 ssh2: ED25519 SHA256:c0a3100462574339
+Nov  2 10:25:42 bastion sshd[30823]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  2 10:36:28 bastion sshd[29890]: pam_unix(sshd:session): session closed for user dsilva
+Nov  2 10:50:34 bastion sshd[30823]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  2 11:05:26 bastion sshd[30977]: Accepted publickey for bosei from 10.20.7.195 port 44192 ssh2: ED25519 SHA256:e20d51d3cf8a02c6
+Nov  2 11:05:27 bastion sshd[30977]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  2 11:06:59 bastion sudo:   bosei : TTY=pts/4 ; PWD=/home/bosei ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  2 11:32:09 bastion sshd[25672]: Invalid user admin from 198.51.100.63 port 55271
+Nov  2 11:32:11 bastion sshd[25672]: Failed password for invalid user admin from 198.51.100.63 port 43510 ssh2
+Nov  2 11:39:02 bastion sshd[20834]: Failed password for tbergstrom from 10.20.1.192 port 41597 ssh2
+Nov  2 11:41:26 bastion CRON[31786]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  2 11:50:22 bastion sshd[30977]: pam_unix(sshd:session): session closed for user bosei
+Nov  2 11:50:32 bastion CRON[32576]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  2 12:53:15 bastion sshd[29428]: Accepted publickey for jlee from 10.20.2.73 port 41442 ssh2: ED25519 SHA256:544cca9d8b8cac9e
+Nov  2 12:53:16 bastion sshd[29428]: pam_unix(sshd:session): session opened for user jlee(uid=1002) by (uid=0)
+Nov  2 12:55:58 bastion sudo:   jlee : TTY=pts/2 ; PWD=/home/jlee ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  2 13:11:00 bastion sshd[27784]: Invalid user oracle from 198.51.100.63 port 58969
+Nov  2 13:11:02 bastion sshd[27784]: Failed password for invalid user oracle from 198.51.100.63 port 51984 ssh2
+Nov  2 13:19:27 bastion sshd[24702]: Failed password for root from 203.0.113.17 port 45797 ssh2
+Nov  2 13:59:45 bastion sshd[22427]: Failed password for vpetrov from 10.20.2.212 port 43129 ssh2
+Nov  2 14:01:08 bastion sshd[24626]: Failed password for root from 203.0.113.5 port 49319 ssh2
+Nov  2 14:02:02 bastion sshd[29428]: pam_unix(sshd:session): session closed for user jlee
+Nov  2 14:17:03 bastion sshd[24600]: Failed password for root from 203.0.113.131 port 54489 ssh2
+Nov  2 14:39:51 bastion sshd[23618]: Failed password for root from 198.51.100.77 port 57601 ssh2
+Nov  2 15:29:20 bastion sshd[26542]: Invalid user admin from 198.51.100.77 port 46150
+Nov  2 15:29:22 bastion sshd[26542]: Failed password for invalid user admin from 198.51.100.77 port 54022 ssh2
+Nov  2 15:49:04 bastion sshd[24460]: Failed password for root from 203.0.113.131 port 55249 ssh2
+Nov  2 15:49:25 bastion sshd[30553]: Accepted publickey for rkhan from 10.20.3.169 port 61530 ssh2: ED25519 SHA256:9e80b53a65f7baa5
+Nov  2 15:49:26 bastion sshd[30553]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  2 15:52:06 bastion sshd[24309]: Failed password for root from 203.0.113.5 port 61596 ssh2
+Nov  2 15:52:22 bastion sshd[20460]: Failed password for praman from 10.20.9.41 port 53548 ssh2
+Nov  2 16:03:51 bastion sshd[26433]: Invalid user admin from 203.0.113.88 port 56865
+Nov  2 16:03:53 bastion sshd[26433]: Failed password for invalid user admin from 203.0.113.88 port 50516 ssh2
+Nov  2 16:07:46 bastion sshd[30553]: pam_unix(sshd:session): session closed for user rkhan
+Nov  2 16:23:03 bastion sshd[21534]: Failed password for cmoreau from 10.20.8.10 port 46294 ssh2
+Nov  2 16:28:20 bastion sshd[30837]: Accepted publickey for ewalsh from 10.20.4.157 port 54588 ssh2: ED25519 SHA256:998ea83133bfccc4
+Nov  2 16:28:21 bastion sshd[30837]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  2 16:33:39 bastion CRON[32103]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  2 16:38:12 bastion sudo:   ewalsh : TTY=pts/3 ; PWD=/home/ewalsh ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  2 17:27:41 bastion sshd[28888]: Invalid user deploy from 203.0.113.200 port 61683
+Nov  2 17:27:43 bastion sshd[28888]: Failed password for invalid user deploy from 203.0.113.200 port 41066 ssh2
+Nov  2 17:28:45 bastion sshd[29519]: Accepted publickey for jlee from 10.20.2.73 port 41132 ssh2: ED25519 SHA256:e92ca2268a414844
+Nov  2 17:28:46 bastion sshd[29519]: pam_unix(sshd:session): session opened for user jlee(uid=1002) by (uid=0)
+Nov  2 17:29:43 bastion sudo:   jlee : TTY=pts/3 ; PWD=/home/jlee ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  2 17:39:12 bastion sshd[30837]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  2 17:42:21 bastion sshd[25586]: Invalid user admin from 203.0.113.131 port 41423
+Nov  2 17:42:23 bastion sshd[25586]: Failed password for invalid user admin from 203.0.113.131 port 58240 ssh2
+Nov  2 18:18:23 bastion sshd[29519]: pam_unix(sshd:session): session closed for user jlee
+Nov  2 18:35:40 bastion sshd[29731]: Accepted publickey for tbergstrom from 10.20.1.192 port 59900 ssh2: ED25519 SHA256:2cc774d921c4945c
+Nov  2 18:35:41 bastion sshd[29731]: pam_unix(sshd:session): session opened for user tbergstrom(uid=1004) by (uid=0)
+Nov  2 18:39:58 bastion sshd[30289]: Accepted publickey for cmoreau from 10.20.8.10 port 48233 ssh2: ED25519 SHA256:fa84811337f9978c
+Nov  2 18:39:59 bastion sshd[30289]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  2 18:42:48 bastion sshd[22547]: Failed password for gmartin from 10.20.8.197 port 57746 ssh2
+Nov  2 19:18:31 bastion sshd[20034]: Failed password for mkowalski from 10.20.4.239 port 41479 ssh2
+Nov  2 19:23:27 bastion sshd[29731]: pam_unix(sshd:session): session closed for user tbergstrom
+Nov  2 19:52:16 bastion sshd[24387]: Failed password for root from 198.51.100.63 port 59741 ssh2
+Nov  2 19:58:35 bastion sshd[23166]: Failed publickey for jlee from 10.20.2.73 port 49305 ssh2: ED25519 SHA256:70a3bb7df6464276
+Nov  2 20:04:38 bastion sshd[24195]: Failed password for root from 203.0.113.88 port 47099 ssh2
+Nov  2 20:05:24 bastion CRON[32110]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  2 20:05:48 bastion sshd[21204]: Failed password for dsilva from 10.20.8.180 port 52260 ssh2
+Nov  2 20:14:45 bastion sshd[30289]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  2 20:22:21 bastion sshd[27315]: Invalid user test from 198.51.100.77 port 55234
+Nov  2 20:22:23 bastion sshd[27315]: Failed password for invalid user test from 198.51.100.77 port 52481 ssh2
+Nov  2 21:03:11 bastion CRON[31524]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  2 21:20:10 bastion sshd[24493]: Failed password for root from 203.0.113.131 port 64508 ssh2
+Nov  2 21:22:27 bastion sshd[24881]: Failed password for root from 203.0.113.200 port 41632 ssh2
+Nov  2 21:43:15 bastion sshd[20434]: Failed password for praman from 10.20.9.41 port 60526 ssh2
+Nov  2 21:57:30 bastion sshd[22341]: Failed password for bosei from 10.20.7.195 port 48163 ssh2
+Nov  2 22:39:58 bastion sshd[28732]: Invalid user ubuntu from 203.0.113.17 port 54505
+Nov  2 22:40:00 bastion sshd[28732]: Failed password for invalid user ubuntu from 203.0.113.17 port 45640 ssh2
+Nov  2 22:44:13 bastion sshd[28418]: Invalid user ubuntu from 198.51.100.77 port 56676
+Nov  2 22:44:15 bastion sshd[28418]: Failed password for invalid user ubuntu from 198.51.100.77 port 43725 ssh2
+Nov  2 23:10:10 bastion sshd[24732]: Failed password for root from 198.51.100.77 port 45230 ssh2
+Nov  2 23:11:45 bastion sshd[22644]: Failed password for gmartin from 10.20.8.197 port 48220 ssh2
+Nov  3 00:50:41 bastion sshd[28503]: Invalid user ubuntu from 198.51.100.9 port 62542
+Nov  3 00:50:43 bastion sshd[28503]: Failed password for invalid user ubuntu from 198.51.100.9 port 43448 ssh2
+Nov  3 00:52:12 bastion sshd[24857]: Failed password for root from 203.0.113.131 port 63754 ssh2
+Nov  3 01:01:33 bastion sshd[25947]: Invalid user admin from 203.0.113.200 port 46074
+Nov  3 01:01:35 bastion sshd[25947]: Failed password for invalid user admin from 203.0.113.200 port 60913 ssh2
+Nov  3 01:36:05 bastion sshd[24974]: Failed password for root from 198.51.100.9 port 52342 ssh2
+Nov  3 01:36:44 bastion sshd[23198]: Failed publickey for jlee from 10.20.2.73 port 44632 ssh2: ED25519 SHA256:d40101d7fe7bed76
+Nov  3 02:17:21 bastion sshd[23205]: Failed publickey for jlee from 10.20.2.73 port 63788 ssh2: ED25519 SHA256:8df861315451b408
+Nov  3 02:58:15 bastion sshd[26031]: Invalid user admin from 203.0.113.88 port 46693
+Nov  3 02:58:17 bastion sshd[26031]: Failed password for invalid user admin from 203.0.113.88 port 51886 ssh2
+Nov  3 04:04:36 bastion sshd[21254]: Failed password for dsilva from 10.20.8.180 port 50964 ssh2
+Nov  3 04:05:09 bastion sshd[30444]: Accepted publickey for rkhan from 10.20.3.169 port 56825 ssh2: ED25519 SHA256:d56840d61d7ca048
+Nov  3 04:05:10 bastion sshd[30444]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  3 04:13:00 bastion sudo:   rkhan : TTY=pts/2 ; PWD=/home/rkhan ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  3 04:23:14 bastion sshd[30444]: pam_unix(sshd:session): session closed for user rkhan
+Nov  3 04:37:24 bastion sshd[31286]: Accepted publickey for gmartin from 10.20.8.197 port 56743 ssh2: ED25519 SHA256:9532c81a78822f3d
+Nov  3 04:37:25 bastion sshd[31286]: pam_unix(sshd:session): session opened for user gmartin(uid=1013) by (uid=0)
+Nov  3 04:45:43 bastion sshd[25357]: Failed password for root from 198.51.100.9 port 51639 ssh2
+Nov  3 05:25:49 bastion sshd[31286]: pam_unix(sshd:session): session closed for user gmartin
+Nov  3 05:38:11 bastion sshd[29849]: Accepted publickey for dsilva from 10.20.8.180 port 53054 ssh2: ED25519 SHA256:0e0f5705cd3196f8
+Nov  3 05:38:12 bastion sshd[29849]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  3 05:39:49 bastion sudo:   dsilva : TTY=pts/3 ; PWD=/home/dsilva ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  3 05:43:37 bastion sshd[27437]: Invalid user test from 203.0.113.5 port 56872
+Nov  3 05:43:39 bastion sshd[27437]: Failed password for invalid user test from 203.0.113.5 port 51294 ssh2
+Nov  3 05:48:08 bastion sshd[28230]: Invalid user ubuntu from 198.51.100.63 port 48005
+Nov  3 05:48:10 bastion sshd[28230]: Failed password for invalid user ubuntu from 198.51.100.63 port 50633 ssh2
+Nov  3 06:02:59 bastion sshd[24908]: Failed password for root from 203.0.113.131 port 50505 ssh2
+Nov  3 06:07:51 bastion sshd[29849]: pam_unix(sshd:session): session closed for user dsilva
+Nov  3 06:13:54 bastion sshd[27653]: Invalid user test from 203.0.113.200 port 58418
+Nov  3 06:13:56 bastion sshd[27653]: Failed password for invalid user test from 203.0.113.200 port 51430 ssh2
+Nov  3 07:33:03 bastion CRON[31933]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  3 07:34:11 bastion sshd[26199]: Invalid user admin from 203.0.113.88 port 42748
+Nov  3 07:34:13 bastion sshd[26199]: Failed password for invalid user admin from 203.0.113.88 port 57764 ssh2
+Nov  3 07:38:58 bastion sshd[24627]: Failed password for root from 203.0.113.88 port 58331 ssh2
+Nov  3 08:13:12 bastion sshd[21064]: Failed password for tbergstrom from 10.20.1.192 port 43187 ssh2
+Nov  3 09:32:10 bastion CRON[31776]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  3 09:33:06 bastion sshd[24657]: Failed password for root from 203.0.113.131 port 50383 ssh2
+Nov  3 09:58:47 bastion sshd[20647]: Failed password for jlee from 10.20.2.73 port 55734 ssh2
+Nov  3 10:48:27 bastion sshd[22720]: Failed password for gmartin from 10.20.8.197 port 46601 ssh2
+Nov  3 10:56:56 bastion sshd[25827]: Invalid user admin from 198.51.100.9 port 57809
+Nov  3 10:56:58 bastion sshd[25827]: Failed password for invalid user admin from 198.51.100.9 port 46783 ssh2
+Nov  3 11:00:05 bastion sshd[25110]: Failed password for root from 198.51.100.63 port 59249 ssh2
+Nov  3 11:05:57 bastion sshd[29121]: Accepted publickey for mkowalski from 10.20.4.239 port 45190 ssh2: ED25519 SHA256:c085c93967dc4413
+Nov  3 11:05:58 bastion sshd[29121]: pam_unix(sshd:session): session opened for user mkowalski(uid=1000) by (uid=0)
+Nov  3 11:12:01 bastion sshd[28768]: Invalid user deploy from 203.0.113.88 port 64846
+Nov  3 11:12:03 bastion sshd[28768]: Failed password for invalid user deploy from 203.0.113.88 port 42453 ssh2
+Nov  3 11:29:10 bastion sshd[24993]: Failed password for root from 203.0.113.44 port 43775 ssh2
+Nov  3 11:41:23 bastion sshd[29121]: pam_unix(sshd:session): session closed for user mkowalski
+Nov  3 11:55:17 bastion sshd[26164]: Invalid user admin from 198.51.100.77 port 45212
+Nov  3 11:55:19 bastion sshd[26164]: Failed password for invalid user admin from 198.51.100.77 port 54444 ssh2
+Nov  3 11:57:08 bastion sshd[21798]: Failed password for cmoreau from 10.20.8.10 port 58665 ssh2
+Nov  3 11:58:59 bastion sshd[20105]: Failed password for mkowalski from 10.20.4.239 port 58039 ssh2
+Nov  3 12:26:52 bastion CRON[32064]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  3 12:53:26 bastion sshd[25756]: Invalid user admin from 203.0.113.200 port 63193
+Nov  3 12:53:28 bastion sshd[25756]: Failed password for invalid user admin from 203.0.113.200 port 42042 ssh2
+Nov  3 12:55:30 bastion sshd[27067]: Invalid user test from 203.0.113.131 port 53646
+Nov  3 12:55:32 bastion sshd[27067]: Failed password for invalid user test from 203.0.113.131 port 55462 ssh2
+Nov  3 13:36:37 bastion sshd[29227]: Accepted publickey for mkowalski from 10.20.4.239 port 40331 ssh2: ED25519 SHA256:6edd28c52da6b0d2
+Nov  3 13:36:38 bastion sshd[29227]: pam_unix(sshd:session): session opened for user mkowalski(uid=1000) by (uid=0)
+Nov  3 13:40:32 bastion sudo:   mkowalski : TTY=pts/0 ; PWD=/home/mkowalski ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  3 13:42:45 bastion sshd[21706]: Failed password for cmoreau from 10.20.8.10 port 45578 ssh2
+Nov  3 14:25:00 bastion sshd[28291]: Invalid user ubuntu from 198.51.100.9 port 60930
+Nov  3 14:25:02 bastion sshd[28291]: Failed password for invalid user ubuntu from 198.51.100.9 port 58934 ssh2
+Nov  3 14:33:44 bastion sshd[25564]: Invalid user admin from 203.0.113.17 port 52191
+Nov  3 14:33:46 bastion sshd[25564]: Failed password for invalid user admin from 203.0.113.17 port 46934 ssh2
+Nov  3 14:47:05 bastion sshd[29227]: pam_unix(sshd:session): session closed for user mkowalski
+Nov  3 14:52:04 bastion sshd[20947]: Failed password for tbergstrom from 10.20.1.192 port 63042 ssh2
+Nov  3 15:05:46 bastion sshd[28411]: Invalid user ubuntu from 203.0.113.200 port 57430
+Nov  3 15:05:48 bastion sshd[28411]: Failed password for invalid user ubuntu from 203.0.113.200 port 48189 ssh2
+Nov  3 15:12:16 bastion CRON[31546]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  3 15:16:45 bastion sshd[30788]: Accepted publickey for ewalsh from 10.20.4.157 port 42730 ssh2: ED25519 SHA256:72a8f7de189db572
+Nov  3 15:16:46 bastion sshd[30788]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  3 15:37:38 bastion sshd[20395]: Failed password for praman from 10.20.9.41 port 55713 ssh2
+Nov  3 16:01:44 bastion sshd[20041]: Failed password for mkowalski from 10.20.4.239 port 63731 ssh2
+Nov  3 16:07:45 bastion sshd[30788]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  3 16:08:30 bastion sshd[21491]: Failed password for hnakamura from 10.20.3.119 port 51290 ssh2
+Nov  3 16:18:57 bastion sshd[25522]: Invalid user admin from 203.0.113.88 port 64408
+Nov  3 16:18:59 bastion sshd[25522]: Failed password for invalid user admin from 203.0.113.88 port 57165 ssh2
+Nov  3 16:34:36 bastion sshd[26247]: Invalid user admin from 203.0.113.200 port 42508
+Nov  3 16:34:38 bastion sshd[26247]: Failed password for invalid user admin from 203.0.113.200 port 46535 ssh2
+Nov  3 16:44:06 bastion sshd[22210]: Failed password for lfischer from 10.20.1.232 port 46493 ssh2
+Nov  3 16:44:12 bastion sshd[24935]: Failed password for root from 203.0.113.17 port 44350 ssh2
+Nov  3 17:19:49 bastion sshd[26395]: Invalid user admin from 198.51.100.63 port 61755
+Nov  3 17:19:51 bastion sshd[26395]: Failed password for invalid user admin from 198.51.100.63 port 41024 ssh2
+Nov  3 17:44:02 bastion sshd[23301]: Failed publickey for hnakamura from 10.20.3.119 port 46037 ssh2: ED25519 SHA256:cd4f0034a0277646
+Nov  3 17:59:59 bastion sshd[31122]: Accepted publickey for bosei from 10.20.7.195 port 59734 ssh2: ED25519 SHA256:e6974de7f7c68853
+Nov  3 18:00:00 bastion sshd[31122]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  3 18:07:56 bastion sudo:   bosei : TTY=pts/5 ; PWD=/home/bosei ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  3 18:59:34 bastion sshd[26142]: Invalid user admin from 203.0.113.200 port 58245
+Nov  3 18:59:36 bastion sshd[26142]: Failed password for invalid user admin from 203.0.113.200 port 47920 ssh2
+Nov  3 19:23:42 bastion sshd[26710]: Invalid user admin from 203.0.113.200 port 42594
+Nov  3 19:23:44 bastion sshd[26710]: Failed password for invalid user admin from 203.0.113.200 port 56373 ssh2
+Nov  3 19:31:01 bastion sshd[31122]: pam_unix(sshd:session): session closed for user bosei
+Nov  3 19:41:02 bastion sshd[29366]: Accepted publickey for praman from 10.20.9.41 port 64119 ssh2: ED25519 SHA256:ed059141f6d744a4
+Nov  3 19:41:03 bastion sshd[29366]: pam_unix(sshd:session): session opened for user praman(uid=1001) by (uid=0)
+Nov  3 19:41:36 bastion sshd[23253]: Failed publickey for hnakamura from 10.20.3.119 port 62682 ssh2: ED25519 SHA256:153975173f8fb822
+Nov  3 19:51:21 bastion sshd[24063]: Failed password for root from 203.0.113.44 port 60750 ssh2
+Nov  3 19:57:32 bastion sshd[29441]: Accepted publickey for jlee from 10.20.2.73 port 43868 ssh2: ED25519 SHA256:fb7fd88942afeda4
+Nov  3 19:57:33 bastion sshd[29441]: pam_unix(sshd:session): session opened for user jlee(uid=1002) by (uid=0)
+Nov  3 19:58:24 bastion sudo:   jlee : TTY=pts/2 ; PWD=/home/jlee ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  3 20:31:28 bastion sshd[29366]: pam_unix(sshd:session): session closed for user praman
+Nov  3 21:01:55 bastion sshd[29441]: pam_unix(sshd:session): session closed for user jlee
+Nov  3 21:32:10 bastion sshd[28686]: Invalid user ubuntu from 198.51.100.63 port 44295
+Nov  3 21:32:12 bastion sshd[28686]: Failed password for invalid user ubuntu from 198.51.100.63 port 50235 ssh2
+Nov  3 22:13:38 bastion sshd[31214]: Accepted publickey for vpetrov from 10.20.2.212 port 46663 ssh2: ED25519 SHA256:33a0b430715d1d1f
+Nov  3 22:13:39 bastion sshd[31214]: pam_unix(sshd:session): session opened for user vpetrov(uid=1012) by (uid=0)
+Nov  3 22:19:29 bastion sshd[22611]: Failed password for gmartin from 10.20.8.197 port 58030 ssh2
+Nov  3 22:20:15 bastion sudo:   vpetrov : TTY=pts/4 ; PWD=/home/vpetrov ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  3 22:43:21 bastion sshd[30263]: Accepted publickey for cmoreau from 10.20.8.10 port 56403 ssh2: ED25519 SHA256:041f993fdd342d85
+Nov  3 22:43:22 bastion sshd[30263]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  3 22:48:37 bastion sudo:   cmoreau : TTY=pts/3 ; PWD=/home/cmoreau ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  3 23:13:04 bastion sshd[29741]: Accepted publickey for tbergstrom from 10.20.1.192 port 64865 ssh2: ED25519 SHA256:6d0439ef65cfacbc
+Nov  3 23:13:05 bastion sshd[29741]: pam_unix(sshd:session): session opened for user tbergstrom(uid=1004) by (uid=0)
+Nov  3 23:13:25 bastion sshd[31214]: pam_unix(sshd:session): session closed for user vpetrov
+Nov  3 23:23:01 bastion sudo:   tbergstrom : TTY=pts/3 ; PWD=/home/tbergstrom ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  3 23:28:50 bastion sshd[30651]: Accepted publickey for rkhan from 10.20.3.169 port 51343 ssh2: ED25519 SHA256:255590dd9af25891
+Nov  3 23:28:51 bastion sshd[30651]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  3 23:45:42 bastion sshd[29859]: Accepted publickey for dsilva from 10.20.8.180 port 57391 ssh2: ED25519 SHA256:867adac29f0a8f00
+Nov  3 23:45:43 bastion sshd[29859]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  3 23:52:02 bastion sshd[30148]: Accepted publickey for cmoreau from 10.20.8.10 port 44941 ssh2: ED25519 SHA256:72ff296599c0526b
+Nov  3 23:52:03 bastion sshd[30148]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  3 23:52:04 bastion sshd[30263]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  3 23:52:16 bastion sudo:   dsilva : TTY=pts/4 ; PWD=/home/dsilva ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  3 23:58:11 bastion sudo:   cmoreau : TTY=pts/5 ; PWD=/home/cmoreau ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  3 23:59:01 bastion sshd[20799]: Failed password for tbergstrom from 10.20.1.192 port 56386 ssh2
+Nov  4 00:23:01 bastion sshd[30651]: pam_unix(sshd:session): session closed for user rkhan
+Nov  4 00:26:09 bastion sshd[21690]: Failed password for cmoreau from 10.20.8.10 port 46804 ssh2
+Nov  4 00:33:23 bastion sshd[25477]: Failed password for root from 203.0.113.200 port 49522 ssh2
+Nov  4 00:45:19 bastion sshd[29381]: Accepted publickey for praman from 10.20.9.41 port 57929 ssh2: ED25519 SHA256:26622c492cb625e5
+Nov  4 00:45:20 bastion sshd[29381]: pam_unix(sshd:session): session opened for user praman(uid=1001) by (uid=0)
+Nov  4 00:46:50 bastion sudo:   praman : TTY=pts/3 ; PWD=/home/praman ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  4 00:51:56 bastion sshd[29741]: pam_unix(sshd:session): session closed for user tbergstrom
+Nov  4 00:52:53 bastion sshd[30148]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  4 00:53:05 bastion sshd[29859]: pam_unix(sshd:session): session closed for user dsilva
+Nov  4 01:10:35 bastion CRON[31509]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 01:12:25 bastion sshd[29045]: Invalid user deploy from 198.51.100.77 port 62620
+Nov  4 01:12:27 bastion sshd[29045]: Failed password for invalid user deploy from 198.51.100.77 port 58256 ssh2
+Nov  4 01:18:40 bastion sshd[31251]: Accepted publickey for vpetrov from 10.20.2.212 port 45302 ssh2: ED25519 SHA256:f26ce1ed888eb694
+Nov  4 01:18:41 bastion sshd[31251]: pam_unix(sshd:session): session opened for user vpetrov(uid=1012) by (uid=0)
+Nov  4 01:19:12 bastion sudo:   vpetrov : TTY=pts/0 ; PWD=/home/vpetrov ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  4 01:19:17 bastion sshd[23086]: Failed publickey for tbergstrom from 10.20.1.192 port 54282 ssh2: ED25519 SHA256:06b2fd26bcfa7bfe
+Nov  4 01:38:03 bastion sshd[29381]: pam_unix(sshd:session): session closed for user praman
+Nov  4 01:39:50 bastion sshd[31251]: pam_unix(sshd:session): session closed for user vpetrov
+Nov  4 01:58:54 bastion sshd[27988]: Invalid user oracle from 203.0.113.200 port 44384
+Nov  4 01:58:56 bastion sshd[27988]: Failed password for invalid user oracle from 203.0.113.200 port 63326 ssh2
+Nov  4 02:07:22 bastion sshd[27163]: Invalid user test from 198.51.100.63 port 63407
+Nov  4 02:07:24 bastion sshd[27163]: Failed password for invalid user test from 198.51.100.63 port 60222 ssh2
+Nov  4 02:12:54 bastion sshd[27252]: Invalid user test from 198.51.100.9 port 59197
+Nov  4 02:12:56 bastion sshd[27252]: Failed password for invalid user test from 198.51.100.9 port 54846 ssh2
+Nov  4 02:44:41 bastion sshd[21964]: Failed password for rkhan from 10.20.3.169 port 46770 ssh2
+Nov  4 02:46:14 bastion sshd[27999]: Invalid user oracle from 203.0.113.44 port 52657
+Nov  4 02:46:16 bastion sshd[27999]: Failed password for invalid user oracle from 203.0.113.44 port 57673 ssh2
+Nov  4 02:56:45 bastion sshd[26969]: Invalid user admin from 198.51.100.77 port 59724
+Nov  4 02:56:47 bastion sshd[26969]: Failed password for invalid user admin from 198.51.100.77 port 46489 ssh2
+Nov  4 03:25:47 bastion sshd[21133]: Failed password for tbergstrom from 10.20.1.192 port 55652 ssh2
+Nov  4 03:59:09 bastion sshd[22173]: Failed password for lfischer from 10.20.1.232 port 40700 ssh2
+Nov  4 04:06:41 bastion sshd[21469]: Failed password for hnakamura from 10.20.3.119 port 57068 ssh2
+Nov  4 04:47:17 bastion CRON[31763]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 05:45:58 bastion sshd[30039]: Accepted publickey for hnakamura from 10.20.3.119 port 58278 ssh2: ED25519 SHA256:a3abac6672507c4a
+Nov  4 05:45:59 bastion sshd[30039]: pam_unix(sshd:session): session opened for user hnakamura(uid=1006) by (uid=0)
+Nov  4 05:50:35 bastion sshd[25914]: Invalid user admin from 203.0.113.44 port 56531
+Nov  4 05:50:37 bastion sshd[25914]: Failed password for invalid user admin from 203.0.113.44 port 52466 ssh2
+Nov  4 05:58:16 bastion sshd[30039]: pam_unix(sshd:session): session closed for user hnakamura
+Nov  4 06:01:16 bastion sshd[23009]: Failed publickey for tbergstrom from 10.20.1.192 port 43285 ssh2: ED25519 SHA256:e62cac19c0c5b545
+Nov  4 06:29:01 bastion sshd[25581]: Invalid user admin from 203.0.113.17 port 49174
+Nov  4 06:29:03 bastion sshd[25581]: Failed password for invalid user admin from 203.0.113.17 port 43391 ssh2
+Nov  4 06:30:19 bastion CRON[32402]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 07:02:02 bastion CRON[32499]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 07:30:53 bastion sshd[26104]: Invalid user admin from 203.0.113.88 port 64154
+Nov  4 07:30:55 bastion sshd[26104]: Failed password for invalid user admin from 203.0.113.88 port 51387 ssh2
+Nov  4 07:36:56 bastion CRON[31746]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 07:49:58 bastion sshd[26568]: Invalid user admin from 198.51.100.63 port 51869
+Nov  4 07:50:00 bastion sshd[26568]: Failed password for invalid user admin from 198.51.100.63 port 60233 ssh2
+Nov  4 07:50:04 bastion sshd[24467]: Failed password for root from 198.51.100.9 port 54999 ssh2
+Nov  4 08:08:58 bastion sshd[31103]: Accepted publickey for bosei from 10.20.7.195 port 49376 ssh2: ED25519 SHA256:da5a72e7c5f8aa32
+Nov  4 08:08:59 bastion sshd[31103]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  4 08:12:32 bastion sshd[28255]: Invalid user ubuntu from 203.0.113.5 port 42431
+Nov  4 08:12:34 bastion sshd[28255]: Failed password for invalid user ubuntu from 203.0.113.5 port 45902 ssh2
+Nov  4 08:17:52 bastion sudo:   bosei : TTY=pts/1 ; PWD=/home/bosei ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  4 08:46:29 bastion sshd[31103]: pam_unix(sshd:session): session closed for user bosei
+Nov  4 09:01:57 bastion sshd[25261]: Failed password for root from 198.51.100.9 port 59640 ssh2
+Nov  4 09:10:33 bastion sshd[31411]: Accepted publickey for gmartin from 10.20.8.197 port 58526 ssh2: ED25519 SHA256:fcd17af32ceb059e
+Nov  4 09:10:34 bastion sshd[31411]: pam_unix(sshd:session): session opened for user gmartin(uid=1013) by (uid=0)
+Nov  4 09:19:34 bastion sshd[22935]: Failed publickey for tbergstrom from 10.20.1.192 port 47392 ssh2: ED25519 SHA256:aab324f949fa319c
+Nov  4 09:21:07 bastion sshd[24782]: Failed password for root from 198.51.100.63 port 44882 ssh2
+Nov  4 09:43:59 bastion sshd[31411]: pam_unix(sshd:session): session closed for user gmartin
+Nov  4 09:54:37 bastion sshd[30076]: Accepted publickey for hnakamura from 10.20.3.119 port 51774 ssh2: ED25519 SHA256:61cfd0bb02a4464d
+Nov  4 09:54:38 bastion sshd[30076]: pam_unix(sshd:session): session opened for user hnakamura(uid=1006) by (uid=0)
+Nov  4 09:57:09 bastion sudo:   hnakamura : TTY=pts/1 ; PWD=/home/hnakamura ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  4 09:57:35 bastion sshd[24933]: Failed password for root from 203.0.113.200 port 41555 ssh2
+Nov  4 10:15:16 bastion CRON[32222]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 10:18:54 bastion sshd[29658]: Accepted publickey for aokafor from 10.20.4.206 port 60830 ssh2: ED25519 SHA256:3167609207243d24
+Nov  4 10:18:55 bastion sshd[29658]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  4 10:26:35 bastion sudo:   aokafor : TTY=pts/4 ; PWD=/home/aokafor ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  4 10:43:18 bastion sshd[30076]: pam_unix(sshd:session): session closed for user hnakamura
+Nov  4 11:21:16 bastion sshd[25028]: Failed password for root from 203.0.113.88 port 45145 ssh2
+Nov  4 11:26:08 bastion sshd[31204]: Accepted publickey for vpetrov from 10.20.2.212 port 48147 ssh2: ED25519 SHA256:aa933e6737bf608b
+Nov  4 11:26:09 bastion sshd[31204]: pam_unix(sshd:session): session opened for user vpetrov(uid=1012) by (uid=0)
+Nov  4 11:36:28 bastion sshd[29658]: pam_unix(sshd:session): session closed for user aokafor
+Nov  4 11:39:32 bastion sshd[29806]: Accepted publickey for tbergstrom from 10.20.1.192 port 48317 ssh2: ED25519 SHA256:c4f7e35d27f15123
+Nov  4 11:39:33 bastion sshd[29806]: pam_unix(sshd:session): session opened for user tbergstrom(uid=1004) by (uid=0)
+Nov  4 11:43:05 bastion sshd[26822]: Invalid user admin from 198.51.100.63 port 56342
+Nov  4 11:43:07 bastion sshd[26822]: Failed password for invalid user admin from 198.51.100.63 port 53897 ssh2
+Nov  4 12:02:06 bastion sshd[27993]: Invalid user oracle from 198.51.100.9 port 49742
+Nov  4 12:02:08 bastion sshd[27993]: Failed password for invalid user oracle from 198.51.100.9 port 59080 ssh2
+Nov  4 12:09:26 bastion sshd[31204]: pam_unix(sshd:session): session closed for user vpetrov
+Nov  4 12:37:56 bastion CRON[31539]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 12:38:35 bastion sshd[23135]: Failed publickey for jlee from 10.20.2.73 port 55658 ssh2: ED25519 SHA256:2b586c8f8046f98a
+Nov  4 12:43:22 bastion sshd[27680]: Invalid user test from 203.0.113.131 port 55741
+Nov  4 12:43:24 bastion sshd[27680]: Failed password for invalid user test from 203.0.113.131 port 64030 ssh2
+Nov  4 12:44:05 bastion sshd[29806]: pam_unix(sshd:session): session closed for user tbergstrom
+Nov  4 12:47:48 bastion sshd[21938]: Failed password for rkhan from 10.20.3.169 port 47865 ssh2
+Nov  4 12:55:25 bastion CRON[31997]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 13:08:16 bastion sshd[25055]: Failed password for root from 203.0.113.88 port 40520 ssh2
+Nov  4 13:11:49 bastion sshd[26692]: Invalid user admin from 198.51.100.63 port 60568
+Nov  4 13:11:51 bastion sshd[26692]: Failed password for invalid user admin from 198.51.100.63 port 50603 ssh2
+Nov  4 13:23:58 bastion CRON[32414]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 14:13:09 bastion sshd[24077]: Failed password for root from 203.0.113.131 port 53540 ssh2
+Nov  4 14:20:14 bastion sshd[26608]: Invalid user admin from 198.51.100.77 port 60635
+Nov  4 14:20:16 bastion sshd[26608]: Failed password for invalid user admin from 198.51.100.77 port 43072 ssh2
+Nov  4 14:27:52 bastion sshd[28337]: Invalid user ubuntu from 203.0.113.17 port 47446
+Nov  4 14:27:54 bastion sshd[28337]: Failed password for invalid user ubuntu from 203.0.113.17 port 46999 ssh2
+Nov  4 15:22:33 bastion sshd[23902]: Failed password for root from 203.0.113.88 port 50589 ssh2
+Nov  4 15:58:49 bastion sshd[31385]: Accepted publickey for gmartin from 10.20.8.197 port 62071 ssh2: ED25519 SHA256:4cab36f222f73fac
+Nov  4 15:58:50 bastion sshd[31385]: pam_unix(sshd:session): session opened for user gmartin(uid=1013) by (uid=0)
+Nov  4 16:17:01 bastion sshd[20013]: Failed password for mkowalski from 10.20.4.239 port 42551 ssh2
+Nov  4 16:22:26 bastion sshd[20152]: Failed password for praman from 10.20.9.41 port 59793 ssh2
+Nov  4 16:35:18 bastion sshd[20452]: Failed password for praman from 10.20.9.41 port 61236 ssh2
+Nov  4 16:44:52 bastion sshd[23417]: Failed publickey for hnakamura from 10.20.3.119 port 46829 ssh2: ED25519 SHA256:b2d07962abb106b3
+Nov  4 16:45:26 bastion sshd[31162]: Accepted publickey for vpetrov from 10.20.2.212 port 42861 ssh2: ED25519 SHA256:63412a94ab145e51
+Nov  4 16:45:27 bastion sshd[31162]: pam_unix(sshd:session): session opened for user vpetrov(uid=1012) by (uid=0)
+Nov  4 16:51:28 bastion sudo:   vpetrov : TTY=pts/2 ; PWD=/home/vpetrov ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  4 17:03:12 bastion sshd[21341]: Failed password for dsilva from 10.20.8.180 port 53031 ssh2
+Nov  4 17:03:28 bastion sshd[31385]: pam_unix(sshd:session): session closed for user gmartin
+Nov  4 17:05:10 bastion CRON[32366]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  4 17:11:24 bastion sshd[28593]: Invalid user ubuntu from 203.0.113.44 port 53631
+Nov  4 17:11:26 bastion sshd[28593]: Failed password for invalid user ubuntu from 203.0.113.44 port 45260 ssh2
+Nov  4 17:49:32 bastion sshd[31162]: pam_unix(sshd:session): session closed for user vpetrov
+Nov  4 17:59:51 bastion sshd[21401]: Failed password for dsilva from 10.20.8.180 port 53252 ssh2
+Nov  4 18:56:42 bastion sshd[24665]: Failed password for root from 198.51.100.63 port 60442 ssh2
+Nov  4 19:21:08 bastion sshd[28523]: Invalid user ubuntu from 203.0.113.17 port 55691
+Nov  4 19:21:10 bastion sshd[28523]: Failed password for invalid user ubuntu from 203.0.113.17 port 57963 ssh2
+Nov  4 19:28:54 bastion sshd[25644]: Invalid user admin from 203.0.113.88 port 64902
+Nov  4 19:28:56 bastion sshd[25644]: Failed password for invalid user admin from 203.0.113.88 port 43504 ssh2
+Nov  4 19:31:22 bastion sshd[27916]: Invalid user oracle from 203.0.113.88 port 45143
+Nov  4 19:31:24 bastion sshd[27916]: Failed password for invalid user oracle from 203.0.113.88 port 54252 ssh2
+Nov  4 19:33:19 bastion sshd[20762]: Failed password for aokafor from 10.20.4.206 port 63871 ssh2
+Nov  4 19:42:43 bastion sshd[30588]: Accepted publickey for rkhan from 10.20.3.169 port 49852 ssh2: ED25519 SHA256:5114352bbf0c4b09
+Nov  4 19:42:44 bastion sshd[30588]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  4 19:43:27 bastion sudo:   rkhan : TTY=pts/2 ; PWD=/home/rkhan ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  4 19:56:20 bastion sshd[30588]: pam_unix(sshd:session): session closed for user rkhan
+Nov  4 20:11:58 bastion sshd[23274]: Failed publickey for hnakamura from 10.20.3.119 port 62469 ssh2: ED25519 SHA256:16c8e4f0722ba6a9
+Nov  4 20:20:27 bastion sshd[20881]: Failed password for tbergstrom from 10.20.1.192 port 57547 ssh2
+Nov  4 21:00:48 bastion sshd[20291]: Failed password for praman from 10.20.9.41 port 47026 ssh2
+Nov  4 21:41:27 bastion sshd[25070]: Failed password for root from 198.51.100.63 port 54769 ssh2
+Nov  4 21:51:57 bastion sshd[20306]: Failed password for praman from 10.20.9.41 port 63959 ssh2
+Nov  4 22:22:34 bastion sshd[29003]: Invalid user deploy from 203.0.113.131 port 56830
+Nov  4 22:22:36 bastion sshd[29003]: Failed password for invalid user deploy from 203.0.113.131 port 49403 ssh2
+Nov  4 22:24:14 bastion sshd[29683]: Accepted publickey for aokafor from 10.20.4.206 port 61606 ssh2: ED25519 SHA256:4665521f8dd67ec4
+Nov  4 22:24:15 bastion sshd[29683]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  4 22:27:03 bastion sshd[29958]: Accepted publickey for dsilva from 10.20.8.180 port 56250 ssh2: ED25519 SHA256:cf1406cbc54fa754
+Nov  4 22:27:04 bastion sshd[29958]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  4 22:57:46 bastion sshd[30601]: Accepted publickey for rkhan from 10.20.3.169 port 64158 ssh2: ED25519 SHA256:10e956f034e83d1e
+Nov  4 22:57:47 bastion sshd[30601]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  4 23:01:58 bastion sshd[26771]: Invalid user admin from 203.0.113.17 port 47858
+Nov  4 23:02:00 bastion sshd[26771]: Failed password for invalid user admin from 203.0.113.17 port 54856 ssh2
+Nov  4 23:04:01 bastion sshd[29958]: pam_unix(sshd:session): session closed for user dsilva
+Nov  4 23:06:18 bastion sudo:   rkhan : TTY=pts/4 ; PWD=/home/rkhan ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  4 23:06:58 bastion sshd[25297]: Failed password for root from 203.0.113.131 port 49333 ssh2
+Nov  4 23:15:11 bastion sshd[27617]: Invalid user test from 198.51.100.77 port 49987
+Nov  4 23:15:13 bastion sshd[27617]: Failed password for invalid user test from 198.51.100.77 port 63143 ssh2
+Nov  4 23:18:10 bastion sshd[24175]: Failed password for root from 203.0.113.17 port 56627 ssh2
+Nov  4 23:25:13 bastion sshd[30601]: pam_unix(sshd:session): session closed for user rkhan
+Nov  4 23:28:45 bastion sshd[25397]: Failed password for root from 203.0.113.44 port 40278 ssh2
+Nov  4 23:36:06 bastion sshd[24577]: Failed password for root from 198.51.100.77 port 58808 ssh2
+Nov  4 23:44:10 bastion sshd[23749]: Failed password for root from 198.51.100.9 port 52592 ssh2
+Nov  4 23:45:13 bastion sshd[29683]: pam_unix(sshd:session): session closed for user aokafor
+Nov  5 00:03:46 bastion sshd[20941]: Failed password for tbergstrom from 10.20.1.192 port 54462 ssh2
+Nov  5 00:05:30 bastion sshd[29499]: Accepted publickey for jlee from 10.20.2.73 port 44271 ssh2: ED25519 SHA256:851680c34adbd8c7
+Nov  5 00:05:31 bastion sshd[29499]: pam_unix(sshd:session): session opened for user jlee(uid=1002) by (uid=0)
+Nov  5 00:07:53 bastion sshd[20216]: Failed password for praman from 10.20.9.41 port 46136 ssh2
+Nov  5 00:11:49 bastion sudo:   jlee : TTY=pts/5 ; PWD=/home/jlee ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  5 00:37:37 bastion sshd[31202]: Accepted publickey for vpetrov from 10.20.2.212 port 60801 ssh2: ED25519 SHA256:e90082425556fa1a
+Nov  5 00:37:38 bastion sshd[31202]: pam_unix(sshd:session): session opened for user vpetrov(uid=1012) by (uid=0)
+Nov  5 00:47:44 bastion sshd[25072]: Failed password for root from 203.0.113.131 port 47564 ssh2
+Nov  5 00:49:22 bastion sshd[25850]: Invalid user admin from 203.0.113.17 port 51698
+Nov  5 00:49:24 bastion sshd[25850]: Failed password for invalid user admin from 203.0.113.17 port 61310 ssh2
+Nov  5 01:18:41 bastion sshd[23126]: Failed publickey for tbergstrom from 10.20.1.192 port 41290 ssh2: ED25519 SHA256:fce8817bd15648d9
+Nov  5 01:24:48 bastion sshd[31202]: pam_unix(sshd:session): session closed for user vpetrov
+Nov  5 01:39:32 bastion CRON[32040]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 01:42:26 bastion sshd[29499]: pam_unix(sshd:session): session closed for user jlee
+Nov  5 02:04:03 bastion sshd[29631]: Accepted publickey for aokafor from 10.20.4.206 port 53342 ssh2: ED25519 SHA256:66c0f6947bdef414
+Nov  5 02:04:04 bastion sshd[29631]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  5 02:32:56 bastion sshd[29631]: pam_unix(sshd:session): session closed for user aokafor
+Nov  5 02:40:08 bastion sshd[27474]: Invalid user test from 203.0.113.44 port 43469
+Nov  5 02:40:10 bastion sshd[27474]: Failed password for invalid user test from 203.0.113.44 port 48902 ssh2
+Nov  5 02:56:18 bastion sshd[20606]: Failed password for jlee from 10.20.2.73 port 61661 ssh2
+Nov  5 02:59:39 bastion sshd[23239]: Failed publickey for hnakamura from 10.20.3.119 port 42100 ssh2: ED25519 SHA256:384879ea6a82f930
+Nov  5 03:27:14 bastion sshd[25986]: Invalid user admin from 203.0.113.88 port 51344
+Nov  5 03:27:16 bastion sshd[25986]: Failed password for invalid user admin from 203.0.113.88 port 53215 ssh2
+Nov  5 03:30:13 bastion sshd[29562]: Accepted publickey for aokafor from 10.20.4.206 port 48845 ssh2: ED25519 SHA256:5e96c312ca694b33
+Nov  5 03:30:14 bastion sshd[29562]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  5 03:32:55 bastion sshd[22101]: Failed password for lfischer from 10.20.1.232 port 41335 ssh2
+Nov  5 03:48:08 bastion sshd[22974]: Failed publickey for tbergstrom from 10.20.1.192 port 52139 ssh2: ED25519 SHA256:4c314ca7cb16d7a6
+Nov  5 03:50:41 bastion sshd[29562]: pam_unix(sshd:session): session closed for user aokafor
+Nov  5 04:31:03 bastion CRON[32452]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 04:40:23 bastion sshd[30312]: Accepted publickey for cmoreau from 10.20.8.10 port 50002 ssh2: ED25519 SHA256:8e951410f3b3c116
+Nov  5 04:40:24 bastion sshd[30312]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  5 04:40:39 bastion sshd[22791]: Failed publickey for tbergstrom from 10.20.1.192 port 41426 ssh2: ED25519 SHA256:05a397169829aff9
+Nov  5 05:02:31 bastion sshd[28455]: Invalid user ubuntu from 198.51.100.63 port 61102
+Nov  5 05:02:33 bastion sshd[28455]: Failed password for invalid user ubuntu from 198.51.100.63 port 40617 ssh2
+Nov  5 05:13:40 bastion CRON[32330]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 05:22:06 bastion sshd[27792]: Invalid user oracle from 203.0.113.17 port 40131
+Nov  5 05:22:08 bastion sshd[27792]: Failed password for invalid user oracle from 203.0.113.17 port 56625 ssh2
+Nov  5 05:32:00 bastion sshd[30748]: Accepted publickey for ewalsh from 10.20.4.157 port 55624 ssh2: ED25519 SHA256:fd37270081c85480
+Nov  5 05:32:01 bastion sshd[30748]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  5 05:32:07 bastion sshd[29922]: Accepted publickey for dsilva from 10.20.8.180 port 61692 ssh2: ED25519 SHA256:dd1140a510eea261
+Nov  5 05:32:08 bastion sshd[29922]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  5 05:35:43 bastion sshd[28714]: Invalid user ubuntu from 203.0.113.5 port 57309
+Nov  5 05:35:45 bastion sshd[28714]: Failed password for invalid user ubuntu from 203.0.113.5 port 45857 ssh2
+Nov  5 06:10:19 bastion sshd[29459]: Accepted publickey for jlee from 10.20.2.73 port 43421 ssh2: ED25519 SHA256:8c88ed27e154fe64
+Nov  5 06:10:20 bastion sshd[29459]: pam_unix(sshd:session): session opened for user jlee(uid=1002) by (uid=0)
+Nov  5 06:13:11 bastion sshd[28159]: Invalid user oracle from 203.0.113.131 port 57308
+Nov  5 06:13:13 bastion sshd[28159]: Failed password for invalid user oracle from 203.0.113.131 port 41719 ssh2
+Nov  5 06:15:27 bastion sshd[30312]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  5 06:41:25 bastion sshd[29922]: pam_unix(sshd:session): session closed for user dsilva
+Nov  5 06:45:54 bastion sshd[24255]: Failed password for root from 198.51.100.63 port 55611 ssh2
+Nov  5 06:46:54 bastion sshd[20238]: Failed password for praman from 10.20.9.41 port 41187 ssh2
+Nov  5 06:47:11 bastion sshd[21379]: Failed password for dsilva from 10.20.8.180 port 46021 ssh2
+Nov  5 06:57:04 bastion sshd[24341]: Failed password for root from 203.0.113.88 port 46928 ssh2
+Nov  5 06:58:01 bastion sshd[30748]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  5 07:10:18 bastion sshd[28849]: Invalid user deploy from 203.0.113.88 port 45893
+Nov  5 07:10:20 bastion sshd[28849]: Failed password for invalid user deploy from 203.0.113.88 port 55257 ssh2
+Nov  5 07:15:54 bastion sshd[26300]: Invalid user admin from 198.51.100.63 port 47619
+Nov  5 07:15:56 bastion sshd[26300]: Failed password for invalid user admin from 198.51.100.63 port 64687 ssh2
+Nov  5 07:20:34 bastion sshd[20344]: Failed password for praman from 10.20.9.41 port 59174 ssh2
+Nov  5 07:22:53 bastion sshd[25224]: Failed password for root from 203.0.113.88 port 51975 ssh2
+Nov  5 07:24:00 bastion sshd[29459]: pam_unix(sshd:session): session closed for user jlee
+Nov  5 07:50:24 bastion sshd[20153]: Failed password for praman from 10.20.9.41 port 46617 ssh2
+Nov  5 07:54:55 bastion sshd[30196]: Accepted publickey for cmoreau from 10.20.8.10 port 46399 ssh2: ED25519 SHA256:f2151035cd704cd1
+Nov  5 07:54:56 bastion sshd[30196]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  5 08:00:50 bastion sshd[25476]: Failed password for root from 203.0.113.131 port 60929 ssh2
+Nov  5 08:01:31 bastion sudo:   cmoreau : TTY=pts/0 ; PWD=/home/cmoreau ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  5 08:03:59 bastion sshd[29145]: Accepted publickey for mkowalski from 10.20.4.239 port 54467 ssh2: ED25519 SHA256:e8e9bbf87c8e3c2a
+Nov  5 08:04:00 bastion sshd[29145]: pam_unix(sshd:session): session opened for user mkowalski(uid=1000) by (uid=0)
+Nov  5 08:11:14 bastion sshd[28813]: Invalid user deploy from 203.0.113.200 port 47132
+Nov  5 08:11:16 bastion sshd[28813]: Failed password for invalid user deploy from 203.0.113.200 port 50916 ssh2
+Nov  5 08:38:21 bastion CRON[32135]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 08:50:45 bastion CRON[32171]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 08:56:27 bastion sshd[22431]: Failed password for vpetrov from 10.20.2.212 port 52247 ssh2
+Nov  5 08:57:10 bastion sshd[26871]: Invalid user admin from 203.0.113.44 port 63540
+Nov  5 08:57:12 bastion sshd[26871]: Failed password for invalid user admin from 203.0.113.44 port 49455 ssh2
+Nov  5 09:06:12 bastion sshd[30196]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  5 09:14:19 bastion sshd[29145]: pam_unix(sshd:session): session closed for user mkowalski
+Nov  5 09:31:00 bastion CRON[32384]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 09:33:40 bastion CRON[31805]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 09:42:16 bastion sshd[22059]: Failed password for lfischer from 10.20.1.232 port 51692 ssh2
+Nov  5 09:47:02 bastion sshd[28660]: Invalid user ubuntu from 203.0.113.44 port 61511
+Nov  5 09:47:04 bastion sshd[28660]: Failed password for invalid user ubuntu from 203.0.113.44 port 54102 ssh2
+Nov  5 10:07:28 bastion sshd[27422]: Invalid user test from 203.0.113.88 port 58480
+Nov  5 10:07:30 bastion sshd[27422]: Failed password for invalid user test from 203.0.113.88 port 55241 ssh2
+Nov  5 10:23:13 bastion sshd[26471]: Invalid user admin from 198.51.100.63 port 50117
+Nov  5 10:23:15 bastion sshd[26471]: Failed password for invalid user admin from 198.51.100.63 port 54794 ssh2
+Nov  5 10:42:14 bastion sshd[29668]: Accepted publickey for aokafor from 10.20.4.206 port 53849 ssh2: ED25519 SHA256:cabe691b1ebd735e
+Nov  5 10:42:15 bastion sshd[29668]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  5 10:45:51 bastion CRON[32553]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 10:52:18 bastion sshd[21494]: Failed password for hnakamura from 10.20.3.119 port 47202 ssh2
+Nov  5 10:55:26 bastion sshd[20757]: Failed password for aokafor from 10.20.4.206 port 42003 ssh2
+Nov  5 11:03:31 bastion sshd[26390]: Invalid user admin from 203.0.113.131 port 63269
+Nov  5 11:03:33 bastion sshd[26390]: Failed password for invalid user admin from 203.0.113.131 port 43834 ssh2
+Nov  5 11:20:36 bastion sshd[29668]: pam_unix(sshd:session): session closed for user aokafor
+Nov  5 11:24:18 bastion sshd[25147]: Failed password for root from 203.0.113.88 port 47081 ssh2
+Nov  5 12:00:47 bastion CRON[31899]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 12:14:58 bastion sshd[20207]: Failed password for praman from 10.20.9.41 port 61719 ssh2
+Nov  5 12:16:50 bastion sshd[30700]: Accepted publickey for ewalsh from 10.20.4.157 port 43082 ssh2: ED25519 SHA256:50866e70578699e6
+Nov  5 12:16:51 bastion sshd[30700]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  5 12:23:45 bastion sshd[27547]: Invalid user test from 198.51.100.9 port 53543
+Nov  5 12:23:47 bastion sshd[27547]: Failed password for invalid user test from 198.51.100.9 port 62959 ssh2
+Nov  5 12:35:39 bastion sshd[26313]: Invalid user admin from 198.51.100.9 port 61730
+Nov  5 12:35:41 bastion sshd[26313]: Failed password for invalid user admin from 198.51.100.9 port 46361 ssh2
+Nov  5 12:43:01 bastion sshd[25431]: Failed password for root from 203.0.113.200 port 48865 ssh2
+Nov  5 12:48:31 bastion sshd[30700]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  5 12:52:15 bastion sshd[20278]: Failed password for praman from 10.20.9.41 port 56729 ssh2
+Nov  5 12:58:37 bastion sshd[22541]: Failed password for vpetrov from 10.20.2.212 port 40929 ssh2
+Nov  5 13:07:10 bastion sshd[22302]: Failed password for bosei from 10.20.7.195 port 62628 ssh2
+Nov  5 13:25:55 bastion sshd[24381]: Failed password for root from 203.0.113.131 port 50102 ssh2
+Nov  5 13:55:11 bastion sshd[25882]: Invalid user admin from 203.0.113.131 port 54911
+Nov  5 13:55:13 bastion sshd[25882]: Failed password for invalid user admin from 203.0.113.131 port 44822 ssh2
+Nov  5 15:10:29 bastion sshd[20680]: Failed password for jlee from 10.20.2.73 port 45211 ssh2
+Nov  5 15:17:20 bastion sshd[24783]: Failed password for root from 203.0.113.17 port 48988 ssh2
+Nov  5 15:38:57 bastion sshd[21438]: Failed password for hnakamura from 10.20.3.119 port 60888 ssh2
+Nov  5 16:13:55 bastion sshd[20642]: Failed password for jlee from 10.20.2.73 port 50025 ssh2
+Nov  5 16:43:24 bastion sshd[27129]: Invalid user test from 198.51.100.9 port 58105
+Nov  5 16:43:26 bastion sshd[27129]: Failed password for invalid user test from 198.51.100.9 port 61027 ssh2
+Nov  5 16:50:02 bastion CRON[32144]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 17:43:30 bastion CRON[31698]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 17:45:46 bastion sshd[30360]: Accepted publickey for cmoreau from 10.20.8.10 port 62718 ssh2: ED25519 SHA256:ab6d7299021820b7
+Nov  5 17:45:47 bastion sshd[30360]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  5 18:04:29 bastion sshd[20587]: Failed password for jlee from 10.20.2.73 port 42552 ssh2
+Nov  5 18:17:36 bastion sshd[20950]: Failed password for tbergstrom from 10.20.1.192 port 58202 ssh2
+Nov  5 18:39:08 bastion sshd[30360]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  5 18:41:19 bastion CRON[31491]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 18:49:42 bastion sshd[24509]: Failed password for root from 203.0.113.17 port 62204 ssh2
+Nov  5 19:19:46 bastion sshd[27503]: Invalid user test from 198.51.100.9 port 52637
+Nov  5 19:19:48 bastion sshd[27503]: Failed password for invalid user test from 198.51.100.9 port 64430 ssh2
+Nov  5 19:33:32 bastion sshd[27898]: Invalid user oracle from 203.0.113.17 port 60957
+Nov  5 19:33:34 bastion sshd[27898]: Failed password for invalid user oracle from 203.0.113.17 port 59427 ssh2
+Nov  5 19:46:07 bastion sshd[28128]: Invalid user oracle from 203.0.113.200 port 41292
+Nov  5 19:46:09 bastion sshd[28128]: Failed password for invalid user oracle from 203.0.113.200 port 64260 ssh2
+Nov  5 19:56:52 bastion sshd[24396]: Failed password for root from 203.0.113.44 port 60972 ssh2
+Nov  5 20:39:02 bastion sshd[23572]: Failed password for root from 203.0.113.200 port 63224 ssh2
+Nov  5 20:57:42 bastion CRON[32424]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  5 20:58:06 bastion sshd[23441]: Failed publickey for hnakamura from 10.20.3.119 port 51112 ssh2: ED25519 SHA256:ab2fedb3f879cac6
+Nov  5 20:58:32 bastion sshd[30513]: Accepted publickey for rkhan from 10.20.3.169 port 53813 ssh2: ED25519 SHA256:930cf948faa67a77
+Nov  5 20:58:33 bastion sshd[30513]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  5 21:05:06 bastion sshd[25218]: Failed password for root from 198.51.100.77 port 59625 ssh2
+Nov  5 21:41:29 bastion sshd[29322]: Accepted publickey for praman from 10.20.9.41 port 63310 ssh2: ED25519 SHA256:0931daff23b60c6e
+Nov  5 21:41:30 bastion sshd[29322]: pam_unix(sshd:session): session opened for user praman(uid=1001) by (uid=0)
+Nov  5 21:48:39 bastion sshd[23782]: Failed password for root from 198.51.100.63 port 58242 ssh2
+Nov  5 21:52:20 bastion sshd[30513]: pam_unix(sshd:session): session closed for user rkhan
+Nov  5 22:31:22 bastion sshd[26925]: Invalid user admin from 198.51.100.77 port 53366
+Nov  5 22:31:24 bastion sshd[26925]: Failed password for invalid user admin from 198.51.100.77 port 44056 ssh2
+Nov  5 22:37:37 bastion sshd[27354]: Invalid user test from 203.0.113.88 port 49903
+Nov  5 22:37:39 bastion sshd[27354]: Failed password for invalid user test from 203.0.113.88 port 41537 ssh2
+Nov  5 23:04:51 bastion sshd[29322]: pam_unix(sshd:session): session closed for user praman
+Nov  5 23:08:41 bastion sshd[24453]: Failed password for root from 203.0.113.44 port 55029 ssh2
+Nov  5 23:18:03 bastion sshd[22749]: Failed publickey for tbergstrom from 10.20.1.192 port 46246 ssh2: ED25519 SHA256:de208db4c34cbf9e
+Nov  5 23:32:22 bastion sshd[28492]: Invalid user ubuntu from 203.0.113.200 port 56416
+Nov  5 23:32:24 bastion sshd[28492]: Failed password for invalid user ubuntu from 203.0.113.200 port 55898 ssh2
+Nov  6 00:02:36 bastion sshd[20912]: Failed password for tbergstrom from 10.20.1.192 port 52737 ssh2
+Nov  6 00:05:20 bastion sshd[22233]: Failed password for lfischer from 10.20.1.232 port 41618 ssh2
+Nov  6 00:42:44 bastion sshd[25711]: Invalid user admin from 203.0.113.88 port 62921
+Nov  6 00:42:46 bastion sshd[25711]: Failed password for invalid user admin from 203.0.113.88 port 50106 ssh2
+Nov  6 00:47:23 bastion sshd[24041]: Failed password for root from 203.0.113.17 port 54427 ssh2
+Nov  6 01:16:06 bastion sshd[27854]: Invalid user oracle from 203.0.113.44 port 54042
+Nov  6 01:16:08 bastion sshd[27854]: Failed password for invalid user oracle from 203.0.113.44 port 48865 ssh2
+Nov  6 01:21:58 bastion sshd[29085]: Invalid user deploy from 203.0.113.17 port 59819
+Nov  6 01:22:00 bastion sshd[29085]: Failed password for invalid user deploy from 203.0.113.17 port 48915 ssh2
+Nov  6 01:52:33 bastion sshd[29267]: Accepted publickey for praman from 10.20.9.41 port 54875 ssh2: ED25519 SHA256:cfc7b993f2f84cd1
+Nov  6 01:52:34 bastion sshd[29267]: pam_unix(sshd:session): session opened for user praman(uid=1001) by (uid=0)
+Nov  6 02:09:09 bastion sshd[29267]: pam_unix(sshd:session): session closed for user praman
+Nov  6 02:10:51 bastion sshd[26849]: Invalid user admin from 203.0.113.5 port 59301
+Nov  6 02:10:53 bastion sshd[26849]: Failed password for invalid user admin from 203.0.113.5 port 49295 ssh2
+Nov  6 02:10:56 bastion sshd[20776]: Failed password for tbergstrom from 10.20.1.192 port 58997 ssh2
+Nov  6 02:14:59 bastion sshd[23691]: Failed password for root from 198.51.100.63 port 41113 ssh2
+Nov  6 02:23:02 bastion sshd[20589]: Failed password for jlee from 10.20.2.73 port 56171 ssh2
+Nov  6 03:25:53 bastion sshd[25312]: Failed password for root from 203.0.113.17 port 54732 ssh2
+Nov  6 03:32:10 bastion sshd[21656]: Failed password for cmoreau from 10.20.8.10 port 46365 ssh2
+Nov  6 03:41:10 bastion sshd[27626]: Invalid user test from 203.0.113.17 port 62705
+Nov  6 03:41:12 bastion sshd[27626]: Failed password for invalid user test from 203.0.113.17 port 63970 ssh2
+Nov  6 04:07:40 bastion sshd[21859]: Failed password for rkhan from 10.20.3.169 port 53596 ssh2
+Nov  6 04:12:24 bastion sshd[23563]: Failed password for root from 203.0.113.131 port 62744 ssh2
+Nov  6 04:14:10 bastion sshd[28875]: Invalid user deploy from 203.0.113.44 port 62733
+Nov  6 04:14:12 bastion sshd[28875]: Failed password for invalid user deploy from 203.0.113.44 port 55936 ssh2
+Nov  6 05:17:04 bastion sshd[26077]: Invalid user admin from 198.51.100.63 port 53535
+Nov  6 05:17:06 bastion sshd[26077]: Failed password for invalid user admin from 198.51.100.63 port 42407 ssh2
+Nov  6 05:27:14 bastion sshd[22735]: Failed password for gmartin from 10.20.8.197 port 56094 ssh2
+Nov  6 05:28:02 bastion sshd[20072]: Failed password for mkowalski from 10.20.4.239 port 63020 ssh2
+Nov  6 05:33:16 bastion sshd[28158]: Invalid user oracle from 198.51.100.63 port 52198
+Nov  6 05:33:18 bastion sshd[28158]: Failed password for invalid user oracle from 198.51.100.63 port 63759 ssh2
+Nov  6 05:35:44 bastion sshd[30709]: Accepted publickey for ewalsh from 10.20.4.157 port 42964 ssh2: ED25519 SHA256:26fdeee7ceae1259
+Nov  6 05:35:45 bastion sshd[30709]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  6 05:39:52 bastion sudo:   ewalsh : TTY=pts/3 ; PWD=/home/ewalsh ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  6 05:45:42 bastion sshd[21621]: Failed password for cmoreau from 10.20.8.10 port 46498 ssh2
+Nov  6 05:54:36 bastion sshd[26646]: Invalid user admin from 198.51.100.63 port 43776
+Nov  6 05:54:38 bastion sshd[26646]: Failed password for invalid user admin from 198.51.100.63 port 59573 ssh2
+Nov  6 05:55:15 bastion sshd[28018]: Invalid user oracle from 203.0.113.44 port 50513
+Nov  6 05:55:17 bastion sshd[28018]: Failed password for invalid user oracle from 203.0.113.44 port 46894 ssh2
+Nov  6 06:07:13 bastion sshd[30203]: Accepted publickey for cmoreau from 10.20.8.10 port 55703 ssh2: ED25519 SHA256:9a9385411dc21a7e
+Nov  6 06:07:14 bastion sshd[30203]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  6 06:09:50 bastion sshd[28939]: Invalid user deploy from 203.0.113.88 port 59042
+Nov  6 06:09:52 bastion sshd[28939]: Failed password for invalid user deploy from 203.0.113.88 port 53346 ssh2
+Nov  6 06:19:18 bastion sshd[29595]: Accepted publickey for aokafor from 10.20.4.206 port 56317 ssh2: ED25519 SHA256:9093b22da88d4e2f
+Nov  6 06:19:19 bastion sshd[29595]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  6 06:21:10 bastion sshd[30203]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  6 06:22:25 bastion sshd[29769]: Accepted publickey for tbergstrom from 10.20.1.192 port 45650 ssh2: ED25519 SHA256:16e53d7812a8f6fd
+Nov  6 06:22:26 bastion sshd[29769]: pam_unix(sshd:session): session opened for user tbergstrom(uid=1004) by (uid=0)
+Nov  6 06:23:39 bastion sudo:   tbergstrom : TTY=pts/2 ; PWD=/home/tbergstrom ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  6 06:48:13 bastion sshd[30709]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  6 07:00:03 bastion sshd[26022]: Invalid user admin from 198.51.100.63 port 61857
+Nov  6 07:00:05 bastion sshd[26022]: Failed password for invalid user admin from 198.51.100.63 port 52540 ssh2
+Nov  6 07:05:32 bastion sshd[24757]: Failed password for root from 198.51.100.77 port 50649 ssh2
+Nov  6 07:07:37 bastion sshd[30917]: Accepted publickey for ewalsh from 10.20.4.157 port 61546 ssh2: ED25519 SHA256:c20da63e7b6e3cd4
+Nov  6 07:07:38 bastion sshd[30917]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  6 07:19:10 bastion sshd[29595]: pam_unix(sshd:session): session closed for user aokafor
+Nov  6 07:39:37 bastion sshd[21838]: Failed password for cmoreau from 10.20.8.10 port 59856 ssh2
+Nov  6 07:50:51 bastion CRON[31573]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  6 07:51:58 bastion sshd[29769]: pam_unix(sshd:session): session closed for user tbergstrom
+Nov  6 08:00:54 bastion sshd[29305]: Accepted publickey for praman from 10.20.9.41 port 52163 ssh2: ED25519 SHA256:acd0377e8ec38a8f
+Nov  6 08:00:55 bastion sshd[29305]: pam_unix(sshd:session): session opened for user praman(uid=1001) by (uid=0)
+Nov  6 08:09:58 bastion sshd[29621]: Accepted publickey for aokafor from 10.20.4.206 port 62826 ssh2: ED25519 SHA256:77b80caae4062df0
+Nov  6 08:09:59 bastion sshd[29621]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  6 08:13:42 bastion sudo:   aokafor : TTY=pts/0 ; PWD=/home/aokafor ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  6 08:15:32 bastion sshd[29935]: Accepted publickey for dsilva from 10.20.8.180 port 46734 ssh2: ED25519 SHA256:790606abb01a897d
+Nov  6 08:15:33 bastion sshd[29935]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  6 08:18:55 bastion sudo:   dsilva : TTY=pts/0 ; PWD=/home/dsilva ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  6 08:20:36 bastion sshd[30984]: Accepted publickey for bosei from 10.20.7.195 port 62400 ssh2: ED25519 SHA256:2a04d5d2c29d480e
+Nov  6 08:20:37 bastion sshd[30984]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  6 08:21:43 bastion sudo:   bosei : TTY=pts/4 ; PWD=/home/bosei ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  6 08:27:46 bastion sshd[27864]: Invalid user oracle from 203.0.113.17 port 46763
+Nov  6 08:27:48 bastion sshd[27864]: Failed password for invalid user oracle from 203.0.113.17 port 54075 ssh2
+Nov  6 08:29:58 bastion sshd[30917]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  6 08:38:27 bastion sshd[29305]: pam_unix(sshd:session): session closed for user praman
+Nov  6 08:53:05 bastion sshd[23928]: Failed password for root from 203.0.113.88 port 56597 ssh2
+Nov  6 09:09:26 bastion sshd[30984]: pam_unix(sshd:session): session closed for user bosei
+Nov  6 09:18:35 bastion sshd[29621]: pam_unix(sshd:session): session closed for user aokafor
+Nov  6 09:26:37 bastion sshd[29935]: pam_unix(sshd:session): session closed for user dsilva
+Nov  6 09:32:40 bastion sshd[30260]: Accepted publickey for cmoreau from 10.20.8.10 port 64890 ssh2: ED25519 SHA256:741dd6b9e7508db8
+Nov  6 09:32:41 bastion sshd[30260]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  6 09:50:59 bastion sshd[29061]: Invalid user deploy from 198.51.100.77 port 45331
+Nov  6 09:51:01 bastion sshd[29061]: Failed password for invalid user deploy from 198.51.100.77 port 56577 ssh2
+Nov  6 09:53:03 bastion sshd[27019]: Invalid user admin from 203.0.113.200 port 44131
+Nov  6 09:53:05 bastion sshd[27019]: Failed password for invalid user admin from 203.0.113.200 port 44977 ssh2
+Nov  6 09:57:04 bastion sshd[27580]: Invalid user test from 203.0.113.5 port 44621
+Nov  6 09:57:06 bastion sshd[27580]: Failed password for invalid user test from 203.0.113.5 port 60273 ssh2
+Nov  6 09:59:37 bastion CRON[32538]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  6 10:15:58 bastion sshd[30260]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  6 10:25:58 bastion sshd[26937]: Invalid user admin from 203.0.113.131 port 42896
+Nov  6 10:26:00 bastion sshd[26937]: Failed password for invalid user admin from 203.0.113.131 port 44130 ssh2
+Nov  6 10:34:51 bastion sshd[29839]: Accepted publickey for dsilva from 10.20.8.180 port 55698 ssh2: ED25519 SHA256:885169809413a4ee
+Nov  6 10:34:52 bastion sshd[29839]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  6 10:55:25 bastion sshd[29994]: Accepted publickey for hnakamura from 10.20.3.119 port 61766 ssh2: ED25519 SHA256:d2f4f41923f6b6e6
+Nov  6 10:55:26 bastion sshd[29994]: pam_unix(sshd:session): session opened for user hnakamura(uid=1006) by (uid=0)
+Nov  6 11:02:09 bastion sshd[26667]: Invalid user admin from 203.0.113.88 port 59626
+Nov  6 11:02:11 bastion sshd[26667]: Failed password for invalid user admin from 203.0.113.88 port 60849 ssh2
+Nov  6 11:24:57 bastion sshd[20849]: Failed password for tbergstrom from 10.20.1.192 port 42360 ssh2
+Nov  6 11:30:56 bastion sshd[30866]: Accepted publickey for ewalsh from 10.20.4.157 port 58408 ssh2: ED25519 SHA256:72b6cd8a28fa7261
+Nov  6 11:30:57 bastion sshd[30866]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  6 11:38:45 bastion sshd[22738]: Failed password for gmartin from 10.20.8.197 port 53097 ssh2
+Nov  6 11:43:08 bastion sshd[29839]: pam_unix(sshd:session): session closed for user dsilva
+Nov  6 11:45:20 bastion sshd[29682]: Accepted publickey for aokafor from 10.20.4.206 port 64893 ssh2: ED25519 SHA256:3ed12dd461d9818e
+Nov  6 11:45:21 bastion sshd[29682]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  6 11:52:21 bastion sshd[22256]: Failed password for lfischer from 10.20.1.232 port 58984 ssh2
+Nov  6 11:56:44 bastion sshd[30866]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  6 12:11:40 bastion sshd[24138]: Failed password for root from 203.0.113.5 port 61810 ssh2
+Nov  6 12:11:47 bastion sshd[29994]: pam_unix(sshd:session): session closed for user hnakamura
+Nov  6 12:30:47 bastion sshd[24738]: Failed password for root from 203.0.113.88 port 48224 ssh2
+Nov  6 12:58:17 bastion CRON[31968]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  6 13:03:13 bastion sshd[29682]: pam_unix(sshd:session): session closed for user aokafor
+Nov  6 13:13:42 bastion sshd[22243]: Failed password for lfischer from 10.20.1.232 port 47367 ssh2
+Nov  6 13:27:08 bastion sshd[26732]: Invalid user admin from 203.0.113.88 port 60799
+Nov  6 13:27:10 bastion sshd[26732]: Failed password for invalid user admin from 203.0.113.88 port 44820 ssh2
+Nov  6 13:48:39 bastion sshd[24095]: Failed password for root from 198.51.100.77 port 54424 ssh2
+Nov  6 13:55:41 bastion sshd[24621]: Failed password for root from 203.0.113.5 port 55644 ssh2
+Nov  6 14:01:16 bastion sshd[28299]: Invalid user ubuntu from 203.0.113.131 port 50917
+Nov  6 14:01:18 bastion sshd[28299]: Failed password for invalid user ubuntu from 203.0.113.131 port 40373 ssh2
+Nov  6 14:05:25 bastion sshd[22910]: Failed publickey for tbergstrom from 10.20.1.192 port 59245 ssh2: ED25519 SHA256:a8700bcb14a2c9ce
+Nov  6 14:20:43 bastion sshd[24828]: Failed password for root from 203.0.113.88 port 54488 ssh2
+Nov  6 14:50:14 bastion sshd[23158]: Failed publickey for jlee from 10.20.2.73 port 41150 ssh2: ED25519 SHA256:e2d560a9d9674718
+Nov  6 14:51:28 bastion sshd[29223]: Accepted publickey for mkowalski from 10.20.4.239 port 43944 ssh2: ED25519 SHA256:7325d4ecfa03bdb8
+Nov  6 14:51:29 bastion sshd[29223]: pam_unix(sshd:session): session opened for user mkowalski(uid=1000) by (uid=0)
+Nov  6 15:08:15 bastion CRON[32243]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  6 15:45:40 bastion sshd[23868]: Failed password for root from 203.0.113.131 port 64755 ssh2
+Nov  6 15:55:00 bastion sshd[29767]: Accepted publickey for tbergstrom from 10.20.1.192 port 62977 ssh2: ED25519 SHA256:f6891c11c8926355
+Nov  6 15:55:01 bastion sshd[29767]: pam_unix(sshd:session): session opened for user tbergstrom(uid=1004) by (uid=0)
+Nov  6 15:56:10 bastion sshd[23829]: Failed password for root from 203.0.113.5 port 52262 ssh2
+Nov  6 15:59:59 bastion sudo:   tbergstrom : TTY=pts/5 ; PWD=/home/tbergstrom ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  6 16:15:19 bastion sshd[25545]: Invalid user admin from 203.0.113.131 port 43468
+Nov  6 16:15:21 bastion sshd[25545]: Failed password for invalid user admin from 203.0.113.131 port 52374 ssh2
+Nov  6 16:28:00 bastion sshd[29223]: pam_unix(sshd:session): session closed for user mkowalski
+Nov  6 16:37:04 bastion sshd[29722]: Accepted publickey for aokafor from 10.20.4.206 port 42974 ssh2: ED25519 SHA256:f37bbe257aade100
+Nov  6 16:37:05 bastion sshd[29722]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  6 16:39:26 bastion sshd[24737]: Failed password for root from 198.51.100.9 port 55201 ssh2
+Nov  6 16:39:37 bastion sudo:   aokafor : TTY=pts/5 ; PWD=/home/aokafor ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  6 16:50:45 bastion sshd[31356]: Accepted publickey for gmartin from 10.20.8.197 port 47285 ssh2: ED25519 SHA256:6a767463101a76d7
+Nov  6 16:50:46 bastion sshd[31356]: pam_unix(sshd:session): session opened for user gmartin(uid=1013) by (uid=0)
+Nov  6 16:52:58 bastion sshd[26352]: Invalid user admin from 203.0.113.88 port 46823
+Nov  6 16:53:00 bastion sshd[26352]: Failed password for invalid user admin from 203.0.113.88 port 48143 ssh2
+Nov  6 16:56:57 bastion sshd[25837]: Invalid user admin from 203.0.113.200 port 53684
+Nov  6 16:56:59 bastion sshd[25837]: Failed password for invalid user admin from 203.0.113.200 port 44328 ssh2
+Nov  6 16:59:16 bastion sshd[29722]: pam_unix(sshd:session): session closed for user aokafor
+Nov  6 17:06:02 bastion sshd[31356]: pam_unix(sshd:session): session closed for user gmartin
+Nov  6 17:08:22 bastion CRON[32403]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  6 17:12:32 bastion sshd[27280]: Invalid user test from 203.0.113.200 port 55025
+Nov  6 17:12:34 bastion sshd[27280]: Failed password for invalid user test from 203.0.113.200 port 44503 ssh2
+Nov  6 17:22:48 bastion sshd[26505]: Invalid user admin from 198.51.100.63 port 46378
+Nov  6 17:22:50 bastion sshd[26505]: Failed password for invalid user admin from 198.51.100.63 port 63601 ssh2
+Nov  6 17:24:36 bastion sshd[29767]: pam_unix(sshd:session): session closed for user tbergstrom
+Nov  6 17:38:22 bastion sshd[28055]: Invalid user oracle from 203.0.113.131 port 40770
+Nov  6 17:38:24 bastion sshd[28055]: Failed password for invalid user oracle from 203.0.113.131 port 54987 ssh2
+Nov  6 17:43:59 bastion sshd[29438]: Accepted publickey for jlee from 10.20.2.73 port 42349 ssh2: ED25519 SHA256:66139773df20b82f
+Nov  6 17:44:00 bastion sshd[29438]: pam_unix(sshd:session): session opened for user jlee(uid=1002) by (uid=0)
+Nov  6 18:09:39 bastion sshd[29438]: pam_unix(sshd:session): session closed for user jlee
+Nov  6 18:21:01 bastion sshd[24305]: Failed password for root from 203.0.113.17 port 54641 ssh2
+Nov  6 18:30:49 bastion sshd[30288]: Accepted publickey for cmoreau from 10.20.8.10 port 53955 ssh2: ED25519 SHA256:feb8e007dd3cf079
+Nov  6 18:30:50 bastion sshd[30288]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  6 18:36:14 bastion sshd[21034]: Failed password for tbergstrom from 10.20.1.192 port 52603 ssh2
+Nov  6 18:39:45 bastion sudo:   cmoreau : TTY=pts/4 ; PWD=/home/cmoreau ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  6 19:15:38 bastion sshd[22692]: Failed password for gmartin from 10.20.8.197 port 54468 ssh2
+Nov  6 19:16:59 bastion sshd[20631]: Failed password for jlee from 10.20.2.73 port 40935 ssh2
+Nov  6 19:29:36 bastion sshd[22646]: Failed password for gmartin from 10.20.8.197 port 44570 ssh2
+Nov  6 19:52:14 bastion sshd[23679]: Failed password for root from 198.51.100.63 port 45308 ssh2
+Nov  6 19:59:56 bastion sshd[29992]: Accepted publickey for dsilva from 10.20.8.180 port 53420 ssh2: ED25519 SHA256:d4389de77b7e2db5
+Nov  6 19:59:57 bastion sshd[29992]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  6 20:04:21 bastion sshd[28650]: Invalid user ubuntu from 203.0.113.131 port 62744
+Nov  6 20:04:23 bastion sshd[28650]: Failed password for invalid user ubuntu from 203.0.113.131 port 61502 ssh2
+Nov  6 20:06:47 bastion sshd[30288]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  6 20:08:36 bastion sshd[31317]: Accepted publickey for gmartin from 10.20.8.197 port 50290 ssh2: ED25519 SHA256:143a52836224cce3
+Nov  6 20:08:37 bastion sshd[31317]: pam_unix(sshd:session): session opened for user gmartin(uid=1013) by (uid=0)
+Nov  6 20:13:35 bastion sshd[29992]: pam_unix(sshd:session): session closed for user dsilva
+Nov  6 20:34:47 bastion sshd[22088]: Failed password for lfischer from 10.20.1.232 port 51981 ssh2
+Nov  6 20:38:33 bastion sshd[31317]: pam_unix(sshd:session): session closed for user gmartin
+Nov  6 21:04:59 bastion sshd[29889]: Accepted publickey for dsilva from 10.20.8.180 port 45636 ssh2: ED25519 SHA256:24e1cc6110c95085
+Nov  6 21:05:00 bastion sshd[29889]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  6 21:13:38 bastion sudo:   dsilva : TTY=pts/5 ; PWD=/home/dsilva ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  6 21:47:08 bastion sshd[29889]: pam_unix(sshd:session): session closed for user dsilva
+Nov  6 21:50:59 bastion sshd[30993]: Accepted publickey for bosei from 10.20.7.195 port 54947 ssh2: ED25519 SHA256:95b8ad6c8ffdc230
+Nov  6 21:51:00 bastion sshd[30993]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  6 22:13:08 bastion sshd[24553]: Failed password for root from 203.0.113.44 port 51200 ssh2
+Nov  6 22:40:47 bastion sshd[24222]: Failed password for root from 203.0.113.44 port 58146 ssh2
+Nov  6 22:51:37 bastion sshd[25185]: Failed password for root from 198.51.100.77 port 55860 ssh2
+Nov  6 23:08:30 bastion sshd[22657]: Failed password for gmartin from 10.20.8.197 port 56448 ssh2
+Nov  6 23:21:06 bastion sshd[30993]: pam_unix(sshd:session): session closed for user bosei
+Nov  6 23:32:08 bastion sshd[31283]: Accepted publickey for vpetrov from 10.20.2.212 port 59894 ssh2: ED25519 SHA256:fadfce401c3f6f10
+Nov  6 23:32:09 bastion sshd[31283]: pam_unix(sshd:session): session opened for user vpetrov(uid=1012) by (uid=0)
+Nov  6 23:47:39 bastion sshd[21276]: Failed password for dsilva from 10.20.8.180 port 57944 ssh2
+Nov  7 00:03:07 bastion sshd[24808]: Failed password for root from 203.0.113.17 port 47073 ssh2
+Nov  7 00:05:14 bastion sshd[31283]: pam_unix(sshd:session): session closed for user vpetrov
+Nov  7 00:07:35 bastion sshd[21731]: Failed password for cmoreau from 10.20.8.10 port 60942 ssh2
+Nov  7 01:00:12 bastion sshd[24426]: Failed password for root from 203.0.113.17 port 61397 ssh2
+Nov  7 01:04:31 bastion sshd[28632]: Invalid user ubuntu from 203.0.113.5 port 44574
+Nov  7 01:04:33 bastion sshd[28632]: Failed password for invalid user ubuntu from 203.0.113.5 port 54334 ssh2
+Nov  7 01:18:34 bastion sshd[20719]: Failed password for jlee from 10.20.2.73 port 51126 ssh2
+Nov  7 01:38:01 bastion sshd[30678]: Accepted publickey for ewalsh from 10.20.4.157 port 45294 ssh2: ED25519 SHA256:ca9f183bbab6224b
+Nov  7 01:38:02 bastion sshd[30678]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  7 01:38:38 bastion sudo:   ewalsh : TTY=pts/4 ; PWD=/home/ewalsh ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  7 01:42:40 bastion sshd[30476]: Accepted publickey for rkhan from 10.20.3.169 port 59666 ssh2: ED25519 SHA256:7ca60cbc575560ef
+Nov  7 01:42:41 bastion sshd[30476]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  7 01:50:00 bastion sudo:   rkhan : TTY=pts/2 ; PWD=/home/rkhan ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  7 01:50:55 bastion sshd[27514]: Invalid user test from 203.0.113.44 port 51410
+Nov  7 01:50:57 bastion sshd[27514]: Failed password for invalid user test from 203.0.113.44 port 49438 ssh2
+Nov  7 01:58:04 bastion sshd[30476]: pam_unix(sshd:session): session closed for user rkhan
+Nov  7 02:01:35 bastion sshd[30678]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  7 02:03:21 bastion sshd[27348]: Invalid user test from 203.0.113.17 port 56712
+Nov  7 02:03:23 bastion sshd[27348]: Failed password for invalid user test from 203.0.113.17 port 48101 ssh2
+Nov  7 02:06:19 bastion sshd[30923]: Accepted publickey for bosei from 10.20.7.195 port 45578 ssh2: ED25519 SHA256:9605e552ada8cca8
+Nov  7 02:06:20 bastion sshd[30923]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  7 02:08:17 bastion CRON[31467]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  7 02:11:51 bastion sshd[26211]: Invalid user admin from 198.51.100.9 port 56685
+Nov  7 02:11:53 bastion sshd[26211]: Failed password for invalid user admin from 198.51.100.9 port 41581 ssh2
+Nov  7 02:41:04 bastion sshd[20971]: Failed password for tbergstrom from 10.20.1.192 port 49795 ssh2
+Nov  7 02:45:38 bastion sshd[22510]: Failed password for vpetrov from 10.20.2.212 port 52947 ssh2
+Nov  7 02:50:16 bastion sshd[21990]: Failed password for rkhan from 10.20.3.169 port 46542 ssh2
+Nov  7 02:52:00 bastion sshd[25784]: Invalid user admin from 203.0.113.44 port 40665
+Nov  7 02:52:02 bastion sshd[25784]: Failed password for invalid user admin from 203.0.113.44 port 52663 ssh2
+Nov  7 02:56:10 bastion sshd[27227]: Invalid user test from 198.51.100.77 port 59983
+Nov  7 02:56:12 bastion sshd[27227]: Failed password for invalid user test from 198.51.100.77 port 44805 ssh2
+Nov  7 03:09:24 bastion sshd[28926]: Invalid user deploy from 198.51.100.77 port 57635
+Nov  7 03:09:26 bastion sshd[28926]: Failed password for invalid user deploy from 198.51.100.77 port 56478 ssh2
+Nov  7 03:15:51 bastion sshd[30923]: pam_unix(sshd:session): session closed for user bosei
+Nov  7 03:21:23 bastion sshd[24944]: Failed password for root from 198.51.100.9 port 46679 ssh2
+Nov  7 04:06:13 bastion sshd[25464]: Failed password for root from 203.0.113.44 port 60704 ssh2
+Nov  7 04:41:12 bastion sshd[30891]: Accepted publickey for ewalsh from 10.20.4.157 port 64465 ssh2: ED25519 SHA256:060a209d5a26d965
+Nov  7 04:41:13 bastion sshd[30891]: pam_unix(sshd:session): session opened for user ewalsh(uid=1009) by (uid=0)
+Nov  7 04:49:17 bastion sudo:   ewalsh : TTY=pts/1 ; PWD=/home/ewalsh ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  7 04:49:34 bastion sshd[22294]: Failed password for bosei from 10.20.7.195 port 60689 ssh2
+Nov  7 04:52:39 bastion sshd[27749]: Invalid user oracle from 198.51.100.77 port 49788
+Nov  7 04:52:41 bastion sshd[27749]: Failed password for invalid user oracle from 198.51.100.77 port 40742 ssh2
+Nov  7 05:05:34 bastion sshd[26066]: Invalid user admin from 198.51.100.63 port 53082
+Nov  7 05:05:36 bastion sshd[26066]: Failed password for invalid user admin from 198.51.100.63 port 49881 ssh2
+Nov  7 05:06:45 bastion sshd[23536]: Failed publickey for cmoreau from 10.20.8.10 port 49300 ssh2: ED25519 SHA256:387abd8233463008
+Nov  7 05:26:08 bastion sshd[26371]: Invalid user admin from 198.51.100.63 port 43788
+Nov  7 05:26:10 bastion sshd[26371]: Failed password for invalid user admin from 198.51.100.63 port 63266 ssh2
+Nov  7 05:30:36 bastion sshd[22583]: Failed password for gmartin from 10.20.8.197 port 63546 ssh2
+Nov  7 05:44:59 bastion sshd[25266]: Failed password for root from 203.0.113.17 port 63912 ssh2
+Nov  7 05:59:03 bastion sshd[28375]: Invalid user ubuntu from 198.51.100.9 port 40798
+Nov  7 05:59:05 bastion sshd[28375]: Failed password for invalid user ubuntu from 198.51.100.9 port 46023 ssh2
+Nov  7 05:59:32 bastion sshd[30627]: Accepted publickey for rkhan from 10.20.3.169 port 50654 ssh2: ED25519 SHA256:50727cafcd453b98
+Nov  7 05:59:33 bastion sshd[30627]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  7 05:59:48 bastion sshd[30026]: Accepted publickey for hnakamura from 10.20.3.119 port 49377 ssh2: ED25519 SHA256:b497e95724f55178
+Nov  7 05:59:49 bastion sshd[30026]: pam_unix(sshd:session): session opened for user hnakamura(uid=1006) by (uid=0)
+Nov  7 06:00:04 bastion sshd[30891]: pam_unix(sshd:session): session closed for user ewalsh
+Nov  7 06:04:00 bastion sudo:   rkhan : TTY=pts/1 ; PWD=/home/rkhan ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  7 06:05:22 bastion sudo:   hnakamura : TTY=pts/5 ; PWD=/home/hnakamura ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  7 07:27:33 bastion sshd[30026]: pam_unix(sshd:session): session closed for user hnakamura
+Nov  7 07:34:12 bastion CRON[31728]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  7 07:38:47 bastion sshd[30627]: pam_unix(sshd:session): session closed for user rkhan
+Nov  7 07:55:05 bastion sshd[28448]: Invalid user ubuntu from 198.51.100.77 port 53770
+Nov  7 07:55:07 bastion sshd[28448]: Failed password for invalid user ubuntu from 198.51.100.77 port 53208 ssh2
+Nov  7 08:24:40 bastion sshd[29542]: Accepted publickey for aokafor from 10.20.4.206 port 49657 ssh2: ED25519 SHA256:5528125f22d61c31
+Nov  7 08:24:41 bastion sshd[29542]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  7 09:40:12 bastion CRON[32584]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  7 09:46:09 bastion sshd[29542]: pam_unix(sshd:session): session closed for user aokafor
+Nov  7 09:47:43 bastion sshd[28634]: Invalid user ubuntu from 198.51.100.63 port 44209
+Nov  7 09:47:45 bastion sshd[28634]: Failed password for invalid user ubuntu from 198.51.100.63 port 44370 ssh2
+Nov  7 09:57:44 bastion sshd[26906]: Invalid user admin from 198.51.100.63 port 50513
+Nov  7 09:57:46 bastion sshd[26906]: Failed password for invalid user admin from 198.51.100.63 port 62811 ssh2
+Nov  7 10:10:20 bastion sshd[26170]: Invalid user admin from 203.0.113.5 port 53212
+Nov  7 10:10:22 bastion sshd[26170]: Failed password for invalid user admin from 203.0.113.5 port 44928 ssh2
+Nov  7 10:27:54 bastion sshd[27182]: Invalid user test from 203.0.113.44 port 52407
+Nov  7 10:27:56 bastion sshd[27182]: Failed password for invalid user test from 203.0.113.44 port 52503 ssh2
+Nov  7 10:29:50 bastion sshd[25688]: Invalid user admin from 203.0.113.131 port 61825
+Nov  7 10:29:52 bastion sshd[25688]: Failed password for invalid user admin from 203.0.113.131 port 46184 ssh2
+Nov  7 10:41:19 bastion sshd[20467]: Failed password for praman from 10.20.9.41 port 64230 ssh2
+Nov  7 11:07:46 bastion sshd[31029]: Accepted publickey for bosei from 10.20.7.195 port 63134 ssh2: ED25519 SHA256:76314f320c0b370e
+Nov  7 11:07:47 bastion sshd[31029]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  7 11:13:37 bastion sudo:   bosei : TTY=pts/1 ; PWD=/home/bosei ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  7 11:54:38 bastion sshd[31029]: pam_unix(sshd:session): session closed for user bosei
+Nov  7 12:17:03 bastion sshd[22062]: Failed password for lfischer from 10.20.1.232 port 53621 ssh2
+Nov  7 12:23:55 bastion sshd[30959]: Accepted publickey for bosei from 10.20.7.195 port 59850 ssh2: ED25519 SHA256:151c46e1966b2928
+Nov  7 12:23:56 bastion sshd[30959]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  7 12:24:45 bastion sshd[20261]: Failed password for praman from 10.20.9.41 port 55704 ssh2
+Nov  7 12:30:48 bastion sshd[26998]: Invalid user admin from 203.0.113.88 port 56641
+Nov  7 12:30:50 bastion sshd[26998]: Failed password for invalid user admin from 203.0.113.88 port 40337 ssh2
+Nov  7 12:58:38 bastion sshd[26782]: Invalid user admin from 198.51.100.77 port 50734
+Nov  7 12:58:40 bastion sshd[26782]: Failed password for invalid user admin from 198.51.100.77 port 54581 ssh2
+Nov  7 13:08:57 bastion sshd[29541]: Accepted publickey for aokafor from 10.20.4.206 port 62666 ssh2: ED25519 SHA256:66fd40b4dcaad0a6
+Nov  7 13:08:58 bastion sshd[29541]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  7 13:12:39 bastion sshd[21171]: Failed password for dsilva from 10.20.8.180 port 42690 ssh2
+Nov  7 13:15:41 bastion sudo:   aokafor : TTY=pts/3 ; PWD=/home/aokafor ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  7 13:29:39 bastion sshd[30959]: pam_unix(sshd:session): session closed for user bosei
+Nov  7 13:35:13 bastion sshd[23657]: Failed password for root from 198.51.100.77 port 44147 ssh2
+Nov  7 13:39:21 bastion sshd[26795]: Invalid user admin from 203.0.113.88 port 42811
+Nov  7 13:39:23 bastion sshd[26795]: Failed password for invalid user admin from 203.0.113.88 port 52499 ssh2
+Nov  7 14:01:57 bastion sshd[29541]: pam_unix(sshd:session): session closed for user aokafor
+Nov  7 14:39:55 bastion sshd[21386]: Failed password for dsilva from 10.20.8.180 port 61397 ssh2
+Nov  7 14:41:08 bastion sshd[26780]: Invalid user admin from 198.51.100.63 port 42789
+Nov  7 14:41:10 bastion sshd[26780]: Failed password for invalid user admin from 198.51.100.63 port 48283 ssh2
+Nov  7 14:50:07 bastion sshd[22048]: Failed password for ewalsh from 10.20.4.157 port 45882 ssh2
+Nov  7 14:53:34 bastion sshd[27574]: Invalid user test from 203.0.113.88 port 49315
+Nov  7 14:53:36 bastion sshd[27574]: Failed password for invalid user test from 203.0.113.88 port 54227 ssh2
+Nov  7 15:40:46 bastion sshd[27443]: Invalid user test from 203.0.113.88 port 64524
+Nov  7 15:40:48 bastion sshd[27443]: Failed password for invalid user test from 203.0.113.88 port 51298 ssh2
+Nov  7 16:23:52 bastion sshd[30248]: Accepted publickey for cmoreau from 10.20.8.10 port 46240 ssh2: ED25519 SHA256:8c6501a21a8ce810
+Nov  7 16:23:53 bastion sshd[30248]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  7 16:27:00 bastion CRON[32530]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  7 16:43:46 bastion sshd[27715]: Invalid user oracle from 203.0.113.44 port 41232
+Nov  7 16:43:48 bastion sshd[27715]: Failed password for invalid user oracle from 203.0.113.44 port 42645 ssh2
+Nov  7 16:51:42 bastion CRON[31439]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  7 17:02:50 bastion sshd[30248]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  7 17:33:56 bastion sshd[23472]: Failed publickey for cmoreau from 10.20.8.10 port 52571 ssh2: ED25519 SHA256:a5d52aa63d652320
+Nov  7 17:52:33 bastion sshd[25112]: Failed password for root from 203.0.113.131 port 51591 ssh2
+Nov  7 17:55:41 bastion sshd[28545]: Invalid user ubuntu from 203.0.113.17 port 62924
+Nov  7 17:55:43 bastion sshd[28545]: Failed password for invalid user ubuntu from 203.0.113.17 port 44143 ssh2
+Nov  7 18:31:44 bastion sshd[20534]: Failed password for praman from 10.20.9.41 port 55472 ssh2
+Nov  7 18:39:26 bastion sshd[29750]: Accepted publickey for tbergstrom from 10.20.1.192 port 54501 ssh2: ED25519 SHA256:c2a977855b01f316
+Nov  7 18:39:27 bastion sshd[29750]: pam_unix(sshd:session): session opened for user tbergstrom(uid=1004) by (uid=0)
+Nov  7 18:49:26 bastion sudo:   tbergstrom : TTY=pts/1 ; PWD=/home/tbergstrom ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  7 19:07:05 bastion sshd[29167]: Accepted publickey for mkowalski from 10.20.4.239 port 63830 ssh2: ED25519 SHA256:085282a50f0853c8
+Nov  7 19:07:06 bastion sshd[29167]: pam_unix(sshd:session): session opened for user mkowalski(uid=1000) by (uid=0)
+Nov  7 19:53:34 bastion sshd[29750]: pam_unix(sshd:session): session closed for user tbergstrom
+Nov  7 20:07:26 bastion sshd[29202]: Accepted publickey for mkowalski from 10.20.4.239 port 40913 ssh2: ED25519 SHA256:71685f60d77f0686
+Nov  7 20:07:27 bastion sshd[29202]: pam_unix(sshd:session): session opened for user mkowalski(uid=1000) by (uid=0)
+Nov  7 20:25:26 bastion sshd[29202]: pam_unix(sshd:session): session closed for user mkowalski
+Nov  7 20:32:39 bastion sshd[29167]: pam_unix(sshd:session): session closed for user mkowalski
+Nov  7 21:24:30 bastion sshd[30333]: Accepted publickey for cmoreau from 10.20.8.10 port 49433 ssh2: ED25519 SHA256:ccf6764e5212932d
+Nov  7 21:24:31 bastion sshd[30333]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  7 21:37:34 bastion CRON[32271]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  7 21:56:29 bastion sshd[29018]: Invalid user deploy from 203.0.113.5 port 60121
+Nov  7 21:56:31 bastion sshd[29018]: Failed password for invalid user deploy from 203.0.113.5 port 50946 ssh2
+Nov  7 21:56:38 bastion sshd[23502]: Failed publickey for cmoreau from 10.20.8.10 port 53273 ssh2: ED25519 SHA256:67fdd6a788881175
+Nov  7 22:03:06 bastion sshd[30333]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  7 22:41:59 bastion sshd[20523]: Failed password for praman from 10.20.9.41 port 48987 ssh2
+Nov  7 22:56:18 bastion sshd[23192]: Failed publickey for jlee from 10.20.2.73 port 41577 ssh2: ED25519 SHA256:e1e993e1c094d407
+Nov  7 23:13:16 bastion CRON[32459]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  7 23:14:33 bastion sshd[22876]: Failed publickey for tbergstrom from 10.20.1.192 port 55240 ssh2: ED25519 SHA256:e92f78120a8a589f
+Nov  8 00:25:22 bastion sshd[24716]: Failed password for root from 203.0.113.44 port 52433 ssh2
+Nov  8 00:41:28 bastion sshd[23353]: Failed publickey for hnakamura from 10.20.3.119 port 48237 ssh2: ED25519 SHA256:ab4f7e3ee6ddde3a
+Nov  8 00:41:45 bastion CRON[31830]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 01:14:16 bastion sshd[23388]: Failed publickey for hnakamura from 10.20.3.119 port 52678 ssh2: ED25519 SHA256:ff96b7853dd27194
+Nov  8 01:22:08 bastion sshd[24007]: Failed password for root from 198.51.100.63 port 43954 ssh2
+Nov  8 01:28:28 bastion CRON[31636]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 01:53:49 bastion CRON[32310]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 02:06:05 bastion CRON[32034]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 02:21:27 bastion sshd[30117]: Accepted publickey for hnakamura from 10.20.3.119 port 62372 ssh2: ED25519 SHA256:d503e3737ded89e9
+Nov  8 02:21:28 bastion sshd[30117]: pam_unix(sshd:session): session opened for user hnakamura(uid=1006) by (uid=0)
+Nov  8 02:27:43 bastion sshd[21216]: Failed password for dsilva from 10.20.8.180 port 49248 ssh2
+Nov  8 02:37:24 bastion sshd[22776]: Failed publickey for tbergstrom from 10.20.1.192 port 58670 ssh2: ED25519 SHA256:11ee9915e25bfea6
+Nov  8 02:42:15 bastion sshd[30117]: pam_unix(sshd:session): session closed for user hnakamura
+Nov  8 03:11:29 bastion sshd[30186]: Accepted publickey for cmoreau from 10.20.8.10 port 40510 ssh2: ED25519 SHA256:fb80f2074d64df26
+Nov  8 03:11:30 bastion sshd[30186]: pam_unix(sshd:session): session opened for user cmoreau(uid=1007) by (uid=0)
+Nov  8 03:28:08 bastion sshd[30386]: Accepted publickey for rkhan from 10.20.3.169 port 46696 ssh2: ED25519 SHA256:1261713399054504
+Nov  8 03:28:09 bastion sshd[30386]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  8 03:37:53 bastion sudo:   rkhan : TTY=pts/0 ; PWD=/home/rkhan ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  8 03:54:17 bastion sshd[22328]: Failed password for bosei from 10.20.7.195 port 42145 ssh2
+Nov  8 04:02:29 bastion sshd[30186]: pam_unix(sshd:session): session closed for user cmoreau
+Nov  8 04:41:13 bastion sshd[28624]: Invalid user ubuntu from 198.51.100.9 port 63602
+Nov  8 04:41:15 bastion sshd[28624]: Failed password for invalid user ubuntu from 198.51.100.9 port 40127 ssh2
+Nov  8 04:43:45 bastion sshd[24133]: Failed password for root from 198.51.100.77 port 62789 ssh2
+Nov  8 04:53:16 bastion sshd[30386]: pam_unix(sshd:session): session closed for user rkhan
+Nov  8 05:06:38 bastion sshd[21584]: Failed password for cmoreau from 10.20.8.10 port 41475 ssh2
+Nov  8 05:16:18 bastion CRON[32575]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 05:39:41 bastion sshd[26335]: Invalid user admin from 203.0.113.88 port 62575
+Nov  8 05:39:43 bastion sshd[26335]: Failed password for invalid user admin from 203.0.113.88 port 42231 ssh2
+Nov  8 06:13:23 bastion CRON[32489]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 06:48:33 bastion sshd[24515]: Failed password for root from 203.0.113.44 port 49972 ssh2
+Nov  8 07:16:40 bastion sshd[24274]: Failed password for root from 198.51.100.9 port 55401 ssh2
+Nov  8 07:54:18 bastion sshd[26595]: Invalid user admin from 203.0.113.17 port 51590
+Nov  8 07:54:20 bastion sshd[26595]: Failed password for invalid user admin from 203.0.113.17 port 62755 ssh2
+Nov  8 07:56:26 bastion sshd[26611]: Invalid user admin from 203.0.113.88 port 56050
+Nov  8 07:56:28 bastion sshd[26611]: Failed password for invalid user admin from 203.0.113.88 port 63779 ssh2
+Nov  8 07:57:58 bastion sshd[31058]: Accepted publickey for bosei from 10.20.7.195 port 60442 ssh2: ED25519 SHA256:91bfd7aa9574f56e
+Nov  8 07:57:59 bastion sshd[31058]: pam_unix(sshd:session): session opened for user bosei(uid=1011) by (uid=0)
+Nov  8 08:01:36 bastion sudo:   bosei : TTY=pts/5 ; PWD=/home/bosei ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  8 08:05:35 bastion sshd[20179]: Failed password for praman from 10.20.9.41 port 64836 ssh2
+Nov  8 08:20:46 bastion sshd[22366]: Failed password for bosei from 10.20.7.195 port 50976 ssh2
+Nov  8 08:53:26 bastion sshd[23325]: Failed publickey for hnakamura from 10.20.3.119 port 56211 ssh2: ED25519 SHA256:e5faaa76e167d777
+Nov  8 08:55:49 bastion sshd[26784]: Invalid user admin from 198.51.100.63 port 45065
+Nov  8 08:55:51 bastion sshd[26784]: Failed password for invalid user admin from 198.51.100.63 port 53009 ssh2
+Nov  8 08:56:14 bastion CRON[32355]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 08:59:06 bastion sshd[22187]: Failed password for lfischer from 10.20.1.232 port 57683 ssh2
+Nov  8 09:00:48 bastion sshd[28807]: Invalid user deploy from 198.51.100.9 port 54531
+Nov  8 09:00:50 bastion sshd[28807]: Failed password for invalid user deploy from 198.51.100.9 port 54201 ssh2
+Nov  8 09:04:49 bastion sshd[26279]: Invalid user admin from 203.0.113.44 port 47120
+Nov  8 09:04:51 bastion sshd[26279]: Failed password for invalid user admin from 203.0.113.44 port 41782 ssh2
+Nov  8 09:05:58 bastion sshd[26045]: Invalid user admin from 203.0.113.200 port 50009
+Nov  8 09:06:00 bastion sshd[26045]: Failed password for invalid user admin from 203.0.113.200 port 51273 ssh2
+Nov  8 09:13:41 bastion sshd[30071]: Accepted publickey for hnakamura from 10.20.3.119 port 62498 ssh2: ED25519 SHA256:e7b641881d3c7f7e
+Nov  8 09:13:42 bastion sshd[30071]: pam_unix(sshd:session): session opened for user hnakamura(uid=1006) by (uid=0)
+Nov  8 09:18:11 bastion sshd[31058]: pam_unix(sshd:session): session closed for user bosei
+Nov  8 09:22:11 bastion sudo:   hnakamura : TTY=pts/2 ; PWD=/home/hnakamura ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  8 09:40:20 bastion sshd[27278]: Invalid user test from 198.51.100.63 port 58351
+Nov  8 09:40:22 bastion sshd[27278]: Failed password for invalid user test from 198.51.100.63 port 44958 ssh2
+Nov  8 09:59:14 bastion sshd[29411]: Accepted publickey for jlee from 10.20.2.73 port 42841 ssh2: ED25519 SHA256:231440200be821eb
+Nov  8 09:59:15 bastion sshd[29411]: pam_unix(sshd:session): session opened for user jlee(uid=1002) by (uid=0)
+Nov  8 10:00:14 bastion sshd[24851]: Failed password for root from 203.0.113.200 port 57571 ssh2
+Nov  8 10:06:07 bastion sudo:   jlee : TTY=pts/3 ; PWD=/home/jlee ; USER=root ; COMMAND=/usr/bin/apt update
+Nov  8 10:09:43 bastion sshd[30071]: pam_unix(sshd:session): session closed for user hnakamura
+Nov  8 10:23:23 bastion sshd[21933]: Failed password for rkhan from 10.20.3.169 port 61546 ssh2
+Nov  8 10:45:59 bastion sshd[27388]: Invalid user test from 203.0.113.131 port 60189
+Nov  8 10:46:01 bastion sshd[27388]: Failed password for invalid user test from 203.0.113.131 port 48913 ssh2
+Nov  8 10:47:16 bastion sshd[31297]: Accepted publickey for gmartin from 10.20.8.197 port 60184 ssh2: ED25519 SHA256:51f9e15fa952a674
+Nov  8 10:47:17 bastion sshd[31297]: pam_unix(sshd:session): session opened for user gmartin(uid=1013) by (uid=0)
+Nov  8 11:08:30 bastion sshd[27365]: Invalid user test from 203.0.113.131 port 58570
+Nov  8 11:08:32 bastion sshd[27365]: Failed password for invalid user test from 203.0.113.131 port 62018 ssh2
+Nov  8 11:08:40 bastion sshd[29411]: pam_unix(sshd:session): session closed for user jlee
+Nov  8 11:11:06 bastion sshd[27116]: Invalid user test from 203.0.113.17 port 60522
+Nov  8 11:11:08 bastion sshd[27116]: Failed password for invalid user test from 203.0.113.17 port 57993 ssh2
+Nov  8 11:19:37 bastion CRON[32191]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 11:21:21 bastion sshd[21980]: Failed password for rkhan from 10.20.3.169 port 61331 ssh2
+Nov  8 11:28:56 bastion sshd[21103]: Failed password for tbergstrom from 10.20.1.192 port 55350 ssh2
+Nov  8 11:29:42 bastion sshd[31297]: pam_unix(sshd:session): session closed for user gmartin
+Nov  8 11:41:23 bastion sshd[25723]: Invalid user admin from 203.0.113.44 port 52555
+Nov  8 11:41:25 bastion sshd[25723]: Failed password for invalid user admin from 203.0.113.44 port 61812 ssh2
+Nov  8 11:46:52 bastion sshd[21404]: Failed password for dsilva from 10.20.8.180 port 50692 ssh2
+Nov  8 11:49:04 bastion sshd[24588]: Failed password for root from 203.0.113.5 port 57815 ssh2
+Nov  8 11:55:57 bastion sshd[22532]: Failed password for vpetrov from 10.20.2.212 port 41251 ssh2
+Nov  8 12:25:40 bastion CRON[31860]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 12:27:55 bastion sshd[30447]: Accepted publickey for rkhan from 10.20.3.169 port 64393 ssh2: ED25519 SHA256:1ba94f208900f7c9
+Nov  8 12:27:56 bastion sshd[30447]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  8 13:01:09 bastion sshd[29951]: Accepted publickey for dsilva from 10.20.8.180 port 56973 ssh2: ED25519 SHA256:f75caea967ef4e88
+Nov  8 13:01:10 bastion sshd[29951]: pam_unix(sshd:session): session opened for user dsilva(uid=1005) by (uid=0)
+Nov  8 13:05:10 bastion sshd[26544]: Invalid user admin from 198.51.100.63 port 59791
+Nov  8 13:05:12 bastion sshd[26544]: Failed password for invalid user admin from 198.51.100.63 port 50863 ssh2
+Nov  8 13:17:32 bastion sshd[29951]: pam_unix(sshd:session): session closed for user dsilva
+Nov  8 13:26:15 bastion sshd[23968]: Failed password for root from 203.0.113.44 port 60491 ssh2
+Nov  8 13:33:02 bastion sshd[30447]: pam_unix(sshd:session): session closed for user rkhan
+Nov  8 13:35:37 bastion sshd[22500]: Failed password for vpetrov from 10.20.2.212 port 42207 ssh2
+Nov  8 13:51:02 bastion CRON[31615]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 15:20:14 bastion sshd[23711]: Failed password for root from 198.51.100.9 port 60891 ssh2
+Nov  8 15:25:19 bastion sshd[25546]: Invalid user admin from 198.51.100.63 port 54558
+Nov  8 15:25:21 bastion sshd[25546]: Failed password for invalid user admin from 198.51.100.63 port 56318 ssh2
+Nov  8 15:27:40 bastion sshd[28964]: Invalid user deploy from 203.0.113.44 port 48819
+Nov  8 15:27:42 bastion sshd[28964]: Failed password for invalid user deploy from 203.0.113.44 port 53680 ssh2
+Nov  8 15:36:38 bastion sshd[20763]: Failed password for tbergstrom from 10.20.1.192 port 44262 ssh2
+Nov  8 15:40:28 bastion sshd[31279]: Accepted publickey for vpetrov from 10.20.2.212 port 49052 ssh2: ED25519 SHA256:4be3ebf83b182db4
+Nov  8 15:40:29 bastion sshd[31279]: pam_unix(sshd:session): session opened for user vpetrov(uid=1012) by (uid=0)
+Nov  8 15:43:35 bastion sudo:   vpetrov : TTY=pts/4 ; PWD=/home/vpetrov ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  8 16:27:03 bastion sshd[21531]: Failed password for cmoreau from 10.20.8.10 port 63465 ssh2
+Nov  8 16:28:28 bastion sshd[29651]: Accepted publickey for aokafor from 10.20.4.206 port 42129 ssh2: ED25519 SHA256:5d7319fecc59f48d
+Nov  8 16:28:29 bastion sshd[29651]: pam_unix(sshd:session): session opened for user aokafor(uid=1003) by (uid=0)
+Nov  8 16:28:57 bastion sshd[23579]: Failed password for root from 203.0.113.17 port 52198 ssh2
+Nov  8 16:32:59 bastion sshd[31279]: pam_unix(sshd:session): session closed for user vpetrov
+Nov  8 16:38:11 bastion sshd[25788]: Invalid user admin from 198.51.100.9 port 40614
+Nov  8 16:38:13 bastion sshd[25788]: Failed password for invalid user admin from 198.51.100.9 port 47975 ssh2
+Nov  8 17:00:26 bastion sshd[22393]: Failed password for vpetrov from 10.20.2.212 port 64941 ssh2
+Nov  8 17:00:39 bastion sshd[27368]: Invalid user test from 203.0.113.17 port 59293
+Nov  8 17:00:41 bastion sshd[27368]: Failed password for invalid user test from 203.0.113.17 port 56630 ssh2
+Nov  8 17:01:57 bastion sshd[29771]: Accepted publickey for tbergstrom from 10.20.1.192 port 46542 ssh2: ED25519 SHA256:f4af983818c82646
+Nov  8 17:01:58 bastion sshd[29771]: pam_unix(sshd:session): session opened for user tbergstrom(uid=1004) by (uid=0)
+Nov  8 17:06:09 bastion sudo:   tbergstrom : TTY=pts/3 ; PWD=/home/tbergstrom ; USER=root ; COMMAND=/bin/cat /var/log/auth.log
+Nov  8 17:12:08 bastion sshd[29651]: pam_unix(sshd:session): session closed for user aokafor
+Nov  8 17:25:52 bastion sshd[30640]: Accepted publickey for rkhan from 10.20.3.169 port 64916 ssh2: ED25519 SHA256:20272e2e5f2fe94a
+Nov  8 17:25:53 bastion sshd[30640]: pam_unix(sshd:session): session opened for user rkhan(uid=1008) by (uid=0)
+Nov  8 17:30:15 bastion sshd[28192]: Invalid user ubuntu from 198.51.100.77 port 54409
+Nov  8 17:30:17 bastion sshd[28192]: Failed password for invalid user ubuntu from 198.51.100.77 port 64597 ssh2
+Nov  8 17:30:36 bastion sudo:   rkhan : TTY=pts/3 ; PWD=/home/rkhan ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov  8 17:52:59 bastion CRON[32387]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 18:03:28 bastion sshd[22847]: Failed publickey for tbergstrom from 10.20.1.192 port 54918 ssh2: ED25519 SHA256:fe45704a6efa8efc
+Nov  8 18:16:12 bastion sshd[20378]: Failed password for praman from 10.20.9.41 port 55956 ssh2
+Nov  8 18:33:23 bastion sshd[29771]: pam_unix(sshd:session): session closed for user tbergstrom
+Nov  8 19:04:19 bastion sshd[27953]: Invalid user oracle from 203.0.113.17 port 60411
+Nov  8 19:04:21 bastion sshd[27953]: Failed password for invalid user oracle from 203.0.113.17 port 48103 ssh2
+Nov  8 19:05:06 bastion sshd[30640]: pam_unix(sshd:session): session closed for user rkhan
+Nov  8 19:28:57 bastion sshd[25329]: Failed password for root from 203.0.113.5 port 55938 ssh2
+Nov  8 19:39:40 bastion sshd[25503]: Invalid user admin from 198.51.100.77 port 58458
+Nov  8 19:39:42 bastion sshd[25503]: Failed password for invalid user admin from 198.51.100.77 port 57849 ssh2
+Nov  8 19:40:54 bastion sshd[29506]: Accepted publickey for jlee from 10.20.2.73 port 51414 ssh2: ED25519 SHA256:162430f0766fadc5
+Nov  8 19:40:55 bastion sshd[29506]: pam_unix(sshd:session): session opened for user jlee(uid=1002) by (uid=0)
+Nov  8 19:46:24 bastion sshd[27040]: Invalid user admin from 203.0.113.17 port 64238
+Nov  8 19:46:26 bastion sshd[27040]: Failed password for invalid user admin from 203.0.113.17 port 47377 ssh2
+Nov  8 19:57:06 bastion sshd[20564]: Failed password for jlee from 10.20.2.73 port 45916 ssh2
+Nov  8 20:17:33 bastion sshd[24887]: Failed password for root from 203.0.113.88 port 63432 ssh2
+Nov  8 20:18:41 bastion sshd[28089]: Invalid user oracle from 203.0.113.131 port 60941
+Nov  8 20:18:43 bastion sshd[28089]: Failed password for invalid user oracle from 203.0.113.131 port 56756 ssh2
+Nov  8 20:32:01 bastion sshd[30127]: Accepted publickey for hnakamura from 10.20.3.119 port 50679 ssh2: ED25519 SHA256:cd267c540dc9ff05
+Nov  8 20:32:02 bastion sshd[30127]: pam_unix(sshd:session): session opened for user hnakamura(uid=1006) by (uid=0)
+Nov  8 20:32:20 bastion sshd[27189]: Invalid user test from 203.0.113.200 port 45796
+Nov  8 20:32:22 bastion sshd[27189]: Failed password for invalid user test from 203.0.113.200 port 53376 ssh2
+Nov  8 20:41:04 bastion sshd[21316]: Failed password for dsilva from 10.20.8.180 port 50458 ssh2
+Nov  8 20:51:11 bastion sshd[30127]: pam_unix(sshd:session): session closed for user hnakamura
+Nov  8 20:56:14 bastion sshd[24192]: Failed password for root from 203.0.113.44 port 40275 ssh2
+Nov  8 21:14:07 bastion sshd[29506]: pam_unix(sshd:session): session closed for user jlee
+Nov  8 21:34:56 bastion sshd[21566]: Failed password for cmoreau from 10.20.8.10 port 53601 ssh2
+Nov  8 21:42:27 bastion sshd[28100]: Invalid user oracle from 198.51.100.77 port 62258
+Nov  8 21:42:29 bastion sshd[28100]: Failed password for invalid user oracle from 198.51.100.77 port 43280 ssh2
+Nov  8 21:50:47 bastion sshd[28584]: Invalid user ubuntu from 203.0.113.44 port 53637
+Nov  8 21:50:49 bastion sshd[28584]: Failed password for invalid user ubuntu from 203.0.113.44 port 47662 ssh2
+Nov  8 21:53:56 bastion sshd[27423]: Invalid user test from 198.51.100.63 port 49948
+Nov  8 21:53:58 bastion sshd[27423]: Failed password for invalid user test from 198.51.100.63 port 58643 ssh2
+Nov  8 22:20:42 bastion sshd[21780]: Failed password for cmoreau from 10.20.8.10 port 49628 ssh2
+Nov  8 22:23:56 bastion sshd[21897]: Failed password for rkhan from 10.20.3.169 port 44745 ssh2
+Nov  8 22:41:10 bastion CRON[32229]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov  8 22:57:14 bastion sshd[29375]: Accepted publickey for praman from 10.20.9.41 port 57947 ssh2: ED25519 SHA256:d674825fe94c114e
+Nov  8 22:57:15 bastion sshd[29375]: pam_unix(sshd:session): session opened for user praman(uid=1001) by (uid=0)
+Nov  8 22:57:49 bastion sudo:   praman : TTY=pts/1 ; PWD=/home/praman ; USER=root ; COMMAND=/usr/bin/journalctl -u api
+Nov  8 22:59:20 bastion sshd[22134]: Failed password for lfischer from 10.20.1.232 port 50480 ssh2
+Nov  8 23:17:02 bastion sshd[28165]: Invalid user ubuntu from 203.0.113.88 port 56781
+Nov  8 23:17:04 bastion sshd[28165]: Failed password for invalid user ubuntu from 203.0.113.88 port 58974 ssh2
+Nov  8 23:19:59 bastion sshd[22824]: Failed publickey for tbergstrom from 10.20.1.192 port 49900 ssh2: ED25519 SHA256:b41ce782e7df3383
+Nov  8 23:24:38 bastion sshd[29375]: pam_unix(sshd:session): session closed for user praman
+Nov  8 23:46:49 bastion sshd[22888]: Failed publickey for tbergstrom from 10.20.1.192 port 49779 ssh2: ED25519 SHA256:0042273696bc5108

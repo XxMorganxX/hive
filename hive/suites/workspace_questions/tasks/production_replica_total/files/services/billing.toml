@@ -1,0 +1,8 @@
+# billing
+
+team = "fulfilment"
+port = 7020
+
+[deploy]
+replicas = 3
+memory_mb = 2048

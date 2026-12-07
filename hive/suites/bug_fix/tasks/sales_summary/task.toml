@@ -1,0 +1,16 @@
+id = "sales_summary"
+split = "search"
+difficulty = "medium"
+theme = "parsing"
+entry = "report.py"
+function = "summarize"
+symptom = """
+The finance team says the monthly summary from `summarize` disagrees with the order export it was built from. \
+Orders for products whose names contain a comma, a double quote or a line break are missing from the totals or \
+show up under a garbled product name, and `skipped` counts some of them as invalid rows even though they are \
+valid orders. Every other order is summarized correctly.
+
+The export is standard CSV as described in RFC 4180: a field that contains a comma, a double quote or a line \
+break is wrapped in double quotes, and a double quote inside such a field is written twice. Products are \
+named exactly as they appear in the export after that quoting is undone.
+"""

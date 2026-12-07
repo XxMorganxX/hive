@@ -1,0 +1,31 @@
+import reportgen.cli
+import reportgen.config
+import reportgen.version
+import reportgen.core.engine
+import reportgen.core.pipeline
+import reportgen.core.schema
+import reportgen.core.cache
+import reportgen.core.errors
+import reportgen.render.html
+import reportgen.render.pdf
+import reportgen.render.markdown
+import reportgen.render.charts
+import reportgen.render.theme
+import reportgen.sources.csv_source
+import reportgen.sources.sql_source
+import reportgen.sources.http_source
+import reportgen.sources.registry
+import reportgen.util.text
+import reportgen.util.dates
+import reportgen.util.paths
+import reportgen.util.retry
+import reportgen.util.timing
+import reportgen.admin.console
+import reportgen.admin.users
+import reportgen.admin.audit
+import reportgen.plugins.loader
+import reportgen.plugins.builtin
+
+
+def test_imports():
+    assert True

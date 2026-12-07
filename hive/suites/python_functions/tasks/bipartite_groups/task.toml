@@ -1,0 +1,27 @@
+id = "bipartite_groups"
+split = "search"
+difficulty = "medium"
+theme = "graphs_grids"
+function = "bipartite_groups"
+description = """
+`bipartite_groups(n: int, edges: list[list[int]]) -> list[list[int]] | None` splits the nodes of an \
+undirected graph into two groups so that every edge joins the two groups, or reports that this is impossible.
+
+The graph has the nodes `0` to `n - 1` (`n` is 0 or more). Each entry of `edges` is a pair `[u, v]` of node \
+numbers joining `u` and `v`; a pair may repeat, and `u == v` is an edge from a node to itself. The graph may \
+have several connected components, and some nodes may have no edges at all.
+
+Return `[group_a, group_b]`, two lists of node numbers, where every node is in exactly one group and every \
+edge has one end in each group. Within each connected component the two sides are fixed up to swapping them, \
+so each component's choice is pinned down separately:
+
+1. the side with more nodes goes in `group_a`;
+2. if both sides of the component have the same number of nodes, the side holding the component's smallest \
+node number goes in `group_a`.
+
+A node with no edges is a component on its own whose sides have one node and zero nodes, so it goes in \
+`group_a`. Sort each group in ascending order. With `n` 0, return `[[], []]`.
+
+If no such split exists (some component has a cycle of odd length, which includes a node joined to itself), \
+return `None`.
+"""

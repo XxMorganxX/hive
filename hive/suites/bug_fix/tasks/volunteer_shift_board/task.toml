@@ -1,0 +1,15 @@
+id = "volunteer_shift_board"
+split = "heldout"
+difficulty = "medium"
+theme = "shared_state"
+entry = "planner.py"
+function = "run_week"
+symptom = """
+The food bank's shift printouts don't match the board. Once the door list for a shift has been printed, \
+that shift's briefing lists the crew in alphabetical order instead of the order they signed up in. And a \
+door list printed early in the week turned out, when the coordinator looked at the week's printouts again, \
+to include a volunteer who only signed up two days later.
+
+Every printout must show the shift as it stood at the moment it was printed, as the docstrings describe, \
+whatever was printed or changed before or after it.
+"""

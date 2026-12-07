@@ -1,0 +1,15 @@
+id = "expression_evaluator"
+split = "search"
+difficulty = "hard"
+theme = "parsing"
+entry = "calc.py"
+function = "evaluate"
+symptom = """
+`evaluate` is documented to agree with Python on every expression it accepts, but a teammate found \
+expressions where it does not. Each one combines a minus sign with the power operator `**`: for example \
+`evaluate("-4 ** 2")` returns 16, while Python gives -16 for the same expression. Expressions without `**` \
+all agree with Python, and so do the plain powers they tried.
+
+Make `evaluate` agree with Python's operator precedence and associativity for every supported expression, \
+including ones that mix several signs and powers.
+"""

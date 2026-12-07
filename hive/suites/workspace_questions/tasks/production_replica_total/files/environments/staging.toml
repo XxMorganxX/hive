@@ -1,0 +1,40 @@
+# Staging-specific settings. Most services run a single replica here.
+
+name = "staging"
+cluster = "k8s-staging"
+
+[services.api-gateway.deploy]
+replicas = 1
+
+[services.billing.deploy]
+replicas = 1
+
+[services.email-sender.deploy]
+replicas = 1
+
+[services.notifications.deploy]
+replicas = 1
+
+[services.order-history.deploy]
+replicas = 1
+
+[services.recommendations.deploy]
+replicas = 1
+
+[services.reports.deploy]
+replicas = 1
+
+[services.search-query.deploy]
+replicas = 1
+
+[services.shipping-rates.deploy]
+replicas = 1
+
+[services.tax-calc.deploy]
+replicas = 1
+
+[services.uploads.deploy]
+replicas = 1
+
+[services.webhooks.deploy]
+replicas = 1

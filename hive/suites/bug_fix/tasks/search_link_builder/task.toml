@@ -1,0 +1,16 @@
+id = "search_link_builder"
+split = "search"
+difficulty = "medium"
+theme = "output_encoding"
+entry = "links.py"
+function = "build_search_link"
+symptom = """
+Shared search links break when a search term has accented letters. A colleague built a link for the \
+query `café` and the catalogue's server rejected it as an invalid URL, and searches for names like \
+`Zoë` return nothing when opened from a link. Links whose names and values are plain ASCII, spaces and \
+punctuation included, work.
+
+Query names and values must be percent-encoded as RFC 3986 specifies: every character outside the \
+unreserved set is written as the bytes of its UTF-8 encoding, each as `%` followed by two uppercase hex \
+digits. That applies to every non-ASCII character, not only accented Latin letters.
+"""

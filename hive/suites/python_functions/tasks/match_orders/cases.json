@@ -1,0 +1,21 @@
+[
+  {"args": [[]], "kwargs": {}, "expected": {"trades": [], "book": []}},
+  {"args": [[["b1", "buy", 100, 5]]], "kwargs": {}, "expected": {"trades": [], "book": [["b1", "buy", 100, 5]]}},
+  {"args": [[["s1", "sell", 101, 5], ["b1", "buy", 100, 5]]], "kwargs": {}, "expected": {"trades": [], "book": [["s1", "sell", 101, 5], ["b1", "buy", 100, 5]]}},
+  {"args": [[["s1", "sell", 100, 5], ["b1", "buy", 100, 5]]], "kwargs": {}, "expected": {"trades": [["b1", "s1", 100, 5]], "book": []}},
+  {"args": [[["s1", "sell", 98, 5], ["b1", "buy", 103, 3]]], "kwargs": {}, "expected": {"trades": [["b1", "s1", 98, 3]], "book": [["s1", "sell", 98, 2]]}},
+  {"args": [[["b1", "buy", 103, 4], ["s1", "sell", 99, 10]]], "kwargs": {}, "expected": {"trades": [["b1", "s1", 103, 4]], "book": [["s1", "sell", 99, 6]]}},
+  {"args": [[["s1", "sell", 102, 2], ["s2", "sell", 100, 2], ["s3", "sell", 101, 2], ["b1", "buy", 101, 5]]], "kwargs": {}, "expected": {"trades": [["b1", "s2", 100, 2], ["b1", "s3", 101, 2]], "book": [["s1", "sell", 102, 2], ["b1", "buy", 101, 1]]}},
+  {"args": [[["s1", "sell", 100, 2], ["s2", "sell", 100, 3], ["b1", "buy", 100, 4]]], "kwargs": {}, "expected": {"trades": [["b1", "s1", 100, 2], ["b1", "s2", 100, 2]], "book": [["s2", "sell", 100, 1]]}},
+  {"args": [[["b1", "buy", 99, 1], ["b2", "buy", 101, 1], ["b3", "buy", 101, 1], ["b4", "buy", 100, 1], ["s1", "sell", 100, 3]]], "kwargs": {}, "expected": {"trades": [["b2", "s1", 101, 1], ["b3", "s1", 101, 1], ["b4", "s1", 100, 1]], "book": [["b1", "buy", 99, 1]]}},
+  {"args": [[["s1", "sell", 100, 5], ["s2", "sell", 100, 5], ["b1", "buy", 100, 2], ["b2", "buy", 100, 4]]], "kwargs": {}, "expected": {"trades": [["b1", "s1", 100, 2], ["b2", "s1", 100, 3], ["b2", "s2", 100, 1]], "book": [["s2", "sell", 100, 4]]}},
+  {"args": [[["s1", "sell", 100, 5], ["cancel", "s1"], ["b1", "buy", 100, 5]]], "kwargs": {}, "expected": {"trades": [], "book": [["b1", "buy", 100, 5]]}},
+  {"args": [[["s1", "sell", 100, 5], ["b1", "buy", 100, 2], ["cancel", "s1"], ["b2", "buy", 100, 1]]], "kwargs": {}, "expected": {"trades": [["b1", "s1", 100, 2]], "book": [["b2", "buy", 100, 1]]}},
+  {"args": [[["s1", "sell", 100, 1], ["b1", "buy", 100, 1], ["cancel", "s1"], ["cancel", "zz"], ["s2", "sell", 105, 1]]], "kwargs": {}, "expected": {"trades": [["b1", "s1", 100, 1]], "book": [["s2", "sell", 105, 1]]}},
+  {"args": [[["b1", "buy", 100, 3], ["cancel", "b1"], ["cancel", "b1"], ["b2", "buy", 99, 3]]], "kwargs": {}, "expected": {"trades": [], "book": [["b2", "buy", 99, 3]]}},
+  {"args": [[["s1", "sell", 100, 2], ["s2", "sell", 101, 2], ["b1", "buy", 105, 10], ["s3", "sell", 104, 3], ["s4", "sell", 106, 1]]], "kwargs": {}, "expected": {"trades": [["b1", "s1", 100, 2], ["b1", "s2", 101, 2], ["b1", "s3", 105, 3]], "book": [["b1", "buy", 105, 3], ["s4", "sell", 106, 1]]}},
+  {"args": [[["b1", "buy", 50, 2], ["s1", "sell", 60, 2], ["b2", "buy", 55, 1], ["s2", "sell", 50, 4]]], "kwargs": {}, "expected": {"trades": [["b2", "s2", 55, 1], ["b1", "s2", 50, 2]], "book": [["s1", "sell", 60, 2], ["s2", "sell", 50, 1]]}},
+  {"args": [[["b1", "buy", 10, 1], ["b2", "buy", 10, 1], ["cancel", "b1"], ["s1", "sell", 10, 2]]], "kwargs": {}, "expected": {"trades": [["b2", "s1", 10, 1]], "book": [["s1", "sell", 10, 1]]}},
+  {"args": [[["s1", "sell", 7, 3], ["s2", "sell", 5, 3], ["b1", "buy", 6, 2], ["b2", "buy", 7, 5], ["b3", "buy", 7, 1]]], "kwargs": {}, "expected": {"trades": [["b1", "s2", 5, 2], ["b2", "s2", 5, 1], ["b2", "s1", 7, 3]], "book": [["b2", "buy", 7, 1], ["b3", "buy", 7, 1]]}},
+  {"args": [[["s1", "sell", 10, 4], ["b1", "buy", 9, 1], ["cancel", "s1"], ["s2", "sell", 9, 3], ["b2", "buy", 9, 2]]], "kwargs": {}, "expected": {"trades": [["b1", "s2", 9, 1], ["b2", "s2", 9, 2]], "book": []}}
+]

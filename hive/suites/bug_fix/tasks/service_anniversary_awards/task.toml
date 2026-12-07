@@ -1,0 +1,16 @@
+id = "service_anniversary_awards"
+split = "search"
+difficulty = "hard"
+theme = "dates_times"
+entry = "service.py"
+function = "service_length"
+symptom = """
+HR noticed that the service lengths printed in the long-service letters are sometimes off. Someone who \
+started on 10 June and was checked on 4 July was told 25 days of service, although there are only 24 days \
+from 10 June to 4 July. People who started late in a month, or on 29 February, get the oddest results, and \
+one person was told they had not yet completed a year on what HR counts as their first anniversary. When \
+the day of the month at the end is on or after the start day, the result is always right.
+
+Service length must be counted exactly as the docstring of `service_length` defines it, for every pair \
+of dates.
+"""

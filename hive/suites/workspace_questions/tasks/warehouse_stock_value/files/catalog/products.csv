@@ -1,0 +1,85 @@
+sku,name,category,unit_cost_usd,list_price_usd
+SKU-20100,Coated Workbench,furniture,42.22,63.33
+SKU-20107,Pro Shelf Bracket,fixings,57.18,85.77
+SKU-20114,Heavy Workbench,furniture,111.02,149.88
+SKU-20121,Classic Shelf Bracket,fixings,162.21,218.98
+SKU-20128,Folding Ladder,access,203.63,305.44
+SKU-20135,Oak Ladder,access,68.89,144.67
+SKU-20142,Classic Drawer Slide,fixings,71.90,97.06
+SKU-20149,Heavy Hand Truck,mobility,124.78,168.45
+SKU-20156,Folding Pallet Wrap,packaging,129.57,174.92
+SKU-20163,Pro Drawer Slide,fixings,196.93,354.47
+SKU-20170,Pro Tote Bin,storage,197.91,356.24
+SKU-20177,Steel Shelf Bracket,fixings,41.44,87.02
+SKU-20184,Steel Hinge,fixings,78.36,105.79
+SKU-20191,Mini Cable Tray,electrical,15.97,28.75
+SKU-20198,Steel Clamp,fixings,51.25,69.19
+SKU-20205,Mini Tote Bin,storage,185.48,333.86
+SKU-20212,Coated Drawer Slide,fixings,59.02,88.53
+SKU-20219,Heavy Tote Bin,storage,227.87,410.17
+SKU-20226,Wide Pallet Wrap,packaging,129.69,233.44
+SKU-20233,Oak Tote Bin,storage,76.35,137.43
+SKU-20240,Heavy Caster Wheel,mobility,49.57,89.23
+SKU-20247,Pro Cable Tray,electrical,224.54,404.17
+SKU-20254,Compact Hinge,fixings,93.80,168.84
+SKU-20261,Mini Hand Truck,mobility,208.12,312.18
+SKU-20268,Compact Clamp,fixings,160.68,337.43
+SKU-20275,Wide Caster Wheel,mobility,245.12,441.22
+SKU-20282,Classic Hinge,fixings,211.29,443.71
+SKU-20289,Folding Drawer Slide,fixings,230.35,345.52
+SKU-20296,Wide Workbench,furniture,106.10,222.81
+SKU-20303,Wide Drawer Slide,fixings,96.71,145.06
+SKU-20310,Oak Cable Tray,electrical,13.35,28.04
+SKU-20317,Pro Ladder,access,180.66,379.39
+SKU-20324,Folding Workbench,furniture,152.58,320.42
+SKU-20331,Classic Ladder,access,38.42,80.68
+SKU-20338,Oak Hand Truck,mobility,40.54,72.97
+SKU-20345,Wide Hinge,fixings,10.99,16.48
+SKU-20352,Folding Hinge,fixings,176.84,265.26
+SKU-20359,Coated Tool Chest,storage,33.51,45.24
+SKU-20366,Wide Clamp,fixings,117.42,246.58
+SKU-20373,Heavy Drawer Slide,fixings,185.53,250.47
+SKU-20380,Coated Pallet Wrap,packaging,134.01,241.22
+SKU-20387,Mini Workbench,furniture,100.19,150.28
+SKU-20394,Oak Pallet Wrap,packaging,17.79,26.68
+SKU-20401,Pro Caster Wheel,mobility,24.86,52.21
+SKU-20408,Heavy Clamp,fixings,202.40,273.24
+SKU-20415,Classic Workbench,furniture,155.74,210.25
+SKU-20422,Wide Hand Truck,mobility,39.39,59.08
+SKU-20429,Coated Hinge,fixings,182.46,383.17
+SKU-20436,Oak Drawer Slide,fixings,229.78,413.60
+SKU-20443,Oak Workbench,furniture,210.76,442.60
+SKU-20450,Mini Ladder,access,129.31,271.55
+SKU-20457,Steel Caster Wheel,mobility,63.74,133.85
+SKU-20464,Classic Clamp,fixings,199.54,299.31
+SKU-20471,Oak Shelf Bracket,fixings,117.49,158.61
+SKU-20478,Coated Tote Bin,storage,110.01,148.51
+SKU-20485,Wide Ladder,access,161.47,242.20
+SKU-20492,Folding Clamp,fixings,131.16,275.44
+SKU-20499,Classic Tool Chest,storage,71.23,128.21
+SKU-20506,Coated Hand Truck,mobility,10.71,22.49
+SKU-20513,Steel Ladder,access,212.83,383.09
+SKU-20520,Compact Caster Wheel,mobility,7.97,16.74
+SKU-20527,Compact Tool Chest,storage,4.18,7.52
+SKU-20534,Compact Cable Tray,electrical,191.83,345.29
+SKU-20541,Steel Drawer Slide,fixings,2.45,3.31
+SKU-20548,Wide Shelf Bracket,fixings,216.92,325.38
+SKU-20555,Oak Tool Chest,storage,254.18,343.14
+SKU-20562,Compact Drawer Slide,fixings,184.16,331.49
+SKU-20569,Steel Cable Tray,electrical,67.97,122.35
+SKU-20576,Oak Hinge,fixings,183.27,247.41
+SKU-20583,Classic Tote Bin,storage,132.13,178.38
+SKU-20590,Mini Drawer Slide,fixings,157.25,212.29
+SKU-20597,Steel Hand Truck,mobility,248.72,522.31
+SKU-20604,Steel Workbench,furniture,142.98,300.26
+SKU-20611,Compact Tote Bin,storage,241.65,362.48
+SKU-20618,Classic Pallet Wrap,packaging,159.42,334.78
+SKU-20625,Compact Workbench,furniture,66.17,119.11
+SKU-20632,Mini Caster Wheel,mobility,217.52,326.28
+SKU-20639,Compact Pallet Wrap,packaging,20.85,37.53
+SKU-20646,Folding Shelf Bracket,fixings,2.34,3.51
+SKU-20653,Pro Clamp,fixings,194.73,408.93
+SKU-20660,Heavy Ladder,access,34.07,51.10
+SKU-20667,Heavy Tool Chest,storage,120.90,163.22
+SKU-20674,Classic Caster Wheel,mobility,219.88,329.82
+SKU-20681,Folding Cable Tray,electrical,91.36,123.34

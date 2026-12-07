@@ -1,0 +1,547 @@
+[
+  {
+    "args": [
+      "abcdefghij",
+      4,
+      1
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 4,
+        "line": 1,
+        "text": "abcd"
+      },
+      {
+        "start": 3,
+        "end": 7,
+        "line": 1,
+        "text": "defg"
+      },
+      {
+        "start": 6,
+        "end": 10,
+        "line": 1,
+        "text": "ghij"
+      }
+    ]
+  },
+  {
+    "args": [
+      "abcdefghijklm",
+      4,
+      1
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 4,
+        "line": 1,
+        "text": "abcd"
+      },
+      {
+        "start": 3,
+        "end": 7,
+        "line": 1,
+        "text": "defg"
+      },
+      {
+        "start": 6,
+        "end": 10,
+        "line": 1,
+        "text": "ghij"
+      },
+      {
+        "start": 9,
+        "end": 13,
+        "line": 1,
+        "text": "jklm"
+      }
+    ]
+  },
+  {
+    "args": [
+      "abcdefghijkl",
+      4,
+      0
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 4,
+        "line": 1,
+        "text": "abcd"
+      },
+      {
+        "start": 4,
+        "end": 8,
+        "line": 1,
+        "text": "efgh"
+      },
+      {
+        "start": 8,
+        "end": 12,
+        "line": 1,
+        "text": "ijkl"
+      }
+    ]
+  },
+  {
+    "args": [
+      "abcdefghijklmn",
+      4,
+      0
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 4,
+        "line": 1,
+        "text": "abcd"
+      },
+      {
+        "start": 4,
+        "end": 8,
+        "line": 1,
+        "text": "efgh"
+      },
+      {
+        "start": 8,
+        "end": 12,
+        "line": 1,
+        "text": "ijkl"
+      },
+      {
+        "start": 12,
+        "end": 14,
+        "line": 1,
+        "text": "mn"
+      }
+    ]
+  },
+  {
+    "args": [
+      "tiny note",
+      20,
+      5
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 9,
+        "line": 1,
+        "text": "tiny note"
+      }
+    ]
+  },
+  {
+    "args": [
+      "",
+      8,
+      2
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      "exactly-12ch",
+      12,
+      3
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 12,
+        "line": 1,
+        "text": "exactly-12ch"
+      }
+    ]
+  },
+  {
+    "args": [
+      "one\ntwo\nthree\nfour\nfive\n",
+      8,
+      3
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 8,
+        "line": 1,
+        "text": "one\ntwo\n"
+      },
+      {
+        "start": 5,
+        "end": 13,
+        "line": 2,
+        "text": "wo\nthree"
+      },
+      {
+        "start": 10,
+        "end": 18,
+        "line": 3,
+        "text": "ree\nfour"
+      },
+      {
+        "start": 15,
+        "end": 23,
+        "line": 4,
+        "text": "our\nfive"
+      },
+      {
+        "start": 20,
+        "end": 24,
+        "line": 5,
+        "text": "ive\n"
+      }
+    ]
+  },
+  {
+    "args": [
+      "a",
+      3,
+      2
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 1,
+        "line": 1,
+        "text": "a"
+      }
+    ]
+  },
+  {
+    "args": [
+      "The pump on line 4 was replaced.\nPressure is normal again.",
+      16,
+      4
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 16,
+        "line": 1,
+        "text": "The pump on line"
+      },
+      {
+        "start": 12,
+        "end": 28,
+        "line": 1,
+        "text": "line 4 was repla"
+      },
+      {
+        "start": 24,
+        "end": 40,
+        "line": 1,
+        "text": "eplaced.\nPressur"
+      },
+      {
+        "start": 36,
+        "end": 52,
+        "line": 2,
+        "text": "ssure is normal "
+      },
+      {
+        "start": 48,
+        "end": 58,
+        "line": 2,
+        "text": "mal again."
+      }
+    ]
+  },
+  {
+    "args": [
+      "0123456789012345678",
+      6,
+      2
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 6,
+        "line": 1,
+        "text": "012345"
+      },
+      {
+        "start": 4,
+        "end": 10,
+        "line": 1,
+        "text": "456789"
+      },
+      {
+        "start": 8,
+        "end": 14,
+        "line": 1,
+        "text": "890123"
+      },
+      {
+        "start": 12,
+        "end": 18,
+        "line": 1,
+        "text": "234567"
+      },
+      {
+        "start": 16,
+        "end": 19,
+        "line": 1,
+        "text": "678"
+      }
+    ]
+  },
+  {
+    "args": [
+      "0123456789012345678",
+      5,
+      4
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 5,
+        "line": 1,
+        "text": "01234"
+      },
+      {
+        "start": 1,
+        "end": 6,
+        "line": 1,
+        "text": "12345"
+      },
+      {
+        "start": 2,
+        "end": 7,
+        "line": 1,
+        "text": "23456"
+      },
+      {
+        "start": 3,
+        "end": 8,
+        "line": 1,
+        "text": "34567"
+      },
+      {
+        "start": 4,
+        "end": 9,
+        "line": 1,
+        "text": "45678"
+      },
+      {
+        "start": 5,
+        "end": 10,
+        "line": 1,
+        "text": "56789"
+      },
+      {
+        "start": 6,
+        "end": 11,
+        "line": 1,
+        "text": "67890"
+      },
+      {
+        "start": 7,
+        "end": 12,
+        "line": 1,
+        "text": "78901"
+      },
+      {
+        "start": 8,
+        "end": 13,
+        "line": 1,
+        "text": "89012"
+      },
+      {
+        "start": 9,
+        "end": 14,
+        "line": 1,
+        "text": "90123"
+      },
+      {
+        "start": 10,
+        "end": 15,
+        "line": 1,
+        "text": "01234"
+      },
+      {
+        "start": 11,
+        "end": 16,
+        "line": 1,
+        "text": "12345"
+      },
+      {
+        "start": 12,
+        "end": 17,
+        "line": 1,
+        "text": "23456"
+      },
+      {
+        "start": 13,
+        "end": 18,
+        "line": 1,
+        "text": "34567"
+      },
+      {
+        "start": 14,
+        "end": 19,
+        "line": 1,
+        "text": "45678"
+      }
+    ]
+  },
+  {
+    "args": [
+      "0123456789",
+      1,
+      0
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 1,
+        "line": 1,
+        "text": "0"
+      },
+      {
+        "start": 1,
+        "end": 2,
+        "line": 1,
+        "text": "1"
+      },
+      {
+        "start": 2,
+        "end": 3,
+        "line": 1,
+        "text": "2"
+      },
+      {
+        "start": 3,
+        "end": 4,
+        "line": 1,
+        "text": "3"
+      },
+      {
+        "start": 4,
+        "end": 5,
+        "line": 1,
+        "text": "4"
+      },
+      {
+        "start": 5,
+        "end": 6,
+        "line": 1,
+        "text": "5"
+      },
+      {
+        "start": 6,
+        "end": 7,
+        "line": 1,
+        "text": "6"
+      },
+      {
+        "start": 7,
+        "end": 8,
+        "line": 1,
+        "text": "7"
+      },
+      {
+        "start": 8,
+        "end": 9,
+        "line": 1,
+        "text": "8"
+      },
+      {
+        "start": 9,
+        "end": 10,
+        "line": 1,
+        "text": "9"
+      }
+    ]
+  },
+  {
+    "args": [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nend",
+      10,
+      0
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 10,
+        "line": 1,
+        "text": "xxxxxxxxxx"
+      },
+      {
+        "start": 10,
+        "end": 20,
+        "line": 1,
+        "text": "xxxxxxxxxx"
+      },
+      {
+        "start": 20,
+        "end": 30,
+        "line": 1,
+        "text": "xxxxxxxxxx"
+      },
+      {
+        "start": 30,
+        "end": 34,
+        "line": 1,
+        "text": "\nend"
+      }
+    ]
+  },
+  {
+    "args": [
+      "alpha beta\ngamma delta\nepsilon",
+      9,
+      3
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "start": 0,
+        "end": 9,
+        "line": 1,
+        "text": "alpha bet"
+      },
+      {
+        "start": 6,
+        "end": 15,
+        "line": 1,
+        "text": "beta\ngamm"
+      },
+      {
+        "start": 12,
+        "end": 21,
+        "line": 2,
+        "text": "amma delt"
+      },
+      {
+        "start": 18,
+        "end": 27,
+        "line": 2,
+        "text": "elta\nepsi"
+      },
+      {
+        "start": 24,
+        "end": 30,
+        "line": 3,
+        "text": "psilon"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {"args": [{}], "kwargs": {}, "expected": {}},
+  {"args": [{"x": 1, "y": "two"}], "kwargs": {}, "expected": {"x": 1, "y": "two"}},
+  {"args": [{"server": {"host": "localhost", "port": 8080}}], "kwargs": {}, "expected": {"server.host": "localhost", "server.port": 8080}},
+  {"args": [{"a": {"b": {"c": {"d": 4}}}, "e": 5}], "kwargs": {}, "expected": {"a.b.c.d": 4, "e": 5}},
+  {"args": [{"opts": {}, "name": "n"}], "kwargs": {}, "expected": {"opts": {}, "name": "n"}},
+  {"args": [{"outer": {"inner": {}}}], "kwargs": {}, "expected": {"outer.inner": {}}},
+  {"args": [{"db": {"user": "u", "pass": null}, "debug": false}], "kwargs": {}, "expected": {"db.user": "u", "db.pass": null, "debug": false}},
+  {"args": [{"items": [{"k": 1}, {"k": 2}], "meta": {"count": 2}}], "kwargs": {}, "expected": {"items": [{"k": 1}, {"k": 2}], "meta.count": 2}},
+  {"args": [{"a": {"b": 1, "c": {"d": 2}}}], "kwargs": {"separator": "/"}, "expected": {"a/b": 1, "a/c/d": 2}},
+  {"args": [{"top": {"mid": {"low": true}}}, "__"], "kwargs": {}, "expected": {"top__mid__low": true}},
+  {"args": [{"k1": {"k2": [1, 2, {"k3": 3}]}, "z": 0.5}], "kwargs": {}, "expected": {"k1.k2": [1, 2, {"k3": 3}], "z": 0.5}},
+  {"args": [{"m": {"n": {"o": 1, "p": {}}, "q": "r"}, "s": {"t": null}}], "kwargs": {}, "expected": {"m.n.o": 1, "m.n.p": {}, "m.q": "r", "s.t": null}}
+]

@@ -1,0 +1,10 @@
+id = "regional_invoice_total_eur"
+split = "search"
+difficulty = "medium"
+theme = "finance"
+question = """
+Following the finance reporting rules in the notes, what was the total invoiced to Nordic customers \
+in Q3 2026 (invoices issued from July 1 to September 30, 2026), in euros? Round to two decimal places.
+"""
+answers = ["295556.39"]
+numeric = true

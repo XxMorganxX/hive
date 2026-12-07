@@ -1,0 +1,62 @@
+{
+  "root": {
+    "level": "DEBUG"
+  },
+  "loggers": {
+    "app": null,
+    "app.audit": null,
+    "app.auth.tokens": {
+      "handlers": [
+        "console"
+      ]
+    },
+    "app.billing": {
+      "level": "DEBUG"
+    },
+    "app.billing.invoices": {
+      "level": "WARNING"
+    },
+    "app.db": {
+      "level": "DEBUG"
+    },
+    "app.debugtools": {
+      "level": "DEBUG",
+      "handlers": [
+        "console"
+      ]
+    },
+    "app.featureflags": {
+      "level": "DEBUG"
+    },
+    "app.graphql.resolvers": {
+      "handlers": [
+        "console"
+      ]
+    },
+    "app.http.access": {
+      "level": "ERROR"
+    },
+    "app.notifications": null,
+    "app.queue": {
+      "level": "DEBUG"
+    },
+    "app.queue.publisher": {
+      "level": "DEBUG"
+    },
+    "app.reports": {
+      "level": "DEBUG"
+    },
+    "app.uploads": {
+      "level": "DEBUG"
+    },
+    "vendor.botocore": {
+      "level": "ERROR"
+    },
+    "vendor.celery": null
+  },
+  "handlers": {
+    "json_file": {
+      "path": "/var/log/app-staging/app.jsonl"
+    }
+  }
+}

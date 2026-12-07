@@ -1,0 +1,30 @@
+id = "unescape_string"
+split = "validation"
+difficulty = "medium"
+theme = "escapes_patterns"
+function = "unescape_string"
+description = """
+`unescape_string(text: str) -> str` decodes backslash escape sequences in a string.
+
+Scan the text left to right. Characters other than a backslash are copied unchanged, including any \
+non-ASCII character. A backslash starts an escape, decoded by the characters after it:
+
+| escape | result |
+|---|---|
+| `\\n` | newline (code point 10) |
+| `\\t` | tab (code point 9) |
+| `\\r` | carriage return (code point 13) |
+| `\\\\` | one backslash |
+| `\\"` | `"` |
+| `\\'` | `'` |
+| `\\x` followed by exactly two hex digits | the character with that code point, e.g. `\\x41` is `A` |
+| `\\u` followed by exactly four hex digits | the character with that code point, e.g. `\\u00e9` is `é` |
+
+Hex digits are `0`-`9`, `a`-`f` and `A`-`F`. Only those two or four characters are read; any characters \
+after them are ordinary text.
+
+Anything else after a backslash is not an escape: the backslash is copied to the output as a literal \
+backslash and scanning continues with the very next character as ordinary text. That covers an unknown \
+letter (`\\q` stays `\\q`), sequences other languages define but this one does not (such as `\\b`, `\\0` \
+or `\\a`), a `\\x` or `\\u` without enough hex digits after it, and a backslash at the very end of the text.
+"""

@@ -1,0 +1,80 @@
+2026-11-01T03:00:23Z pgbackrest run=pg-staging-0001 event=start type=full
+2026-11-01T03:22:23Z pgbackrest run=pg-staging-0001 event=end status=ok size_mb=3829
+2026-11-01T15:00:21Z pgbackrest run=pg-staging-0002 event=start type=incr
+2026-11-01T16:08:21Z pgbackrest run=pg-staging-0002 event=end status=ok size_mb=5588
+2026-11-02T03:00:39Z pgbackrest run=pg-staging-0003 event=start type=incr
+2026-11-02T04:22:39Z pgbackrest run=pg-staging-0003 event=end status=ok size_mb=4881
+2026-11-02T15:00:19Z pgbackrest run=pg-staging-0004 event=start type=incr
+2026-11-02T16:07:19Z pgbackrest run=pg-staging-0004 event=end status=ok size_mb=2936
+2026-11-03T03:00:25Z pgbackrest run=pg-staging-0005 event=start type=incr
+2026-11-03T04:09:25Z pgbackrest run=pg-staging-0005 event=end status=ok size_mb=2501
+2026-11-03T15:00:00Z pgbackrest run=pg-staging-0006 event=start type=incr
+2026-11-03T15:22:00Z pgbackrest run=pg-staging-0006 event=end status=ok size_mb=3174
+2026-11-04T03:00:17Z pgbackrest run=pg-staging-0007 event=start type=incr
+2026-11-04T03:53:17Z pgbackrest run=pg-staging-0007 event=end status=ok size_mb=1971
+2026-11-04T15:00:20Z pgbackrest run=pg-staging-0008 event=start type=full
+2026-11-04T15:54:20Z pgbackrest run=pg-staging-0008 event=end status=ok size_mb=7268
+2026-11-05T03:00:02Z pgbackrest run=pg-staging-0009 event=start type=incr
+2026-11-05T03:26:02Z pgbackrest run=pg-staging-0009 event=end status=failed error="connection reset by peer"
+2026-11-05T15:00:21Z pgbackrest run=pg-staging-0010 event=start type=incr
+2026-11-05T16:34:21Z pgbackrest run=pg-staging-0010 event=end status=ok size_mb=8933
+2026-11-06T03:00:12Z pgbackrest run=pg-staging-0011 event=start type=incr
+2026-11-06T04:21:12Z pgbackrest run=pg-staging-0011 event=end status=ok size_mb=4742
+2026-11-06T15:00:16Z pgbackrest run=pg-staging-0012 event=start type=incr
+2026-11-06T15:50:16Z pgbackrest run=pg-staging-0012 event=end status=ok size_mb=6920
+2026-11-07T03:00:10Z pgbackrest run=pg-staging-0013 event=start type=incr
+2026-11-07T04:14:10Z pgbackrest run=pg-staging-0013 event=end status=ok size_mb=8514
+2026-11-07T15:00:34Z pgbackrest run=pg-staging-0014 event=start type=incr
+2026-11-07T15:53:34Z pgbackrest run=pg-staging-0014 event=end status=ok size_mb=4014
+2026-11-08T03:00:15Z pgbackrest run=pg-staging-0015 event=start type=full
+2026-11-08T04:23:15Z pgbackrest run=pg-staging-0015 event=end status=ok size_mb=7931
+2026-11-08T15:00:32Z pgbackrest run=pg-staging-0016 event=start type=incr
+2026-11-08T15:27:32Z pgbackrest run=pg-staging-0016 event=end status=ok size_mb=8415
+2026-11-09T03:00:02Z pgbackrest run=pg-staging-0017 event=start type=incr
+2026-11-09T04:16:02Z pgbackrest run=pg-staging-0017 event=end status=failed error="repository locked"
+2026-11-09T15:00:41Z pgbackrest run=pg-staging-0018 event=start type=incr
+2026-11-09T16:18:41Z pgbackrest run=pg-staging-0018 event=end status=ok size_mb=4543
+2026-11-10T03:00:12Z pgbackrest run=pg-staging-0019 event=start type=incr
+2026-11-10T03:32:12Z pgbackrest run=pg-staging-0019 event=end status=failed error="no space left on device"
+2026-11-10T15:00:45Z pgbackrest run=pg-staging-0020 event=start type=incr
+2026-11-10T15:39:45Z pgbackrest run=pg-staging-0020 event=end status=ok size_mb=5938
+2026-11-11T03:00:05Z pgbackrest run=pg-staging-0021 event=start type=incr
+2026-11-11T04:30:05Z pgbackrest run=pg-staging-0021 event=end status=ok size_mb=3993
+2026-11-11T15:00:18Z pgbackrest run=pg-staging-0022 event=start type=full
+2026-11-11T16:00:18Z pgbackrest run=pg-staging-0022 event=end status=failed error="snapshot timeout"
+2026-11-12T03:00:09Z pgbackrest run=pg-staging-0023 event=start type=incr
+2026-11-12T04:18:09Z pgbackrest run=pg-staging-0023 event=end status=ok size_mb=918
+2026-11-12T15:00:00Z pgbackrest run=pg-staging-0024 event=start type=incr
+2026-11-12T15:51:00Z pgbackrest run=pg-staging-0024 event=end status=failed error="snapshot timeout"
+2026-11-13T03:00:05Z pgbackrest run=pg-staging-0025 event=start type=incr
+2026-11-13T04:05:05Z pgbackrest run=pg-staging-0025 event=end status=ok size_mb=7456
+2026-11-13T15:00:28Z pgbackrest run=pg-staging-0026 event=start type=incr
+2026-11-13T16:34:28Z pgbackrest run=pg-staging-0026 event=end status=ok size_mb=8803
+2026-11-14T03:00:26Z pgbackrest run=pg-staging-0027 event=start type=incr
+2026-11-14T03:35:26Z pgbackrest run=pg-staging-0027 event=end status=ok size_mb=811
+2026-11-14T15:00:31Z pgbackrest run=pg-staging-0028 event=start type=incr
+2026-11-14T15:34:31Z pgbackrest run=pg-staging-0028 event=end status=failed error="repository locked"
+2026-11-15T03:00:11Z pgbackrest run=pg-staging-0029 event=start type=full
+2026-11-15T04:22:11Z pgbackrest run=pg-staging-0029 event=end status=ok size_mb=3765
+2026-11-15T15:00:25Z pgbackrest run=pg-staging-0030 event=start type=incr
+2026-11-15T16:05:25Z pgbackrest run=pg-staging-0030 event=end status=ok size_mb=8012
+2026-11-16T03:00:06Z pgbackrest run=pg-staging-0031 event=start type=incr
+2026-11-16T03:18:06Z pgbackrest run=pg-staging-0031 event=end status=ok size_mb=1116
+2026-11-16T15:00:10Z pgbackrest run=pg-staging-0032 event=start type=incr
+2026-11-16T15:54:10Z pgbackrest run=pg-staging-0032 event=end status=ok size_mb=5812
+2026-11-17T03:00:10Z pgbackrest run=pg-staging-0033 event=start type=incr
+2026-11-17T04:26:10Z pgbackrest run=pg-staging-0033 event=end status=failed error="snapshot timeout"
+2026-11-17T15:00:40Z pgbackrest run=pg-staging-0034 event=start type=incr
+2026-11-17T15:21:40Z pgbackrest run=pg-staging-0034 event=end status=ok size_mb=2339
+2026-11-18T03:00:12Z pgbackrest run=pg-staging-0035 event=start type=incr
+2026-11-18T03:32:12Z pgbackrest run=pg-staging-0035 event=end status=ok size_mb=2386
+2026-11-18T15:00:08Z pgbackrest run=pg-staging-0036 event=start type=full
+2026-11-18T16:26:08Z pgbackrest run=pg-staging-0036 event=end status=failed error="permission denied on /srv/data"
+2026-11-19T03:00:45Z pgbackrest run=pg-staging-0037 event=start type=incr
+2026-11-19T03:55:45Z pgbackrest run=pg-staging-0037 event=end status=ok size_mb=1033
+2026-11-19T15:00:23Z pgbackrest run=pg-staging-0038 event=start type=incr
+2026-11-19T16:18:23Z pgbackrest run=pg-staging-0038 event=end status=ok size_mb=5449
+2026-11-20T03:00:43Z pgbackrest run=pg-staging-0039 event=start type=incr
+2026-11-20T04:23:43Z pgbackrest run=pg-staging-0039 event=end status=failed error="repository locked"
+2026-11-20T15:00:36Z pgbackrest run=pg-staging-0040 event=start type=incr
+2026-11-20T15:50:36Z pgbackrest run=pg-staging-0040 event=end status=failed error="connection reset by peer"

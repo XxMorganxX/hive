@@ -1,0 +1,10 @@
+id = "ledger_function_code_owner"
+split = "search"
+difficulty = "easy"
+theme = "code"
+question = """
+Which team is the code owner, for review purposes, of the file that defines the function `reconcile_ledger`? \
+Give the team handle exactly as written in the repository's code-owners file.
+"""
+answers = ["@acme/ledger-ops", "acme/ledger-ops"]
+numeric = false

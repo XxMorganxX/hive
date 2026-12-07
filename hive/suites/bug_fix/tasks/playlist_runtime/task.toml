@@ -1,0 +1,15 @@
+id = "playlist_runtime"
+split = "validation"
+difficulty = "easy"
+theme = "parsing"
+entry = "playlist.py"
+function = "playlist_summary"
+symptom = """
+The playlist screen shows absurd running times. A short playlist of pop songs, each about four \
+minutes long, was reported as running for more than ten hours, and the "longest track" it named was \
+not the longest one. Playlists whose track lengths are all written with hours (like `1:02:45`) are \
+summarized correctly.
+
+Make `playlist_summary` report the right total and longest track for every playlist, whichever way \
+the track lengths are written.
+"""

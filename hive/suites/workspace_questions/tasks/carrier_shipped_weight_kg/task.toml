@@ -1,0 +1,10 @@
+id = "carrier_shipped_weight_kg"
+split = "validation"
+difficulty = "medium"
+theme = "records"
+question = """
+Following the shipment reporting notes, what total weight did Northwind Freight ship in March 2026? \
+Give it in kilograms, rounded to one decimal place.
+"""
+answers = ["59690.9"]
+numeric = true

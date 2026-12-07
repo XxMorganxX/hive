@@ -1,0 +1,638 @@
+[
+  {
+    "args": [
+      [
+        [
+          540,
+          "maya",
+          "in"
+        ],
+        [
+          1020,
+          "maya",
+          "out"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "maya": 480
+      },
+      "sessions": {
+        "maya": 1
+      },
+      "longest": [
+        "maya",
+        540,
+        1020
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          480,
+          "omar",
+          "in"
+        ],
+        [
+          500,
+          "lena",
+          "in"
+        ],
+        [
+          720,
+          "omar",
+          "out"
+        ],
+        [
+          990,
+          "lena",
+          "out"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "lena": 490,
+        "omar": 240
+      },
+      "sessions": {
+        "lena": 1,
+        "omar": 1
+      },
+      "longest": [
+        "lena",
+        500,
+        990
+      ]
+    }
+  },
+  {
+    "args": [
+      [],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {},
+      "sessions": {},
+      "longest": null
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          600,
+          "ivo",
+          "in"
+        ]
+      ],
+      1200
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "ivo": 600
+      },
+      "sessions": {
+        "ivo": 1
+      },
+      "longest": [
+        "ivo",
+        600,
+        1200
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          300,
+          "kai",
+          "out"
+        ],
+        [
+          310,
+          "kai",
+          "in"
+        ],
+        [
+          320,
+          "kai",
+          "in"
+        ],
+        [
+          400,
+          "kai",
+          "out"
+        ],
+        [
+          410,
+          "kai",
+          "out"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "kai": 90
+      },
+      "sessions": {
+        "kai": 1
+      },
+      "longest": [
+        "kai",
+        310,
+        400
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          100,
+          "ana",
+          "in"
+        ],
+        [
+          200,
+          "bo",
+          "in"
+        ],
+        [
+          300,
+          "ana",
+          "out"
+        ],
+        [
+          400,
+          "bo",
+          "out"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "ana": 200,
+        "bo": 200
+      },
+      "sessions": {
+        "ana": 1,
+        "bo": 1
+      },
+      "longest": [
+        "ana",
+        100,
+        300
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          1020,
+          "maya",
+          "out"
+        ],
+        [
+          780,
+          "maya",
+          "in"
+        ],
+        [
+          540,
+          "maya",
+          "in"
+        ],
+        [
+          700,
+          "maya",
+          "out"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "maya": 400
+      },
+      "sessions": {
+        "maya": 2
+      },
+      "longest": [
+        "maya",
+        780,
+        1020
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          990,
+          "lena",
+          "out"
+        ],
+        [
+          720,
+          "omar",
+          "out"
+        ],
+        [
+          500,
+          "lena",
+          "in"
+        ],
+        [
+          480,
+          "omar",
+          "in"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "lena": 490,
+        "omar": 240
+      },
+      "sessions": {
+        "lena": 1,
+        "omar": 1
+      },
+      "longest": [
+        "lena",
+        500,
+        990
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          900,
+          "rui",
+          "out"
+        ],
+        [
+          800,
+          "rui",
+          "in"
+        ],
+        [
+          610,
+          "rui",
+          "out"
+        ],
+        [
+          600,
+          "rui",
+          "in"
+        ],
+        [
+          1300,
+          "rui",
+          "in"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "rui": 250
+      },
+      "sessions": {
+        "rui": 3
+      },
+      "longest": [
+        "rui",
+        1300,
+        1440
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          840,
+          "zoe",
+          "out"
+        ],
+        [
+          480,
+          "zoe",
+          "in"
+        ],
+        [
+          840,
+          "zoe",
+          "in"
+        ],
+        [
+          1000,
+          "zoe",
+          "out"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "zoe": 520
+      },
+      "sessions": {
+        "zoe": 2
+      },
+      "longest": [
+        "zoe",
+        480,
+        840
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          480,
+          "sam",
+          "in"
+        ],
+        [
+          610,
+          "sam",
+          "in"
+        ],
+        [
+          610,
+          "sam",
+          "out"
+        ]
+      ],
+      1080
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "sam": 600
+      },
+      "sessions": {
+        "sam": 2
+      },
+      "longest": [
+        "sam",
+        610,
+        1080
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          60,
+          "eli",
+          "in"
+        ],
+        [
+          90,
+          "eli",
+          "in"
+        ],
+        [
+          90,
+          "eli",
+          "out"
+        ],
+        [
+          150,
+          "eli",
+          "out"
+        ],
+        [
+          120,
+          "dan",
+          "in"
+        ]
+      ],
+      600
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "dan": 480,
+        "eli": 90
+      },
+      "sessions": {
+        "dan": 1,
+        "eli": 2
+      },
+      "longest": [
+        "dan",
+        120,
+        600
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          300,
+          "ben",
+          "in"
+        ],
+        [
+          300,
+          "amy",
+          "out"
+        ],
+        [
+          100,
+          "amy",
+          "in"
+        ],
+        [
+          500,
+          "ben",
+          "out"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "amy": 200,
+        "ben": 200
+      },
+      "sessions": {
+        "amy": 1,
+        "ben": 1
+      },
+      "longest": [
+        "amy",
+        100,
+        300
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          200,
+          "fay",
+          "in"
+        ],
+        [
+          400,
+          "gil",
+          "out"
+        ],
+        [
+          200,
+          "gil",
+          "in"
+        ],
+        [
+          400,
+          "fay",
+          "out"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "fay": 200,
+        "gil": 200
+      },
+      "sessions": {
+        "fay": 1,
+        "gil": 1
+      },
+      "longest": [
+        "fay",
+        200,
+        400
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          700,
+          "tom",
+          "out"
+        ],
+        [
+          650,
+          "uma",
+          "in"
+        ],
+        [
+          700,
+          "tom",
+          "in"
+        ],
+        [
+          300,
+          "tom",
+          "in"
+        ],
+        [
+          900,
+          "uma",
+          "out"
+        ],
+        [
+          1000,
+          "tom",
+          "out"
+        ],
+        [
+          650,
+          "uma",
+          "out"
+        ]
+      ],
+      1440
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "tom": 700,
+        "uma": 250
+      },
+      "sessions": {
+        "tom": 2,
+        "uma": 1
+      },
+      "longest": [
+        "tom",
+        300,
+        700
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          45,
+          "kim",
+          "in"
+        ],
+        [
+          30,
+          "kim",
+          "out"
+        ],
+        [
+          15,
+          "kim",
+          "in"
+        ]
+      ],
+      120
+    ],
+    "kwargs": {},
+    "expected": {
+      "minutes": {
+        "kim": 90
+      },
+      "sessions": {
+        "kim": 2
+      },
+      "longest": [
+        "kim",
+        45,
+        120
+      ]
+    }
+  }
+]

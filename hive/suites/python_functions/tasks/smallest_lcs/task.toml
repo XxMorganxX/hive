@@ -1,0 +1,19 @@
+id = "smallest_lcs"
+split = "search"
+difficulty = "hard"
+theme = "text"
+function = "smallest_lcs"
+description = """
+`smallest_lcs(a: str, b: str) -> str` returns a longest common subsequence of two strings, choosing the \
+alphabetically smallest one when there are several.
+
+A subsequence of a string is what remains after deleting zero or more of its characters, keeping the rest in \
+their original order (they need not be adjacent). A common subsequence of `a` and `b` is a string that is a \
+subsequence of both. Comparison is case-sensitive: `"A"` and `"a"` are different characters.
+
+Among all common subsequences of the greatest possible length, return the smallest by ordinary Python string \
+comparison (`<` on `str`, which compares by Unicode code point, so `"B" < "a"`). For example, the longest \
+common subsequences of `"ba"` and `"ab"` are `"a"` and `"b"`, so the answer is `"a"`. If the strings share no \
+character (including when either is empty), return the empty string `""`. Each input is at most 60 characters \
+long.
+"""

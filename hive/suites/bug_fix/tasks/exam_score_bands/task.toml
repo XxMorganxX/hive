@@ -1,0 +1,14 @@
+id = "exam_score_bands"
+split = "search"
+difficulty = "medium"
+theme = "ordering_boundaries"
+entry = "bands.py"
+function = "band_report"
+symptom = """
+A teacher checked the band report for a test by hand and the numbers don't match. On a test with a "Merit" band \
+from 65 to 79 and a pass mark of 65, a student who scored exactly 65 was not counted in the Merit band and was \
+not counted as having passed either. Some reports also show students as unbanded although their score is inside one of the bands. \
+Scores that are not equal to a band's lower limit or to the pass mark seem to be handled correctly.
+
+Bands and the pass mark are inclusive, as the documentation says.
+"""

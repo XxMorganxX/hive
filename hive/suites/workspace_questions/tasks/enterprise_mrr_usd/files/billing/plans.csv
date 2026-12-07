@@ -1,0 +1,11 @@
+plan_code,plan_name,billing_period,price_per_seat,currency
+TEAM-M,Team,monthly,14.00,USD
+TEAM-A,Team,annual,144.00,USD
+BIZ-M,Business,monthly,32.00,USD
+BIZ-A,Business,annual,336.00,USD
+BIZ-EU-M,Business (EU),monthly,29.00,EUR
+BIZ-EU-A,Business (EU),annual,312.00,EUR
+ENT-M,Enterprise,monthly,58.00,USD
+ENT-A,Enterprise,annual,624.00,USD
+ENT-EU-A,Enterprise (EU),annual,570.00,EUR
+ENT-UK-A,Enterprise (UK),annual,492.00,GBP

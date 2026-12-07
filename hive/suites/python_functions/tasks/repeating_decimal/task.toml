@@ -1,0 +1,20 @@
+id = "repeating_decimal"
+split = "heldout"
+difficulty = "medium"
+theme = "numbers_money"
+function = "repeating_decimal"
+description = """
+`repeating_decimal(numerator: int, denominator: int) -> str` writes the fraction `numerator / denominator` \
+exactly in decimal notation, putting a repeating part in parentheses.
+
+Both arguments are integers and `denominator` is never 0; either may be negative. The output is:
+
+- a `-` sign when the value is negative, and no sign otherwise (a zero value is `"0"`, never `"-0"`);
+- the integer part of the absolute value, with no leading zeros other than a single `0`;
+- when the value is not a whole number: a `.` and then the fractional digits. If the expansion terminates, \
+write all its digits, which never end in `0`. If it repeats, write the digits before the repeating block, \
+then the repeating block in parentheses. The repeating block is the shortest one possible and starts as \
+early as possible, so one ninth is `"0.(1)"`, not `"0.(11)"` or `"0.1(1)"`.
+
+For example, `1/4` is `"0.25"`, `5/1` is `"5"`, `-5/3` is `"-1.(6)"` and `1/12` is `"0.08(3)"`.
+"""

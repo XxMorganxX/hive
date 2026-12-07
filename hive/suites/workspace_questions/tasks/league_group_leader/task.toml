@@ -1,0 +1,10 @@
+id = "league_group_leader"
+split = "search"
+difficulty = "hard"
+theme = "records"
+question = """
+Which team finished first in group B of the 2026 group stage under the competition rules? Answer with \
+the team's name exactly as written in teams.json.
+"""
+answers = ["Oakhurst Celtic"]
+numeric = false

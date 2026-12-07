@@ -1,0 +1,14 @@
+id = "forum_thread_pager"
+split = "heldout"
+difficulty = "easy"
+theme = "ordering_boundaries"
+entry = "pager.py"
+function = "pager_links"
+symptom = """
+Readers of long forum threads can't jump ahead as far as they can jump back. On page 10 of a \
+30-page thread, with the usual two pages either side of the current one, the page links read \
+`1 ... 8 9 10 11 ... 30`: page 12 has no link, although pages 8 and 9, two before the current page, \
+do. Near the end of a thread the links look right.
+
+The page links must follow the rules in the code's documentation for every page of every thread.
+"""

@@ -1,0 +1,7 @@
+id = "incident_error_count"
+split = "search"
+difficulty = "medium"
+theme = "logs"
+question = "How many ERROR lines did the payments service log during the incident window defined in the incident review notes?"
+answers = ["29"]
+numeric = true

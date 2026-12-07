@@ -1,0 +1,15 @@
+id = "recipe_scaler"
+split = "search"
+difficulty = "easy"
+theme = "money_numbers"
+entry = "scaler.py"
+function = "scale_recipe"
+symptom = """
+The recipe app's "change servings" button gives nonsense amounts. Taking a stew recipe written for 4 and \
+asking for 10 servings gives only twice the original amounts, and asking for 3 servings lists zero of every \
+ingredient. Doubling or tripling a recipe works, and so does asking for the number of servings the \
+recipe was written for.
+
+Amounts should scale in proportion to the number of servings, as the docstring of `scale_recipe` describes, \
+for any positive number of servings.
+"""

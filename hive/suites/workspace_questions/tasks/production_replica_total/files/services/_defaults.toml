@@ -1,0 +1,7 @@
+# Deploy settings every service gets unless its own file or the environment says otherwise.
+
+[deploy]
+replicas = 2
+cpu_millicores = 500
+memory_mb = 512
+max_surge = 1

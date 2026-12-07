@@ -1,0 +1,7 @@
+id = "api_sla_downtime"
+split = "heldout"
+difficulty = "hard"
+theme = "logs"
+question = "Under the availability policy, how many minutes of API downtime were there in October 2026? Round the total down to a whole number of minutes."
+answers = ["297"]
+numeric = true

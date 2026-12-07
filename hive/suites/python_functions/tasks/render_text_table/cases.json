@@ -1,0 +1,15 @@
+[
+  {"args": [["name"], []], "kwargs": {}, "expected": "name\n----"},
+  {"args": [["a", "b"], [["x", "y"]]], "kwargs": {}, "expected": "a | b\n--+--\nx | y"},
+  {"args": [["city", "pop"], [["Oslo", 709000], ["Rome", 2873000], ["Bern", 134000]]], "kwargs": {}, "expected": "city |     pop\n-----+--------\nOslo |  709000\nRome | 2873000\nBern |  134000"},
+  {"args": [["product", "price"], [["pen", 1.5], ["notebook", 12.0], ["ink", 0.333]]], "kwargs": {}, "expected": "product  | price\n---------+------\npen      |  1.50\nnotebook | 12.00\nink      |  0.33"},
+  {"args": [["id", "note"], [[1, "first"], [22, null], [333, "third"]]], "kwargs": {}, "expected": " id | note\n----+------\n  1 | first\n 22 |\n333 | third"},
+  {"args": [["k", "v", "w"], [["a"], ["bb", 1], ["ccc", 2, "z"]]], "kwargs": {}, "expected": "k   | v | w\n----+---+--\na   |   |\nbb  | 1 |\nccc | 2 | z"},
+  {"args": [["x", "empty"], [[1, null], [2, null]]], "kwargs": {}, "expected": "x | empty\n--+------\n1 |\n2 |"},
+  {"args": [["mixed", "n"], [["7", 7], [8, -8]]], "kwargs": {}, "expected": "mixed |  n\n------+---\n7     |  7\n8     | -8"},
+  {"args": [["delta"], [[-3], [10], [-1.25]]], "kwargs": {}, "expected": "delta\n-----\n   -3\n   10\n-1.25"},
+  {"args": [["long header", "s"], [[5, "t"]]], "kwargs": {}, "expected": "long header | s\n------------+--\n          5 | t"},
+  {"args": [["left", "right"], [["", 0], [null, 0.0]]], "kwargs": {}, "expected": "left | right\n-----+------\n     |     0\n     |  0.00"},
+  {"args": [["a", "b", "c"], [[null, null, null]]], "kwargs": {}, "expected": "a | b | c\n--+---+--\n  |   |"},
+  {"args": [["code", "label", "amount"], [["X1", "alpha", 3], ["Y22", "", 4.4], ["Z", "gamma ray", null], ["W", "b", 1000]]], "kwargs": {}, "expected": "code | label     | amount\n-----+-----------+-------\nX1   | alpha     |      3\nY22  |           |   4.40\nZ    | gamma ray |\nW    | b         |   1000"}
+]

@@ -1,0 +1,7 @@
+id = "vendored_mit_license_count"
+split = "validation"
+difficulty = "easy"
+theme = "code"
+question = "How many of the third-party libraries that the CLI currently vendors are distributed under the MIT License?"
+answers = ["8"]
+numeric = true

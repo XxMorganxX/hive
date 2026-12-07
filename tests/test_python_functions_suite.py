@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import signal
 import time
 from pathlib import Path
@@ -13,6 +14,7 @@ import pytest
 import hive.suites.python_functions as python_functions_package
 from hive.contracts import SPLITS, AgentResult, Suite, Usage
 from hive.suites.python_functions import PythonFunctionsSuite
+from hive.suites.task_checks import split_problems
 
 SHIPPED_TASKS_DIR = Path(python_functions_package.__file__).parent / "tasks"
 COMPLETED = AgentResult(status="completed", final_text="done", usage=Usage(), wall_clock_s=1.0)
@@ -50,10 +52,15 @@ def test_suite_satisfies_the_suite_protocol(suite):
     assert suite.name == "python_functions"
 
 
-def test_ships_four_search_tasks_and_two_heldout_tasks(suite):
-    assert len(suite.tasks("search")) == 4
-    assert len(suite.tasks("heldout")) == 2
-    assert suite.tasks("validation") == []
+def test_every_shipped_task_has_a_difficulty(suite):
+    assert {suite.difficulty(task.id) for task in all_tasks(suite)} <= {"easy", "medium", "hard"}
+
+
+def test_shipped_splits_are_final_and_stratified_by_difficulty(suite):
+    # The plan's sizes, written out here rather than read from task_checks, so a change to the
+    # shared target can't silently change what this suite promises.
+    assert {split: len(suite.tasks(split)) for split in SPLITS} == {"search": 30, "validation": 8, "heldout": 12}
+    assert split_problems("python_functions") == []
 
 
 def test_splits_are_disjoint_by_task_id(suite):
@@ -81,8 +88,14 @@ def test_instruction_names_the_function_and_the_solution_file(suite, slugify_tas
 
 
 def test_instruction_has_no_unrendered_placeholders(suite):
+    # Descriptions may contain "$" themselves (expand_variables specifies `$NAME`), so look for
+    # the template's own placeholders rather than any dollar sign.
+    template = (Path(python_functions_package.__file__).parent / "instruction_template.md").read_text()
+    placeholders = set(re.findall(r"\$\{?([A-Za-z_][A-Za-z0-9_]*)", template))
+    assert placeholders == {"function_name", "description"}
     for task in all_tasks(suite):
-        assert "$" not in task.instruction
+        for name in placeholders:
+            assert f"${name}" not in task.instruction and f"${{{name}}}" not in task.instruction, task.id
 
 
 def test_describe_mentions_no_function_name_or_task_id(suite):
@@ -101,23 +114,8 @@ def test_metric_is_the_mean_fraction_of_hidden_cases_passed(suite):
     assert metric.description.strip()
 
 
-# ---------------------------------------------------------------- P2 checks on every shipped task
-
-
-@pytest.mark.parametrize("task_id", sorted(p.name for p in SHIPPED_TASKS_DIR.iterdir() if p.is_dir()))
-def test_reference_solution_grades_one(suite, task_id, tmp_path):
-    task = task_by_id(suite, task_id)
-    reference = (SHIPPED_TASKS_DIR / task_id / "reference.py").read_text()
-    grade = grade_solution(suite, task, reference, tmp_path / "work")
-    assert grade.reward == 1.0, grade.detail
-
-
-@pytest.mark.parametrize("task_id", sorted(p.name for p in SHIPPED_TASKS_DIR.iterdir() if p.is_dir()))
-def test_untouched_stub_grades_zero(suite, task_id, tmp_path):
-    task = task_by_id(suite, task_id)
-    grade = grade_solution(suite, task, task.workspace_files["solution.py"], tmp_path / "work")
-    assert grade.reward == 0.0
-    assert "NotImplementedError" in grade.detail
+# The P2 checks on every shipped task (reference scores 1.0, stub scores 0, no leaks) run in
+# test_suite_tasks.py through hive/suites/task_checks.py, the same code as scripts/check-suite-tasks.py.
 
 
 # ---------------------------------------------------------------- grading behaviour
@@ -277,6 +275,16 @@ def test_grading_leaves_the_workdir_untouched_and_never_copies_cases_into_it(sui
     assert (workdir / "solution.py").read_text() == reference
 
 
+def test_a_symlinked_solution_is_refused_not_followed(suite, slugify_task, tmp_path):
+    # On the container backend the agent could point solution.py at a host file such as reference.py.
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    (workdir / "solution.py").symlink_to(SHIPPED_TASKS_DIR / "slugify" / "reference.py")
+    grade = suite.grade(slugify_task, COMPLETED, workdir)
+    assert grade.reward == 0.0
+    assert "symbolic link" in grade.detail
+
+
 def test_grading_an_unknown_task_raises(suite, slugify_task, tmp_path):
     from hive.contracts import Task
 
@@ -297,17 +305,42 @@ def test_rejects_a_non_positive_or_non_numeric_timeout(bad_timeout):
 # ---------------------------------------------------------------- task data validation
 
 
-def write_task(tasks_dir: Path, task_id: str, split: str = "search", cases=None, toml_id: str | None = None):
+def write_task(tasks_dir: Path, task_id: str, split: str = "search", cases=None, toml_id: str | None = None,
+               theme: str | None = "numbers_money"):  # fmt: skip
     task_dir = tasks_dir / task_id
     task_dir.mkdir(parents=True)
+    theme_line = "" if theme is None else f'theme = "{theme}"\n'
     (task_dir / "task.toml").write_text(
-        f'id = "{toml_id or task_id}"\nsplit = "{split}"\nfunction = "double"\ndescription = "Return twice x."\n'
+        f'id = "{toml_id or task_id}"\nsplit = "{split}"\n{theme_line}'
+        'function = "double"\ndescription = "Return twice x."\n'
     )
     (task_dir / "stub.py").write_text("def double(x):\n    raise NotImplementedError\n")
     (task_dir / "reference.py").write_text("def double(x):\n    return 2 * x\n")
     cases = [{"args": [2], "kwargs": {}, "expected": 4}] if cases is None else cases
     (task_dir / "cases.json").write_text(json.dumps(cases))
     return task_dir
+
+
+def test_difficulty_is_optional_but_must_be_known(tmp_path):
+    task_dir = write_task(tmp_path, "double")
+    assert PythonFunctionsSuite({"tasks_dir": str(tmp_path)}).difficulty("double") is None
+    (task_dir / "task.toml").write_text((task_dir / "task.toml").read_text() + 'difficulty = "brutal"\n')
+    with pytest.raises(ValueError, match="difficulty"):
+        PythonFunctionsSuite({"tasks_dir": str(tmp_path)})
+
+
+@pytest.mark.parametrize(("theme", "message"), [(None, "'theme' is required"), ("maths", "theme 'maths'")])
+def test_theme_is_required_and_must_be_one_of_the_suites_themes(tmp_path, theme, message):
+    write_task(tmp_path, "double", theme=theme)
+    with pytest.raises(ValueError, match=message):
+        PythonFunctionsSuite({"tasks_dir": str(tmp_path)})
+
+
+def test_rejects_an_unknown_task_toml_key(tmp_path):
+    task_dir = write_task(tmp_path, "double")
+    (task_dir / "task.toml").write_text((task_dir / "task.toml").read_text() + 'dificulty = "easy"\n')
+    with pytest.raises(ValueError, match="dificulty"):
+        PythonFunctionsSuite({"tasks_dir": str(tmp_path)})
 
 
 def test_loads_a_custom_tasks_dir(tmp_path):

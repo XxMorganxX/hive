@@ -1,0 +1,22 @@
+[
+  {"args": [[["a", "b", 4], ["b", "c", 1], ["a", "c", 7]], "a", "c"], "kwargs": {}, "expected": [5, ["a", "b", "c"]]},
+  {"args": [[["a", "b", 2], ["b", "c", 3], ["a", "c", 5]], "a", "c"], "kwargs": {}, "expected": [5, ["a", "c"]]},
+  {"args": [[["a", "b", 0], ["b", "c", 0], ["a", "c", 0]], "a", "c"], "kwargs": {}, "expected": [0, ["a", "c"]]},
+  {"args": [[["s", "z", 1], ["z", "t", 1], ["s", "m", 1], ["m", "t", 1]], "s", "t"], "kwargs": {}, "expected": [2, ["s", "m", "t"]]},
+  {"args": [[["s", "c", 2], ["c", "x", 2], ["x", "t", 2], ["s", "b", 2], ["b", "y", 2], ["y", "t", 2]], "s", "t"], "kwargs": {}, "expected": [6, ["s", "b", "y", "t"]]},
+  {"args": [[["a", "b", 9], ["a", "b", 2], ["b", "a", 1]], "a", "b"], "kwargs": {}, "expected": [2, ["a", "b"]]},
+  {"args": [[["b", "a", 1]], "a", "b"], "kwargs": {}, "expected": null},
+  {"args": [[], "a", "b"], "kwargs": {}, "expected": null},
+  {"args": [[["a", "b", 1]], "x", "x"], "kwargs": {}, "expected": [0, ["x"]]},
+  {"args": [[["a", "b", 1], ["b", "a", 1]], "a", "a"], "kwargs": {}, "expected": [0, ["a"]]},
+  {"args": [[["a", "b", 0], ["b", "a", 0], ["b", "c", 3]], "a", "c"], "kwargs": {}, "expected": [3, ["a", "b", "c"]]},
+  {"args": [[["a", "b", 0], ["b", "c", 0], ["c", "d", 1], ["a", "d", 1]], "a", "d"], "kwargs": {}, "expected": [1, ["a", "d"]]},
+  {"args": [[["p", "q", 5], ["q", "r", 5], ["p", "r", 11], ["r", "p", 1]], "r", "q"], "kwargs": {}, "expected": [6, ["r", "p", "q"]]},
+  {"args": [[["s", "b", 1], ["b", "t", 2], ["s", "a", 2], ["a", "t", 1]], "s", "t"], "kwargs": {}, "expected": [3, ["s", "a", "t"]]},
+  {"args": [[["s", "m", 0], ["m", "a", 1], ["s", "a", 1]], "s", "a"], "kwargs": {}, "expected": [1, ["s", "a"]]},
+  {"args": [[["barn", "dock", 2], ["yard", "barn", 1], ["farm", "barn", 2], ["yard", "quay", 4], ["dock", "yard", 1], ["shed", "yard", 2], ["quay", "yard", 0], ["quay", "port", 3], ["quay", "dock", 0], ["dock", "kiln", 1], ["depot", "farm", 4], ["port", "dock", 2], ["kiln", "yard", 0], ["dock", "depot", 4], ["port", "depot", 4], ["barn", "yard", 2], ["farm", "barn", 4], ["kiln", "port", 3], ["port", "dock", 3], ["farm", "yard", 2], ["quay", "kiln", 0], ["port", "yard", 1], ["quay", "mill", 3], ["yard", "depot", 1], ["mill", "shed", 1]], "depot", "quay"], "kwargs": {}, "expected": [10, ["depot", "farm", "yard", "quay"]]},
+  {"args": [[["kiln", "barn", 2], ["barn", "port", 2], ["dock", "farm", 3], ["depot", "mill", 2], ["shed", "dock", 2], ["port", "depot", 2], ["quay", "farm", 0], ["kiln", "dock", 3], ["mill", "barn", 3], ["shed", "dock", 0], ["shed", "port", 3], ["port", "yard", 0], ["farm", "quay", 2], ["farm", "depot", 1], ["barn", "kiln", 2], ["depot", "kiln", 1], ["farm", "yard", 1], ["dock", "kiln", 0], ["barn", "dock", 1], ["port", "dock", 1], ["kiln", "dock", 3], ["mill", "dock", 0], ["kiln", "farm", 0], ["quay", "farm", 2], ["mill", "yard", 0], ["shed", "barn", 0], ["mill", "barn", 0], ["kiln", "port", 0], ["farm", "shed", 3], ["quay", "farm", 3]], "mill", "kiln"], "kwargs": {}, "expected": [0, ["mill", "dock", "kiln"]]},
+  {"args": [[["mill", "port", 1], ["kiln", "depot", 0], ["kiln", "farm", 3], ["shed", "dock", 5], ["port", "barn", 0], ["yard", "depot", 4], ["quay", "port", 5], ["kiln", "shed", 5], ["farm", "yard", 1], ["depot", "barn", 1], ["shed", "barn", 6], ["kiln", "farm", 2], ["dock", "mill", 6], ["depot", "shed", 3], ["barn", "farm", 3], ["barn", "shed", 2], ["depot", "mill", 2], ["barn", "farm", 6], ["barn", "shed", 1], ["kiln", "shed", 0]], "yard", "farm"], "kwargs": {}, "expected": [8, ["yard", "depot", "barn", "farm"]]},
+  {"args": [[["dock", "depot", 1], ["yard", "kiln", 0], ["quay", "shed", 1], ["port", "dock", 0], ["mill", "port", 1], ["yard", "dock", 0], ["depot", "yard", 2], ["farm", "quay", 1], ["quay", "kiln", 2], ["port", "mill", 2], ["barn", "mill", 0], ["depot", "port", 1]], "port", "shed"], "kwargs": {}, "expected": null},
+  {"args": [], "kwargs": {"edges": [["home", "work", 10], ["home", "cafe", 3], ["cafe", "work", 7], ["cafe", "park", 2], ["park", "work", 5]], "start": "home", "goal": "work"}, "expected": [10, ["home", "work"]]}
+]

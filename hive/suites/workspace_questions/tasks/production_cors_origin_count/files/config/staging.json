@@ -1,0 +1,16 @@
+{
+  "cors": {
+    "allowed_origins": [
+      "https://app.staging.tidewater.dev",
+      "https://admin.staging.tidewater.dev",
+      "https://qa.tidewater.dev",
+      "https://localhost:3000"
+    ]
+  },
+  "auth": {
+    "issuer": "https://login.staging.tidewater.dev"
+  },
+  "features": {
+    "bulk_export": true
+  }
+}

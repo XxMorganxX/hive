@@ -1,0 +1,15 @@
+{
+  "cors": {
+    "allowed_origins+": [
+      "https://campaign-fall.tidewater.example",
+      "https://help.tidewater.example",
+      "https://m.tidewater.example"
+    ]
+  },
+  "rate_limit": {
+    "anonymous_per_minute": 30
+  },
+  "features": {
+    "bulk_export": true
+  }
+}

@@ -1,0 +1,16 @@
+id = "package_install_plan"
+split = "search"
+difficulty = "medium"
+theme = "ordering_boundaries"
+entry = "installer.py"
+function = "install_plan"
+symptom = """
+Two build machines compare their install plans line by line, and the plans are supposed to be \
+identical and to follow the documented rule: at every step, the alphabetically first package whose \
+dependencies are all installed goes next. For some projects the plan breaks that rule. In one, a \
+package was installed only after an unrelated package with no dependencies, although its own \
+dependency was already installed by then and its name comes first in the alphabet. Every plan does install each \
+package after its dependencies, and many plans are in the right order.
+
+Make `install_plan` follow the documented ordering rule for every project.
+"""

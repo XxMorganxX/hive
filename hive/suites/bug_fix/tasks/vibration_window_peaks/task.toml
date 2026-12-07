@@ -1,0 +1,15 @@
+id = "vibration_window_peaks"
+split = "heldout"
+difficulty = "medium"
+theme = "ordering_boundaries"
+entry = "peaks.py"
+function = "peak_report"
+symptom = """
+The maintenance dashboard shows the peak vibration over every run of consecutive readings from a pump, and it \
+raises alarms that the raw readings don't support. After a single spike, the window that starts right after the \
+spike still reports the spike as its peak, and sometimes raises an alarm for it, even though the spike is not \
+one of that window's readings. Windows that contain the spike report it correctly, and while the readings keep \
+rising every window looks right.
+
+Each window's peak must be the largest of exactly the readings in that window.
+"""

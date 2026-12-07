@@ -1,0 +1,16 @@
+id = "email_template_renderer"
+split = "search"
+difficulty = "easy"
+theme = "output_encoding"
+entry = "render.py"
+function = "render"
+symptom = """
+Order confirmation emails show HTML codes instead of some of the characters customers typed. A \
+customer whose delivery note read `Leave by the "blue" door` received an email that, viewed in a mail \
+client, literally showed `Leave by the &quot;blue&quot; door`. Notes containing `<` or `>` or an apostrophe \
+are garbled the same way, while plain text, and text whose only special character is an ampersand, \
+display correctly. Values inserted with triple braces are not affected.
+
+Escaped values must display exactly as the customer typed them once the HTML is shown, as the module \
+docstring describes.
+"""

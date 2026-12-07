@@ -1,0 +1,14 @@
+[
+  {"args": ["Tom & Jerry"], "kwargs": {}, "expected": "Tom &amp; Jerry"},
+  {"args": ["<b>bold</b>"], "kwargs": {}, "expected": "&lt;b&gt;bold&lt;/b&gt;"},
+  {"args": ["say \"hi\""], "kwargs": {}, "expected": "say &quot;hi&quot;"},
+  {"args": ["it's"], "kwargs": {}, "expected": "it&#39;s"},
+  {"args": ["&amp; already"], "kwargs": {}, "expected": "&amp;amp; already"},
+  {"args": ["naïve café"], "kwargs": {}, "expected": "na&#239;ve caf&#233;"},
+  {"args": ["snowman ☃ and rocket 🚀"], "kwargs": {}, "expected": "snowman &#9731; and rocket &#128640;"},
+  {"args": [""], "kwargs": {}, "expected": ""},
+  {"args": ["plain text 123\n\ttabbed"], "kwargs": {}, "expected": "plain text 123\n\ttabbed"},
+  {"args": ["a<b>c&d\"e'f"], "kwargs": {}, "expected": "a&lt;b&gt;c&amp;d&quot;e&#39;f"},
+  {"args": ["€100 > ¥50"], "kwargs": {}, "expected": "&#8364;100 &gt; &#165;50"},
+  {"args": [], "kwargs": {"text": "x=1; y=2"}, "expected": "x=1; y=2"}
+]

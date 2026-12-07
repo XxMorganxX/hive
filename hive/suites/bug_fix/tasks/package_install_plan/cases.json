@@ -1,0 +1,385 @@
+[
+  {
+    "args": [
+      {
+        "app": [
+          "web",
+          "db"
+        ],
+        "web": [
+          "http"
+        ],
+        "db": [],
+        "http": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "db",
+      "http",
+      "web",
+      "app"
+    ]
+  },
+  {
+    "args": [
+      {
+        "a": [
+          "b"
+        ],
+        "b": [
+          "c"
+        ],
+        "c": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "c",
+      "b",
+      "a"
+    ]
+  },
+  {
+    "args": [
+      {
+        "zlib": [],
+        "yaml": [],
+        "xml": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "xml",
+      "yaml",
+      "zlib"
+    ]
+  },
+  {
+    "args": [
+      {
+        "app": [
+          "requests"
+        ],
+        "requests": [
+          "urllib3",
+          "idna"
+        ],
+        "certifi": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "certifi",
+      "idna",
+      "urllib3",
+      "requests",
+      "app"
+    ]
+  },
+  {
+    "args": [
+      {
+        "api": [
+          "core"
+        ],
+        "cli": [],
+        "core": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "cli",
+      "core",
+      "api"
+    ]
+  },
+  {
+    "args": [
+      {
+        "report": [
+          "charts",
+          "pandas"
+        ],
+        "charts": [
+          "numpy"
+        ],
+        "pandas": [
+          "numpy"
+        ],
+        "attrs": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "attrs",
+      "numpy",
+      "charts",
+      "pandas",
+      "report"
+    ]
+  },
+  {
+    "args": [
+      {
+        "m": [
+          "k"
+        ],
+        "k": [],
+        "b": [],
+        "a": [
+          "k"
+        ]
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "b",
+      "k",
+      "a",
+      "m"
+    ]
+  },
+  {
+    "args": [
+      {
+        "app": [
+          "web",
+          "db"
+        ],
+        "web": [
+          "http"
+        ],
+        "db": [
+          "driver"
+        ],
+        "http": [],
+        "driver": []
+      }
+    ],
+    "kwargs": {
+      "installed": [
+        "http"
+      ]
+    },
+    "expected": [
+      "driver",
+      "db",
+      "web",
+      "app"
+    ]
+  },
+  {
+    "args": [
+      {
+        "service": [
+          "auth",
+          "billing"
+        ],
+        "auth": [
+          "crypto"
+        ],
+        "billing": [
+          "crypto",
+          "money"
+        ],
+        "crypto": [],
+        "money": [],
+        "logging": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "crypto",
+      "auth",
+      "logging",
+      "money",
+      "billing",
+      "service"
+    ]
+  },
+  {
+    "args": [
+      {}
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      {
+        "solo": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "solo"
+    ]
+  },
+  {
+    "args": [
+      {
+        "d": [
+          "c"
+        ],
+        "c": [
+          "b"
+        ],
+        "b": [
+          "a"
+        ],
+        "e": [
+          "a"
+        ]
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ]
+  },
+  {
+    "args": [
+      {
+        "top": [
+          "mid1",
+          "mid2"
+        ],
+        "mid1": [
+          "base"
+        ],
+        "mid2": [
+          "base"
+        ],
+        "aaa": [
+          "top"
+        ],
+        "zzz": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "base",
+      "mid1",
+      "mid2",
+      "top",
+      "aaa",
+      "zzz"
+    ]
+  },
+  {
+    "args": [
+      {
+        "x": [
+          "w"
+        ],
+        "w": [],
+        "v": [
+          "w"
+        ],
+        "u": []
+      }
+    ],
+    "kwargs": {
+      "installed": [
+        "u"
+      ]
+    },
+    "expected": [
+      "w",
+      "v",
+      "x"
+    ]
+  },
+  {
+    "args": [
+      {
+        "ui": [
+          "state",
+          "theme"
+        ],
+        "state": [
+          "events"
+        ],
+        "theme": [],
+        "events": [],
+        "docs": [
+          "ui"
+        ]
+      }
+    ],
+    "kwargs": {
+      "installed": [
+        "events"
+      ]
+    },
+    "expected": [
+      "state",
+      "theme",
+      "ui",
+      "docs"
+    ]
+  },
+  {
+    "args": [
+      {
+        "beta": [
+          "alpha"
+        ],
+        "gamma": [
+          "alpha"
+        ],
+        "delta": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "alpha",
+      "beta",
+      "delta",
+      "gamma"
+    ]
+  },
+  {
+    "args": [
+      {
+        "b": [
+          "a"
+        ],
+        "c": [],
+        "a": []
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "args": [
+      {
+        "lib2": [
+          "lib1"
+        ],
+        "lib1": [],
+        "tool": [],
+        "app": [
+          "lib2"
+        ]
+      }
+    ],
+    "kwargs": {},
+    "expected": [
+      "lib1",
+      "lib2",
+      "app",
+      "tool"
+    ]
+  }
+]

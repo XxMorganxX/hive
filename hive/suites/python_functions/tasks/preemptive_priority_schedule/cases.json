@@ -1,0 +1,18 @@
+[
+  {"args": [[]], "kwargs": {}, "expected": []},
+  {"args": [[["only", 3, 4, 1]]], "kwargs": {}, "expected": [["only", 3, 7]]},
+  {"args": [[["long", 0, 6, 3], ["urgent", 2, 2, 1]]], "kwargs": {}, "expected": [["long", 0, 2], ["urgent", 2, 4], ["long", 4, 8]]},
+  {"args": [[["first", 0, 5, 1], ["later", 2, 3, 2]]], "kwargs": {}, "expected": [["first", 0, 5], ["later", 5, 8]]},
+  {"args": [[["early", 0, 4, 2], ["tied", 1, 2, 2]]], "kwargs": {}, "expected": [["early", 0, 4], ["tied", 4, 6]]},
+  {"args": [[["zed", 0, 2, 1], ["amy", 0, 2, 1]]], "kwargs": {}, "expected": [["amy", 0, 2], ["zed", 2, 4]]},
+  {"args": [[["a", 0, 2, 1], ["b", 5, 1, 1]]], "kwargs": {}, "expected": [["a", 0, 2], ["b", 5, 6]]},
+  {"args": [[["late", 4, 2, 1]]], "kwargs": {}, "expected": [["late", 4, 6]]},
+  {"args": [[["one", 0, 3, 2], ["two", 3, 2, 1], ["three", 1, 1, 3]]], "kwargs": {}, "expected": [["one", 0, 3], ["two", 3, 5], ["three", 5, 6]]},
+  {"args": [[["low", 0, 10, 5], ["mid", 2, 4, 3], ["high", 3, 1, 1], ["mid2", 4, 2, 3]]], "kwargs": {}, "expected": [["low", 0, 2], ["mid", 2, 3], ["high", 3, 4], ["mid", 4, 7], ["mid2", 7, 9], ["low", 9, 17]]},
+  {"args": [[["p", 1, 3, 2], ["q", 0, 2, 2], ["r", 2, 2, 1]]], "kwargs": {}, "expected": [["q", 0, 2], ["r", 2, 4], ["p", 4, 7]]},
+  {"args": [[["mail", 2, 4, 2], ["sync", 5, 6, 2], ["index", 10, 5, 2], ["build", 9, 3, 1], ["clean", 7, 3, 2], ["render", 9, 3, 3]]], "kwargs": {}, "expected": [["mail", 2, 6], ["sync", 6, 9], ["build", 9, 12], ["sync", 12, 15], ["clean", 15, 18], ["index", 18, 23], ["render", 23, 26]]},
+  {"args": [[["ingest", 5, 1, 2], ["build", 6, 3, 3], ["report", 10, 1, 3], ["mail", 0, 5, 2], ["sync", 0, 5, 4], ["clean", 10, 6, 3], ["backup", 4, 6, 4], ["audit", 6, 4, 2]]], "kwargs": {}, "expected": [["mail", 0, 5], ["ingest", 5, 6], ["audit", 6, 10], ["build", 10, 13], ["clean", 13, 19], ["report", 19, 20], ["sync", 20, 25], ["backup", 25, 31]]},
+  {"args": [[["sync", 19, 3, 1], ["audit", 18, 1, 2], ["backup", 11, 1, 1], ["index", 3, 4, 1], ["clean", 17, 6, 2], ["deploy", 8, 4, 1], ["mail", 10, 3, 1], ["ingest", 14, 1, 3], ["render", 3, 3, 2], ["build", 8, 3, 3]]], "kwargs": {}, "expected": [["index", 3, 7], ["render", 7, 8], ["deploy", 8, 12], ["mail", 12, 15], ["backup", 15, 16], ["render", 16, 18], ["clean", 18, 19], ["sync", 19, 22], ["clean", 22, 27], ["audit", 27, 28], ["build", 28, 31], ["ingest", 31, 32]]},
+  {"args": [[["report", 20, 3, 1], ["ingest", 29, 4, 2], ["sync", 13, 2, 3], ["backup", 3, 2, 2], ["deploy", 8, 2, 1], ["build", 25, 2, 4], ["scan", 17, 5, 5], ["clean", 17, 3, 1], ["audit", 26, 5, 5], ["render", 7, 2, 3], ["index", 6, 3, 5], ["mail", 17, 6, 1]]], "kwargs": {}, "expected": [["backup", 3, 5], ["index", 6, 7], ["render", 7, 8], ["deploy", 8, 10], ["render", 10, 11], ["index", 11, 13], ["sync", 13, 15], ["clean", 17, 20], ["mail", 20, 26], ["report", 26, 29], ["ingest", 29, 33], ["build", 33, 35], ["scan", 35, 40], ["audit", 40, 45]]},
+  {"args": [], "kwargs": {"jobs": [["video", 0, 8, 4], ["call", 1, 3, 1], ["chat", 1, 2, 2], ["email", 9, 1, 4], ["alert", 5, 1, 0]]}, "expected": [["video", 0, 1], ["call", 1, 4], ["chat", 4, 5], ["alert", 5, 6], ["chat", 6, 7], ["video", 7, 14], ["email", 14, 15]]}
+]

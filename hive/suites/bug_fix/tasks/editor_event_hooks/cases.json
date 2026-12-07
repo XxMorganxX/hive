@@ -1,0 +1,820 @@
+[
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "lint",
+            "event": "save"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "format",
+            "event": "save"
+          }
+        ],
+        [
+          "emit",
+          "save"
+        ],
+        [
+          "emit",
+          "open"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "lint:save",
+        "format:save"
+      ],
+      "subscribed": {
+        "save": [
+          "lint",
+          "format"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "welcome",
+            "event": "open",
+            "once": true
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "recent",
+            "event": "open"
+          }
+        ],
+        [
+          "emit",
+          "open"
+        ],
+        [
+          "emit",
+          "open"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "welcome:open",
+        "recent:open",
+        "recent:open"
+      ],
+      "subscribed": {
+        "open": [
+          "recent"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "tip",
+            "event": "open",
+            "once": true
+          }
+        ],
+        [
+          "emit",
+          "open"
+        ],
+        [
+          "emit",
+          "open"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "tip:open"
+      ],
+      "subscribed": {}
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "a",
+            "event": "save",
+            "then": [
+              [
+                "off",
+                "b"
+              ]
+            ]
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "b",
+            "event": "save"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "c",
+            "event": "save"
+          }
+        ],
+        [
+          "emit",
+          "save"
+        ],
+        [
+          "emit",
+          "save"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "a:save",
+        "c:save",
+        "a:save",
+        "c:save"
+      ],
+      "subscribed": {
+        "save": [
+          "a",
+          "c"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "a",
+            "event": "save"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "b",
+            "event": "save",
+            "then": [
+              [
+                "off",
+                "a"
+              ]
+            ]
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "c",
+            "event": "save"
+          }
+        ],
+        [
+          "emit",
+          "save"
+        ],
+        [
+          "emit",
+          "save"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "a:save",
+        "b:save",
+        "c:save",
+        "b:save",
+        "c:save"
+      ],
+      "subscribed": {
+        "save": [
+          "b",
+          "c"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "a",
+            "event": "save",
+            "then": [
+              [
+                "on",
+                {
+                  "id": "late",
+                  "event": "save"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "b",
+            "event": "save"
+          }
+        ],
+        [
+          "emit",
+          "save"
+        ],
+        [
+          "emit",
+          "save"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "a:save",
+        "b:save",
+        "a:save",
+        "b:save",
+        "late:save"
+      ],
+      "subscribed": {
+        "save": [
+          "a",
+          "b",
+          "late"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "a",
+            "event": "save",
+            "then": [
+              [
+                "on",
+                {
+                  "id": "closer",
+                  "event": "close"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "emit",
+          "save"
+        ],
+        [
+          "emit",
+          "close"
+        ],
+        [
+          "off",
+          "ghost"
+        ],
+        [
+          "on",
+          {
+            "id": "a",
+            "event": "close"
+          }
+        ],
+        [
+          "emit",
+          "close"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "a:save",
+        "closer:close",
+        "closer:close"
+      ],
+      "subscribed": {
+        "close": [
+          "closer"
+        ],
+        "save": [
+          "a"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "self",
+            "event": "build",
+            "then": [
+              [
+                "off",
+                "self"
+              ]
+            ]
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "next",
+            "event": "build"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "last",
+            "event": "build"
+          }
+        ],
+        [
+          "emit",
+          "build"
+        ],
+        [
+          "emit",
+          "build"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "self:build",
+        "next:build",
+        "last:build",
+        "next:build",
+        "last:build"
+      ],
+      "subscribed": {
+        "build": [
+          "next",
+          "last"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "one",
+            "event": "run",
+            "once": true,
+            "then": [
+              [
+                "off",
+                "two"
+              ]
+            ]
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "two",
+            "event": "run"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "three",
+            "event": "run"
+          }
+        ],
+        [
+          "emit",
+          "run"
+        ],
+        [
+          "emit",
+          "run"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "one:run",
+        "three:run",
+        "three:run"
+      ],
+      "subscribed": {
+        "run": [
+          "three"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "p",
+            "event": "x",
+            "once": true
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "q",
+            "event": "x",
+            "once": true
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "r",
+            "event": "x",
+            "once": true
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "s",
+            "event": "x"
+          }
+        ],
+        [
+          "emit",
+          "x"
+        ],
+        [
+          "emit",
+          "x"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "p:x",
+        "q:x",
+        "r:x",
+        "s:x",
+        "s:x"
+      ],
+      "subscribed": {
+        "x": [
+          "s"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "m",
+            "event": "tick",
+            "then": [
+              [
+                "off",
+                "m"
+              ],
+              [
+                "on",
+                {
+                  "id": "m",
+                  "event": "tick"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "n",
+            "event": "tick"
+          }
+        ],
+        [
+          "emit",
+          "tick"
+        ],
+        [
+          "emit",
+          "tick"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "m:tick",
+        "n:tick",
+        "n:tick",
+        "m:tick"
+      ],
+      "subscribed": {
+        "tick": [
+          "n",
+          "m"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "first",
+            "event": "go",
+            "then": [
+              [
+                "off",
+                "third"
+              ],
+              [
+                "on",
+                {
+                  "id": "fourth",
+                  "event": "go",
+                  "once": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "second",
+            "event": "go"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "third",
+            "event": "go"
+          }
+        ],
+        [
+          "emit",
+          "go"
+        ],
+        [
+          "emit",
+          "go"
+        ],
+        [
+          "emit",
+          "go"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "first:go",
+        "second:go",
+        "first:go",
+        "second:go",
+        "fourth:go",
+        "first:go",
+        "second:go"
+      ],
+      "subscribed": {
+        "go": [
+          "first",
+          "second",
+          "fourth"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "u",
+            "event": "e"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "v",
+            "event": "f"
+          }
+        ],
+        [
+          "off",
+          "u"
+        ],
+        [
+          "on",
+          {
+            "id": "w",
+            "event": "e"
+          }
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [],
+      "subscribed": {
+        "e": [
+          "w"
+        ],
+        "f": [
+          "v"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "k1",
+            "event": "k",
+            "then": [
+              [
+                "off",
+                "k2"
+              ],
+              [
+                "off",
+                "k3"
+              ]
+            ]
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "k2",
+            "event": "k"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "k3",
+            "event": "k"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "k4",
+            "event": "k",
+            "then": [
+              [
+                "off",
+                "k1"
+              ]
+            ]
+          }
+        ],
+        [
+          "emit",
+          "k"
+        ],
+        [
+          "emit",
+          "k"
+        ]
+      ]
+    ],
+    "expected": {
+      "calls": [
+        "k1:k",
+        "k4:k",
+        "k4:k"
+      ],
+      "subscribed": {
+        "k": [
+          "k4"
+        ]
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "on",
+          {
+            "id": "swapper",
+            "event": "paste",
+            "then": [
+              [
+                "off",
+                "spell"
+              ],
+              [
+                "on",
+                {
+                  "id": "spell",
+                  "event": "paste"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "spell",
+            "event": "paste"
+          }
+        ],
+        [
+          "on",
+          {
+            "id": "count",
+            "event": "paste"
+          }
+        ],
+        [
+          "emit",
+          "paste"
+        ],
+        [
+          "emit",
+          "paste"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "calls": [
+        "swapper:paste",
+        "count:paste",
+        "swapper:paste",
+        "count:paste"
+      ],
+      "subscribed": {
+        "paste": [
+          "swapper",
+          "count",
+          "spell"
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,8 @@
+# accounts
+
+team = "fulfilment"
+port = 7010
+
+[deploy]
+replicas = 3
+cpu_millicores = 1500

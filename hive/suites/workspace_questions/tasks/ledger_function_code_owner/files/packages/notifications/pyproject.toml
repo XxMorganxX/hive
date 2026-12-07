@@ -1,0 +1,4 @@
+[project]
+name = "notifications"
+version = "4.2.8"
+requires-python = ">=3.11"

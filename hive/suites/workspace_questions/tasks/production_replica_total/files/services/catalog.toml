@@ -1,0 +1,7 @@
+# catalog
+
+team = "growth"
+port = 7030
+
+[deploy]
+cpu_millicores = 250

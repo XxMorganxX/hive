@@ -1,0 +1,16 @@
+id = "latency_percentiles"
+split = "search"
+difficulty = "medium"
+theme = "money_numbers"
+entry = "latency.py"
+function = "latency_report"
+symptom = """
+The percentiles in our load-test summaries look too good, and they are always exactly one of the recorded \
+latencies. On a run with nine samples of 100, 110, ..., 180 ms the summary claimed a 90th percentile of \
+170 ms, but the documented method (linear interpolation between the two nearest samples) gives 172 ms. \
+It only comes out right when the percentile happens to land exactly on a sample. The count, the mean and \
+the histogram are correct.
+
+Make `latency_report` give the percentiles its documentation describes, for any number of samples and any \
+percentile from 0 to 100, without changing anything that already works.
+"""

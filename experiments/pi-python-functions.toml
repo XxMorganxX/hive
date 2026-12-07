@@ -1,4 +1,5 @@
 # pi-python-functions: the Pi seed improved by the Claude Code overseer on the python_functions suite.
+# Its null-control arm is pi-python-functions-null.toml, identical but for the name and [overseer] kind.
 # Every tunable for this experiment lives here; relative paths resolve against this file.
 #
 # [experiment]  name of the run directory, the seed harness, and where run outputs go
@@ -33,13 +34,13 @@ timeout_s = 300
 name = "python_functions"
 
 [evaluation]
-trials_per_task = 2
+trials_per_task = 3
 concurrency = 4
 
 [loop]
-generations = 3
+generations = 5
 promotion_margin = 0.05
-max_usd = 3.0
+max_usd = 8.0
 
 [overseer]
 kind = "claude_code"

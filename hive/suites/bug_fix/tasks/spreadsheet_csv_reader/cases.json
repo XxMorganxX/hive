@@ -1,0 +1,319 @@
+[
+  {
+    "args": [
+      "id,name,score\n1,Ada,90\n2,Linus,85\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "id",
+        "name",
+        "score"
+      ],
+      [
+        "1",
+        "Ada",
+        "90"
+      ],
+      [
+        "2",
+        "Linus",
+        "85"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "a,b\r\nc,d\r\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "name,quote\nKim,\"She said \"\"hi\"\", then left\"\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "name",
+        "quote"
+      ],
+      [
+        "Kim",
+        "She said \"hi\", then left"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "x,\"multi\nline\",y\nz,w,v"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "x",
+        "multi\nline",
+        "y"
+      ],
+      [
+        "z",
+        "w",
+        "v"
+      ]
+    ]
+  },
+  {
+    "args": [
+      ""
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      "a,,b\n,c,d\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "a",
+        "",
+        "b"
+      ],
+      [
+        "",
+        "c",
+        "d"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "id,name,note\n1,Ada,\n2,Linus,ok\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "id",
+        "name",
+        "note"
+      ],
+      [
+        "1",
+        "Ada",
+        ""
+      ],
+      [
+        "2",
+        "Linus",
+        "ok"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "a,b,\r\nc,d,e\r\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "a",
+        "b",
+        ""
+      ],
+      [
+        "c",
+        "d",
+        "e"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "k,v\nempty,\"\"\nfull,\"x\"\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "k",
+        "v"
+      ],
+      [
+        "empty",
+        ""
+      ],
+      [
+        "full",
+        "x"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "a,b\n\nc,d\n\n\ne,f\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "h1,h2,h3\nx,y,"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      [
+        "x",
+        "y",
+        ""
+      ]
+    ]
+  },
+  {
+    "args": [
+      ",,\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "args": [
+      "\nfirst,row\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "first",
+        "row"
+      ]
+    ]
+  },
+  {
+    "args": [
+      ","
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "args": [
+      "\"\""
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "args": [
+      "a,\"\",\"\"\r\n\"\",b,\r\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "a",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ""
+      ]
+    ]
+  },
+  {
+    "args": [
+      "solo\n\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "solo"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "cr\rinside,ok\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "cr\rinside",
+        "ok"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "note\n\"\"\nend\n"
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "note"
+      ],
+      [
+        ""
+      ],
+      [
+        "end"
+      ]
+    ]
+  },
+  {
+    "args": [
+      "top\n\"\""
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "top"
+      ],
+      [
+        ""
+      ]
+    ]
+  }
+]

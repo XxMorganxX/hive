@@ -1,0 +1,728 @@
+[
+  {
+    "args": [
+      {
+        "ann": [
+          1200
+        ],
+        "bob": [
+          800
+        ]
+      },
+      [],
+      10
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "ann": 1200,
+        "bob": 800
+      },
+      "service": {
+        "ann": 120,
+        "bob": 80
+      },
+      "total": {
+        "ann": 1320,
+        "bob": 880
+      },
+      "bill_total": 2200
+    }
+  },
+  {
+    "args": [
+      {
+        "cara": [
+          1500
+        ],
+        "dev": [
+          1500
+        ]
+      },
+      [
+        [
+          900,
+          [
+            "cara",
+            "dev"
+          ]
+        ]
+      ],
+      0
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "cara": 1950,
+        "dev": 1950
+      },
+      "service": {
+        "cara": 0,
+        "dev": 0
+      },
+      "total": {
+        "cara": 1950,
+        "dev": 1950
+      },
+      "bill_total": 3900
+    }
+  },
+  {
+    "args": [
+      {},
+      [],
+      15
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {},
+      "service": {},
+      "total": {},
+      "bill_total": 0
+    }
+  },
+  {
+    "args": [
+      {
+        "eve": [
+          450
+        ]
+      },
+      [
+        [
+          1000,
+          [
+            "gus",
+            "eve",
+            "fin"
+          ]
+        ]
+      ],
+      0
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "eve": 783,
+        "fin": 333,
+        "gus": 334
+      },
+      "service": {
+        "eve": 0,
+        "fin": 0,
+        "gus": 0
+      },
+      "total": {
+        "eve": 783,
+        "fin": 333,
+        "gus": 334
+      },
+      "bill_total": 1450
+    }
+  },
+  {
+    "args": [
+      {
+        "hal": [
+          300
+        ],
+        "ida": [
+          300
+        ],
+        "jon": [
+          300
+        ],
+        "kat": [
+          300
+        ]
+      },
+      [
+        [
+          1003,
+          [
+            "kat",
+            "jon",
+            "ida",
+            "hal"
+          ]
+        ]
+      ],
+      0
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "hal": 550,
+        "ida": 551,
+        "jon": 551,
+        "kat": 551
+      },
+      "service": {
+        "hal": 0,
+        "ida": 0,
+        "jon": 0,
+        "kat": 0
+      },
+      "total": {
+        "hal": 550,
+        "ida": 551,
+        "jon": 551,
+        "kat": 551
+      },
+      "bill_total": 2203
+    }
+  },
+  {
+    "args": [
+      {
+        "lia": [
+          350
+        ],
+        "max": [
+          4590
+        ],
+        "noa": [
+          2210
+        ]
+      },
+      [],
+      12
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "lia": 350,
+        "max": 4590,
+        "noa": 2210
+      },
+      "service": {
+        "lia": 42,
+        "max": 551,
+        "noa": 265
+      },
+      "total": {
+        "lia": 392,
+        "max": 5141,
+        "noa": 2475
+      },
+      "bill_total": 8008
+    }
+  },
+  {
+    "args": [
+      {
+        "tea": [
+          250
+        ],
+        "roast": [
+          4199
+        ],
+        "risotto": [
+          1951
+        ]
+      },
+      [],
+      10
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "risotto": 1951,
+        "roast": 4199,
+        "tea": 250
+      },
+      "service": {
+        "risotto": 195,
+        "roast": 420,
+        "tea": 25
+      },
+      "total": {
+        "risotto": 2146,
+        "roast": 4619,
+        "tea": 275
+      },
+      "bill_total": 7040
+    }
+  },
+  {
+    "args": [
+      {
+        "ola": [
+          999
+        ],
+        "pat": [
+          1001
+        ]
+      },
+      [
+        [
+          499,
+          [
+            "pat",
+            "ola"
+          ]
+        ]
+      ],
+      15
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "ola": 1248,
+        "pat": 1251
+      },
+      "service": {
+        "ola": 187,
+        "pat": 188
+      },
+      "total": {
+        "ola": 1435,
+        "pat": 1439
+      },
+      "bill_total": 2874
+    }
+  },
+  {
+    "args": [
+      {
+        "quinn": [
+          2500
+        ],
+        "rae": [
+          0
+        ],
+        "sol": [
+          1250
+        ]
+      },
+      [],
+      18
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "quinn": 2500,
+        "rae": 0,
+        "sol": 1250
+      },
+      "service": {
+        "quinn": 450,
+        "rae": 0,
+        "sol": 225
+      },
+      "total": {
+        "quinn": 2950,
+        "rae": 0,
+        "sol": 1475
+      },
+      "bill_total": 4425
+    }
+  },
+  {
+    "args": [
+      {
+        "tia": [
+          1234
+        ],
+        "uri": [
+          5678
+        ],
+        "val": [
+          91
+        ]
+      },
+      [
+        [
+          1850,
+          [
+            "uri",
+            "val",
+            "tia"
+          ]
+        ]
+      ],
+      20
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "tia": 1850,
+        "uri": 6295,
+        "val": 708
+      },
+      "service": {
+        "tia": 370,
+        "uri": 1259,
+        "val": 142
+      },
+      "total": {
+        "tia": 2220,
+        "uri": 7554,
+        "val": 850
+      },
+      "bill_total": 10624
+    }
+  },
+  {
+    "args": [
+      {
+        "amal": [
+          53
+        ],
+        "bert": [
+          212
+        ],
+        "cleo": [
+          371
+        ]
+      },
+      [],
+      10
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "amal": 53,
+        "bert": 212,
+        "cleo": 371
+      },
+      "service": {
+        "amal": 6,
+        "bert": 21,
+        "cleo": 37
+      },
+      "total": {
+        "amal": 59,
+        "bert": 233,
+        "cleo": 408
+      },
+      "bill_total": 700
+    }
+  },
+  {
+    "args": [
+      {
+        "dora": [
+          52
+        ],
+        "emil": [
+          208
+        ],
+        "fern": [
+          364
+        ]
+      },
+      [],
+      18
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "dora": 52,
+        "emil": 208,
+        "fern": 364
+      },
+      "service": {
+        "dora": 10,
+        "emil": 37,
+        "fern": 65
+      },
+      "total": {
+        "dora": 62,
+        "emil": 245,
+        "fern": 429
+      },
+      "bill_total": 736
+    }
+  },
+  {
+    "args": [
+      {
+        "gail": [
+          1100
+        ],
+        "hugo": [
+          1100
+        ],
+        "ines": [
+          1100
+        ]
+      },
+      [],
+      15
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "gail": 1100,
+        "hugo": 1100,
+        "ines": 1100
+      },
+      "service": {
+        "gail": 165,
+        "hugo": 165,
+        "ines": 165
+      },
+      "total": {
+        "gail": 1265,
+        "hugo": 1265,
+        "ines": 1265
+      },
+      "bill_total": 3795
+    }
+  },
+  {
+    "args": [
+      {
+        "jade": [
+          2650
+        ],
+        "kiko": [],
+        "lars": [
+          1395
+        ]
+      },
+      [
+        [
+          700,
+          [
+            "lars",
+            "kiko"
+          ]
+        ]
+      ],
+      12
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "jade": 2650,
+        "kiko": 350,
+        "lars": 1745
+      },
+      "service": {
+        "jade": 318,
+        "kiko": 42,
+        "lars": 209
+      },
+      "total": {
+        "jade": 2968,
+        "kiko": 392,
+        "lars": 1954
+      },
+      "bill_total": 5314
+    }
+  },
+  {
+    "args": [
+      {
+        "mo": [
+          199
+        ],
+        "nia": [
+          2875
+        ],
+        "ozzy": [
+          2875
+        ]
+      },
+      [
+        [
+          1001,
+          [
+            "ozzy",
+            "nia",
+            "mo"
+          ]
+        ]
+      ],
+      10
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "mo": 532,
+        "nia": 3209,
+        "ozzy": 3209
+      },
+      "service": {
+        "mo": 53,
+        "nia": 321,
+        "ozzy": 321
+      },
+      "total": {
+        "mo": 585,
+        "nia": 3530,
+        "ozzy": 3530
+      },
+      "bill_total": 7645
+    }
+  },
+  {
+    "args": [
+      {
+        "pia": [
+          4321
+        ],
+        "rex": [
+          1234
+        ]
+      },
+      [
+        [
+          777,
+          [
+            "rex",
+            "pia"
+          ]
+        ],
+        [
+          333,
+          [
+            "pia",
+            "rex"
+          ]
+        ]
+      ],
+      13
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "pia": 4876,
+        "rex": 1789
+      },
+      "service": {
+        "pia": 634,
+        "rex": 232
+      },
+      "total": {
+        "pia": 5510,
+        "rex": 2021
+      },
+      "bill_total": 7531
+    }
+  },
+  {
+    "args": [
+      {
+        "sky": [
+          101
+        ],
+        "taj": [
+          202
+        ],
+        "una": [
+          303
+        ],
+        "vik": [
+          404
+        ]
+      },
+      [],
+      10
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "sky": 101,
+        "taj": 202,
+        "una": 303,
+        "vik": 404
+      },
+      "service": {
+        "sky": 10,
+        "taj": 20,
+        "una": 30,
+        "vik": 41
+      },
+      "total": {
+        "sky": 111,
+        "taj": 222,
+        "una": 333,
+        "vik": 445
+      },
+      "bill_total": 1111
+    }
+  },
+  {
+    "args": [
+      {
+        "al": [
+          100
+        ],
+        "bea": [
+          3333
+        ],
+        "cyd": [
+          3333
+        ]
+      },
+      [],
+      10
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "al": 100,
+        "bea": 3333,
+        "cyd": 3333
+      },
+      "service": {
+        "al": 10,
+        "bea": 334,
+        "cyd": 333
+      },
+      "total": {
+        "al": 110,
+        "bea": 3667,
+        "cyd": 3666
+      },
+      "bill_total": 7443
+    }
+  },
+  {
+    "args": [
+      {
+        "dee": [
+          10
+        ],
+        "eli": [
+          2999
+        ],
+        "fox": [
+          4001
+        ]
+      },
+      [
+        [
+          1205,
+          [
+            "fox",
+            "eli"
+          ]
+        ]
+      ],
+      12
+    ],
+    "kwargs": {},
+    "expected": {
+      "food": {
+        "dee": 10,
+        "eli": 3601,
+        "fox": 4604
+      },
+      "service": {
+        "dee": 1,
+        "eli": 432,
+        "fox": 553
+      },
+      "total": {
+        "dee": 11,
+        "eli": 4033,
+        "fox": 5157
+      },
+      "bill_total": 9201
+    }
+  }
+]

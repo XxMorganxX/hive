@@ -1,0 +1,23 @@
+[
+  {"args": ["alpha\nbeta\n", "alpha\nbeta"], "kwargs": {}, "expected": []},
+  {"args": ["", ""], "kwargs": {}, "expected": []},
+  {"args": ["", "p\nq\n"], "kwargs": {}, "expected": ["@@ -0,0 +1,2 @@", "+p", "+q"]},
+  {"args": ["solo\n", ""], "kwargs": {}, "expected": ["@@ -1 +0,0 @@", "-solo"]},
+  {"args": ["a\nb\nc", "a\nB\nc"], "kwargs": {}, "expected": ["@@ -1,3 +1,3 @@", " a", "-b", "+B", " c"]},
+  {"args": ["line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\n", "line 1\nline 2\nline 3\nline 4\nline 5\nLINE 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\n"], "kwargs": {}, "expected": ["@@ -3,7 +3,7 @@", " line 3", " line 4", " line 5", "-line 6", "+LINE 6", " line 7", " line 8", " line 9"]},
+  {"args": ["line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\n", "line 1\nline 2\nthree\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nten\nline 11\nline 12\n"], "kwargs": {}, "expected": ["@@ -1,12 +1,12 @@", " line 1", " line 2", "-line 3", "+three", " line 4", " line 5", " line 6", " line 7", " line 8", " line 9", "-line 10", "+ten", " line 11", " line 12"]},
+  {"args": ["line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\n", "line 1\ntwo\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nten\nline 11\nline 12\n"], "kwargs": {}, "expected": ["@@ -1,5 +1,5 @@", " line 1", "-line 2", "+two", " line 3", " line 4", " line 5", "@@ -7,6 +7,6 @@", " line 7", " line 8", " line 9", "-line 10", "+ten", " line 11", " line 12"]},
+  {"args": ["line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\n", "line 1\ntwo\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nten\nline 11\nline 12\n"], "kwargs": {"context": 1}, "expected": ["@@ -1,3 +1,3 @@", " line 1", "-line 2", "+two", " line 3", "@@ -9,3 +9,3 @@", " line 9", "-line 10", "+ten", " line 11"]},
+  {"args": ["a\nb\nc\nd", "a\nX\nb\nc\nd"], "kwargs": {"context": 0}, "expected": ["@@ -1,0 +2 @@", "+X"]},
+  {"args": ["a\nb\nc\nd\ne\nf", "a\nc\nd\nE\nf\ng"], "kwargs": {"context": 0}, "expected": ["@@ -2 +1,0 @@", "-b", "@@ -5 +4 @@", "-e", "+E", "@@ -6,0 +6 @@", "+g"]},
+  {"args": ["x\ny", "y\nx"], "kwargs": {}, "expected": ["@@ -1,2 +1,2 @@", "-x", " y", "+x"]},
+  {"args": ["a\n\nb\n", "a\nb\n\n"], "kwargs": {}, "expected": ["@@ -1,3 +1,3 @@", " a", "-", " b", "+"]},
+  {"args": ["m\nn", "new\nm\nn"], "kwargs": {"context": 0}, "expected": ["@@ -0,0 +1 @@", "+new"]},
+  {"args": ["one\ntwo\nthree\nfour\nfive", "one\ntwo\nthree"], "kwargs": {"context": 2}, "expected": ["@@ -2,4 +2,2 @@", " two", " three", "-four", "-five"]},
+  {"args": ["line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\n", "first\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\n"], "kwargs": {}, "expected": ["@@ -1,4 +1,4 @@", "-line 1", "+first", " line 2", " line 3", " line 4"]},
+  {"args": ["p\nq\nr", "s\nt"], "kwargs": {}, "expected": ["@@ -1,3 +1,2 @@", "-p", "-q", "-r", "+s", "+t"]},
+  {"args": ["k\nk\nk", "k\nk"], "kwargs": {"context": 0}, "expected": ["@@ -3 +2,0 @@", "-k"]},
+  {"args": ["import os\nimport sys\n\n\ndef main():\n    path = sys.argv[1]\n    size = os.path.getsize(path)\n    print(size)\n    return 0\n\n\ndef helper(x):\n    return x * 2\n\n\nif __name__ == '__main__':\n    main()\n", "import os\nimport sys\n\n\ndef main():\n    path = sys.argv[1]\n    size = os.stat(path).st_size\n    print(size)\n    return 0\n\n\ndef helper(x):\n    return x * 2\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n", 2], "kwargs": {}, "expected": ["@@ -5,5 +5,5 @@", " def main():", "     path = sys.argv[1]", "-    size = os.path.getsize(path)", "+    size = os.stat(path).st_size", "     print(size)", "     return 0", "@@ -15,3 +15,3 @@", " ", " if __name__ == '__main__':", "-    main()", "+    sys.exit(main())"]},
+  {"args": ["u\nv\nw", "u\nV\nw"], "kwargs": {"context": 10}, "expected": ["@@ -1,3 +1,3 @@", " u", "-v", "+V", " w"]},
+  {"args": ["  indented\nText", "indented\ntext"], "kwargs": {"context": 0}, "expected": ["@@ -1,2 +1,2 @@", "-  indented", "-Text", "+indented", "+text"]}
+]

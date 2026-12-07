@@ -1,0 +1,163 @@
+{
+  "name": "wirefmt",
+  "releases": [
+    {
+      "version": "1.3.0",
+      "uploaded": "2023-06-10",
+      "yanked": false
+    },
+    {
+      "version": "1.11.2",
+      "uploaded": "2024-08-16",
+      "yanked": false
+    },
+    {
+      "version": "1.5.0",
+      "uploaded": "2023-08-25",
+      "yanked": false
+    },
+    {
+      "version": "2.1.0",
+      "uploaded": "2025-04-05",
+      "yanked": false
+    },
+    {
+      "version": "1.10.0",
+      "uploaded": "2024-05-05",
+      "yanked": false
+    },
+    {
+      "version": "1.10.4",
+      "uploaded": "2024-05-20",
+      "yanked": false
+    },
+    {
+      "version": "1.12.1",
+      "uploaded": "2024-11-06",
+      "yanked": false
+    },
+    {
+      "version": "1.0.0",
+      "uploaded": "2023-03-19",
+      "yanked": false
+    },
+    {
+      "version": "1.11.0",
+      "uploaded": "2024-06-22",
+      "yanked": false
+    },
+    {
+      "version": "1.9.0",
+      "uploaded": "2024-03-10",
+      "yanked": false
+    },
+    {
+      "version": "0.9.5",
+      "uploaded": "2023-03-03",
+      "yanked": false
+    },
+    {
+      "version": "1.1.0",
+      "uploaded": "2023-04-03",
+      "yanked": false
+    },
+    {
+      "version": "1.8.0",
+      "uploaded": "2023-12-30",
+      "yanked": false
+    },
+    {
+      "version": "1.2.0",
+      "uploaded": "2023-05-01",
+      "yanked": false
+    },
+    {
+      "version": "1.13.0b1",
+      "uploaded": "2024-12-10",
+      "yanked": false
+    },
+    {
+      "version": "1.7.0",
+      "uploaded": "2023-12-02",
+      "yanked": false
+    },
+    {
+      "version": "2.0.0rc1",
+      "uploaded": "2025-02-23",
+      "yanked": false
+    },
+    {
+      "version": "2.0.0",
+      "uploaded": "2025-03-09",
+      "yanked": false
+    },
+    {
+      "version": "1.13.0",
+      "uploaded": "2025-01-18",
+      "yanked": false
+    },
+    {
+      "version": "1.4.0",
+      "uploaded": "2023-07-04",
+      "yanked": false
+    },
+    {
+      "version": "1.11.1",
+      "uploaded": "2024-07-28",
+      "yanked": false
+    },
+    {
+      "version": "1.6.0",
+      "uploaded": "2023-10-01",
+      "yanked": false
+    },
+    {
+      "version": "1.8.2",
+      "uploaded": "2024-02-02",
+      "yanked": false
+    },
+    {
+      "version": "0.9.0",
+      "uploaded": "2023-02-17",
+      "yanked": false
+    },
+    {
+      "version": "1.4.2",
+      "uploaded": "2023-07-18",
+      "yanked": true,
+      "yanked_reason": "accidental debug logging"
+    },
+    {
+      "version": "1.11.3",
+      "uploaded": "2024-08-30",
+      "yanked": true,
+      "yanked_reason": "breaks decoding of nested maps"
+    },
+    {
+      "version": "1.12.0rc1",
+      "uploaded": "2024-09-22",
+      "yanked": false
+    },
+    {
+      "version": "1.6.3",
+      "uploaded": "2023-11-06",
+      "yanked": false
+    },
+    {
+      "version": "1.7.1",
+      "uploaded": "2023-12-16",
+      "yanked": false
+    },
+    {
+      "version": "1.12.0",
+      "uploaded": "2024-10-11",
+      "yanked": true,
+      "yanked_reason": "wheel built without the C speedups"
+    },
+    {
+      "version": "1.9.1",
+      "uploaded": "2024-04-09",
+      "yanked": false
+    }
+  ]
+}

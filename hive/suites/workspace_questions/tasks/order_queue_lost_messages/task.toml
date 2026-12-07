@@ -1,0 +1,7 @@
+id = "order_queue_lost_messages"
+split = "validation"
+difficulty = "hard"
+theme = "logs"
+question = "According to the order queue audit's rules, how many orders did the queue lose?"
+answers = ["48"]
+numeric = true

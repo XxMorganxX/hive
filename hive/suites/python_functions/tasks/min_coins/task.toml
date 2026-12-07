@@ -1,0 +1,16 @@
+id = "min_coins"
+split = "validation"
+difficulty = "easy"
+theme = "numbers_money"
+function = "min_coins"
+description = """
+`min_coins(coins: list[int], amount: int) -> int` returns the fewest coins that add up to exactly `amount`.
+
+`coins` lists the available denominations: distinct positive integers, in any order, possibly empty. Every \
+denomination may be used any number of times. `amount` is an integer from 0 to 10000. Return the smallest \
+number of coins whose values sum to `amount`, as an `int`. An `amount` of 0 needs 0 coins. If no combination \
+reaches `amount` exactly, return `-1`.
+
+Taking the largest coin first does not always give the fewest coins: with denominations `[1, 5, 6, 9]` and \
+amount `11`, the answer is `2` (5 + 6), not 3 (9 + 1 + 1).
+"""

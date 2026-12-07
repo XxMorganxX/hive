@@ -1,0 +1,8 @@
+# uploads
+
+team = "payments"
+port = 7160
+
+[deploy]
+replicas = 4
+cpu_millicores = 2000

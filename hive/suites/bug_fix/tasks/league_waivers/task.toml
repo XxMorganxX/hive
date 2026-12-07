@@ -1,0 +1,15 @@
+id = "league_waivers"
+split = "search"
+difficulty = "easy"
+theme = "shared_state"
+entry = "league.py"
+function = "run_offseason"
+symptom = """
+The league office reports that waivers are blocking signings they shouldn't. When one team waives a player, \
+no other team can sign that player afterwards: the signing is rejected as if the player were still under that \
+team's waiver. For example, after the Herons waive a striker, the Kestrels' attempt to sign the striker is \
+rejected, even though the Kestrels never had him.
+
+The rule is that only the team that waived a player is barred from re-signing that player during the \
+off-season. Every other team may sign the player as usual, and all the other roster rules stay as they are.
+"""

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build HIVE's pinned trial images (Pi, Deep Agents, Strands) and pull the pinned Python base
-# that runs the egress sidecar and the python_functions verifier. Needs Docker and network
+# that runs the egress sidecar and the hidden-case verifier (python_functions, bug_fix). Needs Docker and network
 # access to the package registries; nothing else in HIVE needs either.
 #
 # Tags, base-image digests and build inputs all come from hive/sandbox/images.py. Re-run this

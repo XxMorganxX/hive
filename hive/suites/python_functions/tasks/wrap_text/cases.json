@@ -1,0 +1,18 @@
+[
+  {"args": ["the quick brown fox jumps over the lazy dog", 10], "kwargs": {}, "expected": ["the quick", "brown fox", "jumps over", "the lazy", "dog"]},
+  {"args": ["", 5], "kwargs": {}, "expected": []},
+  {"args": ["   \n\t  ", 5], "kwargs": {}, "expected": []},
+  {"args": ["one", 3], "kwargs": {}, "expected": ["one"]},
+  {"args": ["hello world", 11], "kwargs": {}, "expected": ["hello world"]},
+  {"args": ["hello world", 10], "kwargs": {}, "expected": ["hello", "world"]},
+  {"args": ["a  b\tc\nd", 3], "kwargs": {}, "expected": ["a b", "c d"]},
+  {"args": ["supercalifragilistic is long", 8], "kwargs": {}, "expected": ["supercalifragilistic", "is long"]},
+  {"args": ["state-of-the-art up-to-date plans", 12], "kwargs": {}, "expected": ["state-of-the-art", "up-to-date", "plans"]},
+  {"args": ["x y z", 1], "kwargs": {}, "expected": ["x", "y", "z"]},
+  {"args": ["tiny words in a row", 100], "kwargs": {}, "expected": ["tiny words in a row"]},
+  {"args": ["word1 word2 word3", 5], "kwargs": {}, "expected": ["word1", "word2", "word3"]},
+  {"args": ["  leading and trailing  ", 7], "kwargs": {}, "expected": ["leading", "and", "trailing"]},
+  {"args": ["go  to\t\tthe  shop", 9], "kwargs": {}, "expected": ["go to the", "shop"]},
+  {"args": ["a tremendously big b c", 5], "kwargs": {}, "expected": ["a", "tremendously", "big b", "c"]},
+  {"args": ["end.\nNew paragraph here", 13], "kwargs": {}, "expected": ["end. New", "paragraph", "here"]}
+]

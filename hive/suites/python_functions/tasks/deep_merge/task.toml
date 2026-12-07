@@ -1,0 +1,23 @@
+id = "deep_merge"
+split = "validation"
+difficulty = "medium"
+theme = "nested_data"
+function = "deep_merge"
+description = """
+`deep_merge(base: dict, override: dict) -> dict` merges a configuration override into a base configuration \
+and returns the merged result as a new dict.
+
+Keys are strings. Start from the entries of `base`, then apply each entry `key: value` of `override`:
+
+1. If `value` is `None`, the key is deleted from the result (if it was there at all).
+2. Otherwise, if `value` is a dict, the result's `key` becomes `deep_merge(base_value, value)`, where \
+`base_value` is the base's value for `key` when that is a dict, and `{}` when the base has no such key or its \
+value is not a dict.
+3. Otherwise `value` replaces whatever the base had. Lists are replaced, never concatenated or merged.
+
+Rule 2 applies at every depth of nested dicts, so a `None` that is the value of a key anywhere in \
+`override`'s dicts deletes the matching key, and a dict that `override` adds whole never keeps any key whose \
+value is `None`. A `None` inside a list is just part of that list, which rule 3 copies as it is. `None` values that are already in \
+`base` and not touched by `override` stay as they are. Keys present only in `base` are kept. An empty \
+`override` returns a copy of `base`. Do not modify either argument. Key order in the result does not matter.
+"""

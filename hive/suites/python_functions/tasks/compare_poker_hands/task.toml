@@ -1,0 +1,40 @@
+id = "compare_poker_hands"
+split = "search"
+difficulty = "hard"
+theme = "rule_simulation"
+function = "compare_poker_hands"
+description = """
+`compare_poker_hands(a: str, b: str) -> int` compares two five-card poker hands and says which one wins.
+
+**Cards.** Each hand is five cards separated by single spaces, such as `"TH JH QH KH AH"`. A card is a rank \
+character followed by a suit character. The ranks, from lowest to highest, are `2 3 4 5 6 7 8 9 T J Q K A` \
+(`T` is ten). The suits are `C`, `D`, `H` and `S`. The five cards of one hand are all different, but the two \
+hands are dealt independently and may hold the same cards. The cards of a hand may be listed in any order.
+
+**Categories**, from highest to lowest:
+
+1. straight flush: a straight whose five cards all have the same suit;
+2. four of a kind: four cards of one rank;
+3. full house: three cards of one rank and two of another;
+4. flush: all five cards of the same suit, not a straight;
+5. straight: five ranks in a row, such as `5 6 7 8 9`;
+6. three of a kind: three cards of one rank, the other two of two different ranks;
+7. two pair: two cards of one rank, two of another, and one of a third;
+8. one pair: two cards of one rank, the other three of three different ranks;
+9. high card: anything else.
+
+An ace may also play low, but only in the straight `A 2 3 4 5`, which is the lowest straight: it counts as \
+five-high, so it loses to `2 3 4 5 6`. Straights never wrap around: `Q K A 2 3` is not a straight. A hand \
+belongs to the highest category it fits.
+
+**Ties.** A hand in a higher category wins. Between two hands of the same category:
+
+- straights and straight flushes compare by their highest card, which is the five for `A 2 3 4 5`;
+- every other category compares a list of ranks, first rank first, where the first rank that differs \
+decides. The list holds each rank of the hand once, ordered first by how many cards of that rank the hand \
+holds (more first) and then by rank (higher first). So a full house compares its three-card rank before its \
+pair, two pair compares the higher pair, then the lower pair, then the fifth card, and a flush or high card \
+compares its five ranks from highest to lowest.
+
+Suits never break a tie. Return the `int` `1` if `a` wins, `-1` if `b` wins, and `0` if they tie.
+"""

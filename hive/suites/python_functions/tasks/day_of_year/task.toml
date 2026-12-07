@@ -1,0 +1,14 @@
+id = "day_of_year"
+split = "search"
+difficulty = "easy"
+theme = "dates_intervals"
+function = "day_of_year"
+description = """
+`day_of_year(date: str) -> int` returns the ordinal day of the year for a calendar date.
+
+`date` is always a valid date in the Gregorian calendar written `YYYY-MM-DD` with zero-padded fields, for a \
+year from 0001 to 9999. January 1 is day 1. The Gregorian leap-year rule applies to every year: a year is a \
+leap year when it is divisible by 4, except years divisible by 100, which are leap years only when also \
+divisible by 400. So 2000 was a leap year and 1900 was not, and December 31 is day 366 in a leap year and \
+day 365 otherwise.
+"""

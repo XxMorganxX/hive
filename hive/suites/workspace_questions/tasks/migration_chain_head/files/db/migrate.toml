@@ -1,0 +1,4 @@
+# Settings for the migratekit tool.
+[migratekit]
+script_location = "db/versions"
+database_url_env = "BILLING_DATABASE_URL"

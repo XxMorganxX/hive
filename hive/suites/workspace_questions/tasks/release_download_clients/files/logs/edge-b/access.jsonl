@@ -1,0 +1,298 @@
+{"time": "2026-11-03T00:02:59Z", "client": "100.186.223.176", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 35537, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T00:13:20Z", "client": "203.182.157.55", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 43560484, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T00:17:57Z", "client": "100.88.249.144", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 35630608, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T00:47:47Z", "client": "203.117.190.231", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 34614, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T01:28:54Z", "client": "81.65.238.90", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 33209954, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T01:56:18Z", "client": "100.67.56.34", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 8290, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T02:05:55Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 9603, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T02:41:37Z", "client": "100.2.164.81", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 36183, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T02:46:46Z", "client": "100.10.24.123", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 36639441, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T02:49:59Z", "client": "198.46.83.215", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 26485, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T03:16:06Z", "client": "198.218.12.248", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 8857, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T03:16:42Z", "client": "91.68.5.34", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 13872, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T03:45:06Z", "client": "100.88.249.144", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 3685, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T03:48:15Z", "client": "81.24.117.173", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 26982, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T04:22:12Z", "client": "91.56.76.69", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 12000, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T04:49:05Z", "client": "172.78.8.22", "method": "HEAD", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 38676080, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T05:31:28Z", "client": "91.19.100.234", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 17411, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T05:59:39Z", "client": "203.76.113.172", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 42171750, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T06:32:46Z", "client": "172.55.237.227", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 37418, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T06:55:06Z", "client": "172.121.61.165", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 3263, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T07:35:32Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 25053, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T07:37:43Z", "client": "203.72.175.39", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 20080, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T07:53:48Z", "client": "81.17.27.193", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 10951, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T08:00:15Z", "client": "203.182.85.254", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 4580, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T08:03:13Z", "client": "81.24.117.173", "method": "GET", "uri": "/static/site.css", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T08:12:36Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 6252, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T08:14:16Z", "client": "81.65.238.90", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 12778, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T08:24:42Z", "client": "198.114.59.202", "method": "GET", "uri": "/blog/1-4-2-released", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T08:25:04Z", "client": "172.255.113.110", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 10978, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T09:09:32Z", "client": "203.83.108.36", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 9266, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T09:43:21Z", "client": "91.19.100.234", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 9609, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T09:44:18Z", "client": "172.229.143.201", "method": "HEAD", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 30161027, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T09:48:48Z", "client": "91.239.43.33", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 35799332, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T10:58:41Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 26671, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T11:02:25Z", "client": "172.121.134.120", "method": "GET", "uri": "/static/logo.svg", "status": 304, "bytes_sent": 0, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T11:39:10Z", "client": "203.83.95.191", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 20879, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T12:50:56Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 15515, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T13:09:16Z", "client": "100.2.164.81", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 38727946, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T13:25:50Z", "client": "172.236.198.74", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T13:26:21Z", "client": "81.57.65.178", "method": "GET", "uri": "/static/logo.svg", "status": 304, "bytes_sent": 0, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T13:26:48Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 39580, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T13:28:29Z", "client": "91.239.43.33", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 39693, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T14:01:59Z", "client": "172.153.112.185", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 42170065, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T14:06:39Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 12288, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T14:27:18Z", "client": "198.8.170.219", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 34782, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T14:27:25Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 3598, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T14:29:13Z", "client": "91.251.123.205", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 3237, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T15:13:56Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 30205, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T15:19:19Z", "client": "100.162.73.58", "method": "GET", "uri": "/", "status": 304, "bytes_sent": 0, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T15:38:10Z", "client": "203.76.113.172", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 14543, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T16:39:46Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 23801, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T17:08:20Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 8675, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T17:32:14Z", "client": "91.58.53.206", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 4668, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T17:40:18Z", "client": "100.207.200.42", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 10183, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T17:40:20Z", "client": "91.58.53.206", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 44501881, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T18:01:10Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 27144, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T18:08:14Z", "client": "172.221.168.17", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 20029, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T18:29:16Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 18501, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T18:48:02Z", "client": "172.167.75.247", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 35602, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T19:20:49Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 37295, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T19:37:28Z", "client": "172.124.159.26", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T19:43:38Z", "client": "198.154.183.59", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 19258, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T19:49:02Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 868, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T20:03:47Z", "client": "81.74.205.188", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 43379278, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T20:12:35Z", "client": "100.225.163.202", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 1602, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T20:23:53Z", "client": "172.229.143.201", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 33374, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T20:38:55Z", "client": "172.39.186.19", "method": "HEAD", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 46063817, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T20:43:27Z", "client": "100.211.7.73", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 39170069, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T20:55:33Z", "client": "203.239.106.23", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 38315044, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T21:05:38Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 32908, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T21:11:28Z", "client": "91.111.45.85", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 38963, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T21:42:14Z", "client": "81.180.68.227", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 2179, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T22:00:04Z", "client": "203.202.197.103", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 15795, "ua": "Wget/1.21.4"}
+{"time": "2026-11-03T22:04:45Z", "client": "203.248.61.237", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 15490, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T22:22:50Z", "client": "203.83.95.191", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 35256232, "ua": "curl/8.4.0"}
+{"time": "2026-11-03T22:43:46Z", "client": "198.8.170.219", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 33985, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-03T22:53:08Z", "client": "172.219.160.105", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-win64.zip", "status": 404, "bytes_sent": 153, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-03T23:09:59Z", "client": "81.65.238.90", "method": "GET", "uri": "/docs/install", "status": 304, "bytes_sent": 0, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-03T23:40:49Z", "client": "91.239.183.225", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 35754, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T00:03:15Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 39736, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T02:18:18Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 23407, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T02:50:50Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 1764, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T03:04:20Z", "client": "198.93.254.115", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 26605, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-04T03:17:59Z", "client": "203.248.61.237", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 38017535, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T03:36:46Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 8645, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T03:58:15Z", "client": "203.215.3.24", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 9015, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T05:06:13Z", "client": "172.121.61.165", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 29267, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T05:13:51Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 16216, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-04T05:16:35Z", "client": "172.116.53.11", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 29579, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T05:41:51Z", "client": "203.159.54.47", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 21899, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T06:15:33Z", "client": "172.158.128.246", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 18603, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-04T06:44:44Z", "client": "91.15.153.198", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 10635, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T07:19:41Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 26519, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T07:36:00Z", "client": "198.53.56.89", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 2091, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T07:40:58Z", "client": "91.50.49.107", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 22084, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T09:06:50Z", "client": "198.252.169.47", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 2342, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T09:18:14Z", "client": "172.255.113.110", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 33221, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T09:50:35Z", "client": "91.239.183.225", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 17011, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-04T10:15:47Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 9822, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T10:24:41Z", "client": "203.72.175.39", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 16704, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T10:36:48Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 37693, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-04T10:38:09Z", "client": "81.125.12.141", "method": "GET", "uri": "/docs/changelog", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T10:58:48Z", "client": "91.169.153.26", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 4044, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T11:02:06Z", "client": "81.24.117.173", "method": "GET", "uri": "/blog/1-4-2-released", "status": 304, "bytes_sent": 0, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-04T11:09:12Z", "client": "172.167.75.247", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 11956, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T11:10:20Z", "client": "203.22.113.167", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 14151, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T11:21:00Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 13278, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-04T11:41:04Z", "client": "172.134.153.67", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-04T11:49:58Z", "client": "203.127.191.41", "method": "GET", "uri": "/static/logo.svg", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T12:04:41Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 32917, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-04T12:27:30Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 408, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-04T13:26:24Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 12947, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-04T13:32:30Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 3176, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-04T14:07:52Z", "client": "203.239.106.23", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 27073, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T14:36:26Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 25285, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-04T14:58:12Z", "client": "203.231.114.124", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 4424, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T15:00:13Z", "client": "198.53.56.89", "method": "GET", "uri": "/static/logo.svg", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-04T15:40:38Z", "client": "100.162.73.58", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 17307, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T16:13:43Z", "client": "100.182.192.6", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 24183, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T16:46:51Z", "client": "100.10.24.123", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 19805, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T16:48:59Z", "client": "100.28.199.52", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 5738, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T18:59:34Z", "client": "203.215.3.24", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 44052643, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T19:15:52Z", "client": "100.158.156.39", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 30280, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-04T19:57:31Z", "client": "198.8.170.219", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 44890798, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T20:39:20Z", "client": "198.46.83.215", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 12339, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-04T20:43:59Z", "client": "198.154.183.59", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 40981178, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T21:10:19Z", "client": "172.219.160.105", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 25550, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T22:03:03Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 22676, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-04T22:21:29Z", "client": "91.56.76.69", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 30199370, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T22:25:58Z", "client": "100.28.199.52", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 6028, "ua": "Wget/1.21.4"}
+{"time": "2026-11-04T22:36:33Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 32001, "ua": "curl/8.4.0"}
+{"time": "2026-11-04T22:44:09Z", "client": "91.243.82.209", "method": "GET", "uri": "/", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T00:01:09Z", "client": "91.178.162.216", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 27890, "ua": "curl/8.4.0"}
+{"time": "2026-11-05T00:31:32Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 21521, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T01:33:58Z", "client": "172.158.128.246", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 45052495, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T01:39:24Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 5460, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T01:40:20Z", "client": "100.211.210.97", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 2561, "ua": "curl/8.4.0"}
+{"time": "2026-11-05T01:45:12Z", "client": "203.22.113.167", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 24881, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T03:19:04Z", "client": "100.182.192.6", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 21118, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T03:29:15Z", "client": "172.78.8.22", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 37820, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T03:30:06Z", "client": "172.110.169.14", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 37309717, "ua": "curl/8.4.0"}
+{"time": "2026-11-05T04:21:36Z", "client": "91.233.131.41", "method": "GET", "uri": "/docs/install", "status": 304, "bytes_sent": 0, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T05:12:46Z", "client": "198.144.101.98", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 16415, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T05:21:26Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 7977, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T06:10:25Z", "client": "198.218.12.248", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 42053795, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T06:18:17Z", "client": "203.179.174.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 10084, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T06:48:00Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 27503, "ua": "curl/8.4.0"}
+{"time": "2026-11-05T07:01:01Z", "client": "198.214.161.240", "method": "GET", "uri": "/blog/1-4-2-released", "status": 304, "bytes_sent": 0, "ua": "curl/8.4.0"}
+{"time": "2026-11-05T08:13:58Z", "client": "172.216.18.135", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 12076, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T08:14:20Z", "client": "203.180.172.89", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 31048730, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T08:21:15Z", "client": "91.15.153.198", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 549, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T08:23:30Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 8622, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T08:56:02Z", "client": "172.153.112.185", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 37058, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T09:12:17Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 27313, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T09:16:54Z", "client": "172.116.53.11", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 12096, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T09:30:06Z", "client": "81.65.73.184", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 11733, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T09:48:30Z", "client": "203.164.83.192", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 34118, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T09:51:42Z", "client": "81.84.123.216", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 39586805, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T09:56:33Z", "client": "203.222.29.190", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 38104150, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T10:50:05Z", "client": "198.18.4.161", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 4995, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T10:51:13Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 8388, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T10:53:01Z", "client": "203.83.95.191", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 7222, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T10:57:33Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 7266, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T11:58:21Z", "client": "91.249.143.199", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 17488, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T12:22:59Z", "client": "172.153.230.59", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 39821096, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T12:24:05Z", "client": "100.10.24.123", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 38309, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T12:24:53Z", "client": "203.159.54.47", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 40282884, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T12:44:45Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 37365, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T12:48:12Z", "client": "81.167.125.32", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 39759704, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T12:54:53Z", "client": "81.28.205.64", "method": "GET", "uri": "/static/logo.svg", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T13:00:41Z", "client": "172.167.75.247", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 38416, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T13:16:12Z", "client": "100.10.24.123", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 8838, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T13:20:35Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 28382, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T14:01:30Z", "client": "198.146.242.198", "method": "GET", "uri": "/blog/1-4-2-released", "status": 304, "bytes_sent": 0, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T14:07:03Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 6583, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T14:39:32Z", "client": "100.211.210.97", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-win64.zip", "status": 404, "bytes_sent": 153, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T15:01:31Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 288, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T15:29:40Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 11482, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T15:42:11Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 24082, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T16:07:25Z", "client": "81.167.125.32", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 33533, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T16:19:23Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 5733, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T16:54:48Z", "client": "172.149.232.47", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 3246, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T16:57:33Z", "client": "100.162.73.58", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 22968, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T17:22:05Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 35137, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T17:23:49Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 21573, "ua": "curl/8.4.0"}
+{"time": "2026-11-05T17:26:25Z", "client": "91.84.187.143", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 26968, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T17:32:20Z", "client": "203.232.39.94", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 29082, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T17:33:18Z", "client": "81.167.125.32", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 36881, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T17:50:21Z", "client": "81.17.27.193", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 36945625, "ua": "curl/8.4.0"}
+{"time": "2026-11-05T18:33:52Z", "client": "172.255.113.110", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 738, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T18:40:45Z", "client": "172.75.71.234", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 8581, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T18:47:44Z", "client": "203.239.106.23", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 38257534, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T18:48:13Z", "client": "91.111.45.85", "method": "GET", "uri": "/blog/1-4-2-released", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T18:50:44Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 19165, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T19:00:25Z", "client": "100.158.156.39", "method": "GET", "uri": "/static/logo.svg", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T19:37:00Z", "client": "203.15.161.46", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 31353222, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T19:45:15Z", "client": "172.210.209.116", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 26568, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T20:12:56Z", "client": "198.246.20.98", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 34434, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T20:22:19Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 32836, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T20:33:55Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 30463, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T21:17:38Z", "client": "172.200.174.144", "method": "GET", "uri": "/static/site.css", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-05T21:27:58Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 24686, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T21:28:02Z", "client": "81.140.68.85", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 30123, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T21:41:41Z", "client": "172.153.112.185", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 44597327, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T21:50:19Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 36301, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-05T22:29:31Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 27427, "ua": "Wget/1.21.4"}
+{"time": "2026-11-05T22:39:59Z", "client": "203.22.113.167", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 15269, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T23:16:38Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 4779, "ua": "curl/8.4.0"}
+{"time": "2026-11-05T23:22:48Z", "client": "91.15.153.198", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 9918, "ua": "curl/8.4.0"}
+{"time": "2026-11-05T23:24:20Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 26288, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-05T23:29:51Z", "client": "172.200.174.144", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 13853, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T00:02:18Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 5434, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T00:12:11Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 24230, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T01:52:10Z", "client": "91.89.121.169", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 14898, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T01:54:18Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 11445, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T01:58:41Z", "client": "203.193.107.73", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 17216, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T01:59:49Z", "client": "198.144.101.98", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 43188424, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T02:02:11Z", "client": "172.39.186.19", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 2358, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T02:07:45Z", "client": "172.75.71.234", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 40870585, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T02:10:27Z", "client": "81.130.241.147", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 7269, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T02:23:44Z", "client": "81.93.163.189", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 32278, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T02:24:56Z", "client": "81.180.68.227", "method": "GET", "uri": "/docs/install", "status": 304, "bytes_sent": 0, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T02:58:31Z", "client": "100.225.163.202", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 39074, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T03:04:52Z", "client": "172.219.160.105", "method": "GET", "uri": "/", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T03:21:38Z", "client": "198.122.50.228", "method": "GET", "uri": "/downloads/hive-cli-1.4.1.tar.gz", "status": 200, "bytes_sent": 45569564, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T04:56:29Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 37129, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T05:38:16Z", "client": "203.231.114.124", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 16520, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T05:48:33Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 38929, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T05:51:11Z", "client": "81.65.73.184", "method": "GET", "uri": "/", "status": 304, "bytes_sent": 0, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T06:20:46Z", "client": "203.72.175.39", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 31213, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T06:26:21Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 8281, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T06:29:44Z", "client": "203.182.157.55", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 10968, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T06:47:10Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 3970, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T06:48:39Z", "client": "203.159.54.47", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 45279887, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T06:51:22Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 4252, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T08:18:44Z", "client": "203.179.174.10", "method": "GET", "uri": "/static/site.css", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T08:50:38Z", "client": "172.121.34.62", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 41243397, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T09:01:47Z", "client": "203.146.255.55", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 44364021, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T09:21:47Z", "client": "203.127.191.41", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 20407, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T09:46:21Z", "client": "100.67.56.34", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 32846, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T10:30:06Z", "client": "172.55.237.227", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 304, "bytes_sent": 0, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T10:37:18Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 38848, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T10:39:54Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 33583, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T10:42:02Z", "client": "172.149.232.47", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 28141, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T11:05:13Z", "client": "81.184.142.241", "method": "GET", "uri": "/static/logo.svg", "status": 304, "bytes_sent": 0, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T11:16:30Z", "client": "81.140.68.85", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 35824418, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T11:20:26Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 37090, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T11:25:44Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 39760, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T11:33:46Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 12137, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T11:38:33Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 27145, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T11:46:16Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 38494, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T11:53:27Z", "client": "100.225.163.202", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 44729158, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T12:07:44Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 29698, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T12:08:28Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 35127, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T13:06:43Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 10105, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T13:30:49Z", "client": "203.255.40.22", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 8877, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T13:34:36Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 26809, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T14:31:41Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 39127, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T15:01:31Z", "client": "100.10.24.123", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 37398877, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T15:06:12Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 8851, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T15:40:02Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 17905, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T15:56:44Z", "client": "172.55.237.227", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 17587, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T16:17:47Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 29518, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T16:35:32Z", "client": "100.225.163.202", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 6227, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T16:42:09Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 10192, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T16:47:30Z", "client": "203.105.151.170", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 9610, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T16:50:14Z", "client": "100.207.200.42", "method": "GET", "uri": "/docs/install", "status": 304, "bytes_sent": 0, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T17:14:42Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 19364, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T17:24:18Z", "client": "172.121.61.165", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 38058732, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T17:33:19Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 25534, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T17:33:24Z", "client": "100.28.199.52", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 15316, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T17:48:30Z", "client": "198.218.12.248", "method": "GET", "uri": "/docs/changelog", "status": 304, "bytes_sent": 0, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T17:51:24Z", "client": "203.239.106.23", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 38228, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T18:26:53Z", "client": "172.153.112.185", "method": "GET", "uri": "/static/site.css", "status": 200, "bytes_sent": 37334, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T18:46:01Z", "client": "203.68.53.216", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 12234, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T18:56:57Z", "client": "100.131.39.186", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 9412, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T19:04:16Z", "client": "203.105.151.170", "method": "GET", "uri": "/docs/changelog", "status": 200, "bytes_sent": 15036, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T19:05:22Z", "client": "192.0.2.10", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 13789, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T19:24:14Z", "client": "192.0.2.11", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 32086, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T19:26:24Z", "client": "203.146.255.55", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.tar.gz", "status": 200, "bytes_sent": 36352627, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T19:44:16Z", "client": "81.110.77.102", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 27308, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T20:09:07Z", "client": "91.239.183.225", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 30727, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T20:23:00Z", "client": "198.53.56.89", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 13038, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T20:23:28Z", "client": "100.96.26.161", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-win64.zip", "status": 404, "bytes_sent": 153, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T20:28:14Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 20733, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T20:33:02Z", "client": "172.149.232.47", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 5148, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T20:39:29Z", "client": "100.2.164.81", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 22316, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T21:05:57Z", "client": "203.117.190.231", "method": "GET", "uri": "/static/site.css", "status": 304, "bytes_sent": 0, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T21:14:35Z", "client": "203.159.54.47", "method": "GET", "uri": "/downloads/hive-cli-1.4.2.sha256", "status": 200, "bytes_sent": 1346, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T21:43:08Z", "client": "192.0.2.10", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 19651, "ua": "Mozilla/5.0 (Macintosh) Safari/605.1.15"}
+{"time": "2026-11-06T21:44:42Z", "client": "192.0.2.11", "method": "GET", "uri": "/", "status": 200, "bytes_sent": 17866, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T21:55:09Z", "client": "172.149.232.47", "method": "HEAD", "uri": "/downloads/hive-cli-1.4.2-arm64.tar.gz", "status": 200, "bytes_sent": 40303126, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T22:21:05Z", "client": "203.83.108.36", "method": "GET", "uri": "/docs/install", "status": 304, "bytes_sent": 0, "ua": "curl/8.4.0"}
+{"time": "2026-11-06T22:32:17Z", "client": "81.28.205.64", "method": "GET", "uri": "/blog/1-4-2-released", "status": 200, "bytes_sent": 35014, "ua": "python-requests/2.32.3"}
+{"time": "2026-11-06T22:35:01Z", "client": "198.251.151.198", "method": "GET", "uri": "/docs/install", "status": 200, "bytes_sent": 28674, "ua": "Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0"}
+{"time": "2026-11-06T23:02:10Z", "client": "100.31.232.209", "method": "GET", "uri": "/downloads/hive-cli-1.4.2-win64.zip", "status": 404, "bytes_sent": 153, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T23:03:19Z", "client": "172.46.143.17", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 17434, "ua": "Wget/1.21.4"}
+{"time": "2026-11-06T23:07:27Z", "client": "198.214.161.240", "method": "GET", "uri": "/static/logo.svg", "status": 200, "bytes_sent": 26504, "ua": "curl/8.4.0"}

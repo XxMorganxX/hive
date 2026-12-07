@@ -452,7 +452,7 @@ coordination: { handoff: summary, parallel_children: true, termination: entry_de
 
 ```
 check splits are disjoint, seed valid, temp dir outside git        ← P7, P10
-evaluate seed on search × k → incumbent; calibrate $/trial         ← P1 (noise floor: planned), P12
+evaluate seed on search × k → incumbent; calibrate $/trial         ← P1 (noise floor: `hive noise`, before the run), P12
 for generation in 1..G:
     stop if another search evaluation is not expected to fit       ← P12
     for each scope ([None] without scopes), while its evaluation would fit:   ← P11, P12
@@ -477,7 +477,7 @@ The budget is **estimate-gated**:
 - The overseer's own spend is bounded by its per-proposal cap.
 - With scopes, a generation proposes only as many scopes as their evaluations are expected to fit together. The rest are recorded `over_budget`, unproposed, so no overseer spend goes on a child that could never be scored.
 
-Bare-bones selection uses `selection_score` with a fixed margin. The 95% lower-bound rule, the noise-floor run and valve-diversity pressure (P1, P9, P11) are the next additions.
+Bare-bones selection uses `selection_score` with a fixed margin. The noise-floor run (P1) exists as `hive noise`: it scores the seed N times on search under `max_usd`, suggests a margin (the MDE, floored at one score step), and `hive run` warns when the configured margin is below it. The 95% lower-bound rule and valve-diversity pressure (P9, P11) are the next additions.
 
 ### 6.1 Experience store layout
 
@@ -543,6 +543,7 @@ The proposal compares arms on task performance, cost, latency and consistency. E
 - Tasks with a binary verifier use the verifier's reward directly.
 - Suites that need graded quality may add LLM judges. A judge that can't score abstains, and that's recorded as null, never as 0.
 - Every judge must pass the P2 checks before its scores count.
+- The P2 checks run per task, through each suite's real `grade`: `scripts/check-suite-tasks.py <suite> [task-id ...]` for an author, and `tests/test_suite_tasks.py` over every task. `bug_fix` ships code that already passes some hidden cases, so its no-op check is that the shipped code scores below 1.0 rather than 0.0.
 
 ## 8. Repository layout
 
@@ -560,10 +561,12 @@ hive/
   sandbox/           # execution backends: host, or docker (per-trial containers, egress sidecar, image pins)
   cli.py             # `hive eval`, `hive run`
   agents/            # pi/ (real), scripted/ (test double for zero-cost dry runs)
-  suites/            # exact_answer/, python_functions/ (later: harbor/)
+  suites/            # exact_answer/ (smoke test), python_functions/, bug_fix/, workspace_questions/ (later: harbor/)
+                     #   + shared graders: hidden_cases/ (verifier), answer_matching.py; task_dirs.py, task_checks.py
   overseers/         # claude_code/ (prompt.md and scopes/<scope>.md live here), null/
 harnesses/           # hand-written seed candidates
 docker/              # Dockerfiles and locks for the framework images (built by scripts/build-images.sh)
+scripts/             # build-images.sh, setup-framework-venvs.sh, check-suite-tasks.py (one task's format and P2 checks)
 experiments/         # ONE file per experiment: model, suite, k, G, margin, $ cap, overseer
 experience/          # gitignored: run outputs, the overseer's evidence
 tests/

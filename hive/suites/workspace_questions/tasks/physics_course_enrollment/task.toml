@@ -1,0 +1,10 @@
+id = "physics_course_enrollment"
+split = "search"
+difficulty = "easy"
+theme = "records"
+question = """
+How many distinct students were enrolled in at least one course offered by the Physics department \
+in the Fall 2026 term?
+"""
+answers = ["101"]
+numeric = true

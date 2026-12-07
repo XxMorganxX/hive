@@ -1,0 +1,7 @@
+id = "release_download_clients"
+split = "validation"
+difficulty = "medium"
+theme = "logs"
+question = "How many distinct client IP addresses downloaded release 1.4.2, counting the way the release download report describes?"
+answers = ["74"]
+numeric = true

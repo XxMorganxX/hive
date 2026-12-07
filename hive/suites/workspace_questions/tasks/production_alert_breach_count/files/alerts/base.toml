@@ -1,0 +1,8 @@
+# Default alert thresholds for every host.
+
+[thresholds]
+cpu_pct = 85
+mem_pct = 90
+disk_pct = 80
+p99_latency_ms = 500
+error_rate_pct = 2.0

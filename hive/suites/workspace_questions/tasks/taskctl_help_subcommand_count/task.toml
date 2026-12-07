@@ -1,0 +1,7 @@
+id = "taskctl_help_subcommand_count"
+split = "heldout"
+difficulty = "medium"
+theme = "code"
+question = "How many subcommands does `taskctl --help` list?"
+answers = ["30"]
+numeric = true

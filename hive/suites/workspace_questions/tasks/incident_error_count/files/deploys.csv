@@ -1,0 +1,10 @@
+service,version,deployed_at_utc,deployed_by
+checkout,5.2.0,2026-10-14T15:05:00Z,tpatel
+payments,2.13.4,2026-10-14T16:30:00Z,rlund
+search,9.0.1,2026-10-14T20:12:00Z,rlund
+payments,2.14.0,2026-10-14T22:41:30Z,rlund
+accounts,1.8.2,2026-10-14T23:10:00Z,tpatel
+checkout,5.2.1,2026-10-15T00:20:00Z,aojo
+payments,2.13.4,2026-10-15T01:17:45Z,aojo
+search,9.0.2,2026-10-15T02:00:00Z,tpatel
+payments,2.14.1,2026-10-15T09:00:00Z,rlund

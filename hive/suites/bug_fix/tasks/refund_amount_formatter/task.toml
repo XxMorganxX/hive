@@ -1,0 +1,15 @@
+id = "refund_amount_formatter"
+split = "heldout"
+difficulty = "easy"
+theme = "money_numbers"
+entry = "money.py"
+function = "format_money"
+symptom = """
+Refund notes show the wrong amount. A refund of 40.25 dollars is stored as -4025 cents, and \
+`format_money(-4025)` returns "-$41.75" instead of "-$40.25". A few refunds do come out right, but \
+others are off by up to a dollar or show a stray comma in front of the digits. Charges (positive \
+amounts) and zero are always formatted correctly, in every currency.
+
+A negative amount must show exactly the same digits as the matching positive amount, with a minus sign \
+in front, as the function's docstring describes.
+"""

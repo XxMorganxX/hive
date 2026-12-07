@@ -1,0 +1,10 @@
+id = "support_ticket_team_closures"
+split = "heldout"
+difficulty = "easy"
+theme = "records"
+question = """
+Which support team has the most tickets with status `closed` assigned to its agents? Give the team \
+name as written in the helpdesk's agent list.
+"""
+answers = ["Billing", "Billing team"]
+numeric = false

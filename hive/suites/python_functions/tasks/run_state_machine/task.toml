@@ -1,0 +1,21 @@
+id = "run_state_machine"
+split = "heldout"
+difficulty = "easy"
+theme = "rule_simulation"
+function = "run_state_machine"
+description = """
+`run_state_machine(transitions: dict[str, dict[str, str]], start: str, events: list[str]) -> list[str]` runs \
+a finite state machine and returns the states it passes through.
+
+`transitions[state][event]` is the state the machine moves to when `event` arrives in `state`. Begin in \
+`start` with the result list `[start]`, then handle the events in order:
+
+- If the current state is not a key of `transitions` at all, it is a final state: stop and ignore every \
+remaining event.
+- Otherwise, if the current state has a transition for the event, move to its target state.
+- Otherwise the event is ignored and the machine stays in the current state.
+
+After each handled event (moved or ignored), append the current state to the result. A final state can be \
+`start` itself, in which case the result is `[start]`. With no events the result is `[start]`. State and \
+event names are case-sensitive strings. Return the list of state names.
+"""

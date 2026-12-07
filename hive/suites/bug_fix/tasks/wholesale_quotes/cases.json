@@ -1,0 +1,642 @@
+[
+  {
+    "args": [
+      {
+        "MUG": {
+          "list_cents": 850,
+          "category": "kitchen"
+        }
+      },
+      {
+        "kitchen": 10
+      },
+      [
+        [
+          "quote",
+          "MUG",
+          4
+        ],
+        [
+          "quote",
+          "MUG",
+          4
+        ],
+        [
+          "quote",
+          "MUG",
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      3060,
+      3060,
+      765
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "MUG": {
+          "list_cents": 850,
+          "category": "kitchen"
+        }
+      },
+      {},
+      [
+        [
+          "quote",
+          "MUG",
+          2
+        ],
+        [
+          "price",
+          "MUG",
+          900
+        ],
+        [
+          "quote",
+          "MUG",
+          3
+        ]
+      ]
+    ],
+    "expected": [
+      1700,
+      2700
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "MUG": {
+          "list_cents": 850,
+          "category": "kitchen"
+        }
+      },
+      {},
+      [
+        [
+          "quote",
+          "MUG",
+          2
+        ],
+        [
+          "price",
+          "MUG",
+          900
+        ],
+        [
+          "quote",
+          "MUG",
+          2
+        ]
+      ]
+    ],
+    "expected": [
+      1700,
+      1800
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "PAN": {
+          "list_cents": 2999,
+          "category": "kitchen"
+        },
+        "RUG": {
+          "list_cents": 4550,
+          "category": "home"
+        }
+      },
+      {
+        "kitchen": 15,
+        "home": 0
+      },
+      [
+        [
+          "quote",
+          "PAN",
+          3
+        ],
+        [
+          "quote",
+          "RUG",
+          3
+        ],
+        [
+          "discount",
+          "home",
+          20
+        ],
+        [
+          "quote",
+          "RUG",
+          3
+        ],
+        [
+          "quote",
+          "PAN",
+          3
+        ]
+      ]
+    ],
+    "expected": [
+      7647,
+      13650,
+      10920,
+      7647
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "PAN": {
+          "list_cents": 2999,
+          "category": "kitchen"
+        }
+      },
+      {
+        "kitchen": 15,
+        "sale": 40
+      },
+      [
+        [
+          "quote",
+          "PAN",
+          10
+        ],
+        [
+          "move",
+          "PAN",
+          "sale"
+        ],
+        [
+          "quote",
+          "PAN",
+          10
+        ],
+        [
+          "move",
+          "PAN",
+          "kitchen"
+        ],
+        [
+          "quote",
+          "PAN",
+          10
+        ]
+      ]
+    ],
+    "expected": [
+      25490,
+      17990,
+      25490
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "LAMP": {
+          "list_cents": 1999,
+          "category": "light"
+        }
+      },
+      {
+        "light": 5
+      },
+      [
+        [
+          "quote",
+          "LAMP",
+          1
+        ],
+        [
+          "quote",
+          "LAMP",
+          7
+        ],
+        [
+          "discount",
+          "light",
+          25
+        ],
+        [
+          "quote",
+          "LAMP",
+          7
+        ],
+        [
+          "quote",
+          "LAMP",
+          1
+        ],
+        [
+          "quote",
+          "LAMP",
+          2
+        ]
+      ]
+    ],
+    "expected": [
+      1899,
+      13293,
+      10493,
+      1499,
+      2998
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "A": {
+          "list_cents": 100,
+          "category": "c"
+        }
+      },
+      {},
+      [
+        [
+          "quote",
+          "B",
+          1
+        ],
+        [
+          "price",
+          "B",
+          500
+        ],
+        [
+          "move",
+          "B",
+          "c"
+        ],
+        [
+          "quote",
+          "A",
+          5
+        ],
+        [
+          "quote",
+          "B",
+          5
+        ]
+      ]
+    ],
+    "expected": [
+      null,
+      500,
+      null
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "VASE": {
+          "list_cents": 333,
+          "category": "decor"
+        }
+      },
+      {
+        "decor": 33
+      },
+      [
+        [
+          "quote",
+          "VASE",
+          3
+        ],
+        [
+          "discount",
+          "garden",
+          50
+        ],
+        [
+          "quote",
+          "VASE",
+          3
+        ],
+        [
+          "price",
+          "VASE",
+          334
+        ],
+        [
+          "quote",
+          "VASE",
+          6
+        ]
+      ]
+    ],
+    "expected": [
+      669,
+      669,
+      1338
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "BOWL": {
+          "list_cents": 1250,
+          "category": "kitchen"
+        },
+        "CUP": {
+          "list_cents": 475,
+          "category": "kitchen"
+        }
+      },
+      {
+        "kitchen": 0
+      },
+      [
+        [
+          "quote",
+          "BOWL",
+          12
+        ],
+        [
+          "quote",
+          "CUP",
+          12
+        ],
+        [
+          "discount",
+          "kitchen",
+          12
+        ],
+        [
+          "quote",
+          "BOWL",
+          12
+        ],
+        [
+          "quote",
+          "CUP",
+          12
+        ],
+        [
+          "price",
+          "CUP",
+          500
+        ],
+        [
+          "quote",
+          "CUP",
+          12
+        ],
+        [
+          "quote",
+          "BOWL",
+          12
+        ]
+      ]
+    ],
+    "expected": [
+      15000,
+      5700,
+      13200,
+      5016,
+      5280,
+      13200
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "TOWEL": {
+          "list_cents": 1099,
+          "category": "bath"
+        }
+      },
+      {
+        "bath": 10,
+        "outlet": 50
+      },
+      [
+        [
+          "quote",
+          "TOWEL",
+          4
+        ],
+        [
+          "move",
+          "TOWEL",
+          "outlet"
+        ],
+        [
+          "discount",
+          "bath",
+          0
+        ],
+        [
+          "quote",
+          "TOWEL",
+          4
+        ],
+        [
+          "discount",
+          "outlet",
+          60
+        ],
+        [
+          "quote",
+          "TOWEL",
+          4
+        ],
+        [
+          "quote",
+          "TOWEL",
+          5
+        ]
+      ]
+    ],
+    "expected": [
+      3956,
+      2196,
+      1756,
+      2195
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "SOAP": {
+          "list_cents": 299,
+          "category": "bath"
+        }
+      },
+      {
+        "bath": 10
+      },
+      [
+        [
+          "quote",
+          "SOAP",
+          0
+        ],
+        [
+          "price",
+          "SOAP",
+          349
+        ],
+        [
+          "quote",
+          "SOAP",
+          0
+        ],
+        [
+          "quote",
+          "SOAP",
+          100
+        ]
+      ]
+    ],
+    "expected": [
+      0,
+      0,
+      31400
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "KNIFE": {
+          "list_cents": 4200,
+          "category": "kitchen"
+        },
+        "FORK": {
+          "list_cents": 900,
+          "category": "table"
+        }
+      },
+      {
+        "kitchen": 10,
+        "table": 10
+      },
+      [
+        [
+          "quote",
+          "KNIFE",
+          2
+        ],
+        [
+          "quote",
+          "FORK",
+          2
+        ],
+        [
+          "price",
+          "KNIFE",
+          4000
+        ],
+        [
+          "quote",
+          "FORK",
+          2
+        ],
+        [
+          "quote",
+          "KNIFE",
+          2
+        ],
+        [
+          "move",
+          "FORK",
+          "kitchen"
+        ],
+        [
+          "discount",
+          "kitchen",
+          30
+        ],
+        [
+          "quote",
+          "FORK",
+          2
+        ],
+        [
+          "quote",
+          "KNIFE",
+          2
+        ]
+      ]
+    ],
+    "expected": [
+      7560,
+      1620,
+      1620,
+      7200,
+      1260,
+      5600
+    ],
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "CLOCK": {
+          "list_cents": 2500,
+          "category": "decor"
+        }
+      },
+      {},
+      [
+        [
+          "quote",
+          "CLOCK",
+          1
+        ],
+        [
+          "discount",
+          "decor",
+          10
+        ],
+        [
+          "quote",
+          "CLOCK",
+          1
+        ],
+        [
+          "discount",
+          "decor",
+          20
+        ],
+        [
+          "quote",
+          "CLOCK",
+          1
+        ],
+        [
+          "price",
+          "CLOCK",
+          3000
+        ],
+        [
+          "quote",
+          "CLOCK",
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      2500,
+      2250,
+      2000,
+      2400
+    ],
+    "kwargs": {}
+  }
+]

@@ -1,0 +1,16 @@
+id = "cheapest_grid_path"
+split = "search"
+difficulty = "medium"
+theme = "graphs_grids"
+function = "cheapest_grid_path"
+description = """
+`cheapest_grid_path(grid: list[list[int | None]]) -> list | None` finds the cheapest path across a grid that moves only right or down, avoiding walls.
+
+`grid` is a list of rows. It has at least one row, every row has the same number of cells, and that number is at least one; grids are at most 30 rows by 30 columns. Each cell is either a non-negative `int`, its cost, or `None`, a wall that no path may enter.
+
+A path starts at the top-left cell (row 0, column 0) and ends at the bottom-right cell. Each move goes one cell right, written `"R"`, or one cell down, written `"D"`. The path's cost is the sum of the costs of every cell it visits, including the first and the last.
+
+Return `[cost, moves]`, where `cost` is the cheapest possible cost as an `int` and `moves` is the path's moves as one string, such as `"RDRD"`. When several paths share the cheapest cost, return the one whose `moves` string is smallest by ordinary Python string comparison (`<` on `str`). Since `"D" < "R"`, that is the path that moves down at the first move where the tied paths differ. For example, in `[[1, 2], [2, 1]]` both paths cost 4, so the answer is `[4, "DR"]`. A grid of a single open cell returns its cost and the empty string `""`.
+
+If the top-left or bottom-right cell is a wall, or walls block every path between them, return `None`.
+"""

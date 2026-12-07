@@ -1,0 +1,361 @@
+[
+  {
+    "args": [
+      []
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 0,
+      "total": "0:00:00",
+      "longest": null
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Overture",
+          "0:12:30"
+        ],
+        [
+          "Finale",
+          "0:09:05"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 2,
+      "total": "0:21:35",
+      "longest": "Overture"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Live Set",
+          "1:04:18"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 1,
+      "total": "1:04:18",
+      "longest": "Live Set"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Side A",
+          "0:21:10"
+        ],
+        [
+          "Side B",
+          "0:23:40"
+        ],
+        [
+          "Bonus",
+          "0:04:02"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 3,
+      "total": "0:48:52",
+      "longest": "Side B"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Night Drive",
+          "4:12"
+        ],
+        [
+          "Glass",
+          "3:58"
+        ],
+        [
+          "Comet",
+          "4:31"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 3,
+      "total": "0:12:41",
+      "longest": "Comet"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Intro",
+          "0:45"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 1,
+      "total": "0:00:45",
+      "longest": "Intro"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Suite No. 2",
+          "12:00"
+        ],
+        [
+          "Coda",
+          "2:15"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 2,
+      "total": "0:14:15",
+      "longest": "Suite No. 2"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Long Mix",
+          "75:30"
+        ],
+        [
+          "Edit",
+          "1:10:00"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 2,
+      "total": "2:25:30",
+      "longest": "Long Mix"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Opening",
+          " 3:07 "
+        ],
+        [
+          "Closing",
+          "3:07"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 2,
+      "total": "0:06:14",
+      "longest": "Opening"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Radio Edit",
+          "3:59"
+        ],
+        [
+          "Album Version",
+          "0:06:12"
+        ],
+        [
+          "Extended",
+          "1:00:01"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 3,
+      "total": "1:10:12",
+      "longest": "Extended"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Drone",
+          "2:00:00"
+        ],
+        [
+          "Field Recording",
+          "59:59"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 2,
+      "total": "2:59:59",
+      "longest": "Drone"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Skit",
+          "0:58"
+        ],
+        [
+          "Track",
+          "10:01"
+        ],
+        [
+          "Outro",
+          "0:10:01"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 3,
+      "total": "0:21:00",
+      "longest": "Track"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "One",
+          "0:00:30"
+        ],
+        [
+          "Two",
+          "0:00:30"
+        ],
+        [
+          "Three",
+          "0:00:45"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 3,
+      "total": "0:01:45",
+      "longest": "Three"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Anthem",
+          "5:05"
+        ],
+        [
+          "Ballad",
+          "6:40"
+        ],
+        [
+          "Reprise",
+          "1:20"
+        ],
+        [
+          "Hidden",
+          "0:33"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 4,
+      "total": "0:13:38",
+      "longest": "Ballad"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Act I",
+          "1:15:00"
+        ],
+        [
+          "Act II",
+          "1:15:00"
+        ],
+        [
+          "Encore",
+          "0:07:20"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 3,
+      "total": "2:37:20",
+      "longest": "Act I"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Sermon",
+          "0:59:59"
+        ],
+        [
+          "Hymn",
+          " 0:00:01"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 2,
+      "total": "1:00:00",
+      "longest": "Sermon"
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Podcast 41",
+          "2:03:04"
+        ],
+        [
+          "Podcast 42",
+          "1:58:56"
+        ],
+        [
+          "Trailer",
+          "0:01:30"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "tracks": 3,
+      "total": "4:03:30",
+      "longest": "Podcast 41"
+    }
+  }
+]

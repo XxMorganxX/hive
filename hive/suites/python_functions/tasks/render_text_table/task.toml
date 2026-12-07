@@ -1,0 +1,30 @@
+id = "render_text_table"
+split = "search"
+difficulty = "medium"
+theme = "text"
+function = "render_text_table"
+description = """
+`render_text_table(headers: list[str], rows: list[list]) -> str` renders rows of data as a plain-text table.
+
+**Cell text.** Every cell value is a `str`, an `int`, a `float` or `None` (never a `bool`). A `str` is used \
+as it is, an `int` is written with `str()`, a `float` is written with exactly two decimal places \
+(`f"{value:.2f}"`, so `2.5` becomes `2.50`), and `None` becomes the empty string. A row may be shorter than \
+`headers`; its missing cells are treated as `None`. No row is longer than `headers`, and there is at least \
+one header.
+
+**Width and alignment.** A column's width is the length of the longest text in it, counting the header. A \
+column is **numeric** when it has at least one non-`None` value and every non-`None` value in it is an `int` \
+or a `float`. Numeric columns are right-aligned, header included; all other columns are left-aligned. \
+Padding uses spaces.
+
+**Layout.** The first line is the header line, the second the separator line, then one line per row in \
+order. In the header and row lines, the padded cells are joined with ` | ` (space, bar, space), with no bar \
+at the start or end. The separator line is each column's width in `-` characters, joined with `-+-`. Remove \
+trailing spaces from the end of every line. Join the lines with `\\n`, with no newline at the end. With no \
+rows, the table is the header line and the separator line.
+
+For example, `render_text_table(["item", "qty"], [["tea", 3], ["coffee", None]])` returns the string \
+`"item   | qty\\n-------+----\\ntea    |   3\\ncoffee |"`. The `qty` column is numeric, so its header and \
+values are right-aligned; the last line ends right after `coffee |` because the empty cell's padding is \
+trailing space.
+"""

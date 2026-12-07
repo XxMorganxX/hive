@@ -1,0 +1,35 @@
+{
+  "database": {
+    "host": "pg.staging.internal",
+    "pool_size": 4,
+    "replica": {
+      "host": "pg-ro.staging.internal"
+    }
+  },
+  "queue": {
+    "broker": "amqp://mq.staging.internal:5672",
+    "prefetch": 5
+  },
+  "worker": {
+    "max_tasks_per_child": 50,
+    "task_timeout_seconds": 300,
+    "heartbeat_seconds": 5
+  },
+  "scheduler": {
+    "pool_size": 1
+  },
+  "exporters": {
+    "statsd": {
+      "prefix": "ledger_sync_staging"
+    },
+    "tracing": {
+      "sample_rate": 1.0
+    }
+  },
+  "reconcile": {
+    "lookback_days": 1
+  },
+  "logging": {
+    "level": "debug"
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {"args": ["1.0.0", "1.0.0"], "kwargs": {}, "expected": 0},
+  {"args": ["1.0.0", "2.0.0"], "kwargs": {}, "expected": -1},
+  {"args": ["1.10.0", "1.9.0"], "kwargs": {}, "expected": 1},
+  {"args": ["1.0.0-alpha", "1.0.0"], "kwargs": {}, "expected": -1},
+  {"args": ["1.0.0-beta", "1.0.0-beta.0"], "kwargs": {}, "expected": -1},
+  {"args": ["1.0.0-alpha.1", "1.0.0-alpha.beta"], "kwargs": {}, "expected": -1},
+  {"args": ["1.0.0-beta.2", "1.0.0-beta.11"], "kwargs": {}, "expected": -1},
+  {"args": ["1.0.0-rc.1", "1.0.0-beta.11"], "kwargs": {}, "expected": 1},
+  {"args": ["1.0.0+build.1", "1.0.0+build.2"], "kwargs": {}, "expected": 0},
+  {"args": ["1.0.0-alpha+001", "1.0.0-alpha"], "kwargs": {}, "expected": 0},
+  {"args": ["1.0.0+build-7", "1.0.0"], "kwargs": {}, "expected": 0},
+  {"args": ["1.0.0-p-q", "1.0.0-p"], "kwargs": {}, "expected": 1},
+  {"args": ["1.0.0-p-q", "1.0.0-p.q"], "kwargs": {}, "expected": 1},
+  {"args": ["2.0.0-1", "2.0.0-a"], "kwargs": {}, "expected": -1},
+  {"args": ["2.0.0-Z", "2.0.0-a"], "kwargs": {}, "expected": -1},
+  {"args": ["0.0.1-rc.1+exp.sha-5114f85", "0.0.1-rc.1"], "kwargs": {}, "expected": 0},
+  {"args": ["3.2.1", "3.2.1-zzz"], "kwargs": {}, "expected": 1},
+  {"args": ["1.0.0-10", "1.0.0-9"], "kwargs": {}, "expected": 1},
+  {"args": ["1.0.0-beta-2", "1.0.0-beta-10"], "kwargs": {}, "expected": 1},
+  {"args": ["1.0.0-alpha.-1", "1.0.0-alpha.1"], "kwargs": {}, "expected": 1}
+]

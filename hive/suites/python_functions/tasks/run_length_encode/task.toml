@@ -1,5 +1,7 @@
 id = "run_length_encode"
 split = "search"
+difficulty = "easy"
+theme = "text"
 function = "run_length_encode"
 description = """
 `run_length_encode(text: str) -> list[tuple[str, int]]` run-length encodes a string.

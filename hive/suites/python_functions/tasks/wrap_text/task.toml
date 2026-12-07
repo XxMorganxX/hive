@@ -1,0 +1,19 @@
+id = "wrap_text"
+split = "heldout"
+difficulty = "medium"
+theme = "text"
+function = "wrap_text"
+description = """
+`wrap_text(text: str, width: int) -> list[str]` word-wraps text into lines of at most `width` characters.
+
+1. A word is a maximal run of non-whitespace characters. Spaces, tabs and newlines in the input only \
+separate words; they never appear in the output. A word is never split, including at a hyphen: \
+`"long-term"` is one word.
+2. Fill lines greedily: put words on the current line, separated by exactly one space, as long as the \
+line stays at most `width` characters long. When the next word does not fit, start a new line with it.
+3. A word longer than `width` is never broken: it goes on a line of its own, which is then longer than `width`.
+4. Lines have no leading or trailing spaces.
+
+`width` is at least 1. Text with no words (empty or only whitespace) returns an empty list. Return the \
+lines as a list of strings, in order.
+"""

@@ -14,14 +14,14 @@ from pathlib import Path
 import pytest
 
 from hive.agents.process import ProcessOutcome
-from hive.contracts import AgentResult, Usage
+from hive.contracts import SPLITS, AgentResult, Usage
 from hive.sandbox.docker import ContainerRun
 from hive.sandbox.images import PYTHON_IMAGE
 from hive.suites.python_functions import PythonFunctionsSuite
-from hive.suites.python_functions.suite import RUNNER
+from hive.suites.python_functions.suite import DEFAULT_TASKS_DIR, RUNNER
 
 COMPLETED = AgentResult(status="completed", final_text="done", usage=Usage(), wall_clock_s=1.0)
-TASKS_DIR = Path(RUNNER).parent / "tasks"
+TASKS_DIR = DEFAULT_TASKS_DIR
 
 
 class HostExecutingBackend:
@@ -56,7 +56,7 @@ def sandboxed_suite(backend) -> PythonFunctionsSuite:
 
 
 def grade(suite, task_id: str, solution: str, workdir: Path):
-    task = next(t for split in ("search", "heldout") for t in suite.tasks(split) if t.id == task_id)
+    task = next(t for split in SPLITS for t in suite.tasks(split) if t.id == task_id)
     workdir.mkdir(parents=True, exist_ok=True)
     (workdir / "solution.py").write_text(solution)
     return suite.grade(task, COMPLETED, workdir)

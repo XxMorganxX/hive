@@ -1,0 +1,8 @@
+# email-sender
+
+team = "discovery"
+port = 7050
+
+[deploy]
+replicas = 6
+cpu_millicores = 1500

@@ -1,0 +1,142 @@
+[
+  {
+    "args": [
+      "1 + 2 * 3"
+    ],
+    "kwargs": {},
+    "expected": 7
+  },
+  {
+    "args": [
+      "(1 + 2) * 3"
+    ],
+    "kwargs": {},
+    "expected": 9
+  },
+  {
+    "args": [
+      "7 // 2 + 7 % 3"
+    ],
+    "kwargs": {},
+    "expected": 4
+  },
+  {
+    "args": [
+      "10 / 4"
+    ],
+    "kwargs": {},
+    "expected": 2.5
+  },
+  {
+    "args": [
+      "2 ** 3 ** 2"
+    ],
+    "kwargs": {},
+    "expected": 512
+  },
+  {
+    "args": [
+      "2 ** -1"
+    ],
+    "kwargs": {},
+    "expected": 0.5
+  },
+  {
+    "args": [
+      "-7 // 2"
+    ],
+    "kwargs": {},
+    "expected": -4
+  },
+  {
+    "args": [
+      "-3 * -3"
+    ],
+    "kwargs": {},
+    "expected": 9
+  },
+  {
+    "args": [
+      "100 - 1 - 2 - 3"
+    ],
+    "kwargs": {},
+    "expected": 94
+  },
+  {
+    "args": [
+      "1.5 * 4"
+    ],
+    "kwargs": {},
+    "expected": 6.0
+  },
+  {
+    "args": [
+      "-3 ** 2"
+    ],
+    "kwargs": {},
+    "expected": -9
+  },
+  {
+    "args": [
+      "-2 ** 2 ** 2"
+    ],
+    "kwargs": {},
+    "expected": -16
+  },
+  {
+    "args": [
+      "2 ** -3 ** 2"
+    ],
+    "kwargs": {},
+    "expected": 0.001953125
+  },
+  {
+    "args": [
+      "-(2) ** 2"
+    ],
+    "kwargs": {},
+    "expected": -4
+  },
+  {
+    "args": [
+      "(-2) ** 2"
+    ],
+    "kwargs": {},
+    "expected": 4
+  },
+  {
+    "args": [
+      "--2 ** 2"
+    ],
+    "kwargs": {},
+    "expected": 4
+  },
+  {
+    "args": [
+      "-2 ** -2"
+    ],
+    "kwargs": {},
+    "expected": -0.25
+  },
+  {
+    "args": [
+      "1 - -2 ** 2"
+    ],
+    "kwargs": {},
+    "expected": 5
+  },
+  {
+    "args": [
+      "+-3 ** 3"
+    ],
+    "kwargs": {},
+    "expected": -27
+  },
+  {
+    "args": [
+      "4 ** .5 - -1 ** 4"
+    ],
+    "kwargs": {},
+    "expected": 3.0
+  }
+]

@@ -1,0 +1,10 @@
+id = "pinned_library_breaking_changes"
+split = "search"
+difficulty = "medium"
+theme = "code"
+question = """
+How many breaking changes has geokit released after the exact version this project installs, up to and \
+including its latest release? Count each listed breaking change once.
+"""
+answers = ["16"]
+numeric = true

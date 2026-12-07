@@ -1,0 +1,14 @@
+# The packages in this repository and the deployable builds made from them.
+[workspace]
+members = ["api", "auth", "storage", "jobs", "common", "cli", "sdk", "admin-ui"]
+
+# Each build is resolved on its own: one version of every dependency that satisfies the
+# constraints of all the build's member packages (packages/<member>/pyproject.toml).
+[builds.server]
+members = ["api", "auth", "storage", "jobs", "common"]
+
+[builds.cli]
+members = ["cli", "common", "sdk"]
+
+[builds.admin]
+members = ["admin-ui", "common"]

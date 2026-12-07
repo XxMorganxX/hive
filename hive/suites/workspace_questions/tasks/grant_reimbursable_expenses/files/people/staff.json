@@ -1,0 +1,91 @@
+{
+  "staff": [
+    {
+      "id": "P-104",
+      "name": "Amara Mensah",
+      "grant_assignments": [
+        {
+          "grant": "NSF-2231",
+          "from": "2026-08-01",
+          "to": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "P-117",
+      "name": "Daniel Klein",
+      "grant_assignments": [
+        {
+          "grant": "NSF-2231",
+          "from": "2026-09-15",
+          "to": "2026-12-31"
+        },
+        {
+          "grant": "DOE-0907",
+          "from": "2026-06-01",
+          "to": "2026-09-14"
+        }
+      ]
+    },
+    {
+      "id": "P-121",
+      "name": "Rosa Ortiz",
+      "grant_assignments": [
+        {
+          "grant": "DOE-0907",
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "P-126",
+      "name": "Yuki Sato",
+      "grant_assignments": [
+        {
+          "grant": "NSF-2231",
+          "from": "2026-07-01",
+          "to": "2026-10-10"
+        }
+      ]
+    },
+    {
+      "id": "P-133",
+      "name": "Leon Fischer",
+      "grant_assignments": [
+        {
+          "grant": "NSF-2231",
+          "from": "2026-09-01",
+          "to": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "id": "P-140",
+      "name": "Hana Demir",
+      "grant_assignments": [
+        {
+          "grant": "DOE-0907",
+          "from": "2026-03-01",
+          "to": "2026-12-31"
+        },
+        {
+          "grant": "NSF-2231",
+          "from": "2026-10-01",
+          "to": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "P-152",
+      "name": "Owen Hughes",
+      "grant_assignments": [
+        {
+          "grant": "NSF-2231",
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

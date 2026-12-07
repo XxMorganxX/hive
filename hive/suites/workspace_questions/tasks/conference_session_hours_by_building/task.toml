@@ -1,0 +1,10 @@
+id = "conference_session_hours_by_building"
+split = "search"
+difficulty = "medium"
+theme = "records"
+question = """
+How many hours of sessions took place in the Lakeview building on the second day of the conference? \
+Add up the lengths of those sessions and give the total in hours, rounded to two decimal places.
+"""
+answers = ["36.33"]
+numeric = true

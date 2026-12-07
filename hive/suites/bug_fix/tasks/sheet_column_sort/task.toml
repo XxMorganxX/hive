@@ -1,0 +1,16 @@
+id = "sheet_column_sort"
+split = "search"
+difficulty = "medium"
+theme = "ordering_boundaries"
+entry = "sheet.py"
+function = "sort_column"
+symptom = """
+Sorting a column in our spreadsheet goes wrong as soon as the column has checkbox cells in it. In a \
+"Shipped?" column holding quantities, a few notes and some ticked and unticked boxes, the unticked boxes \
+were sorted in with the zeros and the ticked ones in with the ones, instead of all coming after the text. \
+The cell counts at the bottom of the sort dialog are wrong for such columns too. Columns with only numbers, \
+text and blank cells sort correctly in both directions.
+
+Sorting must follow the order described in the docstring of `sort_column`, in both directions, for every \
+kind of cell.
+"""

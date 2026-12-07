@@ -1,0 +1,636 @@
+[
+  {
+    "args": [
+      {
+        "service": "ledger",
+        "replicas": 1,
+        "database": {
+          "name": "ledger",
+          "pool": 5
+        }
+      },
+      {
+        "dev": []
+      }
+    ],
+    "expected": {
+      "dev": {
+        "service": "ledger",
+        "replicas": 1,
+        "database": {
+          "name": "ledger_dev",
+          "pool": 5
+        },
+        "environment": "dev"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "ledger",
+        "replicas": 1
+      },
+      {
+        "dev": [
+          {
+            "replicas": 2
+          }
+        ],
+        "prod": [
+          {
+            "replicas": 6,
+            "debug": false
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "dev": {
+        "service": "ledger",
+        "replicas": 2,
+        "environment": "dev"
+      },
+      "prod": {
+        "service": "ledger",
+        "replicas": 6,
+        "environment": "prod",
+        "debug": false
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "cart",
+        "database": {
+          "name": "cart",
+          "pool": 5
+        }
+      },
+      {
+        "dev": [],
+        "staging": [],
+        "prod": [
+          {
+            "database": {
+              "pool": 20
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "dev": {
+        "service": "cart",
+        "database": {
+          "name": "cart_dev",
+          "pool": 5
+        },
+        "environment": "dev"
+      },
+      "staging": {
+        "service": "cart",
+        "database": {
+          "name": "cart_staging",
+          "pool": 5
+        },
+        "environment": "staging"
+      },
+      "prod": {
+        "service": "cart",
+        "database": {
+          "name": "cart_prod",
+          "pool": 20
+        },
+        "environment": "prod"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "auth",
+        "trusted_origins": [
+          "localhost"
+        ]
+      },
+      {
+        "staging": [
+          {
+            "trusted_origins": [
+              "staging.auth.test"
+            ]
+          }
+        ],
+        "prod": [
+          {
+            "trusted_origins": [
+              "auth.test"
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "staging": {
+        "service": "auth",
+        "trusted_origins": [
+          "localhost",
+          "staging.auth.test"
+        ],
+        "environment": "staging"
+      },
+      "prod": {
+        "service": "auth",
+        "trusted_origins": [
+          "localhost",
+          "auth.test"
+        ],
+        "environment": "prod"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "auth",
+        "trusted_origins": [
+          "localhost"
+        ]
+      },
+      {
+        "prod": [
+          {
+            "trusted_origins": [
+              "auth.test"
+            ]
+          }
+        ],
+        "dev": []
+      }
+    ],
+    "expected": {
+      "prod": {
+        "service": "auth",
+        "trusted_origins": [
+          "localhost",
+          "auth.test"
+        ],
+        "environment": "prod"
+      },
+      "dev": {
+        "service": "auth",
+        "trusted_origins": [
+          "localhost"
+        ],
+        "environment": "dev"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "search",
+        "database": {
+          "name": "search",
+          "replica": {
+            "host": "db1",
+            "port": 5432
+          }
+        }
+      },
+      {
+        "a": [
+          {
+            "database": {
+              "name": "idx",
+              "replica": {
+                "port": 6432
+              }
+            }
+          }
+        ],
+        "b": [
+          {
+            "database": {
+              "name": "idx2"
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "a": {
+        "service": "search",
+        "database": {
+          "name": "idx_a",
+          "replica": {
+            "host": "db1",
+            "port": 6432
+          }
+        },
+        "environment": "a"
+      },
+      "b": {
+        "service": "search",
+        "database": {
+          "name": "idx2_b",
+          "replica": {
+            "host": "db1",
+            "port": 5432
+          }
+        },
+        "environment": "b"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "mail",
+        "features": {
+          "retry": true,
+          "batch": false
+        },
+        "debug": true
+      },
+      {
+        "dev": [
+          {
+            "features": {
+              "batch": true
+            }
+          }
+        ],
+        "prod": [
+          {
+            "debug": null
+          },
+          {
+            "features": {
+              "retry": null
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "dev": {
+        "service": "mail",
+        "features": {
+          "retry": true,
+          "batch": true
+        },
+        "debug": true,
+        "environment": "dev"
+      },
+      "prod": {
+        "service": "mail",
+        "features": {
+          "batch": false
+        },
+        "environment": "prod"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "billing",
+        "database": {
+          "name": "billing"
+        },
+        "plugins": [
+          "audit"
+        ]
+      },
+      {
+        "dev": [
+          {
+            "plugins": [
+              "profiler"
+            ]
+          },
+          {
+            "plugins": [
+              "mock_payments"
+            ]
+          }
+        ],
+        "staging": [
+          {
+            "plugins": [
+              "canary"
+            ]
+          }
+        ],
+        "prod": []
+      }
+    ],
+    "expected": {
+      "dev": {
+        "service": "billing",
+        "database": {
+          "name": "billing_dev"
+        },
+        "plugins": [
+          "audit",
+          "profiler",
+          "mock_payments"
+        ],
+        "environment": "dev"
+      },
+      "staging": {
+        "service": "billing",
+        "database": {
+          "name": "billing_staging"
+        },
+        "plugins": [
+          "audit",
+          "canary"
+        ],
+        "environment": "staging"
+      },
+      "prod": {
+        "service": "billing",
+        "database": {
+          "name": "billing_prod"
+        },
+        "plugins": [
+          "audit"
+        ],
+        "environment": "prod"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "geo",
+        "database": "sqlite:///geo.db",
+        "regions": [
+          "eu"
+        ]
+      },
+      {
+        "eu": [],
+        "us": [
+          {
+            "regions": [
+              "us"
+            ]
+          }
+        ],
+        "ap": [
+          {
+            "regions": [
+              "ap"
+            ],
+            "database": {
+              "name": "geo"
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "eu": {
+        "service": "geo",
+        "database": "sqlite:///geo.db",
+        "regions": [
+          "eu"
+        ],
+        "environment": "eu"
+      },
+      "us": {
+        "service": "geo",
+        "database": "sqlite:///geo.db",
+        "regions": [
+          "eu",
+          "us"
+        ],
+        "environment": "us"
+      },
+      "ap": {
+        "service": "geo",
+        "database": {
+          "name": "geo_ap"
+        },
+        "regions": [
+          "eu",
+          "ap"
+        ],
+        "environment": "ap"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "feed",
+        "limits": {
+          "rate": {
+            "per_minute": 60,
+            "burst": 10
+          }
+        },
+        "database": {
+          "name": "feed"
+        }
+      },
+      {
+        "x": [
+          {
+            "limits": {
+              "rate": {
+                "burst": 50
+              }
+            }
+          }
+        ],
+        "y": [
+          {
+            "database": {
+              "name": "feed_archive"
+            }
+          }
+        ],
+        "z": []
+      }
+    ],
+    "expected": {
+      "x": {
+        "service": "feed",
+        "limits": {
+          "rate": {
+            "per_minute": 60,
+            "burst": 50
+          }
+        },
+        "database": {
+          "name": "feed_x"
+        },
+        "environment": "x"
+      },
+      "y": {
+        "service": "feed",
+        "limits": {
+          "rate": {
+            "per_minute": 60,
+            "burst": 10
+          }
+        },
+        "database": {
+          "name": "feed_archive_y"
+        },
+        "environment": "y"
+      },
+      "z": {
+        "service": "feed",
+        "limits": {
+          "rate": {
+            "per_minute": 60,
+            "burst": 10
+          }
+        },
+        "database": {
+          "name": "feed_z"
+        },
+        "environment": "z"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "jobs",
+        "database": {
+          "name": "jobs"
+        }
+      },
+      {
+        "dev": [
+          {
+            "database": null
+          }
+        ],
+        "prod": []
+      }
+    ],
+    "expected": {
+      "dev": {
+        "service": "jobs",
+        "environment": "dev"
+      },
+      "prod": {
+        "service": "jobs",
+        "database": {
+          "name": "jobs_prod"
+        },
+        "environment": "prod"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {
+        "service": "chat",
+        "tags": [
+          "core"
+        ],
+        "database": {
+          "name": "chat",
+          "options": {
+            "ssl": false
+          }
+        }
+      },
+      {
+        "dev": [
+          {
+            "tags": [
+              "dev"
+            ]
+          }
+        ],
+        "prod": [
+          {
+            "tags": [
+              "prod"
+            ],
+            "database": {
+              "options": {
+                "ssl": true
+              }
+            }
+          }
+        ],
+        "qa": []
+      }
+    ],
+    "expected": {
+      "dev": {
+        "service": "chat",
+        "tags": [
+          "core",
+          "dev"
+        ],
+        "database": {
+          "name": "chat_dev",
+          "options": {
+            "ssl": false
+          }
+        },
+        "environment": "dev"
+      },
+      "prod": {
+        "service": "chat",
+        "tags": [
+          "core",
+          "prod"
+        ],
+        "database": {
+          "name": "chat_prod",
+          "options": {
+            "ssl": true
+          }
+        },
+        "environment": "prod"
+      },
+      "qa": {
+        "service": "chat",
+        "tags": [
+          "core"
+        ],
+        "database": {
+          "name": "chat_qa",
+          "options": {
+            "ssl": false
+          }
+        },
+        "environment": "qa"
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      {},
+      {}
+    ],
+    "expected": {},
+    "kwargs": {}
+  }
+]

@@ -1,0 +1,24 @@
+id = "dict_diff"
+split = "search"
+difficulty = "medium"
+theme = "nested_data"
+function = "dict_diff"
+description = """
+`dict_diff(old: dict, new: dict) -> list[list]` lists the differences between two nested dictionaries.
+
+Keys at every level are non-empty strings that contain no `.`. The **path** of a value is its keys from the \
+top down joined with `.`, as in `db.port`. Compare `old` and `new` key by key, starting at the top level:
+
+- a key only in `new` gives `["added", path, None, new_value]`;
+- a key only in `old` gives `["removed", path, old_value, None]`;
+- a key in both whose values are **both** dicts is compared recursively by these same rules, and produces \
+no entry of its own;
+- a key in both whose values are not both dicts gives `["changed", path, old_value, new_value]` when the two \
+values differ, and nothing when they are equal.
+
+Added and removed dicts are reported whole, as one entry; their insides are not listed separately. A dict \
+replaced by a non-dict (or the reverse) is one `changed` entry with both whole values. Values are compared \
+with `==`, except that a `bool` is never equal to a number (so `True` versus `1` and `False` versus `0` are \
+changes). Lists are compared as whole values. Return the entries sorted by path, comparing paths as plain \
+strings; identical inputs return `[]`. Each entry may be a list or a tuple.
+"""

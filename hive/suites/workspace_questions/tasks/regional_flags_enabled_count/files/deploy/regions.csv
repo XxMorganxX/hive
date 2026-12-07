@@ -1,0 +1,5 @@
+region,cloud_zone,launched,flag_file
+us-east,use1,2019-03-11,flags/regions/us-east.ini
+us-west,usw2,2021-06-02,flags/regions/us-west.ini
+eu-west,euw1,2020-09-14,flags/regions/eu-west.ini
+ap-south,aps1,2023-02-27,flags/regions/ap-south.ini

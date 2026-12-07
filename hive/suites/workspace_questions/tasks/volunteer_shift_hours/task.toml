@@ -1,0 +1,10 @@
+id = "volunteer_shift_hours"
+split = "heldout"
+difficulty = "easy"
+theme = "records"
+question = """
+How many hours did the volunteer Priya Raman work in October 2026, counting her shifts the way the \
+coordinator's notes say? Give the number of hours as a decimal number (for example 7.5).
+"""
+answers = ["50.25"]
+numeric = true

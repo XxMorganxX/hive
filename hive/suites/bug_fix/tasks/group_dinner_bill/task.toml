@@ -1,0 +1,15 @@
+id = "group_dinner_bill"
+split = "search"
+difficulty = "hard"
+theme = "money_numbers"
+entry = "bill.py"
+function = "split_bill"
+symptom = """
+People using the bill splitter say the odd cents are handed out unfairly. Whenever a split does not \
+come out in whole cents, the extra cents go to whoever is first in the list, even when their exact \
+share was nowhere near rounding up: after one dinner, the diner who only had a coffee paid a cent \
+more service charge, while the diner whose exact share ended in .9 of a cent was rounded down. The \
+shares do always add up to the bill, and splits that come out in whole cents are right.
+
+Every split must follow the largest remainder rule described in the code's docstrings.
+"""

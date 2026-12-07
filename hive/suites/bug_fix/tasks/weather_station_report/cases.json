@@ -1,0 +1,475 @@
+[
+  {
+    "args": [
+      [
+        [
+          "Harbour",
+          12.5,
+          "C"
+        ],
+        [
+          "Harbour",
+          14.0,
+          "C"
+        ],
+        [
+          "Harbour",
+          9.25,
+          "C"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Harbour": {
+          "readings": 3,
+          "mean": 11.9,
+          "min": 9.2,
+          "max": 14.0
+        }
+      },
+      "frost": []
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Airfield",
+          285.15,
+          "K"
+        ],
+        [
+          "Airfield",
+          279.65,
+          "K"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Airfield": {
+          "readings": 2,
+          "mean": 9.2,
+          "min": 6.5,
+          "max": 12.0
+        }
+      },
+      "frost": []
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Hilltop",
+          50.0,
+          "F"
+        ],
+        [
+          "Hilltop",
+          41.0,
+          "F"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Hilltop": {
+          "readings": 2,
+          "mean": 7.5,
+          "min": 5.0,
+          "max": 10.0
+        }
+      },
+      "frost": []
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Hilltop",
+          28.4,
+          "F"
+        ],
+        [
+          "Hilltop",
+          46.4,
+          "F"
+        ],
+        [
+          "Valley",
+          3.0,
+          "C"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Hilltop": {
+          "readings": 2,
+          "mean": 3.0,
+          "min": -2.0,
+          "max": 8.0
+        },
+        "Valley": {
+          "readings": 1,
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0
+        }
+      },
+      "frost": [
+        "Hilltop"
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Marsh",
+          -2.5,
+          "C"
+        ],
+        [
+          "Marsh",
+          4.0,
+          "c"
+        ],
+        [
+          "Ridge",
+          271.65,
+          "K"
+        ],
+        [
+          "Ridge",
+          276.15,
+          " k "
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Marsh": {
+          "readings": 2,
+          "mean": 0.8,
+          "min": -2.5,
+          "max": 4.0
+        },
+        "Ridge": {
+          "readings": 2,
+          "mean": 0.8,
+          "min": -1.5,
+          "max": 3.0
+        }
+      },
+      "frost": [
+        "Marsh",
+        "Ridge"
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Hilltop",
+          32.0,
+          "F"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Hilltop": {
+          "readings": 1,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "frost": []
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Orchard",
+          68.0,
+          "f"
+        ],
+        [
+          "Orchard",
+          77.0,
+          "F "
+        ],
+        [
+          "Orchard",
+          59.0,
+          "F"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Orchard": {
+          "readings": 3,
+          "mean": 20.0,
+          "min": 15.0,
+          "max": 25.0
+        }
+      },
+      "frost": []
+    }
+  },
+  {
+    "args": [
+      []
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {},
+      "frost": []
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Quarry",
+          0.0,
+          "C"
+        ],
+        [
+          "Quarry",
+          -0.5,
+          "C"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Quarry": {
+          "readings": 2,
+          "mean": -0.2,
+          "min": -0.5,
+          "max": 0.0
+        }
+      },
+      "frost": [
+        "Quarry"
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Pier",
+          21.0,
+          "C"
+        ],
+        [
+          "Pier",
+          294.15,
+          "K"
+        ],
+        [
+          "Pier",
+          69.8,
+          "F"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Pier": {
+          "readings": 3,
+          "mean": 21.0,
+          "min": 21.0,
+          "max": 21.0
+        }
+      },
+      "frost": []
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Moor",
+          14.0,
+          "F"
+        ],
+        [
+          "Moor",
+          23.0,
+          "F"
+        ],
+        [
+          "Moor",
+          35.6,
+          "F"
+        ],
+        [
+          "Lake",
+          1.5,
+          "C"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Lake": {
+          "readings": 1,
+          "mean": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "Moor": {
+          "readings": 3,
+          "mean": -4.3,
+          "min": -10.0,
+          "max": 2.0
+        }
+      },
+      "frost": [
+        "Moor"
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Dunes",
+          30.5,
+          "C"
+        ],
+        [
+          "Dunes",
+          27.0,
+          "C"
+        ],
+        [
+          "Woods",
+          18.0,
+          "C"
+        ],
+        [
+          "Woods",
+          -1.0,
+          "C"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Dunes": {
+          "readings": 2,
+          "mean": 28.8,
+          "min": 27.0,
+          "max": 30.5
+        },
+        "Woods": {
+          "readings": 2,
+          "mean": 8.5,
+          "min": -1.0,
+          "max": 18.0
+        }
+      },
+      "frost": [
+        "Woods"
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Summit",
+          263.15,
+          "K"
+        ],
+        [
+          "Summit",
+          268.15,
+          "K"
+        ],
+        [
+          "Base",
+          10.0,
+          "C"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Base": {
+          "readings": 1,
+          "mean": 10.0,
+          "min": 10.0,
+          "max": 10.0
+        },
+        "Summit": {
+          "readings": 2,
+          "mean": -7.5,
+          "min": -10.0,
+          "max": -5.0
+        }
+      },
+      "frost": [
+        "Summit"
+      ]
+    }
+  },
+  {
+    "args": [
+      [
+        [
+          "Hilltop",
+          95.0,
+          "F"
+        ],
+        [
+          "Coast",
+          35.0,
+          "C"
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": {
+      "stations": {
+        "Coast": {
+          "readings": 1,
+          "mean": 35.0,
+          "min": 35.0,
+          "max": 35.0
+        },
+        "Hilltop": {
+          "readings": 1,
+          "mean": 35.0,
+          "min": 35.0,
+          "max": 35.0
+        }
+      },
+      "frost": []
+    }
+  }
+]

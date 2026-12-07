@@ -1,0 +1,89 @@
+{
+  "greenhouse": "North house",
+  "sensors": [
+    {
+      "id": "GH-01",
+      "zone": "C",
+      "model": "TH-210",
+      "installed": "2026-05-20"
+    },
+    {
+      "id": "GH-02",
+      "zone": "B",
+      "model": "TH-210",
+      "installed": "2026-06-17"
+    },
+    {
+      "id": "GH-03",
+      "zone": "A",
+      "model": "TH-200",
+      "installed": "2026-06-19"
+    },
+    {
+      "id": "GH-04",
+      "zone": "D",
+      "model": "TH-210",
+      "installed": "2026-04-21"
+    },
+    {
+      "id": "GH-05",
+      "zone": "B",
+      "model": "TH-300",
+      "installed": "2026-06-18"
+    },
+    {
+      "id": "GH-06",
+      "zone": "C",
+      "model": "TH-300",
+      "installed": "2026-05-15"
+    },
+    {
+      "id": "GH-07",
+      "zone": "A",
+      "model": "TH-210",
+      "installed": "2026-05-20"
+    },
+    {
+      "id": "GH-08",
+      "zone": "B",
+      "model": "TH-300",
+      "installed": "2026-05-10"
+    },
+    {
+      "id": "GH-09",
+      "zone": "D",
+      "model": "TH-300",
+      "installed": "2026-06-16"
+    },
+    {
+      "id": "GH-10",
+      "zone": "C",
+      "model": "TH-210",
+      "installed": "2026-06-18"
+    },
+    {
+      "id": "GH-11",
+      "zone": "A",
+      "model": "TH-200",
+      "installed": "2026-05-27"
+    },
+    {
+      "id": "GH-12",
+      "zone": "B",
+      "model": "TH-200",
+      "installed": "2026-03-14"
+    },
+    {
+      "id": "GH-13",
+      "zone": "D",
+      "model": "TH-300",
+      "installed": "2026-06-16"
+    },
+    {
+      "id": "GH-14",
+      "zone": "C",
+      "model": "TH-210",
+      "installed": "2026-05-26"
+    }
+  ]
+}

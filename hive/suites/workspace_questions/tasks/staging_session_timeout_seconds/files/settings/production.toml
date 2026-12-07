@@ -1,0 +1,29 @@
+# Production overrides. Applied on top of base.toml.
+
+[http]
+trusted_proxies = 3
+
+# Sessions for regular (non-admin) users.
+[session]
+timeout_minutes = 20
+same_site = "strict"
+
+# Sessions for the /admin console. Shorter-lived on purpose.
+[admin_session]
+timeout_minutes = 5
+
+[database]
+host = "db.prod.internal"
+pool_size = 40
+
+[cache]
+host = "cache.prod.internal"
+
+[uploads]
+bucket = "atlas-uploads-prod"
+
+[jobs]
+workers = 16
+
+[metrics]
+flush_interval_seconds = 5

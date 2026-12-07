@@ -1,0 +1,16 @@
+id = "style_checker_report"
+split = "validation"
+difficulty = "hard"
+theme = "output_encoding"
+entry = "report.py"
+function = "checker_report"
+symptom = """
+The style checker's report is only right for files saved on Unix. On a file that came from a classic Mac \
+editor, every finding is reported on line 1, with large column numbers, and the quoted source line is the \
+whole file. On files saved on Windows the line and column look right, but the quoted source line ends in a \
+stray carriage return that garbles the terminal output, and files that mix line endings after being edited on \
+several machines are a mixture of both problems.
+
+A line ends wherever Python itself would end a physical line of source code (The Python Language Reference, \
+"Lexical analysis"). Make `checker_report` locate every finding as its docstrings describe, whichever line endings the file uses.
+"""

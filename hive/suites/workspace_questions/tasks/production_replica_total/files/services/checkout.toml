@@ -1,0 +1,8 @@
+# checkout
+
+team = "discovery"
+port = 7040
+
+[deploy]
+cpu_millicores = 2000
+memory_mb = 4096

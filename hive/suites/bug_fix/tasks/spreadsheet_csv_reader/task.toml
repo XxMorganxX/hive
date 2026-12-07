@@ -1,0 +1,18 @@
+id = "spreadsheet_csv_reader"
+split = "heldout"
+difficulty = "hard"
+theme = "parsing"
+entry = "csvreader.py"
+function = "parse_csv"
+symptom = """
+`parse_csv` loses empty fields at the end of a record. A spreadsheet export with three columns, whose \
+last column is blank on some rows, gives those rows only two fields, so they no longer line up with \
+the header. The same happens when the last field of a record is a quoted empty string, and on the last \
+record of a file that does not end with a line break. Blank lines in the middle of the file show up as \
+records with no fields at all instead of being skipped. Records whose last field has a value are \
+parsed correctly.
+
+The input is CSV as described in RFC 4180, and `parse_csv`'s docstring spells out how records, empty \
+fields, blank lines and the final line break are handled. A record with n commas outside quotes always \
+has n + 1 fields.
+"""

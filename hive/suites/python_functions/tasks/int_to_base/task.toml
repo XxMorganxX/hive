@@ -1,0 +1,16 @@
+id = "int_to_base"
+split = "search"
+difficulty = "easy"
+theme = "numbers_money"
+function = "int_to_base"
+description = """
+`int_to_base(n: int, base: int) -> str` writes the integer `n` in the given base.
+
+`base` is an integer from 2 to 36. The digit for value `d` is the `d`-th character of \
+`"0123456789abcdefghijklmnopqrstuvwxyz"`, so digits above 9 are lowercase letters. Return the digits of \
+`abs(n)` from most to least significant, with no leading zeros and no prefix such as `0x` or `0b`. A \
+negative `n` gets a single `-` in front. Zero is `"0"` in every base. `n` can be any Python integer, \
+including values far larger than 64 bits.
+
+For example, `int_to_base(10, 2)` is `"1010"` and `int_to_base(-31, 16)` is `"-1f"`.
+"""

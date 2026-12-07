@@ -1,0 +1,87 @@
+# Third-party code vendored into src/acme_cli/_vendor at build time.
+# This file is the list of what ships: tools/vendor.py copies exactly these libraries.
+
+[[library]]
+name = "tinyfmt"
+version = "3.6.4"
+path = "third_party/tinyfmt"
+
+[[library]]
+name = "yamlette"
+version = "1.4.0"
+path = "third_party/yamlette-0.9"
+
+[[library]]
+name = "colorama-lite"
+version = "3.11.0"
+path = "third_party/colorama_lite"
+
+[[library]]
+name = "retrying2"
+version = "4.19.4"
+path = "third_party/retrying2"
+
+[[library]]
+name = "pathspec-mini"
+version = "2.3.5"
+path = "third_party/pathspec_mini"
+
+[[library]]
+name = "jsonptr"
+version = "3.9.2"
+path = "third_party/jsonptr"
+
+[[library]]
+name = "humanize-bytes"
+version = "0.17.4"
+path = "third_party/humanize_bytes"
+
+[[library]]
+name = "cronex"
+version = "0.0.2"
+path = "third_party/cronex"
+
+[[library]]
+name = "semverish"
+version = "1.4.7"
+path = "third_party/semverish"
+
+[[library]]
+name = "tabulate-lite"
+version = "4.6.8"
+path = "third_party/tabulate_lite-2.1"
+
+[[library]]
+name = "slugkit"
+version = "3.4.5"
+path = "third_party/slugkit"
+
+[[library]]
+name = "ulid-py"
+version = "1.12.9"
+path = "third_party/ulid"
+
+[[library]]
+name = "dotenvy"
+version = "0.0.5"
+path = "third_party/dotenvy"
+
+[[library]]
+name = "wcwidth-tiny"
+version = "4.11.9"
+path = "third_party/wcwidth_tiny"
+
+[[library]]
+name = "backoffs"
+version = "1.4.4"
+path = "third_party/backoffs"
+
+[[library]]
+name = "iso8601x"
+version = "4.13.9"
+path = "third_party/iso8601x"
+
+[[library]]
+name = "toposortx"
+version = "2.12.8"
+path = "third_party/toposortx"

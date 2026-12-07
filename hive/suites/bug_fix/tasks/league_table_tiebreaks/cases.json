@@ -1,0 +1,3135 @@
+[
+  {
+    "args": [
+      []
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Brayton",
+          2,
+          0
+        ],
+        [
+          "Ashford",
+          "Corby",
+          1,
+          0
+        ],
+        [
+          "Brayton",
+          "Corby",
+          3,
+          1
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Ashford",
+        "played": 2,
+        "won": 2,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 3,
+        "goals_against": 0,
+        "goal_difference": 3,
+        "points": 6
+      },
+      {
+        "position": 2,
+        "team": "Brayton",
+        "played": 2,
+        "won": 1,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 3,
+        "goals_against": 3,
+        "goal_difference": 0,
+        "points": 3
+      },
+      {
+        "position": 3,
+        "team": "Corby",
+        "played": 2,
+        "won": 0,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 1,
+        "goals_against": 4,
+        "goal_difference": -3,
+        "points": 0
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Brayton",
+          0,
+          1
+        ],
+        [
+          "Ashford",
+          "Corby",
+          5,
+          0
+        ],
+        [
+          "Brayton",
+          "Corby",
+          0,
+          2
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Ashford",
+        "played": 2,
+        "won": 1,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 5,
+        "goals_against": 1,
+        "goal_difference": 4,
+        "points": 3
+      },
+      {
+        "position": 2,
+        "team": "Brayton",
+        "played": 2,
+        "won": 1,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 1,
+        "goals_against": 2,
+        "goal_difference": -1,
+        "points": 3
+      },
+      {
+        "position": 3,
+        "team": "Corby",
+        "played": 2,
+        "won": 1,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 2,
+        "goals_against": 5,
+        "goal_difference": -3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Brayton",
+          1,
+          0
+        ],
+        [
+          "Brayton",
+          "Corby",
+          1,
+          0
+        ],
+        [
+          "Corby",
+          "Ashford",
+          1,
+          0
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          4,
+          0
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          1,
+          0
+        ],
+        [
+          "Corby",
+          "Dunmore",
+          2,
+          0
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Ashford",
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 5,
+        "goals_against": 1,
+        "goal_difference": 4,
+        "points": 6
+      },
+      {
+        "position": 2,
+        "team": "Corby",
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 3,
+        "goals_against": 1,
+        "goal_difference": 2,
+        "points": 6
+      },
+      {
+        "position": 3,
+        "team": "Brayton",
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 2,
+        "goals_against": 1,
+        "goal_difference": 1,
+        "points": 6
+      },
+      {
+        "position": 4,
+        "team": "Dunmore",
+        "played": 3,
+        "won": 0,
+        "drawn": 0,
+        "lost": 3,
+        "goals_for": 0,
+        "goals_against": 7,
+        "goal_difference": -7,
+        "points": 0
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Brayton",
+          3,
+          0
+        ],
+        [
+          "Brayton",
+          "Corby",
+          1,
+          0
+        ],
+        [
+          "Corby",
+          "Ashford",
+          1,
+          0
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          0,
+          1
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          2,
+          0
+        ],
+        [
+          "Corby",
+          "Dunmore",
+          2,
+          1
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Brayton",
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 3,
+        "goals_against": 3,
+        "goal_difference": 0,
+        "points": 6
+      },
+      {
+        "position": 2,
+        "team": "Corby",
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 3,
+        "goals_against": 2,
+        "goal_difference": 1,
+        "points": 6
+      },
+      {
+        "position": 3,
+        "team": "Dunmore",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 2,
+        "goals_against": 4,
+        "goal_difference": -2,
+        "points": 3
+      },
+      {
+        "position": 4,
+        "team": "Ashford",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 3,
+        "goals_against": 2,
+        "goal_difference": 1,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Corby",
+          2,
+          1
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          3,
+          2
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Brayton",
+        "played": 1,
+        "won": 1,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 3,
+        "goals_against": 2,
+        "goal_difference": 1,
+        "points": 3
+      },
+      {
+        "position": 2,
+        "team": "Ashford",
+        "played": 1,
+        "won": 1,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 2,
+        "goals_against": 1,
+        "goal_difference": 1,
+        "points": 3
+      },
+      {
+        "position": 3,
+        "team": "Dunmore",
+        "played": 1,
+        "won": 0,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 2,
+        "goals_against": 3,
+        "goal_difference": -1,
+        "points": 0
+      },
+      {
+        "position": 4,
+        "team": "Corby",
+        "played": 1,
+        "won": 0,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 1,
+        "goals_against": 2,
+        "goal_difference": -1,
+        "points": 0
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Brayton",
+          1,
+          1
+        ],
+        [
+          "Brayton",
+          "Corby",
+          2,
+          2
+        ],
+        [
+          "Corby",
+          "Ashford",
+          0,
+          0
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Brayton",
+        "played": 2,
+        "won": 0,
+        "drawn": 2,
+        "lost": 0,
+        "goals_for": 3,
+        "goals_against": 3,
+        "goal_difference": 0,
+        "points": 2
+      },
+      {
+        "position": 2,
+        "team": "Corby",
+        "played": 2,
+        "won": 0,
+        "drawn": 2,
+        "lost": 0,
+        "goals_for": 2,
+        "goals_against": 2,
+        "goal_difference": 0,
+        "points": 2
+      },
+      {
+        "position": 3,
+        "team": "Ashford",
+        "played": 2,
+        "won": 0,
+        "drawn": 2,
+        "lost": 0,
+        "goals_for": 1,
+        "goals_against": 1,
+        "goal_difference": 0,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Brayton",
+          0,
+          3
+        ],
+        [
+          "Ashford",
+          "Corby",
+          3,
+          0
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          1,
+          3
+        ],
+        [
+          "Brayton",
+          "Corby",
+          3,
+          2
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          1,
+          0
+        ],
+        [
+          "Corby",
+          "Dunmore",
+          3,
+          2
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Brayton",
+        "played": 3,
+        "won": 3,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 7,
+        "goals_against": 2,
+        "goal_difference": 5,
+        "points": 9
+      },
+      {
+        "position": 2,
+        "team": "Dunmore",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 5,
+        "goals_against": 5,
+        "goal_difference": 0,
+        "points": 3
+      },
+      {
+        "position": 3,
+        "team": "Ashford",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 4,
+        "goals_against": 6,
+        "goal_difference": -2,
+        "points": 3
+      },
+      {
+        "position": 4,
+        "team": "Corby",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 5,
+        "goals_against": 8,
+        "goal_difference": -3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Harbor",
+          "Kilnsea",
+          3,
+          3
+        ],
+        [
+          "Harbor",
+          "Lowfield",
+          3,
+          1
+        ],
+        [
+          "Harbor",
+          "Marsh",
+          1,
+          3
+        ],
+        [
+          "Harbor",
+          "Northam",
+          1,
+          0
+        ],
+        [
+          "Harbor",
+          "Oakley",
+          3,
+          2
+        ],
+        [
+          "Kilnsea",
+          "Lowfield",
+          1,
+          0
+        ],
+        [
+          "Kilnsea",
+          "Marsh",
+          0,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Northam",
+          3,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Oakley",
+          0,
+          0
+        ],
+        [
+          "Lowfield",
+          "Marsh",
+          0,
+          0
+        ],
+        [
+          "Lowfield",
+          "Northam",
+          1,
+          1
+        ],
+        [
+          "Lowfield",
+          "Oakley",
+          0,
+          3
+        ],
+        [
+          "Marsh",
+          "Northam",
+          2,
+          3
+        ],
+        [
+          "Marsh",
+          "Oakley",
+          1,
+          1
+        ],
+        [
+          "Northam",
+          "Oakley",
+          2,
+          3
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Harbor",
+        "played": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 11,
+        "goals_against": 9,
+        "goal_difference": 2,
+        "points": 10
+      },
+      {
+        "position": 2,
+        "team": "Marsh",
+        "played": 5,
+        "won": 2,
+        "drawn": 2,
+        "lost": 1,
+        "goals_for": 9,
+        "goals_against": 5,
+        "goal_difference": 4,
+        "points": 8
+      },
+      {
+        "position": 3,
+        "team": "Oakley",
+        "played": 5,
+        "won": 2,
+        "drawn": 2,
+        "lost": 1,
+        "goals_for": 9,
+        "goals_against": 6,
+        "goal_difference": 3,
+        "points": 8
+      },
+      {
+        "position": 4,
+        "team": "Kilnsea",
+        "played": 5,
+        "won": 2,
+        "drawn": 2,
+        "lost": 1,
+        "goals_for": 7,
+        "goals_against": 7,
+        "goal_difference": 0,
+        "points": 8
+      },
+      {
+        "position": 5,
+        "team": "Northam",
+        "played": 5,
+        "won": 1,
+        "drawn": 1,
+        "lost": 3,
+        "goals_for": 7,
+        "goals_against": 10,
+        "goal_difference": -3,
+        "points": 4
+      },
+      {
+        "position": 6,
+        "team": "Lowfield",
+        "played": 5,
+        "won": 0,
+        "drawn": 2,
+        "lost": 3,
+        "goals_for": 2,
+        "goals_against": 8,
+        "goal_difference": -6,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Harbor",
+          "Kilnsea",
+          0,
+          3
+        ],
+        [
+          "Harbor",
+          "Lowfield",
+          0,
+          3
+        ],
+        [
+          "Harbor",
+          "Marsh",
+          1,
+          0
+        ],
+        [
+          "Harbor",
+          "Northam",
+          1,
+          0
+        ],
+        [
+          "Harbor",
+          "Oakley",
+          1,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Lowfield",
+          1,
+          0
+        ],
+        [
+          "Kilnsea",
+          "Marsh",
+          0,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Northam",
+          1,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Oakley",
+          3,
+          1
+        ],
+        [
+          "Lowfield",
+          "Marsh",
+          0,
+          0
+        ],
+        [
+          "Lowfield",
+          "Northam",
+          0,
+          3
+        ],
+        [
+          "Lowfield",
+          "Oakley",
+          2,
+          1
+        ],
+        [
+          "Marsh",
+          "Northam",
+          1,
+          2
+        ],
+        [
+          "Marsh",
+          "Oakley",
+          3,
+          2
+        ],
+        [
+          "Northam",
+          "Oakley",
+          1,
+          1
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Northam",
+        "played": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 9,
+        "goals_against": 4,
+        "goal_difference": 5,
+        "points": 10
+      },
+      {
+        "position": 2,
+        "team": "Kilnsea",
+        "played": 5,
+        "won": 3,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 8,
+        "goals_against": 5,
+        "goal_difference": 3,
+        "points": 9
+      },
+      {
+        "position": 3,
+        "team": "Lowfield",
+        "played": 5,
+        "won": 2,
+        "drawn": 1,
+        "lost": 2,
+        "goals_for": 5,
+        "goals_against": 5,
+        "goal_difference": 0,
+        "points": 7
+      },
+      {
+        "position": 4,
+        "team": "Harbor",
+        "played": 5,
+        "won": 2,
+        "drawn": 1,
+        "lost": 2,
+        "goals_for": 3,
+        "goals_against": 7,
+        "goal_difference": -4,
+        "points": 7
+      },
+      {
+        "position": 5,
+        "team": "Marsh",
+        "played": 5,
+        "won": 2,
+        "drawn": 1,
+        "lost": 2,
+        "goals_for": 5,
+        "goals_against": 5,
+        "goal_difference": 0,
+        "points": 7
+      },
+      {
+        "position": 6,
+        "team": "Oakley",
+        "played": 5,
+        "won": 0,
+        "drawn": 2,
+        "lost": 3,
+        "goals_for": 6,
+        "goals_against": 10,
+        "goal_difference": -4,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Harbor",
+          "Kilnsea",
+          3,
+          2
+        ],
+        [
+          "Harbor",
+          "Lowfield",
+          1,
+          1
+        ],
+        [
+          "Harbor",
+          "Marsh",
+          3,
+          2
+        ],
+        [
+          "Harbor",
+          "Northam",
+          2,
+          3
+        ],
+        [
+          "Harbor",
+          "Oakley",
+          0,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Lowfield",
+          0,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Marsh",
+          1,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Northam",
+          2,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Oakley",
+          2,
+          0
+        ],
+        [
+          "Lowfield",
+          "Marsh",
+          0,
+          0
+        ],
+        [
+          "Lowfield",
+          "Northam",
+          3,
+          2
+        ],
+        [
+          "Lowfield",
+          "Oakley",
+          1,
+          0
+        ],
+        [
+          "Marsh",
+          "Northam",
+          2,
+          3
+        ],
+        [
+          "Marsh",
+          "Oakley",
+          1,
+          0
+        ],
+        [
+          "Northam",
+          "Oakley",
+          0,
+          0
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Lowfield",
+        "played": 5,
+        "won": 3,
+        "drawn": 2,
+        "lost": 0,
+        "goals_for": 8,
+        "goals_against": 3,
+        "goal_difference": 5,
+        "points": 11
+      },
+      {
+        "position": 2,
+        "team": "Harbor",
+        "played": 5,
+        "won": 2,
+        "drawn": 1,
+        "lost": 2,
+        "goals_for": 9,
+        "goals_against": 9,
+        "goal_difference": 0,
+        "points": 7
+      },
+      {
+        "position": 3,
+        "team": "Kilnsea",
+        "played": 5,
+        "won": 2,
+        "drawn": 1,
+        "lost": 2,
+        "goals_for": 7,
+        "goals_against": 8,
+        "goal_difference": -1,
+        "points": 7
+      },
+      {
+        "position": 4,
+        "team": "Northam",
+        "played": 5,
+        "won": 2,
+        "drawn": 1,
+        "lost": 2,
+        "goals_for": 9,
+        "goals_against": 9,
+        "goal_difference": 0,
+        "points": 7
+      },
+      {
+        "position": 5,
+        "team": "Marsh",
+        "played": 5,
+        "won": 1,
+        "drawn": 2,
+        "lost": 2,
+        "goals_for": 6,
+        "goals_against": 7,
+        "goal_difference": -1,
+        "points": 5
+      },
+      {
+        "position": 6,
+        "team": "Oakley",
+        "played": 5,
+        "won": 1,
+        "drawn": 1,
+        "lost": 3,
+        "goals_for": 1,
+        "goals_against": 4,
+        "goal_difference": -3,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Harbor",
+          "Kilnsea",
+          2,
+          0
+        ],
+        [
+          "Harbor",
+          "Lowfield",
+          3,
+          3
+        ],
+        [
+          "Harbor",
+          "Marsh",
+          2,
+          2
+        ],
+        [
+          "Harbor",
+          "Northam",
+          3,
+          3
+        ],
+        [
+          "Harbor",
+          "Oakley",
+          0,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Lowfield",
+          0,
+          0
+        ],
+        [
+          "Kilnsea",
+          "Marsh",
+          0,
+          2
+        ],
+        [
+          "Kilnsea",
+          "Northam",
+          3,
+          0
+        ],
+        [
+          "Kilnsea",
+          "Oakley",
+          2,
+          3
+        ],
+        [
+          "Lowfield",
+          "Marsh",
+          1,
+          1
+        ],
+        [
+          "Lowfield",
+          "Northam",
+          2,
+          3
+        ],
+        [
+          "Lowfield",
+          "Oakley",
+          1,
+          0
+        ],
+        [
+          "Marsh",
+          "Northam",
+          2,
+          2
+        ],
+        [
+          "Marsh",
+          "Oakley",
+          2,
+          1
+        ],
+        [
+          "Northam",
+          "Oakley",
+          1,
+          0
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Marsh",
+        "played": 5,
+        "won": 2,
+        "drawn": 3,
+        "lost": 0,
+        "goals_for": 9,
+        "goals_against": 6,
+        "goal_difference": 3,
+        "points": 9
+      },
+      {
+        "position": 2,
+        "team": "Northam",
+        "played": 5,
+        "won": 2,
+        "drawn": 2,
+        "lost": 1,
+        "goals_for": 9,
+        "goals_against": 10,
+        "goal_difference": -1,
+        "points": 8
+      },
+      {
+        "position": 3,
+        "team": "Lowfield",
+        "played": 5,
+        "won": 1,
+        "drawn": 3,
+        "lost": 1,
+        "goals_for": 7,
+        "goals_against": 7,
+        "goal_difference": 0,
+        "points": 6
+      },
+      {
+        "position": 4,
+        "team": "Oakley",
+        "played": 5,
+        "won": 2,
+        "drawn": 0,
+        "lost": 3,
+        "goals_for": 7,
+        "goals_against": 6,
+        "goal_difference": 1,
+        "points": 6
+      },
+      {
+        "position": 5,
+        "team": "Harbor",
+        "played": 5,
+        "won": 1,
+        "drawn": 3,
+        "lost": 1,
+        "goals_for": 10,
+        "goals_against": 11,
+        "goal_difference": -1,
+        "points": 6
+      },
+      {
+        "position": 6,
+        "team": "Kilnsea",
+        "played": 5,
+        "won": 1,
+        "drawn": 1,
+        "lost": 3,
+        "goals_for": 5,
+        "goals_against": 7,
+        "goal_difference": -2,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Brayton",
+          3,
+          2
+        ],
+        [
+          "Ashford",
+          "Corby",
+          2,
+          1
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          3,
+          2
+        ],
+        [
+          "Brayton",
+          "Corby",
+          0,
+          2
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          1,
+          0
+        ],
+        [
+          "Corby",
+          "Dunmore",
+          1,
+          2
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Ashford",
+        "played": 3,
+        "won": 3,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 8,
+        "goals_against": 5,
+        "goal_difference": 3,
+        "points": 9
+      },
+      {
+        "position": 2,
+        "team": "Corby",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 4,
+        "goals_against": 4,
+        "goal_difference": 0,
+        "points": 3
+      },
+      {
+        "position": 3,
+        "team": "Dunmore",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 4,
+        "goals_against": 5,
+        "goal_difference": -1,
+        "points": 3
+      },
+      {
+        "position": 4,
+        "team": "Brayton",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 3,
+        "goals_against": 5,
+        "goal_difference": -2,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Harbor",
+          "Kilnsea",
+          3,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Harbor",
+          2,
+          2
+        ],
+        [
+          "Harbor",
+          "Lowfield",
+          3,
+          0
+        ],
+        [
+          "Lowfield",
+          "Harbor",
+          3,
+          0
+        ],
+        [
+          "Harbor",
+          "Marsh",
+          0,
+          1
+        ],
+        [
+          "Marsh",
+          "Harbor",
+          2,
+          0
+        ],
+        [
+          "Harbor",
+          "Northam",
+          2,
+          0
+        ],
+        [
+          "Northam",
+          "Harbor",
+          1,
+          1
+        ],
+        [
+          "Harbor",
+          "Oakley",
+          2,
+          1
+        ],
+        [
+          "Oakley",
+          "Harbor",
+          2,
+          0
+        ],
+        [
+          "Kilnsea",
+          "Lowfield",
+          0,
+          1
+        ],
+        [
+          "Lowfield",
+          "Kilnsea",
+          1,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Marsh",
+          3,
+          2
+        ],
+        [
+          "Marsh",
+          "Kilnsea",
+          3,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Northam",
+          0,
+          0
+        ],
+        [
+          "Northam",
+          "Kilnsea",
+          0,
+          2
+        ],
+        [
+          "Kilnsea",
+          "Oakley",
+          2,
+          0
+        ],
+        [
+          "Oakley",
+          "Kilnsea",
+          0,
+          1
+        ],
+        [
+          "Lowfield",
+          "Marsh",
+          0,
+          3
+        ],
+        [
+          "Marsh",
+          "Lowfield",
+          3,
+          0
+        ],
+        [
+          "Lowfield",
+          "Northam",
+          2,
+          0
+        ],
+        [
+          "Northam",
+          "Lowfield",
+          2,
+          0
+        ],
+        [
+          "Lowfield",
+          "Oakley",
+          2,
+          3
+        ],
+        [
+          "Oakley",
+          "Lowfield",
+          0,
+          2
+        ],
+        [
+          "Marsh",
+          "Northam",
+          0,
+          1
+        ],
+        [
+          "Northam",
+          "Marsh",
+          1,
+          3
+        ],
+        [
+          "Marsh",
+          "Oakley",
+          3,
+          1
+        ],
+        [
+          "Oakley",
+          "Marsh",
+          0,
+          2
+        ],
+        [
+          "Northam",
+          "Oakley",
+          1,
+          3
+        ],
+        [
+          "Oakley",
+          "Northam",
+          2,
+          1
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Marsh",
+        "played": 10,
+        "won": 8,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 22,
+        "goals_against": 7,
+        "goal_difference": 15,
+        "points": 24
+      },
+      {
+        "position": 2,
+        "team": "Kilnsea",
+        "played": 10,
+        "won": 5,
+        "drawn": 3,
+        "lost": 2,
+        "goals_for": 17,
+        "goals_against": 12,
+        "goal_difference": 5,
+        "points": 18
+      },
+      {
+        "position": 3,
+        "team": "Lowfield",
+        "played": 10,
+        "won": 4,
+        "drawn": 0,
+        "lost": 6,
+        "goals_for": 11,
+        "goals_against": 17,
+        "goal_difference": -6,
+        "points": 12
+      },
+      {
+        "position": 4,
+        "team": "Oakley",
+        "played": 10,
+        "won": 4,
+        "drawn": 0,
+        "lost": 6,
+        "goals_for": 12,
+        "goals_against": 16,
+        "goal_difference": -4,
+        "points": 12
+      },
+      {
+        "position": 5,
+        "team": "Harbor",
+        "played": 10,
+        "won": 3,
+        "drawn": 3,
+        "lost": 4,
+        "goals_for": 13,
+        "goals_against": 15,
+        "goal_difference": -2,
+        "points": 12
+      },
+      {
+        "position": 6,
+        "team": "Northam",
+        "played": 10,
+        "won": 2,
+        "drawn": 2,
+        "lost": 6,
+        "goals_for": 7,
+        "goals_against": 15,
+        "goal_difference": -8,
+        "points": 8
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Harbor",
+          "Kilnsea",
+          1,
+          2
+        ],
+        [
+          "Harbor",
+          "Lowfield",
+          3,
+          3
+        ],
+        [
+          "Harbor",
+          "Marsh",
+          0,
+          3
+        ],
+        [
+          "Harbor",
+          "Northam",
+          0,
+          2
+        ],
+        [
+          "Harbor",
+          "Oakley",
+          3,
+          2
+        ],
+        [
+          "Kilnsea",
+          "Lowfield",
+          0,
+          0
+        ],
+        [
+          "Kilnsea",
+          "Marsh",
+          3,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Northam",
+          0,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Oakley",
+          2,
+          2
+        ],
+        [
+          "Lowfield",
+          "Marsh",
+          3,
+          1
+        ],
+        [
+          "Lowfield",
+          "Northam",
+          0,
+          0
+        ],
+        [
+          "Lowfield",
+          "Oakley",
+          1,
+          2
+        ],
+        [
+          "Marsh",
+          "Northam",
+          1,
+          1
+        ],
+        [
+          "Marsh",
+          "Oakley",
+          1,
+          0
+        ],
+        [
+          "Northam",
+          "Oakley",
+          3,
+          0
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Northam",
+        "played": 5,
+        "won": 3,
+        "drawn": 2,
+        "lost": 0,
+        "goals_for": 7,
+        "goals_against": 1,
+        "goal_difference": 6,
+        "points": 11
+      },
+      {
+        "position": 2,
+        "team": "Marsh",
+        "played": 5,
+        "won": 2,
+        "drawn": 2,
+        "lost": 1,
+        "goals_for": 9,
+        "goals_against": 7,
+        "goal_difference": 2,
+        "points": 8
+      },
+      {
+        "position": 3,
+        "team": "Lowfield",
+        "played": 5,
+        "won": 1,
+        "drawn": 3,
+        "lost": 1,
+        "goals_for": 7,
+        "goals_against": 6,
+        "goal_difference": 1,
+        "points": 6
+      },
+      {
+        "position": 4,
+        "team": "Kilnsea",
+        "played": 5,
+        "won": 1,
+        "drawn": 3,
+        "lost": 1,
+        "goals_for": 7,
+        "goals_against": 7,
+        "goal_difference": 0,
+        "points": 6
+      },
+      {
+        "position": 5,
+        "team": "Harbor",
+        "played": 5,
+        "won": 1,
+        "drawn": 1,
+        "lost": 3,
+        "goals_for": 7,
+        "goals_against": 12,
+        "goal_difference": -5,
+        "points": 4
+      },
+      {
+        "position": 6,
+        "team": "Oakley",
+        "played": 5,
+        "won": 1,
+        "drawn": 1,
+        "lost": 3,
+        "goals_for": 6,
+        "goals_against": 10,
+        "goal_difference": -4,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Harbor",
+          "Kilnsea",
+          2,
+          3
+        ],
+        [
+          "Harbor",
+          "Lowfield",
+          0,
+          0
+        ],
+        [
+          "Harbor",
+          "Marsh",
+          1,
+          1
+        ],
+        [
+          "Harbor",
+          "Northam",
+          3,
+          3
+        ],
+        [
+          "Harbor",
+          "Oakley",
+          3,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Lowfield",
+          3,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Marsh",
+          0,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Northam",
+          3,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Oakley",
+          2,
+          1
+        ],
+        [
+          "Lowfield",
+          "Marsh",
+          3,
+          0
+        ],
+        [
+          "Lowfield",
+          "Northam",
+          2,
+          3
+        ],
+        [
+          "Lowfield",
+          "Oakley",
+          2,
+          3
+        ],
+        [
+          "Marsh",
+          "Northam",
+          2,
+          0
+        ],
+        [
+          "Marsh",
+          "Oakley",
+          2,
+          1
+        ],
+        [
+          "Northam",
+          "Oakley",
+          3,
+          0
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Marsh",
+        "played": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 8,
+        "goals_against": 5,
+        "goal_difference": 3,
+        "points": 10
+      },
+      {
+        "position": 2,
+        "team": "Kilnsea",
+        "played": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 11,
+        "goals_against": 10,
+        "goal_difference": 1,
+        "points": 10
+      },
+      {
+        "position": 3,
+        "team": "Northam",
+        "played": 5,
+        "won": 2,
+        "drawn": 1,
+        "lost": 2,
+        "goals_for": 10,
+        "goals_against": 10,
+        "goal_difference": 0,
+        "points": 7
+      },
+      {
+        "position": 4,
+        "team": "Harbor",
+        "played": 5,
+        "won": 1,
+        "drawn": 3,
+        "lost": 1,
+        "goals_for": 9,
+        "goals_against": 8,
+        "goal_difference": 1,
+        "points": 6
+      },
+      {
+        "position": 5,
+        "team": "Lowfield",
+        "played": 5,
+        "won": 1,
+        "drawn": 2,
+        "lost": 2,
+        "goals_for": 10,
+        "goals_against": 9,
+        "goal_difference": 1,
+        "points": 5
+      },
+      {
+        "position": 6,
+        "team": "Oakley",
+        "played": 5,
+        "won": 1,
+        "drawn": 0,
+        "lost": 4,
+        "goals_for": 6,
+        "goals_against": 12,
+        "goal_difference": -6,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Rovers",
+          "Saints",
+          2,
+          2
+        ],
+        [
+          "Saints",
+          "Rovers",
+          0,
+          3
+        ],
+        [
+          "Rovers",
+          "Thistle",
+          3,
+          0
+        ],
+        [
+          "Thistle",
+          "Rovers",
+          3,
+          3
+        ],
+        [
+          "Rovers",
+          "United",
+          2,
+          2
+        ],
+        [
+          "United",
+          "Rovers",
+          1,
+          2
+        ],
+        [
+          "Rovers",
+          "Wanderers",
+          2,
+          2
+        ],
+        [
+          "Wanderers",
+          "Rovers",
+          1,
+          2
+        ],
+        [
+          "Saints",
+          "Thistle",
+          2,
+          3
+        ],
+        [
+          "Thistle",
+          "Saints",
+          2,
+          2
+        ],
+        [
+          "Saints",
+          "United",
+          0,
+          3
+        ],
+        [
+          "United",
+          "Saints",
+          0,
+          2
+        ],
+        [
+          "Saints",
+          "Wanderers",
+          0,
+          1
+        ],
+        [
+          "Wanderers",
+          "Saints",
+          3,
+          1
+        ],
+        [
+          "Thistle",
+          "United",
+          3,
+          2
+        ],
+        [
+          "United",
+          "Thistle",
+          2,
+          0
+        ],
+        [
+          "Thistle",
+          "Wanderers",
+          0,
+          2
+        ],
+        [
+          "Wanderers",
+          "Thistle",
+          1,
+          3
+        ],
+        [
+          "United",
+          "Wanderers",
+          3,
+          0
+        ],
+        [
+          "Wanderers",
+          "United",
+          0,
+          0
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Rovers",
+        "played": 8,
+        "won": 4,
+        "drawn": 4,
+        "lost": 0,
+        "goals_for": 19,
+        "goals_against": 11,
+        "goal_difference": 8,
+        "points": 16
+      },
+      {
+        "position": 2,
+        "team": "United",
+        "played": 8,
+        "won": 3,
+        "drawn": 2,
+        "lost": 3,
+        "goals_for": 13,
+        "goals_against": 9,
+        "goal_difference": 4,
+        "points": 11
+      },
+      {
+        "position": 3,
+        "team": "Thistle",
+        "played": 8,
+        "won": 3,
+        "drawn": 2,
+        "lost": 3,
+        "goals_for": 14,
+        "goals_against": 17,
+        "goal_difference": -3,
+        "points": 11
+      },
+      {
+        "position": 4,
+        "team": "Wanderers",
+        "played": 8,
+        "won": 3,
+        "drawn": 2,
+        "lost": 3,
+        "goals_for": 10,
+        "goals_against": 11,
+        "goal_difference": -1,
+        "points": 11
+      },
+      {
+        "position": 5,
+        "team": "Saints",
+        "played": 8,
+        "won": 1,
+        "drawn": 2,
+        "lost": 5,
+        "goals_for": 9,
+        "goals_against": 17,
+        "goal_difference": -8,
+        "points": 5
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Harbor",
+          "Kilnsea",
+          2,
+          2
+        ],
+        [
+          "Kilnsea",
+          "Harbor",
+          1,
+          2
+        ],
+        [
+          "Harbor",
+          "Lowfield",
+          2,
+          2
+        ],
+        [
+          "Lowfield",
+          "Harbor",
+          3,
+          2
+        ],
+        [
+          "Harbor",
+          "Marsh",
+          3,
+          2
+        ],
+        [
+          "Marsh",
+          "Harbor",
+          1,
+          3
+        ],
+        [
+          "Harbor",
+          "Northam",
+          2,
+          3
+        ],
+        [
+          "Northam",
+          "Harbor",
+          0,
+          0
+        ],
+        [
+          "Harbor",
+          "Oakley",
+          1,
+          2
+        ],
+        [
+          "Oakley",
+          "Harbor",
+          0,
+          1
+        ],
+        [
+          "Kilnsea",
+          "Lowfield",
+          2,
+          2
+        ],
+        [
+          "Lowfield",
+          "Kilnsea",
+          0,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Marsh",
+          0,
+          3
+        ],
+        [
+          "Marsh",
+          "Kilnsea",
+          0,
+          0
+        ],
+        [
+          "Kilnsea",
+          "Northam",
+          1,
+          0
+        ],
+        [
+          "Northam",
+          "Kilnsea",
+          2,
+          3
+        ],
+        [
+          "Kilnsea",
+          "Oakley",
+          0,
+          3
+        ],
+        [
+          "Oakley",
+          "Kilnsea",
+          0,
+          2
+        ],
+        [
+          "Lowfield",
+          "Marsh",
+          3,
+          3
+        ],
+        [
+          "Marsh",
+          "Lowfield",
+          1,
+          2
+        ],
+        [
+          "Lowfield",
+          "Northam",
+          1,
+          2
+        ],
+        [
+          "Northam",
+          "Lowfield",
+          1,
+          0
+        ],
+        [
+          "Lowfield",
+          "Oakley",
+          3,
+          2
+        ],
+        [
+          "Oakley",
+          "Lowfield",
+          0,
+          3
+        ],
+        [
+          "Marsh",
+          "Northam",
+          3,
+          0
+        ],
+        [
+          "Northam",
+          "Marsh",
+          1,
+          2
+        ],
+        [
+          "Marsh",
+          "Oakley",
+          3,
+          1
+        ],
+        [
+          "Oakley",
+          "Marsh",
+          3,
+          1
+        ],
+        [
+          "Northam",
+          "Oakley",
+          1,
+          1
+        ],
+        [
+          "Oakley",
+          "Northam",
+          2,
+          1
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Kilnsea",
+        "played": 10,
+        "won": 4,
+        "drawn": 3,
+        "lost": 3,
+        "goals_for": 14,
+        "goals_against": 14,
+        "goal_difference": 0,
+        "points": 15
+      },
+      {
+        "position": 2,
+        "team": "Harbor",
+        "played": 10,
+        "won": 4,
+        "drawn": 3,
+        "lost": 3,
+        "goals_for": 18,
+        "goals_against": 16,
+        "goal_difference": 2,
+        "points": 15
+      },
+      {
+        "position": 3,
+        "team": "Lowfield",
+        "played": 10,
+        "won": 4,
+        "drawn": 3,
+        "lost": 3,
+        "goals_for": 19,
+        "goals_against": 18,
+        "goal_difference": 1,
+        "points": 15
+      },
+      {
+        "position": 4,
+        "team": "Marsh",
+        "played": 10,
+        "won": 4,
+        "drawn": 2,
+        "lost": 4,
+        "goals_for": 19,
+        "goals_against": 16,
+        "goal_difference": 3,
+        "points": 14
+      },
+      {
+        "position": 5,
+        "team": "Oakley",
+        "played": 10,
+        "won": 4,
+        "drawn": 1,
+        "lost": 5,
+        "goals_for": 14,
+        "goals_against": 16,
+        "goal_difference": -2,
+        "points": 13
+      },
+      {
+        "position": 6,
+        "team": "Northam",
+        "played": 10,
+        "won": 3,
+        "drawn": 2,
+        "lost": 5,
+        "goals_for": 11,
+        "goals_against": 15,
+        "goal_difference": -4,
+        "points": 11
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Corby",
+          "Dunmore",
+          2,
+          0
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          1,
+          0
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          4,
+          0
+        ],
+        [
+          "Corby",
+          "Ashford",
+          1,
+          0
+        ],
+        [
+          "Brayton",
+          "Corby",
+          1,
+          0
+        ],
+        [
+          "Ashford",
+          "Brayton",
+          1,
+          0
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Ashford",
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 5,
+        "goals_against": 1,
+        "goal_difference": 4,
+        "points": 6
+      },
+      {
+        "position": 2,
+        "team": "Corby",
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 3,
+        "goals_against": 1,
+        "goal_difference": 2,
+        "points": 6
+      },
+      {
+        "position": 3,
+        "team": "Brayton",
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 2,
+        "goals_against": 1,
+        "goal_difference": 1,
+        "points": 6
+      },
+      {
+        "position": 4,
+        "team": "Dunmore",
+        "played": 3,
+        "won": 0,
+        "drawn": 0,
+        "lost": 3,
+        "goals_for": 0,
+        "goals_against": 7,
+        "goal_difference": -7,
+        "points": 0
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Corby",
+          "Dunmore",
+          2,
+          0
+        ],
+        [
+          "Ashford",
+          "Corby",
+          2,
+          1
+        ],
+        [
+          "Ashford",
+          "Brayton",
+          2,
+          3
+        ],
+        [
+          "Brayton",
+          "Corby",
+          1,
+          0
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          2,
+          1
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          0,
+          3
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Brayton",
+        "played": 3,
+        "won": 3,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 6,
+        "goals_against": 3,
+        "goal_difference": 3,
+        "points": 9
+      },
+      {
+        "position": 2,
+        "team": "Corby",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 3,
+        "goals_against": 3,
+        "goal_difference": 0,
+        "points": 3
+      },
+      {
+        "position": 3,
+        "team": "Dunmore",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 4,
+        "goals_against": 4,
+        "goal_difference": 0,
+        "points": 3
+      },
+      {
+        "position": 4,
+        "team": "Ashford",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 4,
+        "goals_against": 7,
+        "goal_difference": -3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Brayton",
+          3,
+          2
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          0,
+          1
+        ],
+        [
+          "Corby",
+          "Dunmore",
+          1,
+          0
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          1,
+          0
+        ],
+        [
+          "Ashford",
+          "Corby",
+          0,
+          2
+        ],
+        [
+          "Brayton",
+          "Corby",
+          1,
+          3
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Corby",
+        "played": 3,
+        "won": 3,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 6,
+        "goals_against": 1,
+        "goal_difference": 5,
+        "points": 9
+      },
+      {
+        "position": 2,
+        "team": "Ashford",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 3,
+        "goals_against": 5,
+        "goal_difference": -2,
+        "points": 3
+      },
+      {
+        "position": 3,
+        "team": "Brayton",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 4,
+        "goals_against": 6,
+        "goal_difference": -2,
+        "points": 3
+      },
+      {
+        "position": 4,
+        "team": "Dunmore",
+        "played": 3,
+        "won": 1,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 1,
+        "goals_against": 2,
+        "goal_difference": -1,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Dunmore",
+          "Ely",
+          3,
+          0
+        ],
+        [
+          "Ashford",
+          "Ely",
+          2,
+          3
+        ],
+        [
+          "Corby",
+          "Dunmore",
+          1,
+          3
+        ],
+        [
+          "Corby",
+          "Ely",
+          0,
+          2
+        ],
+        [
+          "Brayton",
+          "Corby",
+          1,
+          2
+        ],
+        [
+          "Brayton",
+          "Ely",
+          3,
+          0
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          0,
+          0
+        ],
+        [
+          "Ashford",
+          "Brayton",
+          3,
+          2
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          2,
+          1
+        ],
+        [
+          "Ashford",
+          "Corby",
+          0,
+          3
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Dunmore",
+        "played": 4,
+        "won": 2,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 7,
+        "goals_against": 3,
+        "goal_difference": 4,
+        "points": 7
+      },
+      {
+        "position": 2,
+        "team": "Brayton",
+        "played": 4,
+        "won": 2,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 8,
+        "goals_against": 6,
+        "goal_difference": 2,
+        "points": 6
+      },
+      {
+        "position": 3,
+        "team": "Ely",
+        "played": 4,
+        "won": 2,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 5,
+        "goals_against": 8,
+        "goal_difference": -3,
+        "points": 6
+      },
+      {
+        "position": 4,
+        "team": "Corby",
+        "played": 4,
+        "won": 2,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 6,
+        "goals_against": 6,
+        "goal_difference": 0,
+        "points": 6
+      },
+      {
+        "position": 5,
+        "team": "Ashford",
+        "played": 4,
+        "won": 1,
+        "drawn": 1,
+        "lost": 2,
+        "goals_for": 5,
+        "goals_against": 8,
+        "goal_difference": -3,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Brayton",
+          3,
+          2
+        ],
+        [
+          "Brayton",
+          "Ely",
+          0,
+          2
+        ],
+        [
+          "Brayton",
+          "Corby",
+          1,
+          2
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          2,
+          3
+        ],
+        [
+          "Ashford",
+          "Corby",
+          2,
+          1
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          2,
+          3
+        ],
+        [
+          "Corby",
+          "Dunmore",
+          2,
+          1
+        ],
+        [
+          "Ashford",
+          "Ely",
+          2,
+          0
+        ],
+        [
+          "Dunmore",
+          "Ely",
+          1,
+          0
+        ],
+        [
+          "Corby",
+          "Ely",
+          3,
+          1
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Dunmore",
+        "played": 4,
+        "won": 3,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 8,
+        "goals_against": 6,
+        "goal_difference": 2,
+        "points": 9
+      },
+      {
+        "position": 2,
+        "team": "Ashford",
+        "played": 4,
+        "won": 3,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 9,
+        "goals_against": 6,
+        "goal_difference": 3,
+        "points": 9
+      },
+      {
+        "position": 3,
+        "team": "Corby",
+        "played": 4,
+        "won": 3,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 8,
+        "goals_against": 5,
+        "goal_difference": 3,
+        "points": 9
+      },
+      {
+        "position": 4,
+        "team": "Ely",
+        "played": 4,
+        "won": 1,
+        "drawn": 0,
+        "lost": 3,
+        "goals_for": 3,
+        "goals_against": 6,
+        "goal_difference": -3,
+        "points": 3
+      },
+      {
+        "position": 5,
+        "team": "Brayton",
+        "played": 4,
+        "won": 0,
+        "drawn": 0,
+        "lost": 4,
+        "goals_for": 5,
+        "goals_against": 10,
+        "goal_difference": -5,
+        "points": 0
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Ashford",
+          "Corby",
+          1,
+          2
+        ],
+        [
+          "Corby",
+          "Dunmore",
+          0,
+          0
+        ],
+        [
+          "Ashford",
+          "Brayton",
+          1,
+          1
+        ],
+        [
+          "Brayton",
+          "Corby",
+          3,
+          2
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          0,
+          2
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          2,
+          1
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Dunmore",
+        "played": 3,
+        "won": 1,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 3,
+        "goals_against": 2,
+        "goal_difference": 1,
+        "points": 4
+      },
+      {
+        "position": 2,
+        "team": "Corby",
+        "played": 3,
+        "won": 1,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 4,
+        "goals_against": 4,
+        "goal_difference": 0,
+        "points": 4
+      },
+      {
+        "position": 3,
+        "team": "Ashford",
+        "played": 3,
+        "won": 1,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 4,
+        "goals_against": 4,
+        "goal_difference": 0,
+        "points": 4
+      },
+      {
+        "position": 4,
+        "team": "Brayton",
+        "played": 3,
+        "won": 1,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 4,
+        "goals_against": 5,
+        "goal_difference": -1,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        [
+          "Dunmore",
+          "Ely",
+          0,
+          1
+        ],
+        [
+          "Brayton",
+          "Dunmore",
+          2,
+          3
+        ],
+        [
+          "Brayton",
+          "Corby",
+          1,
+          0
+        ],
+        [
+          "Ashford",
+          "Dunmore",
+          1,
+          3
+        ],
+        [
+          "Brayton",
+          "Ely",
+          1,
+          0
+        ],
+        [
+          "Corby",
+          "Ely",
+          0,
+          3
+        ],
+        [
+          "Ashford",
+          "Ely",
+          2,
+          1
+        ],
+        [
+          "Corby",
+          "Dunmore",
+          2,
+          0
+        ],
+        [
+          "Ashford",
+          "Brayton",
+          3,
+          2
+        ],
+        [
+          "Ashford",
+          "Corby",
+          2,
+          3
+        ]
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "position": 1,
+        "team": "Ely",
+        "played": 4,
+        "won": 2,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 5,
+        "goals_against": 3,
+        "goal_difference": 2,
+        "points": 6
+      },
+      {
+        "position": 2,
+        "team": "Dunmore",
+        "played": 4,
+        "won": 2,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 6,
+        "goals_against": 6,
+        "goal_difference": 0,
+        "points": 6
+      },
+      {
+        "position": 3,
+        "team": "Brayton",
+        "played": 4,
+        "won": 2,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 6,
+        "goals_against": 6,
+        "goal_difference": 0,
+        "points": 6
+      },
+      {
+        "position": 4,
+        "team": "Ashford",
+        "played": 4,
+        "won": 2,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 8,
+        "goals_against": 9,
+        "goal_difference": -1,
+        "points": 6
+      },
+      {
+        "position": 5,
+        "team": "Corby",
+        "played": 4,
+        "won": 2,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 5,
+        "goals_against": 6,
+        "goal_difference": -1,
+        "points": 6
+      }
+    ]
+  }
+]

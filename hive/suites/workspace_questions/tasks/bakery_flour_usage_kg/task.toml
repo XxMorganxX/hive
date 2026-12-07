@@ -1,0 +1,10 @@
+id = "bakery_flour_usage_kg"
+split = "heldout"
+difficulty = "easy"
+theme = "records"
+question = """
+How many kilograms of flour went into the bakery's production in November 2026? Count batches the way \
+the production notes describe and round to one decimal place.
+"""
+answers = ["1933.3"]
+numeric = true

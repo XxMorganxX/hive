@@ -1,0 +1,7 @@
+id = "production_cors_origin_count"
+split = "search"
+difficulty = "medium"
+theme = "config"
+question = "How many origins are on the effective CORS allowed-origins list of the API gateway in production?"
+answers = ["10"]
+numeric = true

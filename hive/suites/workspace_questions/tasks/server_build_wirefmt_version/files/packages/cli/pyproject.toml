@@ -1,0 +1,11 @@
+[project]
+name = "acme-cli"
+version = "0.15.6"
+dependencies = [
+    "pydantic>=2.6",
+    "wirefmt~=1.6.0",
+    "click>=8.1",
+    "rich>=13",
+    "sqlalchemy>=2.0",
+    "acme-common",
+]

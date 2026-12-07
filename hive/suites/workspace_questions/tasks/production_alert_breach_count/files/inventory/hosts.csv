@@ -1,0 +1,11 @@
+host,environment,role,datacenter
+api-01,production,api,dc-west
+api-02,production,api,dc-east
+api-03,production,api,dc-west
+db-01,production,database,dc-east
+db-02,production,database,dc-west
+batch-01,production,batch,dc-east
+cache-01,production,cache,dc-west
+api-stg-01,staging,api,dc-east
+db-stg-01,staging,database,dc-west
+batch-stg-01,staging,batch,dc-east

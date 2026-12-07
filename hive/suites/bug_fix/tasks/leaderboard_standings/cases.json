@@ -1,0 +1,482 @@
+[
+  {
+    "args": [
+      []
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Ana",
+          "score": 50,
+          "submitted": "2026-03-09T10:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Ana",
+        "score": 50
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Ana",
+          "score": 50,
+          "submitted": "2026-03-09T10:00:00"
+        },
+        {
+          "player": "Ben",
+          "score": 70,
+          "submitted": "2026-03-10T10:00:00"
+        },
+        {
+          "player": "Cyd",
+          "score": 60,
+          "submitted": "2026-03-11T08:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Ben",
+        "score": 70
+      },
+      {
+        "rank": 2,
+        "player": "Cyd",
+        "score": 60
+      },
+      {
+        "rank": 3,
+        "player": "Ana",
+        "score": 50
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Ana",
+          "score": 50,
+          "submitted": "2026-03-09T10:00:00"
+        },
+        {
+          "player": "Ana",
+          "score": 90,
+          "submitted": "2026-03-12T10:00:00"
+        },
+        {
+          "player": "Ben",
+          "score": 70,
+          "submitted": "2026-03-10T10:00:00"
+        },
+        {
+          "player": "Ben",
+          "score": 20,
+          "submitted": "2026-03-13T10:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Ana",
+        "score": 90
+      },
+      {
+        "rank": 2,
+        "player": "Ben",
+        "score": 70
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Mia",
+          "score": 80,
+          "submitted": "2026-03-09T09:00:00"
+        },
+        {
+          "player": "Leo",
+          "score": 80,
+          "submitted": "2026-03-12T17:45:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Mia",
+        "score": 80
+      },
+      {
+        "rank": 1,
+        "player": "Leo",
+        "score": 80
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Leo",
+          "score": 80,
+          "submitted": "2026-03-12T17:45:00"
+        },
+        {
+          "player": "Mia",
+          "score": 80,
+          "submitted": "2026-03-09T09:00:00"
+        },
+        {
+          "player": "Zed",
+          "score": 95,
+          "submitted": "2026-03-14T23:59:59"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Zed",
+        "score": 95
+      },
+      {
+        "rank": 2,
+        "player": "Mia",
+        "score": 80
+      },
+      {
+        "rank": 2,
+        "player": "Leo",
+        "score": 80
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Bea",
+          "score": 40,
+          "submitted": "2026-03-10T12:00:00"
+        },
+        {
+          "player": "Abe",
+          "score": 40,
+          "submitted": "2026-03-10T12:00:00"
+        },
+        {
+          "player": "Cal",
+          "score": 40,
+          "submitted": "2026-03-10T12:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Abe",
+        "score": 40
+      },
+      {
+        "rank": 1,
+        "player": "Bea",
+        "score": 40
+      },
+      {
+        "rank": 1,
+        "player": "Cal",
+        "score": 40
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Kim",
+          "score": 75,
+          "submitted": "2026-03-11T10:00:00"
+        },
+        {
+          "player": "Kim",
+          "score": 75,
+          "submitted": "2026-03-09T08:00:00"
+        },
+        {
+          "player": "Joy",
+          "score": 75,
+          "submitted": "2026-03-10T08:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Kim",
+        "score": 75
+      },
+      {
+        "rank": 1,
+        "player": "Joy",
+        "score": 75
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Uma",
+          "score": 30,
+          "submitted": "2026-03-09T10:00:00"
+        },
+        {
+          "player": "Vic",
+          "score": 60,
+          "submitted": "2026-03-09T11:00:00"
+        },
+        {
+          "player": "Wes",
+          "score": 60,
+          "submitted": "2026-03-09T10:30:00"
+        },
+        {
+          "player": "Xia",
+          "score": 60,
+          "submitted": "2026-03-09T10:30:00"
+        },
+        {
+          "player": "Yan",
+          "score": 10,
+          "submitted": "2026-03-09T09:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Wes",
+        "score": 60
+      },
+      {
+        "rank": 1,
+        "player": "Xia",
+        "score": 60
+      },
+      {
+        "rank": 1,
+        "player": "Vic",
+        "score": 60
+      },
+      {
+        "rank": 4,
+        "player": "Uma",
+        "score": 30
+      },
+      {
+        "rank": 5,
+        "player": "Yan",
+        "score": 10
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Ana",
+          "score": 100,
+          "submitted": "2026-03-09T10:00:00"
+        },
+        {
+          "player": "Ben",
+          "score": 90,
+          "submitted": "2026-03-09T10:00:00"
+        },
+        {
+          "player": "Cyd",
+          "score": 80,
+          "submitted": "2026-03-09T10:00:00"
+        },
+        {
+          "player": "Dee",
+          "score": 70,
+          "submitted": "2026-03-09T10:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Ana",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "player": "Ben",
+        "score": 90
+      },
+      {
+        "rank": 3,
+        "player": "Cyd",
+        "score": 80
+      },
+      {
+        "rank": 4,
+        "player": "Dee",
+        "score": 70
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Ola",
+          "score": 55,
+          "submitted": "2026-03-13T07:00:00"
+        },
+        {
+          "player": "Ola",
+          "score": 65,
+          "submitted": "2026-03-13T08:00:00"
+        },
+        {
+          "player": "Pat",
+          "score": 65,
+          "submitted": "2026-03-13T07:30:00"
+        },
+        {
+          "player": "Pat",
+          "score": 65,
+          "submitted": "2026-03-13T09:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Pat",
+        "score": 65
+      },
+      {
+        "rank": 1,
+        "player": "Ola",
+        "score": 65
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Rui",
+          "score": 0,
+          "submitted": "2026-03-09T00:00:00"
+        },
+        {
+          "player": "Sam",
+          "score": 0,
+          "submitted": "2026-03-08T23:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Sam",
+        "score": 0
+      },
+      {
+        "rank": 1,
+        "player": "Rui",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "player": "Dot",
+          "score": 88,
+          "submitted": "2026-03-09T10:00:00"
+        },
+        {
+          "player": "Eli",
+          "score": 88,
+          "submitted": "2026-03-09T10:00:01"
+        },
+        {
+          "player": "Fay",
+          "score": 92,
+          "submitted": "2026-03-10T10:00:00"
+        },
+        {
+          "player": "Gus",
+          "score": 70,
+          "submitted": "2026-03-11T10:00:00"
+        },
+        {
+          "player": "Hal",
+          "score": 70,
+          "submitted": "2026-03-11T10:00:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      {
+        "rank": 1,
+        "player": "Fay",
+        "score": 92
+      },
+      {
+        "rank": 2,
+        "player": "Dot",
+        "score": 88
+      },
+      {
+        "rank": 2,
+        "player": "Eli",
+        "score": 88
+      },
+      {
+        "rank": 4,
+        "player": "Gus",
+        "score": 70
+      },
+      {
+        "rank": 4,
+        "player": "Hal",
+        "score": 70
+      }
+    ]
+  }
+]

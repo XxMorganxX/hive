@@ -1,0 +1,15 @@
+id = "parse_duration_seconds"
+split = "heldout"
+difficulty = "easy"
+theme = "parsing"
+function = "parse_duration_seconds"
+description = """
+`parse_duration_seconds(text: str) -> int` converts a compact duration such as `"1h30m"` to a number of seconds.
+
+The text is one or more components with no separators between them. Each component is a non-negative \
+decimal integer (possibly with leading zeros, possibly more than one digit) immediately followed by one unit \
+letter: `w` (week, 604800 seconds), `d` (day, 86400), `h` (hour, 3600), `m` (minute, 60) or `s` (second, 1). \
+Unit letters may be uppercase or lowercase. Components may come in any order, and a unit may appear more than \
+once, in which case the amounts add up. A number may exceed its unit's usual range, so `"90m"` is 5400. \
+Return the total as an `int`. The input is always well formed and never contains spaces.
+"""

@@ -1,0 +1,22 @@
+id = "round_half_up_decimal"
+split = "search"
+difficulty = "medium"
+theme = "numbers_money"
+function = "round_half_up_decimal"
+description = """
+`round_half_up_decimal(value: str, places: int) -> str` rounds a decimal number, given as text, to a fixed \
+number of decimal places, the way it is taught in school.
+
+`value` is an optional `-`, then one or more digits, then optionally a `.` followed by one or more digits \
+(for example `"12"`, `"-0.5"` or `"3.14000"`). It has at most 30 digits in total. `places` is an integer \
+from 0 to 10.
+
+Rounding is exact decimal rounding of the number as written, not of a binary floating-point approximation of \
+it. A value exactly halfway between two candidates rounds away from zero, so `"0.15"` to one place is \
+`"0.2"` and `"-0.15"` is `"-0.2"`; anything else rounds to the nearer candidate.
+
+Return the result with exactly `places` digits after the decimal point, padding with zeros when needed, and \
+with no decimal point at all when `places` is 0. The integer part has no leading zeros other than a single \
+`0` (so `"0.40"`, never `".40"` or `"00.40"`). A result that is zero is written without a minus sign, even \
+when `value` is negative.
+"""

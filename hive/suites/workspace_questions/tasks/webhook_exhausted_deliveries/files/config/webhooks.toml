@@ -1,0 +1,7 @@
+# Webhook dispatcher settings
+
+[delivery]
+max_attempts = 5
+# minutes to wait before attempts 2, 3, 4 and 5
+backoff_minutes = [1, 5, 15, 60]
+timeout_ms = 10000

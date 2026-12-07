@@ -1,0 +1,19 @@
+[
+  {"args": ["line1\\nline2"], "kwargs": {}, "expected": "line1\nline2"},
+  {"args": ["tab\\there"], "kwargs": {}, "expected": "tab\there"},
+  {"args": ["a\\\\b"], "kwargs": {}, "expected": "a\\b"},
+  {"args": ["quote \\\" and \\'"], "kwargs": {}, "expected": "quote \" and '"},
+  {"args": ["\\x48\\x69!"], "kwargs": {}, "expected": "Hi!"},
+  {"args": ["\\u00fc\\u00DCber"], "kwargs": {}, "expected": "üÜber"},
+  {"args": ["\\x4g"], "kwargs": {}, "expected": "\\x4g"},
+  {"args": ["\\u12"], "kwargs": {}, "expected": "\\u12"},
+  {"args": ["\\z\\b\\0\\a"], "kwargs": {}, "expected": "\\z\\b\\0\\a"},
+  {"args": ["ends with \\"], "kwargs": {}, "expected": "ends with \\"},
+  {"args": ["café \\r\\n"], "kwargs": {}, "expected": "café \r\n"},
+  {"args": ["\\x414"], "kwargs": {}, "expected": "A4"},
+  {"args": ["\\u00411"], "kwargs": {}, "expected": "A1"},
+  {"args": ["\\\\n"], "kwargs": {}, "expected": "\\n"},
+  {"args": ["\\\\\\"], "kwargs": {}, "expected": "\\\\"},
+  {"args": ["plain"], "kwargs": {}, "expected": "plain"},
+  {"args": [""], "kwargs": {}, "expected": ""}
+]

@@ -1,0 +1,10 @@
+id = "server_build_wirefmt_version"
+split = "search"
+difficulty = "hard"
+theme = "code"
+question = """
+Which version of wirefmt will the dependency resolver pick for the server build? Give the version string \
+exactly as it appears in the package index.
+"""
+answers = ["1.11.1", "v1.11.1"]
+numeric = false

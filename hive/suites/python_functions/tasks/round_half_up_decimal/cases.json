@@ -1,0 +1,22 @@
+[
+  {"args": ["2.5", 0], "kwargs": {}, "expected": "3"},
+  {"args": ["-2.5", 0], "kwargs": {}, "expected": "-3"},
+  {"args": ["1.005", 2], "kwargs": {}, "expected": "1.01"},
+  {"args": ["0.125", 2], "kwargs": {}, "expected": "0.13"},
+  {"args": ["-0.004", 2], "kwargs": {}, "expected": "0.00"},
+  {"args": ["-0.005", 2], "kwargs": {}, "expected": "-0.01"},
+  {"args": ["7", 3], "kwargs": {}, "expected": "7.000"},
+  {"args": ["9.995", 2], "kwargs": {}, "expected": "10.00"},
+  {"args": ["123.4567", 0], "kwargs": {}, "expected": "123"},
+  {"args": ["0.5", 0], "kwargs": {}, "expected": "1"},
+  {"args": ["2.675", 2], "kwargs": {}, "expected": "2.68"},
+  {"args": ["-1.2345", 3], "kwargs": {}, "expected": "-1.235"},
+  {"args": ["1.4999", 1], "kwargs": {}, "expected": "1.5"},
+  {"args": ["0.04", 1], "kwargs": {}, "expected": "0.0"},
+  {"args": ["-0.4", 0], "kwargs": {}, "expected": "0"},
+  {"args": ["99999999999999999999.99999", 4], "kwargs": {}, "expected": "100000000000000000000.0000"},
+  {"args": ["3.10", 1], "kwargs": {}, "expected": "3.1"},
+  {"args": ["0", 2], "kwargs": {}, "expected": "0.00"},
+  {"args": ["-1234567890123456789012345.12345", 10], "kwargs": {}, "expected": "-1234567890123456789012345.1234500000"},
+  {"args": ["0012.345", 2], "kwargs": {}, "expected": "12.35"}
+]

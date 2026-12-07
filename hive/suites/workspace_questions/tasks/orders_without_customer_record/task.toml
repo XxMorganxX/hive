@@ -1,0 +1,10 @@
+id = "orders_without_customer_record"
+split = "search"
+difficulty = "medium"
+theme = "records"
+question = """
+How many orders have a customer id that does not lead to an existing customer account, even after \
+following account merges the way the CRM notes describe?
+"""
+answers = ["19"]
+numeric = true

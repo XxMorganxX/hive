@@ -1,0 +1,4 @@
+environment,ATLAS_ENV,cluster,owner
+staging,preprod,k8s-stg-1,qa-platform
+production,production,k8s-prod-2,sre
+local,development,n/a,each developer

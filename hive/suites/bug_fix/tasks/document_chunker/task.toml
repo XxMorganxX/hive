@@ -1,0 +1,15 @@
+id = "document_chunker"
+split = "validation"
+difficulty = "medium"
+theme = "ordering_boundaries"
+entry = "chunker.py"
+function = "chunk_document"
+symptom = """
+We split documents into overlapping chunks before indexing them for search, and some text never makes it into \
+the index. A search for a phrase near the end of a long document finds nothing, and a short note of a few words \
+produces no chunks at all, so it can't be found either. For a few documents every character is covered, which \
+is why this went unnoticed.
+
+Every character of a non-empty document must be in at least one chunk, following the chunk layout the module \
+documents.
+"""

@@ -1,0 +1,5 @@
+# Development tools; not installed in production.
+pytest==8.3.2
+ruff==0.6.3
+geokit-stubs==2.11.0
+mypy==1.11.1

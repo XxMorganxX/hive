@@ -1,0 +1,16 @@
+id = "flatten_dict"
+split = "search"
+difficulty = "easy"
+theme = "nested_data"
+function = "flatten_dict"
+description = """
+`flatten_dict(data: dict, separator: str = ".") -> dict` flattens a nested dictionary into one level.
+
+All keys, at every level, are non-empty strings. A value that is a non-empty `dict` is flattened recursively: \
+each of its entries appears in the result under the parent key and the child key joined by `separator`, so \
+`{"a": {"b": 1}}` becomes `{"a.b": 1}`. Nesting can be any depth. Every other value (numbers, strings, \
+booleans, `None`, lists) is copied unchanged, and lists are not looked inside, even when they hold dicts. A \
+nested value that is an empty dict `{}` is kept as the value `{}` under its joined key. An empty `data` \
+returns `{}`. `separator` may be any non-empty string and may be passed by keyword. Key order in the result \
+does not matter.
+"""

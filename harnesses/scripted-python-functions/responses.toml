@@ -3,7 +3,7 @@
 # loop with zero spend.
 #
 # It is deliberately mid-range on the search split: roman_to_int and slugify are
-# correct, merge_intervals forgets to sort (so it fails some hidden cases), and
+# correct, day_of_year forgets the century rule (so it fails some hidden cases), and
 # run_length_encode has no entry (the stub raises NotImplementedError). Only
 # search-split task ids appear here (P7).
 
@@ -32,15 +32,14 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 '''
 
-[files."merge_intervals"]
-# Bug on purpose: assumes the input is already sorted.
+[files."day_of_year"]
+# Bug on purpose: treats every year divisible by 4 as a leap year, so 1900 and 2100 are wrong.
 "solution.py" = '''
-def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
-    merged: list[list[int]] = []
-    for start, end in intervals:
-        if merged and start <= merged[-1][1]:
-            merged[-1][1] = max(merged[-1][1], end)
-        else:
-            merged.append([start, end])
-    return merged
+MONTH_LENGTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+
+def day_of_year(date: str) -> int:
+    year, month, day = (int(part) for part in date.split("-"))
+    leap_day = 1 if month > 2 and year % 4 == 0 else 0
+    return sum(MONTH_LENGTHS[: month - 1]) + leap_day + day
 '''

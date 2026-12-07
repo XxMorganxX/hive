@@ -1,0 +1,10 @@
+id = "undocumented_env_var_count"
+split = "heldout"
+difficulty = "medium"
+theme = "code"
+question = """
+How many distinct environment variables does the deployed notification service read that are not listed in \
+its configuration guide?
+"""
+answers = ["11"]
+numeric = true

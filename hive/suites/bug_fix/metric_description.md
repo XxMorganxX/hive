@@ -1,0 +1,1 @@
+A task's reward is the fraction of its hidden test cases that the agent's edited code passes, in [0, 1]. The code as shipped fails at least one case, and usually passes some. Code that is missing, cannot be imported or times out scores 0. The suite score is the mean reward over tasks; higher is better.

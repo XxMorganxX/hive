@@ -1,0 +1,30 @@
+{
+  "server": {
+    "request_body_limit_kb": 256
+  },
+  "cors": {
+    "allowed_origins": [
+      "https://app.tidewater.example",
+      "https://admin.tidewater.example",
+      "https://docs.tidewater.example",
+      "https://status.tidewater.example",
+      "https://partners.tidewater.example",
+      "https://embed.tidewater.example",
+      "https://checkout.tidewater.example"
+    ],
+    "max_age_seconds": 3600
+  },
+  "csp": {
+    "img_src+": [
+      "https://images.tidewater-cdn.example"
+    ]
+  },
+  "auth": {
+    "trusted_redirects": [
+      "https://app.tidewater.example/callback"
+    ]
+  },
+  "rate_limit": {
+    "burst": 20
+  }
+}

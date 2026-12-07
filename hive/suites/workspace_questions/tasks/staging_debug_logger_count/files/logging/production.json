@@ -1,0 +1,26 @@
+{
+  "root": {
+    "level": "WARNING"
+  },
+  "loggers": {
+    "app": {
+      "level": "WARNING"
+    },
+    "app.auth.tokens": {
+      "level": "WARNING"
+    },
+    "app.db.migrations": {
+      "level": "WARNING"
+    },
+    "app.graphql.resolvers": {
+      "level": "WARNING"
+    },
+    "app.http.access": {
+      "level": "WARNING"
+    },
+    "app.inventory": {
+      "level": "WARNING"
+    },
+    "app.reports": null
+  }
+}

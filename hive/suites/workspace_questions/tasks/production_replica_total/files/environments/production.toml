@@ -1,0 +1,47 @@
+# Production-specific settings. Tables under [services.<name>] override that service's settings.
+
+name = "production"
+cluster = "k8s-prod-east"
+
+[services.billing.deploy]
+replicas = 6
+memory_mb = 4096
+
+[services.checkout.deploy]
+cpu_millicores = 2000
+
+[services.email-sender.deploy]
+cpu_millicores = 2000
+
+[services.fraud-score.deploy]
+replicas = 10
+memory_mb = 8192
+
+[services.inventory.deploy]
+replicas = 3
+
+[services.legacy-cart.deploy]
+replicas = 14
+
+[services.notifications.deploy]
+replicas = 12
+
+[services.order-history.deploy]
+cpu_millicores = 2000
+
+[services.search-indexer.deploy]
+replicas = 6
+
+[services.search-query.deploy]
+replicas = 3
+
+[services.session-store.deploy]
+replicas = 6
+memory_mb = 4096
+
+[services.shipping-rates.deploy]
+replicas = 12
+memory_mb = 8192
+
+[services.tax-calc.deploy]
+replicas = 3

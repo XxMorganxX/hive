@@ -1,0 +1,22 @@
+id = "allocate_cents"
+split = "search"
+difficulty = "medium"
+theme = "numbers_money"
+function = "allocate_cents"
+description = """
+`allocate_cents(total_cents: int, weights: list[int]) -> list[int]` splits an amount of money in whole cents \
+in proportion to integer weights, so that the shares add up exactly to the total.
+
+`total_cents` is a non-negative integer. `weights` is a non-empty list of non-negative integers with at least \
+one weight above zero. Let `W` be the sum of the weights. Entry `i`'s exact share is \
+`total_cents * weights[i] / W`, which may be fractional. Allocate with the largest-remainder method:
+
+1. Give every entry the floor of its exact share.
+2. The cents left over (the total minus the sum of those floors) are handed out one each to the entries with \
+the largest fractional part of their exact share. No entry gets more than one extra cent.
+3. When two entries have exactly equal fractional parts, the one with the lower index is preferred.
+
+Fractional parts must be compared exactly: some test cases contain ties that floating-point arithmetic gets \
+wrong. Return the list of shares in the same order as `weights`. It always has the same length as `weights` \
+and its sum is always `total_cents`.
+"""

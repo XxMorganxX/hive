@@ -1,0 +1,49 @@
+id = "line_diff"
+split = "validation"
+difficulty = "hard"
+theme = "text"
+function = "line_diff"
+description = """
+`line_diff(old: str, new: str, context: int = 3) -> list[str]` computes a unified diff of two texts and \
+returns its lines.
+
+**Lines.** The texts contain only `\\n` line breaks. A text's lines are `text.split("\\n")`, except that if \
+the text ends with `\\n` the final empty piece is dropped, and the empty string has no lines at all. So \
+`"a\\nb"` and `"a\\nb\\n"` both have the lines `["a", "b"]`, and `"a\\n\\n"` has `["a", ""]`. Lines are \
+compared exactly, including spaces and case.
+
+**Edit script.** Let `A` be the old lines, `B` the new lines, and `L(i, j)` the length of the longest common \
+subsequence of the suffixes `A[i:]` and `B[j:]` (so `L(i, j) = 0` when either suffix is empty). Build a list \
+of entries with two positions starting at `i = 0` and `j = 0`:
+
+1. While `i < len(A)` and `j < len(B)`:
+   - if `A[i] == B[j]`, add the **kept** entry `A[i]` and advance both `i` and `j`;
+   - otherwise, if `L(i + 1, j) >= L(i, j + 1)`, add the **deleted** entry `A[i]` and advance `i`;
+   - otherwise add the **added** entry `B[j]` and advance `j`.
+2. Then add a deleted entry for every remaining old line, followed by an added entry for every remaining new \
+line.
+
+The tie rule (`>=`, so a deletion comes first when both choices keep the longest common subsequence) fixes \
+the order of the entries, and the result must follow it exactly. Deleted and added entries are **changes**.
+
+**Hunks.** If the edit script has no changes, return `[]`. Otherwise group the changes into hunks, in order: \
+two changes that follow each other in the script belong to the same hunk when at most `2 * context` kept \
+entries lie between them, and a new hunk starts when more do. A hunk is a contiguous run of the script: it \
+starts up to `context` kept entries before its first change and ends up to `context` kept entries after its \
+last change (fewer when the script starts or ends sooner). `context` is `0` or more and may be passed by \
+keyword.
+
+**Output.** For each hunk, in order, output a header line `@@ -OLD +NEW @@`, then one line per entry of the \
+hunk: `" "` (one space) followed by the line for a kept entry, `"-"` followed by the line for a deleted \
+entry, and `"+"` followed by the line for an added entry. `OLD` describes the hunk's old-text lines (its \
+kept and deleted entries) and `NEW` its new-text lines (its kept and added entries), each as a range:
+
+- if the hunk holds `count` of that text's lines and `count` is 2 or more, the range is `start,count`, \
+where `start` is the 1-based line number in that text of the first of them;
+- if `count` is 1, the range is just `start`, with no `,1`;
+- if `count` is 0, the range is `start,0`, where `start` is the number of that text's lines that come \
+before the hunk (so `0,0` for a hunk at the very beginning).
+
+There are no file header lines (`---` or `+++`) and no other output. The texts have at most a few hundred \
+lines each.
+"""

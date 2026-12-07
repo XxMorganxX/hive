@@ -1,0 +1,16 @@
+id = "deploy_settings"
+split = "search"
+difficulty = "medium"
+theme = "shared_state"
+entry = "settings.py"
+function = "resolve_environments"
+symptom = """
+When the deploy tool resolves several environments in one go, settings from one environment turn up in \
+others. In one run, staging's `allowed_hosts` list also contained the extra host that only production adds, \
+and the database for the third environment came out named something like `orders_dev_staging_prod` instead \
+of `orders_prod`. Resolving any single environment on its own gives the right settings, and so does a run \
+where every environment overrides everything it touches.
+
+Each environment's settings must depend only on the defaults and its own layers, as the docstrings describe, \
+however many environments are resolved together and in whatever order.
+"""

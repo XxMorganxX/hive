@@ -1,0 +1,195 @@
+[
+  {
+    "args": [
+      1,
+      "login",
+      "maria",
+      {
+        "ip": "203.0.113.7",
+        "ok": true
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":1,\"kind\":\"login\",\"actor\":\"maria\",\"payload\":{\"ip\":\"203.0.113.7\",\"ok\":true}}"
+  },
+  {
+    "args": [
+      2,
+      "logout",
+      null,
+      {}
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":2,\"kind\":\"logout\",\"actor\":null,\"payload\":{}}"
+  },
+  {
+    "args": [
+      3,
+      "message",
+      "jun",
+      {
+        "text": "He said \"hi\"\tthen left\\",
+        "len": 24,
+        "ratio": 0.25
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":3,\"kind\":\"message\",\"actor\":\"jun\",\"payload\":{\"text\":\"He said \\\"hi\\\"\\tthen left\\\\\",\"len\":24,\"ratio\":0.25}}"
+  },
+  {
+    "args": [
+      4,
+      "upload",
+      "zoë",
+      {
+        "name": "café menu.pdf",
+        "bytes": 10240,
+        "tags": [
+          "menu",
+          "été"
+        ]
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":4,\"kind\":\"upload\",\"actor\":\"zo\\u00eb\",\"payload\":{\"name\":\"caf\\u00e9 menu.pdf\",\"bytes\":10240,\"tags\":[\"menu\",\"\\u00e9t\\u00e9\"]}}"
+  },
+  {
+    "args": [
+      5,
+      "message",
+      "li",
+      {
+        "text": "你好，世界",
+        "lines": [
+          "a\nb",
+          "c\r\n"
+        ]
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":5,\"kind\":\"message\",\"actor\":\"li\",\"payload\":{\"text\":\"\\u4f60\\u597d\\uff0c\\u4e16\\u754c\",\"lines\":[\"a\\nb\",\"c\\r\\n\"]}}"
+  },
+  {
+    "args": [
+      6,
+      "error",
+      null,
+      {
+        "detail": "bell\u0007 and nul\u0000 and del",
+        "codes": [
+          -1,
+          0,
+          1.5e-07
+        ]
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":6,\"kind\":\"error\",\"actor\":null,\"payload\":{\"detail\":\"bell\\u0007 and nul\\u0000 and del\\u007f\",\"codes\":[-1,0,1.5e-07]}}"
+  },
+  {
+    "args": [
+      7,
+      "message",
+      "sam",
+      {
+        "text": "see you soon 🙂"
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":7,\"kind\":\"message\",\"actor\":\"sam\",\"payload\":{\"text\":\"see you soon \\ud83d\\ude42\"}}"
+  },
+  {
+    "args": [
+      8,
+      "reaction",
+      "ana",
+      {
+        "emoji": "🎉",
+        "count": 3
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":8,\"kind\":\"reaction\",\"actor\":\"ana\",\"payload\":{\"emoji\":\"\\ud83c\\udf89\",\"count\":3}}"
+  },
+  {
+    "args": [
+      9,
+      "message",
+      "kim",
+      {
+        "text": "music 𝄞 and math 𝔸"
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":9,\"kind\":\"message\",\"actor\":\"kim\",\"payload\":{\"text\":\"music \\ud834\\udd1e and math \\ud835\\udd38\"}}"
+  },
+  {
+    "args": [
+      10,
+      "rename",
+      "𝓙𝓸",
+      {
+        "from": "jo",
+        "to": "𝓙𝓸"
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":10,\"kind\":\"rename\",\"actor\":\"\\ud835\\udcd9\\ud835\\udcf8\",\"payload\":{\"from\":\"jo\",\"to\":\"\\ud835\\udcd9\\ud835\\udcf8\"}}"
+  },
+  {
+    "args": [
+      11,
+      "message",
+      "raj",
+      {
+        "text": "mix é 中 🚀   end"
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":11,\"kind\":\"message\",\"actor\":\"raj\",\"payload\":{\"text\":\"mix \\u00e9 \\u4e2d \\ud83d\\ude80 \\u2028 end\"}}"
+  },
+  {
+    "args": [
+      12,
+      "message",
+      "eve",
+      {
+        "text": "edge 𐀀 and 􏿿"
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":12,\"kind\":\"message\",\"actor\":\"eve\",\"payload\":{\"text\":\"edge \\ud800\\udc00 and \\udbff\\udfff\"}}"
+  },
+  {
+    "args": [
+      13,
+      "meta",
+      null,
+      {
+        "nested": {
+          "deeper": [
+            "😀",
+            {
+              "k": null
+            }
+          ]
+        },
+        "list": []
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":13,\"kind\":\"meta\",\"actor\":null,\"payload\":{\"nested\":{\"deeper\":[\"\\ud83d\\ude00\",{\"k\":null}]},\"list\":[]}}"
+  },
+  {
+    "args": [
+      14,
+      "note",
+      "bo",
+      {
+        "text": "☃ snowman is in the BMP, � too"
+      }
+    ],
+    "kwargs": {},
+    "expected": "{\"seq\":14,\"kind\":\"note\",\"actor\":\"bo\",\"payload\":{\"text\":\"\\u2603 snowman is in the BMP, \\ufffd too\"}}"
+  }
+]

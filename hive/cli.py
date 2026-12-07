@@ -2,6 +2,7 @@
 
     hive run CONFIG [--run-id ID] [--output-dir DIR]
     hive eval CONFIG [--candidate DIR] [--split SPLIT] [--trials K] [--output-dir DIR]
+    hive noise CONFIG --runs N [--trials K] [--output-dir DIR]
     hive validate CANDIDATE_DIR
 
 Exit codes: 0 success; 1 `validate` found problems; 2 a user error (bad config,
@@ -15,9 +16,16 @@ For a real provider, `run` and `eval` read the provider's key from its environme
 (OPENAI_API_KEY for openai) and route every trial through one model gateway; a missing key
 is a user error, reported before any output directory is created.
 
-Both run trials where `[execution] backend` says (hive/sandbox): `eval` writes the backend's
-record to execution.json next to report.json, and both print it. Docker being unavailable or an
-image missing is a user error, reported before anything runs.
+`noise` scores the unchanged seed N times on search, as `eval` would, and writes noise.json
+(hive/noise.py) with the noise floor; it prints the suggested promotion_margin (the MDE, floored
+at one score step) but never writes it into the config. It stops cleanly before a run that
+would pass the config's `max_usd` and records the runs that fit, unless fewer than the minimum
+finished, which is a user error. `run` warns, without failing, when no noise record backs the
+margin.
+
+All three run trials where `[execution] backend` says (hive/sandbox): `eval` writes the backend's
+record to execution.json next to report.json, `noise` puts it in noise.json, and all three print
+it. Docker being unavailable or an image missing is a user error, reported before anything runs.
 """
 
 from __future__ import annotations
@@ -30,16 +38,41 @@ import logging
 import sys
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 from hive.candidate import Candidate, CandidateError
 from hive.config import ConfigError, ExperimentConfig, load_experiment
 from hive.contracts import SPLITS
 from hive.evaluate import REPORT_FILE, EvalReport, EvaluationError, evaluate
-from hive.loop import LOGGER, RUN_ID_FORMAT, ExperimentSummary, LoopError, model_gateway, provider_key, run_experiment
+from hive.loop import (
+    LOGGER,
+    RUN_ID_FORMAT,
+    STOPPED_BUDGET,
+    STOPPED_COMPLETED,
+    ExperimentSummary,
+    LoopError,
+    model_gateway,
+    provider_key,
+    run_experiment,
+)
+from hive.noise import (
+    MIN_RUNS,
+    NOISE_SPLIT,
+    RUNS_DIR,
+    NoiseError,
+    check_noise_arguments,
+    model_label,
+    new_noise_dir,
+    next_run_fits,
+    noise_record,
+    noise_warnings,
+    run_dirname,
+    write_noise_record,
+)
 from hive.registry import RegistryError, make_agent_adapter, make_suite
 from hive.sandbox import SandboxError, execution_record, open_backend, unisolated_warning
 
-USER_ERRORS = (ConfigError, LoopError, RegistryError, CandidateError, EvaluationError, SandboxError)
+USER_ERRORS = (ConfigError, LoopError, RegistryError, CandidateError, EvaluationError, SandboxError, NoiseError)
 EXECUTION_FILE = "execution.json"
 
 EXIT_OK = 0
@@ -94,6 +127,13 @@ def _build_parser() -> argparse.ArgumentParser:
     eval_.add_argument("--output-dir", type=Path, help="override the config's output_dir")
     eval_.set_defaults(handler=_eval_command)
 
+    noise = commands.add_parser("noise", help="measure the noise floor: score the unchanged seed N times on search")
+    noise.add_argument("config", type=Path, help="experiment config (experiments/*.toml)")
+    noise.add_argument("--runs", type=int, required=True, help="evaluations of the seed (at least 3)")
+    noise.add_argument("--trials", type=int, help="trials per task (default: the config's trials_per_task)")
+    noise.add_argument("--output-dir", type=Path, help="override the config's output_dir")
+    noise.set_defaults(handler=_noise_command)
+
     validate = commands.add_parser("validate", help="check that a candidate loads and its adapter accepts it")
     validate.add_argument("candidate", type=Path, help="candidate directory")
     validate.set_defaults(handler=_validate_command)
@@ -111,7 +151,10 @@ def _load_config(args: argparse.Namespace) -> ExperimentConfig:
 
 
 def _run_command(args: argparse.Namespace) -> int:
-    summary = run_experiment(_load_config(args), run_id=args.run_id)
+    config = _load_config(args)
+    for warning in noise_warnings(config):  # before any spend, so the author can stop and measure first
+        LOGGER.warning(warning)
+    summary = run_experiment(config, run_id=args.run_id)
     print(_format_summary(summary))
     return EXIT_OK
 
@@ -168,18 +211,10 @@ def _format_statuses(summary: ExperimentSummary) -> str:
 
 def _eval_command(args: argparse.Namespace) -> int:
     config = _load_config(args)
-    candidate = Candidate.load(args.candidate if args.candidate is not None else config.seed_candidate)
-    adapter = make_agent_adapter(candidate.agent)
-    problems = adapter.validate(candidate)
-    if problems:
-        raise CandidateError(f"{candidate.root} is not a valid {candidate.agent!r} candidate: " + "; ".join(problems))
-    suite = make_suite(config.suite_name, config.suite_settings)
-    key = provider_key(config)  # a missing key is a user error, before anything is written
-    if config.execution_backend == "host" and (warning := unisolated_warning(adapter)) is not None:
-        LOGGER.warning(warning)
-
-    timestamp = datetime.datetime.now(datetime.UTC).strftime(RUN_ID_FORMAT)
-    out_dir = config.output_dir / config.name / f"{EVAL_DIR_PREFIX}{timestamp}"
+    candidate, adapter, suite, key = _prepare_evaluation(
+        config, args.candidate if args.candidate is not None else config.seed_candidate
+    )
+    out_dir = config.output_dir / config.name / f"{EVAL_DIR_PREFIX}{_timestamp()}"
     if out_dir.exists():
         raise EvaluationError(f"{out_dir} already exists; wait a second and run again")
     with model_gateway(config, key) as gateway, open_backend(config.execution_backend, gateway) as sandbox:
@@ -206,6 +241,24 @@ def _eval_command(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _prepare_evaluation(config: ExperimentConfig, candidate_path: Path) -> tuple[Candidate, Any, Any, str | None]:
+    """The candidate, its adapter, the suite and the provider key, every check made before any output exists."""
+    candidate = Candidate.load(candidate_path)
+    adapter = make_agent_adapter(candidate.agent)
+    problems = adapter.validate(candidate)
+    if problems:
+        raise CandidateError(f"{candidate.root} is not a valid {candidate.agent!r} candidate: " + "; ".join(problems))
+    suite = make_suite(config.suite_name, config.suite_settings)
+    key = provider_key(config)  # a missing key is a user error, before anything is written
+    if config.execution_backend == "host" and (warning := unisolated_warning(adapter)) is not None:
+        LOGGER.warning(warning)
+    return candidate, adapter, suite, key
+
+
+def _timestamp() -> str:
+    return datetime.datetime.now(datetime.UTC).strftime(RUN_ID_FORMAT)
+
+
 def _format_report(report: EvalReport, report_path: Path) -> str:
     width = max([len("task")] + [len(task.task_id) for task in report.tasks])
     lines = [
@@ -225,6 +278,88 @@ def _format_report(report: EvalReport, report_path: Path) -> str:
         f"selection_score {report.selection_score:.4f}  measured_mean {measured_mean}  stderr {report.stderr:.4f}",
         f"trials {report.n_trials}  errored {report.n_errored}  cost ${report.cost_usd:.4f}",
         f"report: {report_path}",
+    ]
+    return "\n".join(lines)
+
+
+# --- hive noise ------------------------------------------------------------------------------
+
+
+def _noise_command(args: argparse.Namespace) -> int:
+    config = _load_config(args)
+    trials_per_task = args.trials if args.trials is not None else config.trials_per_task
+    check_noise_arguments(runs=args.runs, trials_per_task=trials_per_task)
+    candidate, adapter, suite, key = _prepare_evaluation(config, config.seed_candidate)
+
+    measured_at = datetime.datetime.now(datetime.UTC)
+    out_dir = new_noise_dir(config, measured_at.strftime(RUN_ID_FORMAT))
+    if out_dir.exists():
+        raise NoiseError(f"{out_dir} already exists; wait a second and run again")
+    reports: list[EvalReport] = []
+    stopped_reason = STOPPED_COMPLETED
+    # One gateway and one backend for every run, as one `hive eval` would have, so the runs
+    # differ only in the agent's own randomness.
+    with model_gateway(config, key) as gateway, open_backend(config.execution_backend, gateway) as sandbox:
+        del key  # only the gateway holds it from here on
+        for index in range(1, args.runs + 1):
+            run_costs = [report.cost_usd for report in reports]
+            if not next_run_fits(run_costs, max_usd=config.max_usd):
+                stopped_reason = STOPPED_BUDGET
+                LOGGER.info("noise run %d of %d (~$%.4f) would not fit under max_usd $%.4f ($%.4f spent); stopping",
+                            index, args.runs, max(run_costs), config.max_usd, sum(run_costs))  # fmt: skip
+                break
+            LOGGER.info("noise run %d of %d: %s on %s", index, args.runs, candidate.id, NOISE_SPLIT)
+            reports.append(evaluate(
+                candidate,
+                adapter,
+                suite,
+                NOISE_SPLIT,
+                model=config.model,
+                agent_settings=config.agent_settings,
+                trials_per_task=trials_per_task,
+                out_dir=out_dir / RUNS_DIR / run_dirname(index),
+                concurrency=config.concurrency,
+                gateway=gateway,
+                sandbox=sandbox,
+            ))  # fmt: skip
+        execution = execution_record(config.execution_backend, sandbox)
+    if len(reports) < MIN_RUNS:  # only the cap can cut it short: --runs was checked against MIN_RUNS
+        spent = sum(report.cost_usd for report in reports)
+        dearest = max((report.cost_usd for report in reports), default=0.0)
+        raise NoiseError(
+            f"budget: {len(reports)} of {args.runs} runs completed before the next (~${dearest:.4f}) "
+            f"would pass max_usd ${config.max_usd:.4f} (spent ${spent:.4f}), and a noise floor needs at least "
+            f"{MIN_RUNS}; no noise.json written, the finished run(s) are in {out_dir / RUNS_DIR}. Raise max_usd "
+            "or lower --trials"
+        )
+    report_paths = [f"{RUNS_DIR}/{run_dirname(index)}/{REPORT_FILE}" for index in range(1, len(reports) + 1)]
+    record = noise_record(reports, config=config, seed_id=candidate.id, execution=execution,
+                          report_paths=report_paths, measured_at=measured_at.isoformat(),
+                          runs_requested=args.runs, stopped_reason=stopped_reason)  # fmt: skip
+    print(_format_noise(record, write_noise_record(out_dir, record), max_usd=config.max_usd))
+    return EXIT_OK
+
+
+def _format_noise(record: dict[str, Any], path: Path, *, max_usd: float) -> str:
+    flipping = [task["task_id"] for task in record["tasks"] if task["flips"]]
+    runs = f"{record['runs']} runs"
+    if record["stopped_reason"] == STOPPED_BUDGET:
+        runs = f"{record['runs']} of {record['runs_requested']} runs (stopped: the next would pass max_usd ${max_usd:.2f})"
+    floored = record["suggested_margin"] > record["mde"]
+    lines = [
+        f"noise floor of {record['seed_id']} on {record['suite']}/{record['split']}, model "
+        f"{model_label(record['model'])}, {record['trials_per_task']} trial(s) per task, {runs}",
+        "run scores: " + " ".join(f"{score:.4f}" for score in record["run_scores"]),
+        f"mean {record['mean']:.4f}  sd {record['sd']:.4f} (rough: about ±{record['sd_relative_error']:.0%} "
+        f"from {record['runs']} runs)  MDE {record['mde']:.4f} (= {record['z']:.2f} x sqrt(2) x sd)",
+        f"tasks that flip: {record['n_flipping_tasks']} of {record['n_tasks']} ({record['flip_rate']:.0%})"
+        + (f": {', '.join(flipping)}" if flipping else ""),
+        f"trials {record['n_trials']}  errored {record['n_errored']}  cost ${record['cost_usd']:.4f}",
+        f"execution: {_format_execution(record['execution'])}",
+        f"noise: {path}",
+        f"suggested promotion_margin: {record['suggested_margin']:.4f} ("
+        + (f"the MDE floored at one score step, 1/{round(1 / record['score_step'])}; " if floored else "the MDE; ")
+        + "set it in the experiment toml; noise.json is its evidence)",
     ]
     return "\n".join(lines)
 

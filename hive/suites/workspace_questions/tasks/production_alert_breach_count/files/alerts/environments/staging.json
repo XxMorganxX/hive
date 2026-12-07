@@ -1,0 +1,7 @@
+{
+  "thresholds": {
+    "cpu_pct": 95.0,
+    "mem_pct": 95.0,
+    "error_rate_pct": 10.0
+  }
+}

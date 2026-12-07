@@ -1,0 +1,8 @@
+carrier_code,carrier_name,service
+NWF,Northwind Freight,road
+BLT,Baltic Line,sea
+KST,Kestrel Logistics,road
+HRR,Harbor & Rail,rail
+NWX,Northwind Freight,express
+KSA,Kestrel Logistics,air
+NWB,Northwind Brokerage,road

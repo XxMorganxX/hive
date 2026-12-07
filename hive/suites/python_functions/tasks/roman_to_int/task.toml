@@ -1,5 +1,7 @@
 id = "roman_to_int"
 split = "search"
+difficulty = "easy"
+theme = "parsing"
 function = "roman_to_int"
 description = """
 `roman_to_int(s: str) -> int` converts a Roman numeral to an integer.

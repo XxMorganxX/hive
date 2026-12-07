@@ -1,0 +1,16 @@
+[
+  {"args": [[]], "kwargs": {}, "expected": {}},
+  {"args": [[{}]], "kwargs": {}, "expected": {}},
+  {"args": [[{}, {}]], "kwargs": {"fill": 0}, "expected": {}},
+  {"args": [[{"a": 1, "b": 2}, {"a": 3, "b": 4}]], "kwargs": {}, "expected": {"a": [1, 3], "b": [2, 4]}},
+  {"args": [[{"name": "ana"}, {"name": "bo", "age": 31}, {"age": 40, "city": "Lima"}]], "kwargs": {}, "expected": {"name": ["ana", "bo", null], "age": [null, 31, 40], "city": [null, null, "Lima"]}},
+  {"args": [[{"name": "ana"}, {"name": "bo", "age": 31}, {"age": 40, "city": "Lima"}]], "kwargs": {"fill": ""}, "expected": {"name": ["ana", "bo", ""], "age": ["", 31, 40], "city": ["", "", "Lima"]}},
+  {"args": [[{"x": null}, {}]], "kwargs": {"fill": 0}, "expected": {"x": [null, 0]}},
+  {"args": [[{"k": 1}, {}, {"k": 2}]], "kwargs": {}, "expected": {"k": [1, null, 2]}},
+  {"args": [[{"tags": ["a", "b"], "meta": {"n": 1}}, {"tags": []}]], "kwargs": {}, "expected": {"tags": [["a", "b"], []], "meta": [{"n": 1}, null]}},
+  {"args": [[{"a": 1}, {"b": 2}], -1], "kwargs": {}, "expected": {"a": [1, -1], "b": [-1, 2]}},
+  {"args": [[{"only": false}]], "kwargs": {}, "expected": {"only": [false]}},
+  {"args": [[{"v": 0}, {"v": ""}, {"w": false}]], "kwargs": {"fill": "?"}, "expected": {"v": [0, "", "?"], "w": ["?", "?", false]}},
+  {"args": [[{"Id": 1}, {"id": 2}]], "kwargs": {}, "expected": {"Id": [1, null], "id": [null, 2]}},
+  {"args": [[{"p": null, "q": 1}, {"q": null}, {"p": 2}]], "kwargs": {"fill": "n/a"}, "expected": {"p": [null, "n/a", 2], "q": [1, null, "n/a"]}}
+]

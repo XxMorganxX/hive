@@ -1,0 +1,7 @@
+id = "vpn_peak_sessions"
+split = "heldout"
+difficulty = "hard"
+theme = "logs"
+question = "Counting the way the VPN capacity review describes, what was the largest number of user VPN sessions connected at the same time on 12 November 2026 (UTC)?"
+answers = ["18"]
+numeric = true

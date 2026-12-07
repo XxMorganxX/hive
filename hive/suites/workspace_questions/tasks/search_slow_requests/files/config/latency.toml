@@ -1,0 +1,24 @@
+# Latency alerting for the public API.
+#
+# Each endpoint is matched by path prefix (query strings are part of the path in the log).
+# A request is slow when its total duration, the `dur_ms` field of the access log, is at or above
+# the endpoint's `slow_ms`. `upstream_ms` is only the time spent in the backend and is not used here.
+# Endpoints without their own slow_ms use [defaults].
+
+[defaults]
+slow_ms = 1000
+
+[endpoints.search]
+path_prefix = "/api/v2/search"
+slow_ms = 800
+
+[endpoints.checkout]
+path_prefix = "/api/v2/checkout"
+slow_ms = 1500
+
+[endpoints.profile]
+path_prefix = "/api/v2/profile"
+
+[endpoints.catalog]
+path_prefix = "/api/v2/catalog"
+slow_ms = 600

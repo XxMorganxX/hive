@@ -1,0 +1,3 @@
+schema_version = 1
+agent = "scripted"
+description = "Dry-run seed for bug_fix: writes a canned fix for one search task and leaves the other task's bug in place."

@@ -1,0 +1,90 @@
+# Base settings for atlas-portal. Every environment starts from this file.
+# Durations carry their unit in the key name.
+
+[app]
+name = "atlas-portal"
+default_locale = "en-US"
+support_email = "support@atlas.example"
+maintenance_mode = false
+max_upload_mb = 25
+
+[http]
+port = 8080
+read_timeout_seconds = 15
+write_timeout_seconds = 30
+keepalive_seconds = 75
+gzip = true
+trusted_proxies = 2
+
+# Sessions for regular (non-admin) users.
+[session]
+cookie_name = "atlas_sid"
+timeout_minutes = 30
+secure_cookie = true
+same_site = "lax"
+remember_me_days = 14
+rotate_on_login = true
+
+# Sessions for the /admin console. Shorter-lived on purpose.
+[admin_session]
+cookie_name = "atlas_admin_sid"
+timeout_minutes = 10
+require_2fa = true
+ip_pinning = true
+
+[database]
+host = "db.internal"
+port = 5432
+name = "atlas"
+pool_size = 10
+statement_timeout_seconds = 20
+ssl_mode = "require"
+
+[cache]
+backend = "redis"
+host = "cache.internal"
+port = 6379
+default_ttl_seconds = 300
+page_ttl_seconds = 60
+
+[mail]
+smtp_host = "smtp.internal"
+smtp_port = 587
+from_address = "no-reply@atlas.example"
+batch_size = 50
+
+[uploads]
+bucket = "atlas-uploads"
+presign_ttl_minutes = 15
+virus_scan = true
+
+[search]
+engine = "opensearch"
+index_prefix = "atlas"
+results_per_page = 20
+query_timeout_ms = 800
+
+[rate_limits]
+login_per_minute = 10
+api_per_minute = 600
+password_reset_per_hour = 5
+
+# Reset links are single use.
+[password_reset]
+token_ttl_minutes = 60
+min_length = 12
+
+[jobs]
+workers = 4
+retry_limit = 5
+visibility_timeout_seconds = 120
+
+[logging]
+level = "info"
+format = "json"
+include_request_id = true
+
+[metrics]
+enabled = true
+port = 9102
+flush_interval_seconds = 10

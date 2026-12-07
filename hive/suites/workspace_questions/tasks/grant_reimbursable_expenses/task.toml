@@ -1,0 +1,10 @@
+id = "grant_reimbursable_expenses"
+split = "search"
+difficulty = "hard"
+theme = "finance"
+question = """
+Under the grant's rules in the notes, what is the total amount reimbursable to grant NSF-2231 for \
+claims dated in September and October 2026? Give the total in US dollars, rounded to two decimal places.
+"""
+answers = ["15962.90"]
+numeric = true

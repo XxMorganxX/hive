@@ -1,0 +1,20 @@
+id = "records_to_columns"
+split = "heldout"
+difficulty = "easy"
+theme = "nested_data"
+function = "records_to_columns"
+description = """
+`records_to_columns(records: list[dict], fill=None) -> dict[str, list]` turns a list of records (one dict per \
+row) into columns (one list per key).
+
+Each record is a dict with string keys. The result has one entry for every key that appears in at least one \
+record, including keys that first appear in a later record. Each key maps to a list with exactly one item per \
+record, in the order of `records`: that record's value for the key, or `fill` when the record does not have \
+the key. A key that is present with the value `None` gives `None`, not `fill`; only a missing key gives \
+`fill`. A record that is an empty dict still counts as a row, so it adds a `fill` item to every column. \
+Values are copied as they are, including lists and dicts, which are not looked inside. Keys are \
+case-sensitive. If no record has any key (including when `records` is empty), return `{}`. `fill` may be \
+passed by keyword. Key order in the result does not matter.
+
+For example, `records_to_columns([{"x": 1}, {"y": 2}])` returns `{"x": [1, None], "y": [None, 2]}`.
+"""

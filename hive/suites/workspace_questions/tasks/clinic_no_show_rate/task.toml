@@ -1,0 +1,10 @@
+id = "clinic_no_show_rate"
+split = "validation"
+difficulty = "medium"
+theme = "records"
+question = """
+What was the Dermatology department's no-show rate in November 2026, under the clinic's reporting \
+definitions? Give it as a percentage rounded to one decimal place, without the % sign.
+"""
+answers = ["20.9"]
+numeric = true

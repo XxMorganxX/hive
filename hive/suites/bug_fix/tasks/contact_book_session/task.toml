@@ -1,0 +1,17 @@
+id = "contact_book_session"
+split = "search"
+difficulty = "hard"
+theme = "shared_state"
+entry = "contacts.py"
+function = "run_script"
+symptom = """
+Edits made through the contact book's session are sometimes lost or wrongly undone. Replacing a whole field \
+(say, giving a contact a new name) is always picked up: the record shows as dirty, commit saves it and rollback \
+undoes it. But adding an address to a contact's list of emails, or changing one entry inside a nested field, \
+is often not seen at all: the record doesn't show as dirty, commit doesn't save the change, and rollback \
+doesn't undo it. People also report odd results when they keep editing the same records after a commit or a \
+rollback.
+
+The session must behave as its docstring describes for every kind of edit, at any depth, across any sequence \
+of commits and rollbacks.
+"""

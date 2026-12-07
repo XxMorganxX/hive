@@ -1,0 +1,8 @@
+# recommendations
+
+team = "platform"
+port = 7110
+
+[deploy]
+replicas = 3
+cpu_millicores = 2000

@@ -1,0 +1,16 @@
+id = "subscription_billing_dates"
+split = "validation"
+difficulty = "medium"
+theme = "dates_times"
+entry = "billing.py"
+function = "billing_schedule"
+symptom = """
+Subscribers who signed up late in a month say we are charging them earlier and earlier. A customer who \
+started a monthly plan on 29 October was charged on 29 November, 29 December and 29 January, then on \
+28 February, but after that every charge came on the 28th instead of going back to the 29th. Annual plans \
+that started on 29 February drift the same way: once a renewal lands on 28 February, it stays on the 28th \
+even in later leap years. Subscriptions that start on or before the 28th are charged on the right dates.
+
+The billing rule is the one in the docstring of `billing_schedule`: every charge is on the start date's \
+day of the month, or on the last day of a month that is too short for it.
+"""

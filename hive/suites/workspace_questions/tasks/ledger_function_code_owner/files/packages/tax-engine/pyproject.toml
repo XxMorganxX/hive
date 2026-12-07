@@ -1,0 +1,4 @@
+[project]
+name = "tax-engine"
+version = "2.3.8"
+requires-python = ">=3.11"

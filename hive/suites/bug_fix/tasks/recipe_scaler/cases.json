@@ -1,0 +1,884 @@
+[
+  {
+    "args": [
+      {
+        "name": "Leek soup",
+        "servings": 4,
+        "ingredients": [
+          [
+            "leeks",
+            600,
+            "g"
+          ],
+          [
+            "stock",
+            1200,
+            "ml"
+          ],
+          [
+            "butter",
+            40,
+            "g"
+          ],
+          [
+            "eggs",
+            2,
+            "whole"
+          ],
+          [
+            "salt",
+            1.5,
+            "tsp"
+          ]
+        ]
+      },
+      4
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Leek soup",
+      "servings": 4,
+      "ingredients": [
+        [
+          "leeks",
+          600.0,
+          "g"
+        ],
+        [
+          "stock",
+          1.2,
+          "l"
+        ],
+        [
+          "butter",
+          40.0,
+          "g"
+        ],
+        [
+          "eggs",
+          2,
+          "whole"
+        ],
+        [
+          "salt",
+          1.5,
+          "tsp"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Leek soup",
+        "servings": 4,
+        "ingredients": [
+          [
+            "leeks",
+            600,
+            "g"
+          ],
+          [
+            "stock",
+            1200,
+            "ml"
+          ],
+          [
+            "butter",
+            40,
+            "g"
+          ],
+          [
+            "eggs",
+            2,
+            "whole"
+          ],
+          [
+            "salt",
+            1.5,
+            "tsp"
+          ]
+        ]
+      },
+      8
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Leek soup",
+      "servings": 8,
+      "ingredients": [
+        [
+          "leeks",
+          1.2,
+          "kg"
+        ],
+        [
+          "stock",
+          2.4,
+          "l"
+        ],
+        [
+          "butter",
+          80.0,
+          "g"
+        ],
+        [
+          "eggs",
+          4,
+          "whole"
+        ],
+        [
+          "salt",
+          3.0,
+          "tsp"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Leek soup",
+        "servings": 4,
+        "ingredients": [
+          [
+            "leeks",
+            600,
+            "g"
+          ],
+          [
+            "stock",
+            1200,
+            "ml"
+          ],
+          [
+            "butter",
+            40,
+            "g"
+          ],
+          [
+            "eggs",
+            2,
+            "whole"
+          ],
+          [
+            "salt",
+            1.5,
+            "tsp"
+          ]
+        ]
+      },
+      6
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Leek soup",
+      "servings": 6,
+      "ingredients": [
+        [
+          "leeks",
+          900.0,
+          "g"
+        ],
+        [
+          "stock",
+          1.8,
+          "l"
+        ],
+        [
+          "butter",
+          60.0,
+          "g"
+        ],
+        [
+          "eggs",
+          3,
+          "whole"
+        ],
+        [
+          "salt",
+          2.25,
+          "tsp"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Leek soup",
+        "servings": 4,
+        "ingredients": [
+          [
+            "leeks",
+            600,
+            "g"
+          ],
+          [
+            "stock",
+            1200,
+            "ml"
+          ],
+          [
+            "butter",
+            40,
+            "g"
+          ],
+          [
+            "eggs",
+            2,
+            "whole"
+          ],
+          [
+            "salt",
+            1.5,
+            "tsp"
+          ]
+        ]
+      },
+      2
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Leek soup",
+      "servings": 2,
+      "ingredients": [
+        [
+          "leeks",
+          300.0,
+          "g"
+        ],
+        [
+          "stock",
+          600.0,
+          "ml"
+        ],
+        [
+          "butter",
+          20.0,
+          "g"
+        ],
+        [
+          "eggs",
+          1,
+          "whole"
+        ],
+        [
+          "salt",
+          0.75,
+          "tsp"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Leek soup",
+        "servings": 4,
+        "ingredients": [
+          [
+            "leeks",
+            600,
+            "g"
+          ],
+          [
+            "stock",
+            1200,
+            "ml"
+          ],
+          [
+            "butter",
+            40,
+            "g"
+          ],
+          [
+            "eggs",
+            2,
+            "whole"
+          ],
+          [
+            "salt",
+            1.5,
+            "tsp"
+          ]
+        ]
+      },
+      1
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Leek soup",
+      "servings": 1,
+      "ingredients": [
+        [
+          "leeks",
+          150.0,
+          "g"
+        ],
+        [
+          "stock",
+          300.0,
+          "ml"
+        ],
+        [
+          "butter",
+          10.0,
+          "g"
+        ],
+        [
+          "eggs",
+          1,
+          "whole"
+        ],
+        [
+          "salt",
+          0.38,
+          "tsp"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Lemon cake",
+        "servings": 8,
+        "ingredients": [
+          [
+            "flour",
+            250,
+            "g"
+          ],
+          [
+            "sugar",
+            200,
+            "g"
+          ],
+          [
+            "eggs",
+            3,
+            "whole"
+          ],
+          [
+            "lemons",
+            2,
+            "whole"
+          ],
+          [
+            "milk",
+            120,
+            "ml"
+          ]
+        ]
+      },
+      16
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Lemon cake",
+      "servings": 16,
+      "ingredients": [
+        [
+          "flour",
+          500.0,
+          "g"
+        ],
+        [
+          "sugar",
+          400.0,
+          "g"
+        ],
+        [
+          "eggs",
+          6,
+          "whole"
+        ],
+        [
+          "lemons",
+          4,
+          "whole"
+        ],
+        [
+          "milk",
+          240.0,
+          "ml"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Lemon cake",
+        "servings": 8,
+        "ingredients": [
+          [
+            "flour",
+            250,
+            "g"
+          ],
+          [
+            "sugar",
+            200,
+            "g"
+          ],
+          [
+            "eggs",
+            3,
+            "whole"
+          ],
+          [
+            "lemons",
+            2,
+            "whole"
+          ],
+          [
+            "milk",
+            120,
+            "ml"
+          ]
+        ]
+      },
+      12
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Lemon cake",
+      "servings": 12,
+      "ingredients": [
+        [
+          "flour",
+          375.0,
+          "g"
+        ],
+        [
+          "sugar",
+          300.0,
+          "g"
+        ],
+        [
+          "eggs",
+          5,
+          "whole"
+        ],
+        [
+          "lemons",
+          3,
+          "whole"
+        ],
+        [
+          "milk",
+          180.0,
+          "ml"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Lemon cake",
+        "servings": 8,
+        "ingredients": [
+          [
+            "flour",
+            250,
+            "g"
+          ],
+          [
+            "sugar",
+            200,
+            "g"
+          ],
+          [
+            "eggs",
+            3,
+            "whole"
+          ],
+          [
+            "lemons",
+            2,
+            "whole"
+          ],
+          [
+            "milk",
+            120,
+            "ml"
+          ]
+        ]
+      },
+      4
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Lemon cake",
+      "servings": 4,
+      "ingredients": [
+        [
+          "flour",
+          125.0,
+          "g"
+        ],
+        [
+          "sugar",
+          100.0,
+          "g"
+        ],
+        [
+          "eggs",
+          2,
+          "whole"
+        ],
+        [
+          "lemons",
+          1,
+          "whole"
+        ],
+        [
+          "milk",
+          60.0,
+          "ml"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Lemon cake",
+        "servings": 8,
+        "ingredients": [
+          [
+            "flour",
+            250,
+            "g"
+          ],
+          [
+            "sugar",
+            200,
+            "g"
+          ],
+          [
+            "eggs",
+            3,
+            "whole"
+          ],
+          [
+            "lemons",
+            2,
+            "whole"
+          ],
+          [
+            "milk",
+            120,
+            "ml"
+          ]
+        ]
+      },
+      5
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Lemon cake",
+      "servings": 5,
+      "ingredients": [
+        [
+          "flour",
+          156.25,
+          "g"
+        ],
+        [
+          "sugar",
+          125.0,
+          "g"
+        ],
+        [
+          "eggs",
+          2,
+          "whole"
+        ],
+        [
+          "lemons",
+          2,
+          "whole"
+        ],
+        [
+          "milk",
+          75.0,
+          "ml"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Chickpea curry",
+        "servings": 3,
+        "ingredients": [
+          [
+            "chickpeas",
+            480,
+            "g"
+          ],
+          [
+            "coconut milk",
+            400,
+            "ml"
+          ],
+          [
+            "onions",
+            2,
+            "whole"
+          ],
+          [
+            "garam masala",
+            2,
+            "tbsp"
+          ]
+        ]
+      },
+      9
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Chickpea curry",
+      "servings": 9,
+      "ingredients": [
+        [
+          "chickpeas",
+          1.44,
+          "kg"
+        ],
+        [
+          "coconut milk",
+          1.2,
+          "l"
+        ],
+        [
+          "onions",
+          6,
+          "whole"
+        ],
+        [
+          "garam masala",
+          6.0,
+          "tbsp"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Chickpea curry",
+        "servings": 3,
+        "ingredients": [
+          [
+            "chickpeas",
+            480,
+            "g"
+          ],
+          [
+            "coconut milk",
+            400,
+            "ml"
+          ],
+          [
+            "onions",
+            2,
+            "whole"
+          ],
+          [
+            "garam masala",
+            2,
+            "tbsp"
+          ]
+        ]
+      },
+      2
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Chickpea curry",
+      "servings": 2,
+      "ingredients": [
+        [
+          "chickpeas",
+          320.0,
+          "g"
+        ],
+        [
+          "coconut milk",
+          266.67,
+          "ml"
+        ],
+        [
+          "onions",
+          2,
+          "whole"
+        ],
+        [
+          "garam masala",
+          1.33,
+          "tbsp"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Chickpea curry",
+        "servings": 3,
+        "ingredients": [
+          [
+            "chickpeas",
+            480,
+            "g"
+          ],
+          [
+            "coconut milk",
+            400,
+            "ml"
+          ],
+          [
+            "onions",
+            2,
+            "whole"
+          ],
+          [
+            "garam masala",
+            2,
+            "tbsp"
+          ]
+        ]
+      },
+      4
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Chickpea curry",
+      "servings": 4,
+      "ingredients": [
+        [
+          "chickpeas",
+          640.0,
+          "g"
+        ],
+        [
+          "coconut milk",
+          533.33,
+          "ml"
+        ],
+        [
+          "onions",
+          3,
+          "whole"
+        ],
+        [
+          "garam masala",
+          2.67,
+          "tbsp"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Porridge",
+        "servings": 1,
+        "ingredients": [
+          [
+            "oats",
+            50,
+            "g"
+          ],
+          [
+            "milk",
+            250,
+            "ml"
+          ],
+          [
+            "honey",
+            1,
+            "tbsp"
+          ]
+        ]
+      },
+      3
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Porridge",
+      "servings": 3,
+      "ingredients": [
+        [
+          "oats",
+          150.0,
+          "g"
+        ],
+        [
+          "milk",
+          750.0,
+          "ml"
+        ],
+        [
+          "honey",
+          3.0,
+          "tbsp"
+        ]
+      ]
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "Porridge",
+        "servings": 1,
+        "ingredients": [
+          [
+            "oats",
+            50,
+            "g"
+          ],
+          [
+            "milk",
+            250,
+            "ml"
+          ],
+          [
+            "honey",
+            1,
+            "tbsp"
+          ]
+        ]
+      },
+      1
+    ],
+    "kwargs": {},
+    "expected": {
+      "name": "Porridge",
+      "servings": 1,
+      "ingredients": [
+        [
+          "oats",
+          50.0,
+          "g"
+        ],
+        [
+          "milk",
+          250.0,
+          "ml"
+        ],
+        [
+          "honey",
+          1.0,
+          "tbsp"
+        ]
+      ]
+    }
+  }
+]

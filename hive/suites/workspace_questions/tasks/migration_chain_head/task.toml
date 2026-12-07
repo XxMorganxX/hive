@@ -1,0 +1,10 @@
+id = "migration_chain_head"
+split = "search"
+difficulty = "medium"
+theme = "code"
+question = """
+Running the migration tool's upgrade to head applies database migrations up to the latest one. What is the \
+revision id of the last migration it applies? Give the revision id exactly as written in the migration file.
+"""
+answers = ["2f2326f210d3"]
+numeric = false

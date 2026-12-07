@@ -1,0 +1,30 @@
+id = "expand_variables"
+split = "search"
+difficulty = "hard"
+theme = "escapes_patterns"
+function = "expand_variables"
+description = """
+`expand_variables(template: str, variables: dict[str, str]) -> str` expands shell-style variable \
+references in a template.
+
+A name is a letter or underscore followed by any number of letters, digits and underscores \
+(`[A-Za-z_][A-Za-z0-9_]*`, ASCII only). Scan the template left to right; text that is not part of a \
+reference is copied unchanged. A `$` starts a reference:
+
+- `$$` produces one literal `$`.
+- `$NAME` uses the longest possible name after the `$`, so in `$ab_c-d` the name is `ab_c`. It expands \
+to the variable's value, or to the empty string if `NAME` is not a key of `variables`.
+- `${NAME}` expands the same way. Use it when letters or digits follow directly: `${a}b`.
+- `${NAME:-DEFAULT}` expands to the variable's value if `NAME` is a key of `variables` and its value is \
+not empty; otherwise it expands to `DEFAULT`. `DEFAULT` is itself a template: it may contain plain text, \
+`$$` and references of all three forms, including further `${...:-...}`, and is expanded by these same \
+rules. The `}` that ends the reference is the first `}` that does not close a \
+reference nested inside `DEFAULT`.
+- A `$` followed by anything else (a space, a digit, punctuation other than `{` and `$`, or the end of \
+the template) is a literal `$`, and the character after it is ordinary text.
+
+Every `${` in a template, including inside defaults, is followed by a valid name and then either `}` or \
+`:-` and a default closed by its `}`. A `}` or `{` that is not part of a `${...}` reference appears only \
+outside every reference and is ordinary text there. A variable's value is inserted as it is and is \
+never expanded again.
+"""

@@ -1,0 +1,10 @@
+id = "depot_fuel_cost_per_km"
+split = "search"
+difficulty = "hard"
+theme = "finance"
+question = """
+Following the fleet cost reporting notes, what was the fuel cost of the Bristol depot's vehicles in \
+October 2026, in euros per 100 km? Round to two decimal places.
+"""
+answers = ["21.21"]
+numeric = true

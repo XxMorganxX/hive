@@ -1,0 +1,21 @@
+id = "topological_order"
+split = "heldout"
+difficulty = "medium"
+theme = "graphs_grids"
+function = "topological_order"
+description = """
+`topological_order(tasks: list[str], dependencies: list[list[str]]) -> list[str] | None` orders tasks so \
+that every task comes after the tasks it depends on.
+
+`tasks` lists every task name once, in no particular order, and may be empty. Each entry of `dependencies` is \
+a pair `[before, after]` meaning `before` must come earlier than `after`. Every name in `dependencies` also \
+appears in `tasks`, and the same pair may be listed more than once.
+
+Many orders can satisfy the dependencies, so the order is fixed by this rule: build it one task at a time, and \
+at each step choose, among the tasks not yet placed whose `before` tasks have all been placed, the one whose \
+name is smallest by ordinary Python string comparison (`<` on `str`). Tasks with no dependencies at all take \
+part in the same rule. Return the full list of task names in that order.
+
+If no order exists, because the dependencies form a cycle (including a task that depends on itself), return \
+`None`.
+"""

@@ -1,5 +1,7 @@
 id = "is_balanced"
-split = "heldout"
+split = "search"
+difficulty = "easy"
+theme = "escapes_patterns"
 function = "is_balanced"
 description = """
 `is_balanced(text: str) -> bool` reports whether the brackets in a string are balanced.

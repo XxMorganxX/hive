@@ -1,0 +1,15 @@
+id = "wholesale_quotes"
+split = "heldout"
+difficulty = "medium"
+theme = "shared_state"
+entry = "counter.py"
+function = "replay_day"
+symptom = """
+Staff at the wholesale counter say quotes sometimes use stale prices. After a list price changes, a product \
+moves to another category, or a category's discount changes, some quotes still come out at the old price for \
+the rest of the day. It isn't consistent: a quote for a quantity nobody had asked about yet uses the new price, \
+while asking again for a quantity that was already quoted earlier gives the old total.
+
+Every quote must equal what a fresh calculation from the price book as it stands at that moment would give, \
+as the docstrings describe.
+"""

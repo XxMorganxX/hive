@@ -1,0 +1,7 @@
+id = "orders_service_route_count"
+split = "search"
+difficulty = "easy"
+theme = "code"
+question = "How many HTTP routes does the orders service register?"
+answers = ["24"]
+numeric = true

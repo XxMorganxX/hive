@@ -1,0 +1,16 @@
+id = "event_log_json_writer"
+split = "search"
+difficulty = "medium"
+theme = "output_encoding"
+entry = "eventlog.py"
+function = "encode_event"
+symptom = """
+Some event log lines are rejected by the log archive's JSON parser. They are all events whose text \
+contains emoji or other characters outside the Basic Multilingual Plane: a chat message reading \
+`on my way 🚲` is written with an escape the parser reports as invalid, and a string with a single \
+character such as 𝕏 comes back from other parsers as the wrong text. Events with plain ASCII text, \
+accented letters, CJK text and control characters such as tabs are written correctly and accepted.
+
+The module docstring says what the output must be: exactly what Python's `json.dumps` produces with \
+the separators and options it names, for every value the writer accepts.
+"""

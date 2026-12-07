@@ -1,0 +1,10 @@
+[project]
+name = "acme-storage"
+version = "0.22.3"
+dependencies = [
+    "click>=8.1",
+    "sqlalchemy>=2.0",
+    "wirefmt>=1.7,!=1.11.2",
+    "tenacity>=8.2",
+    "acme-common",
+]

@@ -1,0 +1,19 @@
+id = "html_escape"
+split = "search"
+difficulty = "easy"
+theme = "text"
+function = "html_escape"
+description = """
+`html_escape(text: str) -> str` escapes text so it can be placed inside HTML, including inside an attribute value.
+
+Replace each character as follows and leave every other character unchanged:
+
+- `&` becomes `&amp;`, `<` becomes `&lt;`, `>` becomes `&gt;`, `"` becomes `&quot;` and `'` becomes `&#39;`.
+- Every character whose Unicode code point is greater than 127 becomes a decimal character reference \
+`&#N;`, where `N` is the code point in decimal with no leading zeros. For example `ü` (code point 252) \
+becomes `&#252;`, and a character outside the Basic Multilingual Plane is one reference for its single code point.
+
+Each input character is replaced exactly once, so text that already looks escaped is escaped again: \
+`&lt;` becomes `&amp;lt;`. All other characters, including whitespace, newlines and control characters \
+below 128, are kept as they are. The empty string returns the empty string.
+"""

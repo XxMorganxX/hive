@@ -1,0 +1,31 @@
+id = "preemptive_priority_schedule"
+split = "search"
+difficulty = "hard"
+theme = "rule_simulation"
+function = "preemptive_priority_schedule"
+description = """
+`preemptive_priority_schedule(jobs: list[list]) -> list[list]` simulates one processor running jobs by \
+priority, where a more urgent job interrupts the running one.
+
+Each job is `[name, arrival, duration, priority]`: a unique string name, an integer arrival time (0 or more), \
+an integer duration (1 or more: the total time the job needs on the processor) and an integer priority, where \
+a smaller number is more urgent. Jobs may be listed in any order, and the list may be empty. Time is measured \
+in whole units.
+
+A job is **available** from its arrival time until it has received its full duration of processor time. At \
+every moment the processor runs the available job that ranks first by these rules, in order:
+
+1. the smallest priority number;
+2. then the earliest arrival time;
+3. then the smallest name by ordinary Python string comparison (`<` on `str`).
+
+So a newly arrived job that ranks ahead of the running job interrupts it at once, and the interrupted job \
+continues later from where it stopped. A job that arrives at the moment another finishes is available at \
+that moment. When no job is available the processor is idle until the next arrival.
+
+Return the schedule as a list of segments `[name, start, end]`, in time order, one per maximal stretch of \
+time in which a single job runs without stopping (`end` is the time it stopped, so the stretch has length \
+`end - start`). Idle time produces no segment. A job that is interrupted and later resumes gets a separate \
+segment for each stretch it runs, while an arrival that does not interrupt the running job does not split its \
+segment.
+"""

@@ -1,0 +1,7 @@
+id = "staging_debug_logger_count"
+split = "heldout"
+difficulty = "medium"
+theme = "config"
+question = "Of the loggers defined in the base logging configuration, how many have an effective level of DEBUG in the staging environment?"
+answers = ["17"]
+numeric = true

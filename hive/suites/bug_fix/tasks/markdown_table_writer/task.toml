@@ -1,0 +1,16 @@
+id = "markdown_table_writer"
+split = "search"
+difficulty = "medium"
+theme = "output_encoding"
+entry = "table.py"
+function = "render_table"
+symptom = """
+Tables in the generated release notes come out ragged. When a cell contains a pipe character, as in a \
+command such as `grep foo | wc -l`, or a line break, that cell's row no longer lines up with the rest of \
+its column: the closing `|` of the row sits a few characters to the right of the row above it, \
+and the dashes under the header do not match the column either. Tables without pipes or \
+line breaks in their cells are laid out correctly, and the escaped text itself is right.
+
+Every line of a rendered table must have its column separators in the same positions, using the \
+column widths described in `render_table`'s docstring.
+"""

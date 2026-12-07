@@ -1,0 +1,15 @@
+# Per-host threshold exceptions. These win over the base and environment thresholds.
+
+[hosts."db-01".thresholds]
+disk_pct = 92
+mem_pct = 95
+
+[hosts."db-02".thresholds]
+disk_pct = 92
+
+[hosts."batch-01".thresholds]
+cpu_pct = 97
+p99_latency_ms = 2000
+
+[hosts."db-stg-01".thresholds]
+disk_pct = 99

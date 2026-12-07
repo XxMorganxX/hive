@@ -1,0 +1,13 @@
+# Deployable services and the package that implements each one.
+
+[services.orders]
+package = "src/fulfilment"
+port = 8040
+
+[services.catalog]
+package = "src/catalog"
+port = 8005
+
+[services.identity]
+package = "src/accounts"
+port = 8000

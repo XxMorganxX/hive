@@ -1,0 +1,7 @@
+id = "production_replica_total"
+split = "search"
+difficulty = "medium"
+theme = "config"
+question = "How many replicas run in production in total, summed over every deployed service?"
+answers = ["98"]
+numeric = true

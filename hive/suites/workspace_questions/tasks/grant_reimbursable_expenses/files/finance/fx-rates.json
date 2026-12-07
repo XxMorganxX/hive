@@ -1,0 +1,25 @@
+{
+  "description": "US dollars per one unit of each currency, one rate per calendar month",
+  "usd_per_unit": {
+    "2026-08": {
+      "EUR": "1.0912",
+      "GBP": "1.2733",
+      "CAD": "0.7305"
+    },
+    "2026-09": {
+      "EUR": "1.0874",
+      "GBP": "1.2690",
+      "CAD": "0.7341"
+    },
+    "2026-10": {
+      "EUR": "1.0796",
+      "GBP": "1.2618",
+      "CAD": "0.7288"
+    },
+    "2026-11": {
+      "EUR": "1.0835",
+      "GBP": "1.2651",
+      "CAD": "0.7262"
+    }
+  }
+}

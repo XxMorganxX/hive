@@ -113,6 +113,172 @@ def test_eval_of_an_invalid_candidate_is_a_user_error(tmp_path, capsys):
     assert "responses.toml" in one_error_line(capsys.readouterr().err)
 
 
+# --- hive noise ------------------------------------------------------------------------------
+
+
+def dryrun_copy(tmp_path: Path, margin: str = "0.05") -> Path:
+    """The exact_answer dry run, copied so a test can check the toml is left alone."""
+    config = tmp_path / "dryrun.toml"
+    text = DRYRUN_EXACT.read_text().replace('"../harnesses/', f'"{REPO_ROOT}/harnesses/')
+    config.write_text(text.replace("promotion_margin = 0.05", f"promotion_margin = {margin}"))
+    return config
+
+
+def test_noise_evaluates_the_seed_n_times_and_writes_noise_json(tmp_path, capsys):
+    code = main(["noise", str(DRYRUN_EXACT), "--runs", "3", "--output-dir", str(tmp_path)])
+    out = capsys.readouterr().out
+    assert code == 0
+    [noise_dir] = (tmp_path / "dryrun-exact-answer").glob("noise-*")
+    record = json.loads((noise_dir / "noise.json").read_text())
+    assert record["runs"] == 3 and len(record["run_scores"]) == 3
+    assert record["split"] == "search" and record["trials_per_task"] == 2
+    assert record["execution"] == {"backend": "host", "isolated": False}
+    for run in ("run-01", "run-02", "run-03"):
+        assert (noise_dir / "runs" / run / "report.json").is_file()
+    assert str(noise_dir / "noise.json") in out
+    assert out.strip().splitlines()[-1].startswith(f"suggested promotion_margin: {record['suggested_margin']:.4f}")
+
+
+def test_noise_floors_a_zero_sd_at_one_score_step(tmp_path, capsys):
+    # The scripted seed replays fixed answers, so every run scores the same: sd 0, MDE 0.
+    assert main(["noise", str(DRYRUN_EXACT), "--runs", "3", "--output-dir", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    [path] = tmp_path.rglob("noise.json")
+    record = json.loads(path.read_text())
+    assert record["sd"] == 0.0 and record["mde"] == 0.0
+    step = 1 / (record["n_tasks"] * record["trials_per_task"])
+    assert record["score_step"] == step and record["suggested_margin"] == step
+    assert f"suggested promotion_margin: {step:.4f}" in out and "score step" in out
+
+
+def test_noise_names_a_model_without_a_thinking_level_as_the_rest_of_the_cli_does(tmp_path, capsys):
+    assert main(["noise", str(DRYRUN_EXACT), "--runs", "3", "--output-dir", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "thinking" not in out
+    assert "model scripted/none," in out
+
+
+def test_noise_honours_trials_and_never_writes_the_margin_into_the_config(tmp_path, capsys):
+    config = dryrun_copy(tmp_path)
+    before = config.read_text()
+    assert main(["noise", str(config), "--runs", "3", "--trials", "1", "--output-dir", str(tmp_path / "out")]) == 0
+    [path] = (tmp_path / "out").rglob("noise.json")
+    assert json.loads(path.read_text())["trials_per_task"] == 1
+    assert config.read_text() == before
+
+
+def test_noise_with_fewer_than_three_runs_is_a_user_error_that_says_why(tmp_path, capsys):
+    assert main(["noise", str(DRYRUN_EXACT), "--runs", "2", "--output-dir", str(tmp_path)]) == 2
+    line = one_error_line(capsys.readouterr().err)
+    assert "at least 3" in line and "sd" in line
+    assert not (tmp_path / "dryrun-exact-answer").exists()
+
+
+def test_noise_requires_runs(capsys):
+    assert main(["noise", str(DRYRUN_EXACT)]) == 2
+
+
+def test_noise_scores_only_the_search_split(tmp_path, capsys):
+    from hive.registry import make_suite
+
+    assert main(["noise", str(DRYRUN_EXACT), "--runs", "3", "--output-dir", str(tmp_path)]) == 0
+    [path] = tmp_path.rglob("noise.json")
+    scored = {task["task_id"] for task in json.loads(path.read_text())["tasks"]}
+    suite = make_suite("exact_answer", {})
+    assert scored == {task.id for task in suite.tasks("search")}
+    walled = {task.id for split in ("validation", "heldout") for task in suite.tasks(split)}
+    assert not scored & walled  # P7: the walled splits are never run
+
+
+def price_every_trial(monkeypatch, cost_usd: float) -> None:
+    """The scripted agent is free; give each of its trials a price so the dollar cap bites."""
+    import dataclasses
+
+    import hive.cli
+    from hive.contracts import Usage
+
+    real_evaluate = hive.cli.evaluate
+
+    def priced_evaluate(*args, **kwargs):
+        report = real_evaluate(*args, **kwargs)
+        tasks = tuple(dataclasses.replace(task, trials=tuple(dataclasses.replace(trial, usage=Usage(cost_usd=cost_usd))
+                                                             for trial in task.trials)) for task in report.tasks)  # fmt: skip
+        return dataclasses.replace(report, tasks=tasks)
+
+    monkeypatch.setattr(hive.cli, "evaluate", priced_evaluate)
+
+
+def test_noise_refuses_a_record_when_the_cap_stops_it_below_the_minimum_runs(tmp_path, capsys, monkeypatch):
+    # 6 tasks x 2 trials x $0.05 = $0.60 a run; the dry run's cap is $1.00, so a second run won't fit.
+    price_every_trial(monkeypatch, 0.05)
+    assert main(["noise", str(DRYRUN_EXACT), "--runs", "3", "--output-dir", str(tmp_path)]) == 2
+    line = one_error_line(capsys.readouterr().err)
+    assert "max_usd" in line and "1 of 3 runs" in line and "at least 3" in line
+    assert not list(tmp_path.rglob("noise.json"))
+    assert len(list(tmp_path.rglob("report.json"))) == 1
+
+
+def test_noise_stops_cleanly_at_the_cap_and_records_the_runs_that_fit(tmp_path, capsys, monkeypatch):
+    # $0.025 a trial is $0.30 a run: three runs spend $0.90, and a fourth would pass the $1.00 cap.
+    price_every_trial(monkeypatch, 0.025)
+    assert main(["noise", str(DRYRUN_EXACT), "--runs", "5", "--output-dir", str(tmp_path)]) == 0
+    captured = capsys.readouterr()
+    [path] = tmp_path.rglob("noise.json")
+    record = json.loads(path.read_text())
+    assert (record["runs"], record["runs_requested"], record["stopped_reason"]) == (3, 5, "budget")
+    assert len(record["run_scores"]) == 3 and len(record["reports"]) == 3
+    assert record["cost_usd"] == pytest.approx(0.90)
+    assert len(list(tmp_path.rglob("report.json"))) == 3
+    assert "3 of 5 runs" in captured.out and "max_usd" in captured.out
+    assert "noise run 4 of 5: " not in captured.err  # never started
+    assert "would not fit under max_usd" in captured.err
+
+
+def test_run_warns_without_a_noise_record_and_still_runs(tmp_path, capsys):
+    code = main(["run", str(dryrun_copy(tmp_path)), "--output-dir", str(tmp_path / "out"), "--run-id", "t"])
+    captured = capsys.readouterr()
+    assert code == 0
+    assert "no noise record" in captured.err and "hive noise" in captured.err
+
+
+def test_run_is_quiet_once_a_matching_noise_record_backs_the_margin(tmp_path, capsys):
+    # The dry run's sd is 0, so the floor sets the bar: one score step, 1 / (6 tasks x 2 trials).
+    config, out = dryrun_copy(tmp_path, margin="0.1"), tmp_path / "out"
+    assert main(["noise", str(config), "--runs", "3", "--output-dir", str(out)]) == 0
+    capsys.readouterr()
+    assert main(["run", str(config), "--output-dir", str(out), "--run-id", "t"]) == 0
+    err = capsys.readouterr().err
+    assert "noise record" not in err and "MDE" not in err
+
+
+def test_run_warns_when_the_margin_is_below_the_recorded_mde(tmp_path, capsys):
+    config, out = dryrun_copy(tmp_path, margin="0.0"), tmp_path / "out"
+    assert main(["noise", str(config), "--runs", "3", "--output-dir", str(out)]) == 0
+    capsys.readouterr()
+    [path] = out.rglob("noise.json")
+    record = json.loads(path.read_text())
+    path.write_text(json.dumps({**record, "mde": 0.2, "suggested_margin": 0.2}))  # as a noisy agent would measure
+    assert main(["run", str(config), "--output-dir", str(out), "--run-id", "t"]) == 0
+    assert "below the suggested margin 0.2000" in capsys.readouterr().err
+
+
+def test_run_warns_when_the_margin_is_below_one_score_step_though_the_sd_was_zero(tmp_path, capsys):
+    config, out = dryrun_copy(tmp_path, margin="0.05"), tmp_path / "out"  # below 1/12, the dry run's step
+    assert main(["noise", str(config), "--runs", "3", "--output-dir", str(out)]) == 0
+    capsys.readouterr()
+    assert main(["run", str(config), "--output-dir", str(out), "--run-id", "t"]) == 0
+    err = capsys.readouterr().err
+    assert "below the suggested margin 0.0833" in err and "score step" in err
+
+
+def test_run_warns_when_the_noise_record_used_other_trials_per_task(tmp_path, capsys):
+    config, out = dryrun_copy(tmp_path), tmp_path / "out"
+    assert main(["noise", str(config), "--runs", "3", "--trials", "1", "--output-dir", str(out)]) == 0
+    capsys.readouterr()
+    assert main(["run", str(config), "--output-dir", str(out), "--run-id", "t"]) == 0
+    assert "no noise record" in capsys.readouterr().err
+
+
 # --- hive validate ---------------------------------------------------------------------------
 
 

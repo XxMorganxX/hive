@@ -1,0 +1,17 @@
+# Backup inventory. Only hosts with env = "production" are part of the backup fleet report.
+
+[hosts.pg-main]
+env = "production"
+log = "backups/pg-main.log"
+
+[hosts.files-eu]
+env = "production"
+log = "backups/files-eu.log"
+
+[hosts.files-us]
+env = "production"
+log = "backups/files-us.log"
+
+[hosts.pg-staging]
+env = "staging"
+log = "backups/pg-staging.log"

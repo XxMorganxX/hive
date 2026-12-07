@@ -1,0 +1,290 @@
+{
+  "shows": [
+    {
+      "id": "sh-01",
+      "title": "Tidewater Tales",
+      "host": "M. Okafor"
+    },
+    {
+      "id": "sh-02",
+      "title": "Tidewater Weekly",
+      "host": "J. Lund"
+    },
+    {
+      "id": "sh-03",
+      "title": "Byte Sized",
+      "host": "A. Sato"
+    },
+    {
+      "id": "sh-04",
+      "title": "Garden Hours",
+      "host": "R. Iyer"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "ep127",
+      "show_id": "sh-02",
+      "number": 4,
+      "title": "Tidewater Weekly #4",
+      "duration_s": 1840,
+      "published": "2026-08-21"
+    },
+    {
+      "id": "ep145",
+      "show_id": "sh-03",
+      "number": 3,
+      "title": "Byte Sized #3",
+      "duration_s": 2144,
+      "published": "2026-08-10"
+    },
+    {
+      "id": "ep138",
+      "show_id": "sh-02",
+      "number": 9,
+      "title": "Tidewater Weekly #9",
+      "duration_s": 1906,
+      "published": "2026-09-25"
+    },
+    {
+      "id": "ep102",
+      "show_id": "sh-01",
+      "number": 1,
+      "title": "Tidewater Tales #1",
+      "duration_s": 3534,
+      "published": "2026-07-15"
+    },
+    {
+      "id": "ep154",
+      "show_id": "sh-03",
+      "number": 6,
+      "title": "Byte Sized #6",
+      "duration_s": 2978,
+      "published": "2026-08-31"
+    },
+    {
+      "id": "ep147",
+      "show_id": "sh-03",
+      "number": 4,
+      "title": "Byte Sized #4",
+      "duration_s": 3269,
+      "published": "2026-08-17"
+    },
+    {
+      "id": "ep159",
+      "show_id": "sh-03",
+      "number": 8,
+      "title": "Byte Sized #8",
+      "duration_s": 2424,
+      "published": "2026-09-14"
+    },
+    {
+      "id": "ep128",
+      "show_id": "sh-02",
+      "number": 5,
+      "title": "Tidewater Weekly #5",
+      "duration_s": 3567,
+      "published": "2026-08-28"
+    },
+    {
+      "id": "ep133",
+      "show_id": "sh-02",
+      "number": 7,
+      "title": "Tidewater Weekly #7",
+      "duration_s": 2268,
+      "published": "2026-09-11"
+    },
+    {
+      "id": "ep134",
+      "show_id": "sh-02",
+      "number": 8,
+      "title": "Tidewater Weekly #8",
+      "duration_s": 2114,
+      "published": "2026-09-18"
+    },
+    {
+      "id": "ep123",
+      "show_id": "sh-02",
+      "number": 2,
+      "title": "Tidewater Weekly #2",
+      "duration_s": 3575,
+      "published": "2026-08-07"
+    },
+    {
+      "id": "ep150",
+      "show_id": "sh-03",
+      "number": 5,
+      "title": "Byte Sized #5",
+      "duration_s": 1953,
+      "published": "2026-08-24"
+    },
+    {
+      "id": "ep125",
+      "show_id": "sh-02",
+      "number": 3,
+      "title": "Tidewater Weekly #3",
+      "duration_s": 2681,
+      "published": "2026-08-14"
+    },
+    {
+      "id": "ep165",
+      "show_id": "sh-04",
+      "number": 2,
+      "title": "Garden Hours #2",
+      "duration_s": 2928,
+      "published": "2026-06-06"
+    },
+    {
+      "id": "ep182",
+      "show_id": "sh-04",
+      "number": 7,
+      "title": "Garden Hours #7",
+      "duration_s": 2791,
+      "published": "2026-08-15"
+    },
+    {
+      "id": "ep163",
+      "show_id": "sh-04",
+      "number": 1,
+      "title": "Garden Hours #1",
+      "duration_s": 1767,
+      "published": "2026-05-16"
+    },
+    {
+      "id": "ep129",
+      "show_id": "sh-02",
+      "number": 6,
+      "title": "Tidewater Weekly #6",
+      "duration_s": 3007,
+      "published": "2026-09-04"
+    },
+    {
+      "id": "ep186",
+      "show_id": "sh-04",
+      "number": 8,
+      "title": "Garden Hours #8",
+      "duration_s": 1944,
+      "published": "2026-09-05"
+    },
+    {
+      "id": "ep106",
+      "show_id": "sh-01",
+      "number": 2,
+      "title": "Tidewater Tales #2",
+      "duration_s": 2654,
+      "published": "2026-07-29"
+    },
+    {
+      "id": "ep144",
+      "show_id": "sh-03",
+      "number": 2,
+      "title": "Byte Sized #2",
+      "duration_s": 1511,
+      "published": "2026-08-03"
+    },
+    {
+      "id": "ep141",
+      "show_id": "sh-03",
+      "number": 1,
+      "title": "Byte Sized #1",
+      "duration_s": 2595,
+      "published": "2026-07-27"
+    },
+    {
+      "id": "ep117",
+      "show_id": "sh-01",
+      "number": 5,
+      "title": "Tidewater Tales #5",
+      "duration_s": 3118,
+      "published": "2026-09-09"
+    },
+    {
+      "id": "ep122",
+      "show_id": "sh-02",
+      "number": 1,
+      "title": "Tidewater Weekly #1",
+      "duration_s": 1920,
+      "published": "2026-07-31"
+    },
+    {
+      "id": "ep161",
+      "show_id": "sh-03",
+      "number": 9,
+      "title": "Byte Sized #9",
+      "duration_s": 2549,
+      "published": "2026-09-21"
+    },
+    {
+      "id": "ep175",
+      "show_id": "sh-04",
+      "number": 5,
+      "title": "Garden Hours #5",
+      "duration_s": 1860,
+      "published": "2026-07-18"
+    },
+    {
+      "id": "ep171",
+      "show_id": "sh-04",
+      "number": 4,
+      "title": "Garden Hours #4",
+      "duration_s": 3100,
+      "published": "2026-07-04"
+    },
+    {
+      "id": "ep156",
+      "show_id": "sh-03",
+      "number": 7,
+      "title": "Byte Sized #7",
+      "duration_s": 2009,
+      "published": "2026-09-07"
+    },
+    {
+      "id": "ep121",
+      "show_id": "sh-01",
+      "number": 6,
+      "title": "Tidewater Tales #6",
+      "duration_s": 3407,
+      "published": "2026-09-23"
+    },
+    {
+      "id": "ep167",
+      "show_id": "sh-04",
+      "number": 3,
+      "title": "Garden Hours #3",
+      "duration_s": 3588,
+      "published": "2026-06-20"
+    },
+    {
+      "id": "ep190",
+      "show_id": "sh-04",
+      "number": 9,
+      "title": "Garden Hours #9",
+      "duration_s": 1768,
+      "published": "2026-09-19"
+    },
+    {
+      "id": "ep110",
+      "show_id": "sh-01",
+      "number": 3,
+      "title": "Tidewater Tales #3",
+      "duration_s": 1814,
+      "published": "2026-08-12"
+    },
+    {
+      "id": "ep179",
+      "show_id": "sh-04",
+      "number": 6,
+      "title": "Garden Hours #6",
+      "duration_s": 2476,
+      "published": "2026-08-01"
+    },
+    {
+      "id": "ep113",
+      "show_id": "sh-01",
+      "number": 4,
+      "title": "Tidewater Tales #4",
+      "duration_s": 3286,
+      "published": "2026-08-26"
+    }
+  ]
+}

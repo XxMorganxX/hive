@@ -1,0 +1,195 @@
+[
+  {
+    "args": [
+      "ls -la   /var/log"
+    ],
+    "kwargs": {},
+    "expected": [
+      "ls",
+      "-la",
+      "/var/log"
+    ]
+  },
+  {
+    "args": [
+      "  echo \"hello   world\"  "
+    ],
+    "kwargs": {},
+    "expected": [
+      "echo",
+      "hello   world"
+    ]
+  },
+  {
+    "args": [
+      "grep 'a b' notes.txt"
+    ],
+    "kwargs": {},
+    "expected": [
+      "grep",
+      "a b",
+      "notes.txt"
+    ]
+  },
+  {
+    "args": [
+      "cp my\\ report.pdf /backup/"
+    ],
+    "kwargs": {},
+    "expected": [
+      "cp",
+      "my report.pdf",
+      "/backup/"
+    ]
+  },
+  {
+    "args": [
+      "printf \"say \\\"hi\\\" to C:\\\\temp and \\n\""
+    ],
+    "kwargs": {},
+    "expected": [
+      "printf",
+      "say \"hi\" to C:\\temp and \\n"
+    ]
+  },
+  {
+    "args": [
+      "run '' \"\" end"
+    ],
+    "kwargs": {},
+    "expected": [
+      "run",
+      "",
+      "",
+      "end"
+    ]
+  },
+  {
+    "args": [
+      "echo '$HOME \\n stays'"
+    ],
+    "kwargs": {},
+    "expected": [
+      "echo",
+      "$HOME \\n stays"
+    ]
+  },
+  {
+    "args": [
+      "tar\t-czf\nout.tgz\r\ndir"
+    ],
+    "kwargs": {},
+    "expected": [
+      "tar",
+      "-czf",
+      "out.tgz",
+      "dir"
+    ]
+  },
+  {
+    "args": [
+      "git commit -m \"fix: handle 'quotes'\""
+    ],
+    "kwargs": {},
+    "expected": [
+      "git",
+      "commit",
+      "-m",
+      "fix: handle 'quotes'"
+    ]
+  },
+  {
+    "args": [
+      "make --jobs=\"4\" TARGET='release build'"
+    ],
+    "kwargs": {},
+    "expected": [
+      "make",
+      "--jobs=4",
+      "TARGET=release build"
+    ]
+  },
+  {
+    "args": [
+      "echo 'it'\"'\"'s fine'"
+    ],
+    "kwargs": {},
+    "expected": [
+      "echo",
+      "it's fine"
+    ]
+  },
+  {
+    "args": [
+      "say pre\"fix\"post 'a'b\"c\""
+    ],
+    "kwargs": {},
+    "expected": [
+      "say",
+      "prefixpost",
+      "abc"
+    ]
+  },
+  {
+    "args": [
+      "set X= Y=\"\" Z=''"
+    ],
+    "kwargs": {},
+    "expected": [
+      "set",
+      "X=",
+      "Y=",
+      "Z="
+    ]
+  },
+  {
+    "args": [
+      "mv \"old name\"\\ copy.txt new\\\"name"
+    ],
+    "kwargs": {},
+    "expected": [
+      "mv",
+      "old name copy.txt",
+      "new\"name"
+    ]
+  },
+  {
+    "args": [
+      "echo a\"\"b ''x''"
+    ],
+    "kwargs": {},
+    "expected": [
+      "echo",
+      "ab",
+      "x"
+    ]
+  },
+  {
+    "args": [
+      "path=\"$PWD\"/'sub dir'/file"
+    ],
+    "kwargs": {},
+    "expected": [
+      "path=$PWD/sub dir/file"
+    ]
+  },
+  {
+    "args": [
+      "\"\"''\"\""
+    ],
+    "kwargs": {},
+    "expected": [
+      ""
+    ]
+  },
+  {
+    "args": [
+      "quote\\'s \"and\"' more'"
+    ],
+    "kwargs": {},
+    "expected": [
+      "quote's",
+      "and more"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+id = "electricity_account_charge"
+split = "search"
+difficulty = "hard"
+theme = "finance"
+question = """
+What is the October 2026 electricity charge for the account Linden Street Laundry under its tariff? \
+Give the amount in US dollars, rounded to two decimal places.
+"""
+answers = ["1007.77"]
+numeric = true

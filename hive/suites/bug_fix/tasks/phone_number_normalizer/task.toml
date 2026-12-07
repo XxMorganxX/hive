@@ -1,0 +1,15 @@
+id = "phone_number_normalizer"
+split = "validation"
+difficulty = "easy"
+theme = "parsing"
+entry = "phones.py"
+function = "normalize_phone"
+symptom = """
+Contacts who type their phone number in international format with a leading plus are saved with the \
+wrong country code. A customer in Paris entered "+33 1 70 36 39 50" and the stored number is \
+"+133170363950", as if it were a North American number, instead of "+33170363950". Numbers typed \
+without a country code, and numbers that start with the 00 international prefix, are stored correctly.
+
+The stored form is E.164 style: a plus followed by the country code and the number, digits only. \
+`normalize_phone`'s docstring lists the accepted input forms and the inputs it must reject.
+"""

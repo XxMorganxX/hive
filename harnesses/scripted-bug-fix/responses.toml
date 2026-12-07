@@ -1,0 +1,32 @@
+# TEST DOUBLE, not a real agent: the scripted adapter replays these canned outputs
+# verbatim and calls no model. This seed exists so `hive run` can exercise the whole
+# loop with zero spend.
+#
+# It is deliberately mid-range on the search split: sales_summary gets the correct fix
+# (parsing.py rewritten around the csv module), and expression_evaluator has no entry, so
+# its shipped bug stays and it earns only the cases the buggy code already passes. Only
+# search-split task ids appear here (P7; tests/test_experiments.py checks it).
+
+default = "Done: fixed the bug."
+
+[files."sales_summary"]
+"parsing.py" = '''
+"""Reading the order export into a header and rows of fields."""
+
+import csv
+import io
+
+
+def parse_export(text: str) -> tuple[list[str], list[list[str]]]:
+    """Split an export into its header (column names) and its data rows.
+
+    Blank lines are dropped. An empty export has an empty header and no rows.
+    """
+    # The export is RFC 4180 CSV: a quoted field may hold commas, doubled quotes and line
+    # breaks, so records must be read with a CSV parser, not split by line and comma.
+    records = [record for record in csv.reader(io.StringIO(text, newline="")) if any(field.strip() for field in record)]
+    if not records:
+        return [], []
+    header = [name.strip() for name in records[0]]
+    return header, records[1:]
+'''

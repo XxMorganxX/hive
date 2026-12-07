@@ -1,0 +1,428 @@
+[
+  {
+    "args": [
+      [
+        {
+          "id": "m1",
+          "room": "Loft",
+          "start": "09:00",
+          "end": "10:00"
+        },
+        {
+          "id": "m2",
+          "room": "Loft",
+          "start": "09:30",
+          "end": "11:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "m1",
+        "m2"
+      ]
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "m1",
+          "room": "Loft",
+          "start": "09:00",
+          "end": "10:00"
+        },
+        {
+          "id": "m2",
+          "room": "Loft",
+          "start": "10:00",
+          "end": "11:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "m1",
+          "room": "Loft",
+          "start": "09:00",
+          "end": "10:00"
+        },
+        {
+          "id": "m2",
+          "room": "Den",
+          "start": "09:00",
+          "end": "10:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      []
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "a",
+          "room": "Den",
+          "start": "08:00",
+          "end": "12:00"
+        },
+        {
+          "id": "b",
+          "room": "Den",
+          "start": "09:00",
+          "end": "09:30"
+        },
+        {
+          "id": "c",
+          "room": "Den",
+          "start": "11:59",
+          "end": "13:00"
+        },
+        {
+          "id": "d",
+          "room": "Den",
+          "start": "13:00",
+          "end": "14:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "x3",
+          "room": "Hub",
+          "start": "15:00",
+          "end": "16:00"
+        },
+        {
+          "id": "x1",
+          "room": "Hub",
+          "start": "14:00",
+          "end": "15:00"
+        },
+        {
+          "id": "x2",
+          "room": "Hub",
+          "start": "16:00",
+          "end": "17:30"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "r1",
+          "room": "Studio",
+          "start": "10:15",
+          "end": "10:45"
+        },
+        {
+          "id": "r2",
+          "room": "Studio",
+          "start": "10:44",
+          "end": "11:00"
+        },
+        {
+          "id": "r3",
+          "room": "Studio",
+          "start": "11:00",
+          "end": "11:30"
+        },
+        {
+          "id": "r4",
+          "room": "Cellar",
+          "start": "10:00",
+          "end": "12:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "r1",
+        "r2"
+      ]
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "n1",
+          "room": "Nook",
+          "start": "23:00",
+          "end": "24:00"
+        },
+        {
+          "id": "n2",
+          "room": "Nook",
+          "start": "22:30",
+          "end": "23:00"
+        },
+        {
+          "id": "n3",
+          "room": "Nook",
+          "start": "23:30",
+          "end": "24:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "n1",
+        "n3"
+      ]
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "z",
+          "room": "Den",
+          "start": "09:00",
+          "end": "10:00"
+        },
+        {
+          "id": "y",
+          "room": "Den",
+          "start": "09:00",
+          "end": "10:00"
+        },
+        {
+          "id": "w",
+          "room": "Den",
+          "start": "10:00",
+          "end": "10:30"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "y",
+        "z"
+      ]
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "p1",
+          "room": "Loft",
+          "start": "07:00",
+          "end": "07:30"
+        },
+        {
+          "id": "p2",
+          "room": "Loft",
+          "start": "08:00",
+          "end": "08:30"
+        },
+        {
+          "id": "p3",
+          "room": "Loft",
+          "start": "09:00",
+          "end": "09:30"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": []
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "q1",
+          "room": "Loft",
+          "start": "12:00",
+          "end": "13:00"
+        },
+        {
+          "id": "q2",
+          "room": "Den",
+          "start": "12:30",
+          "end": "13:30"
+        },
+        {
+          "id": "q3",
+          "room": "Loft",
+          "start": "12:59",
+          "end": "13:30"
+        },
+        {
+          "id": "q4",
+          "room": "Den",
+          "start": "13:30",
+          "end": "14:00"
+        },
+        {
+          "id": "q5",
+          "room": "Den",
+          "start": "11:00",
+          "end": "12:30"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "q1",
+        "q3"
+      ]
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "long",
+          "room": "Hall",
+          "start": "08:00",
+          "end": "18:00"
+        },
+        {
+          "id": "s1",
+          "room": "Hall",
+          "start": "08:00",
+          "end": "09:00"
+        },
+        {
+          "id": "s2",
+          "room": "Hall",
+          "start": "17:00",
+          "end": "18:00"
+        },
+        {
+          "id": "s3",
+          "room": "Hall",
+          "start": "18:00",
+          "end": "19:00"
+        },
+        {
+          "id": "s4",
+          "room": "Hall",
+          "start": "07:00",
+          "end": "08:00"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "long",
+        "s1"
+      ],
+      [
+        "long",
+        "s2"
+      ]
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "k1",
+          "room": "Atelier",
+          "start": "10:00",
+          "end": "11:30"
+        },
+        {
+          "id": "k2",
+          "room": "Atelier",
+          "start": "10:30",
+          "end": "11:00"
+        },
+        {
+          "id": "k3",
+          "room": "Atelier",
+          "start": "11:15",
+          "end": "12:00"
+        },
+        {
+          "id": "k4",
+          "room": "Pod",
+          "start": "10:00",
+          "end": "10:20"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "k1",
+        "k2"
+      ],
+      [
+        "k1",
+        "k3"
+      ]
+    ]
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "e1",
+          "room": "Pod",
+          "start": "09:05",
+          "end": "09:55"
+        },
+        {
+          "id": "e2",
+          "room": "Pod",
+          "start": "09:56",
+          "end": "10:30"
+        },
+        {
+          "id": "e3",
+          "room": "Pod",
+          "start": "10:29",
+          "end": "10:31"
+        }
+      ]
+    ],
+    "kwargs": {},
+    "expected": [
+      [
+        "e2",
+        "e3"
+      ]
+    ]
+  }
+]

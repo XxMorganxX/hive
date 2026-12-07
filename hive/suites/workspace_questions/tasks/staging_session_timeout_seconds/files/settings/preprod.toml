@@ -1,0 +1,51 @@
+# Overrides for ATLAS_ENV=preprod. Applied on top of base.toml.
+
+[app]
+support_email = "qa-team@atlas.example"
+max_upload_mb = 100
+
+[http]
+read_timeout_seconds = 30
+trusted_proxies = 1
+
+# Sessions for regular (non-admin) users.
+[session]
+timeout_minutes = 45
+remember_me_days = 2
+
+# Sessions for the /admin console. Shorter-lived on purpose.
+[admin_session]
+timeout_minutes = 60
+ip_pinning = false
+
+[database]
+host = "db.staging.internal"
+pool_size = 4
+
+[cache]
+host = "cache.staging.internal"
+default_ttl_seconds = 30
+page_ttl_seconds = 5
+
+[mail]
+smtp_host = "mailcatcher.staging.internal"
+
+[uploads]
+bucket = "atlas-uploads-staging"
+
+[search]
+index_prefix = "atlas-stg"
+
+[rate_limits]
+login_per_minute = 100
+api_per_minute = 5000
+
+# Reset links are single use.
+[password_reset]
+token_ttl_minutes = 240
+
+[jobs]
+workers = 2
+
+[logging]
+level = "debug"

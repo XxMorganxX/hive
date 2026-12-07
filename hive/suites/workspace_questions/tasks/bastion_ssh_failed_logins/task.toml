@@ -1,0 +1,7 @@
+id = "bastion_ssh_failed_logins"
+split = "search"
+difficulty = "easy"
+theme = "logs"
+question = "Which staff member had the most failed SSH password attempts on the bastion host? Give their full name as written in the staff directory."
+answers = ["Priya Raman"]
+numeric = false

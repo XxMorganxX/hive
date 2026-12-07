@@ -1,0 +1,240 @@
+[
+  {
+    "args": [
+      "2020-03-15",
+      "2020-03-15"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 0,
+      "months": 0,
+      "days": 0,
+      "total_days": 0,
+      "next_award": "2025-03-15"
+    }
+  },
+  {
+    "args": [
+      "2019-04-01",
+      "2026-11-20"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 7,
+      "months": 7,
+      "days": 19,
+      "total_days": 2790,
+      "next_award": "2029-04-01"
+    }
+  },
+  {
+    "args": [
+      "2015-06-10",
+      "2020-06-10"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 5,
+      "months": 0,
+      "days": 0,
+      "total_days": 1827,
+      "next_award": "2025-06-10"
+    }
+  },
+  {
+    "args": [
+      "2024-01-15",
+      "2025-01-28"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 1,
+      "months": 0,
+      "days": 13,
+      "total_days": 379,
+      "next_award": "2029-01-15"
+    }
+  },
+  {
+    "args": [
+      "2025-01-15",
+      "2025-03-10"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 0,
+      "months": 1,
+      "days": 23,
+      "total_days": 54,
+      "next_award": "2030-01-15"
+    }
+  },
+  {
+    "args": [
+      "2023-10-20",
+      "2024-03-05"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 0,
+      "months": 4,
+      "days": 14,
+      "total_days": 137,
+      "next_award": "2028-10-20"
+    }
+  },
+  {
+    "args": [
+      "2025-01-31",
+      "2025-03-01"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 0,
+      "months": 1,
+      "days": 1,
+      "total_days": 29,
+      "next_award": "2030-01-31"
+    }
+  },
+  {
+    "args": [
+      "2024-01-31",
+      "2024-03-01"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 0,
+      "months": 1,
+      "days": 1,
+      "total_days": 30,
+      "next_award": "2029-01-31"
+    }
+  },
+  {
+    "args": [
+      "2025-01-30",
+      "2025-03-01"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 0,
+      "months": 1,
+      "days": 1,
+      "total_days": 30,
+      "next_award": "2030-01-30"
+    }
+  },
+  {
+    "args": [
+      "2025-03-31",
+      "2025-05-01"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 0,
+      "months": 1,
+      "days": 1,
+      "total_days": 31,
+      "next_award": "2030-03-31"
+    }
+  },
+  {
+    "args": [
+      "2020-02-29",
+      "2021-02-28"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 1,
+      "months": 0,
+      "days": 0,
+      "total_days": 365,
+      "next_award": "2025-02-28"
+    }
+  },
+  {
+    "args": [
+      "2020-02-29",
+      "2024-02-28"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 3,
+      "months": 11,
+      "days": 30,
+      "total_days": 1460,
+      "next_award": "2025-02-28"
+    }
+  },
+  {
+    "args": [
+      "2019-08-31",
+      "2026-02-28"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 6,
+      "months": 6,
+      "days": 0,
+      "total_days": 2373,
+      "next_award": "2029-08-31"
+    }
+  },
+  {
+    "args": [
+      "2021-12-31",
+      "2022-01-30"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 0,
+      "months": 0,
+      "days": 30,
+      "total_days": 30,
+      "next_award": "2026-12-31"
+    }
+  },
+  {
+    "args": [
+      "2018-05-31",
+      "2023-06-30"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 5,
+      "months": 1,
+      "days": 0,
+      "total_days": 1856,
+      "next_award": "2028-05-31"
+    }
+  },
+  {
+    "args": [
+      "2016-11-30",
+      "2021-02-28"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 4,
+      "months": 3,
+      "days": 0,
+      "total_days": 1551,
+      "next_award": "2021-11-30"
+    }
+  },
+  {
+    "args": [
+      "2022-07-25",
+      "2026-01-03"
+    ],
+    "kwargs": {},
+    "expected": {
+      "years": 3,
+      "months": 5,
+      "days": 9,
+      "total_days": 1258,
+      "next_award": "2027-07-25"
+    }
+  }
+]

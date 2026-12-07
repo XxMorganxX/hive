@@ -1,0 +1,21 @@
+id = "business_minutes_between"
+split = "search"
+difficulty = "hard"
+theme = "dates_intervals"
+function = "business_minutes_between"
+description = """
+`business_minutes_between(start: str, end: str, holidays: list[str]) -> int` counts the working minutes \
+between two moments, for a service-level clock that runs only during business hours.
+
+`start` and `end` are valid timestamps written `"YYYY-MM-DD HH:MM"` (24-hour clock, no time zone, no \
+daylight-saving changes). `holidays` is a list of dates written `"YYYY-MM-DD"`; it may be empty, unsorted, \
+contain duplicates, or name weekend days.
+
+Working time is Monday to Friday, from 09:00 to 12:00 and from 13:00 to 17:00 (the hour from 12:00 to 13:00 \
+is lunch and does not count), so a full working day has 420 minutes. Saturdays, Sundays and every date in \
+`holidays` have no working time at all.
+
+Count the minutes from `start` up to but not including `end` that are working time, and return that count \
+as an `int`. Either moment may fall outside working hours, on a weekend or on a holiday. If `end` is not \
+later than `start`, return 0. The two moments may be up to two years apart.
+"""

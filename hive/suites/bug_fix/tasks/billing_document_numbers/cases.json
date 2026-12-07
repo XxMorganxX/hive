@@ -1,0 +1,748 @@
+[
+  {
+    "args": [
+      [
+        [
+          "invoice",
+          "Acme",
+          12000
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Acme",
+          "amount_cents": 12000
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Acme": 12000
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "invoice",
+          "Acme",
+          12000
+        ],
+        [
+          "credit",
+          "Acme",
+          2000
+        ],
+        [
+          "refund",
+          "Birch",
+          500
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Acme",
+          "amount_cents": 12000
+        },
+        {
+          "number": "CN-0001",
+          "customer": "Acme",
+          "amount_cents": -2000
+        },
+        {
+          "number": "RF-0001",
+          "customer": "Birch",
+          "amount_cents": -500
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Acme": 10000,
+        "Birch": -500
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "invoice",
+          "Acme",
+          1000
+        ],
+        [
+          "invoice",
+          "Birch",
+          2000
+        ],
+        [
+          "invoice",
+          "Acme",
+          3000
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Acme",
+          "amount_cents": 1000
+        },
+        {
+          "number": "INV-0002",
+          "customer": "Birch",
+          "amount_cents": 2000
+        },
+        {
+          "number": "INV-0003",
+          "customer": "Acme",
+          "amount_cents": 3000
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Acme": 4000,
+        "Birch": 2000
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "credit",
+          "Cobalt",
+          750
+        ],
+        [
+          "credit",
+          "Cobalt",
+          -250
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "CN-0001",
+          "customer": "Cobalt",
+          "amount_cents": -750
+        },
+        {
+          "number": "CN-0002",
+          "customer": "Cobalt",
+          "amount_cents": -250
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Cobalt": -1000
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "recurring",
+          "Delta",
+          4900
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Delta",
+          "amount_cents": 4900
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Delta": 4900
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "invoice",
+          "Delta",
+          1500
+        ],
+        [
+          "recurring",
+          "Delta",
+          4900
+        ],
+        [
+          "invoice",
+          "Echo",
+          800
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Delta",
+          "amount_cents": 1500
+        },
+        {
+          "number": "INV-0002",
+          "customer": "Delta",
+          "amount_cents": 4900
+        },
+        {
+          "number": "INV-0003",
+          "customer": "Echo",
+          "amount_cents": 800
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Delta": 6400,
+        "Echo": 800
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "recurring",
+          "Echo",
+          990
+        ],
+        [
+          "recurring",
+          "Fern",
+          990
+        ],
+        [
+          "invoice",
+          "Echo",
+          5000
+        ],
+        [
+          "recurring",
+          "Echo",
+          990
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Echo",
+          "amount_cents": 990
+        },
+        {
+          "number": "INV-0002",
+          "customer": "Fern",
+          "amount_cents": 990
+        },
+        {
+          "number": "INV-0003",
+          "customer": "Echo",
+          "amount_cents": 5000
+        },
+        {
+          "number": "INV-0004",
+          "customer": "Echo",
+          "amount_cents": 990
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Echo": 6980,
+        "Fern": 990
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "refund",
+          "Grove",
+          300
+        ],
+        [
+          "credit",
+          "Grove",
+          100
+        ],
+        [
+          "refund",
+          "Grove",
+          200
+        ],
+        [
+          "credit",
+          "Hale",
+          400
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "RF-0001",
+          "customer": "Grove",
+          "amount_cents": -300
+        },
+        {
+          "number": "CN-0001",
+          "customer": "Grove",
+          "amount_cents": -100
+        },
+        {
+          "number": "RF-0002",
+          "customer": "Grove",
+          "amount_cents": -200
+        },
+        {
+          "number": "CN-0002",
+          "customer": "Hale",
+          "amount_cents": -400
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Grove": -600,
+        "Hale": -400
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "invoice",
+          "Iris",
+          100
+        ],
+        [
+          "quote",
+          "Iris",
+          100
+        ],
+        [
+          "recurring",
+          "Iris",
+          200
+        ],
+        [
+          "refund",
+          "Iris",
+          50
+        ],
+        [
+          "credit",
+          "Iris",
+          25
+        ],
+        [
+          "invoice",
+          "Jade",
+          300
+        ],
+        [
+          "refund",
+          "Jade",
+          60
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Iris",
+          "amount_cents": 100
+        },
+        {
+          "number": "INV-0002",
+          "customer": "Iris",
+          "amount_cents": 200
+        },
+        {
+          "number": "RF-0001",
+          "customer": "Iris",
+          "amount_cents": -50
+        },
+        {
+          "number": "CN-0001",
+          "customer": "Iris",
+          "amount_cents": -25
+        },
+        {
+          "number": "INV-0003",
+          "customer": "Jade",
+          "amount_cents": 300
+        },
+        {
+          "number": "RF-0002",
+          "customer": "Jade",
+          "amount_cents": -60
+        }
+      ],
+      "skipped": 1,
+      "balance": {
+        "Iris": 225,
+        "Jade": 240
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      []
+    ],
+    "expected": {
+      "documents": [],
+      "skipped": 0,
+      "balance": {}
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "proforma",
+          "Kite",
+          100
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [],
+      "skipped": 1,
+      "balance": {}
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "recurring",
+          "Lark",
+          1200
+        ],
+        [
+          "invoice",
+          "Lark",
+          300
+        ],
+        [
+          "credit",
+          "Lark",
+          1500
+        ],
+        [
+          "recurring",
+          "Moss",
+          1200
+        ],
+        [
+          "refund",
+          "Moss",
+          1200
+        ],
+        [
+          "invoice",
+          "Moss",
+          50
+        ],
+        [
+          "credit",
+          "Moss",
+          10
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Lark",
+          "amount_cents": 1200
+        },
+        {
+          "number": "INV-0002",
+          "customer": "Lark",
+          "amount_cents": 300
+        },
+        {
+          "number": "CN-0001",
+          "customer": "Lark",
+          "amount_cents": -1500
+        },
+        {
+          "number": "INV-0003",
+          "customer": "Moss",
+          "amount_cents": 1200
+        },
+        {
+          "number": "RF-0001",
+          "customer": "Moss",
+          "amount_cents": -1200
+        },
+        {
+          "number": "INV-0004",
+          "customer": "Moss",
+          "amount_cents": 50
+        },
+        {
+          "number": "CN-0002",
+          "customer": "Moss",
+          "amount_cents": -10
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Lark": 0,
+        "Moss": 40
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "invoice",
+          "Nash",
+          1
+        ],
+        [
+          "recurring",
+          "Nash",
+          1
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0002",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0003",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0004",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0005",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0006",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0007",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0008",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0009",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0010",
+          "customer": "Nash",
+          "amount_cents": 1
+        },
+        {
+          "number": "INV-0011",
+          "customer": "Nash",
+          "amount_cents": 1
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Nash": 11
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "recurring",
+          "Opal",
+          700
+        ],
+        [
+          "credit",
+          "Opal",
+          700
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Opal",
+          "amount_cents": 700
+        },
+        {
+          "number": "CN-0001",
+          "customer": "Opal",
+          "amount_cents": -700
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Opal": 0
+      }
+    },
+    "kwargs": {}
+  },
+  {
+    "args": [
+      [
+        [
+          "recurring",
+          "Pine",
+          650
+        ],
+        [
+          "recurring",
+          "Pine",
+          650
+        ],
+        [
+          "refund",
+          "Quill",
+          80
+        ],
+        [
+          "refund",
+          "Quill",
+          80
+        ]
+      ]
+    ],
+    "expected": {
+      "documents": [
+        {
+          "number": "INV-0001",
+          "customer": "Pine",
+          "amount_cents": 650
+        },
+        {
+          "number": "INV-0002",
+          "customer": "Pine",
+          "amount_cents": 650
+        },
+        {
+          "number": "RF-0001",
+          "customer": "Quill",
+          "amount_cents": -80
+        },
+        {
+          "number": "RF-0002",
+          "customer": "Quill",
+          "amount_cents": -80
+        }
+      ],
+      "skipped": 0,
+      "balance": {
+        "Pine": 1300,
+        "Quill": -160
+      }
+    },
+    "kwargs": {}
+  }
+]

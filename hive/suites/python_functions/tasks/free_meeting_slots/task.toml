@@ -1,0 +1,26 @@
+id = "free_meeting_slots"
+split = "search"
+difficulty = "medium"
+theme = "dates_intervals"
+function = "free_meeting_slots"
+description = """
+`free_meeting_slots(busy: list[list[str]], day_start: str, day_end: str, min_minutes: int) -> list[list[str]]` \
+finds the free gaps in one day's calendar that are long enough for a meeting.
+
+Every time is a string `"HH:MM"` (24-hour clock, two digits each) from `"00:00"` to `"24:00"`, where \
+`"24:00"` means the end of the day. All intervals are half-open: `[start, end]` covers every moment from \
+`start` up to but not including `end`.
+
+- The working window is `[day_start, day_end]`, with `day_start` earlier than `day_end`.
+- `busy` is a list of `[start, end]` pairs with `start` earlier than `end`. It may be empty or unsorted, and \
+its intervals may overlap, repeat, touch each other, stick out of the working window or lie entirely \
+outside it. Only the part inside the window matters.
+- The free time is every moment in the window that no busy interval covers. Busy intervals that touch \
+(one ends at `"10:00"`, the next starts at `"10:00"`) leave no gap between them.
+- A free slot is a maximal stretch of free time: it cannot be extended in either direction without \
+running into a busy interval or the edge of the window.
+
+`min_minutes` is at least 1. Return every free slot whose length in minutes is at least `min_minutes`, as \
+`[start, end]` pairs of `"HH:MM"` strings in the same format as the input, sorted by start time. Return an \
+empty list when there is none.
+"""

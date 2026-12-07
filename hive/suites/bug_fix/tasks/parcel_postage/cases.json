@@ -1,0 +1,199 @@
+[
+  {
+    "args": [
+      1
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 95
+    }
+  },
+  {
+    "args": [
+      99
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 95
+    }
+  },
+  {
+    "args": [
+      100
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 95
+    }
+  },
+  {
+    "args": [
+      251
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 245
+    }
+  },
+  {
+    "args": [
+      499
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 245
+    }
+  },
+  {
+    "args": [
+      500
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 245
+    }
+  },
+  {
+    "args": [
+      1000
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 390
+    }
+  },
+  {
+    "args": [
+      1999
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 610
+    }
+  },
+  {
+    "args": [
+      2000
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 610
+    }
+  },
+  {
+    "args": [
+      2001
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 790
+    }
+  },
+  {
+    "args": [
+      2500
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 790
+    }
+  },
+  {
+    "args": [
+      2501
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 970
+    }
+  },
+  {
+    "args": [
+      20000
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "domestic",
+      "cents": 7090
+    }
+  },
+  {
+    "args": [
+      100,
+      "europe"
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "europe",
+      "cents": 171
+    }
+  },
+  {
+    "args": [
+      250,
+      "world"
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "world",
+      "cents": 416
+    }
+  },
+  {
+    "args": [
+      737,
+      "world"
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "world",
+      "cents": 1014
+    }
+  },
+  {
+    "args": [
+      1000,
+      "world"
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "world",
+      "cents": 1014
+    }
+  },
+  {
+    "args": [
+      3456,
+      "europe"
+    ],
+    "kwargs": {},
+    "expected": {
+      "zone": "europe",
+      "cents": 2070
+    }
+  },
+  {
+    "args": [
+      2000
+    ],
+    "kwargs": {
+      "zone": "europe"
+    },
+    "expected": {
+      "zone": "europe",
+      "cents": 1098
+    }
+  }
+]

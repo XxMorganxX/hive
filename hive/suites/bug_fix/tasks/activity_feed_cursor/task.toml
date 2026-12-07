@@ -1,0 +1,15 @@
+id = "activity_feed_cursor"
+split = "search"
+difficulty = "hard"
+theme = "ordering_boundaries"
+entry = "feed.py"
+function = "walk_pages"
+symptom = """
+Some entries never show up when people scroll through the activity feed. Bulk imports post many entries with \
+the same timestamp, and when such a group is split across two pages, the entries of the group that should have \
+opened the next page are missing: the next page starts with the first entry that has an older timestamp. With \
+a bigger page size the same entries do show up. Feeds where every entry has its own timestamp page correctly.
+
+Scrolling through the whole feed, page by page, must list every entry exactly once, in feed order, whatever \
+the page size.
+"""

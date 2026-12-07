@@ -1,0 +1,10 @@
+id = "podcast_show_listening_hours"
+split = "search"
+difficulty = "medium"
+theme = "records"
+question = """
+What was the total listening time of the show Tidewater Tales in October 2026, counting plays the way \
+the analytics notes define? Give the answer in hours, rounded to two decimal places.
+"""
+answers = ["24.93"]
+numeric = true

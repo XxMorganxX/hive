@@ -1,0 +1,39 @@
+id = "match_orders"
+split = "search"
+difficulty = "hard"
+theme = "rule_simulation"
+function = "match_orders"
+description = """
+`match_orders(orders: list[list]) -> dict` runs a limit order book for one product and reports the trades \
+and the orders left in the book.
+
+`orders` lists the instructions in the order they arrive. Each one is either:
+
+- `[order_id, side, price, quantity]`: a new limit order. `order_id` is a string that no earlier order has \
+used, `side` is `"buy"` or `"sell"`, and `price` and `quantity` are positive `int`s;
+- `["cancel", order_id]`: remove what remains of that order from the book. If no order with that id is \
+resting in the book (it never existed, is fully filled, or was already cancelled), nothing happens. No order \
+is ever named `"cancel"`.
+
+The book starts empty. Handle each new order like this:
+
+1. A buy order can trade with a resting sell order whose price is less than or equal to the buy's price. \
+A sell order can trade with a resting buy order whose price is greater than or equal to the sell's price.
+2. While the new order has quantity left and some resting order on the other side can trade with it, trade \
+with the best such resting order: for a new buy, the sell with the lowest price; for a new sell, the buy with \
+the highest price. Among resting orders at that same price, the one that entered the book first goes first.
+3. Each trade is for the smaller of the two remaining quantities, at the **resting** order's price. Both \
+orders' remaining quantities go down by that amount, and a resting order with nothing left leaves the book. \
+A resting order that is only partly filled keeps its place in the queue.
+4. If the new order still has quantity left when no resting order can trade with it, the rest enters the book \
+at the new order's own price, behind every order already resting.
+
+Return a dict with exactly two keys:
+
+- `"trades"`: every trade in the order it happened, each as `[buy_id, sell_id, price, quantity]`: the buy \
+order's id first, whichever side arrived first;
+- `"book"`: the orders still resting after the last instruction, each as \
+`[order_id, side, price, remaining_quantity]`, in the order they entered the book.
+
+An empty `orders` list gives `{"trades": [], "book": []}`.
+"""

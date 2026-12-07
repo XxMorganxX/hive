@@ -1,0 +1,40 @@
+id = "run_stack_program"
+split = "validation"
+difficulty = "hard"
+theme = "rule_simulation"
+function = "run_stack_program"
+description = """
+`run_stack_program(program: list[str]) -> list[int]` runs a program for a small stack machine and returns \
+what it printed.
+
+Each element of `program` is one instruction: a lowercase opcode, optionally followed by one space and an \
+argument. The machine has a value stack of integers (initially empty), a separate call stack of return \
+positions (initially empty), and an output list. Execution starts at the first instruction and normally \
+moves to the next one in order. The instructions are:
+
+- `push N`: push the integer `N` (decimal, possibly negative, such as `push -4`).
+- `pop`: remove the top value.
+- `add`, `sub`, `mul`: pop the top value `b`, then pop `a`, and push `a + b`, `a - b` or `a * b`.
+- `dup`: push a copy of the top value. `swap`: exchange the top two values.
+- `print`: append the top value to the output, **without** removing it.
+- `label NAME`: does nothing; it marks a jump target.
+- `jmp NAME`: continue at the instruction `label NAME`.
+- `jz NAME`: pop the top value; if it is `0`, continue at `label NAME`, otherwise go on to the next \
+instruction.
+- `call NAME`: push the position of the instruction after the `call` onto the call stack, then continue at \
+`label NAME`.
+- `ret`: pop a position from the call stack and continue there; if the call stack is empty, stop the program.
+- `halt`: stop the program.
+
+A jump (`jmp`, a taken `jz`, `call`) continues at the `label` instruction itself, which then runs as an \
+ordinary instruction. Labels can appear before or after the jumps that name them, and every name used by a \
+jump or call has exactly one `label`. The program also stops when execution moves past the last instruction, \
+or when a `ret` returns there.
+
+**Step limit.** Every executed instruction counts as one step, including `label`, `halt`, `ret` and \
+instructions that jump. After 1000 steps the program stops, even if it has not finished: the 1000th \
+instruction runs, the 1001st does not. Output printed up to that point is kept.
+
+Programs never pop from an empty value stack and never use a value that is not there. Return the output \
+list (an empty program prints nothing).
+"""

@@ -1,0 +1,11 @@
+id = "upload_quota_overage"
+split = "search"
+difficulty = "hard"
+theme = "records"
+question = """
+Under the billing policy in the notes, what was the total upload overage, in GiB, of all teams that went over \
+their plan's monthly upload quota in October 2026? Add up the overages of the teams that were over quota and \
+round the total down to a whole number of GiB.
+"""
+answers = ["104"]
+numeric = true

@@ -1,0 +1,39 @@
+[project]
+name = "ledgerd"
+version = "1.8.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pel-net>=5.15",
+    "bix-conf>=2.9",
+    "silnet>=1.19",
+    "quofmt>=1.4",
+    "nim-core>=5.4",
+    "gordb>=3.7",
+    "kel-lib>=3.16",
+    "gorlog>=4.6",
+    "jun-db>=3.18; sys_platform == 'win32'",
+    "ulm-util>=1.17; sys_platform != 'win32'",
+]
+
+[project.optional-dependencies]
+postgres = [
+    "cal-conf>=2.0",
+    "ixdb>=5.12",
+]
+s3 = [
+    "calx>=5.0",
+    "haldb>=6.8",
+]
+docs = [
+    "nimkit>=1.4",
+    "nim-log>=1.17",
+    "ixlog>=3.20",
+]
+
+[dependency-groups]
+dev = [
+    "junlib>=3.19",
+    "kel-net>=3.1",
+    "bix-log>=1.2",
+    "gorutil>=4.19",
+]

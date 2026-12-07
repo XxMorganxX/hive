@@ -1,0 +1,21 @@
+# Service registry. Log lines carry the service's log_tag, not its name.
+
+[services.payments]
+log_tag = "pay-api"
+port = 8443
+owner = "team-ledger"
+
+[services.search]
+log_tag = "srch"
+port = 9200
+owner = "team-discovery"
+
+[services.checkout]
+log_tag = "chk"
+port = 8080
+owner = "team-ledger"
+
+[services.accounts]
+log_tag = "acct"
+port = 8000
+owner = "team-identity"

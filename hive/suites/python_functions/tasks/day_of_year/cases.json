@@ -1,0 +1,16 @@
+[
+  {"args": ["2023-01-01"], "kwargs": {}, "expected": 1},
+  {"args": ["2023-12-31"], "kwargs": {}, "expected": 365},
+  {"args": ["2024-12-31"], "kwargs": {}, "expected": 366},
+  {"args": ["2024-02-29"], "kwargs": {}, "expected": 60},
+  {"args": ["2024-03-01"], "kwargs": {}, "expected": 61},
+  {"args": ["2023-03-01"], "kwargs": {}, "expected": 60},
+  {"args": ["1900-03-01"], "kwargs": {}, "expected": 60},
+  {"args": ["2000-03-01"], "kwargs": {}, "expected": 61},
+  {"args": ["2100-12-31"], "kwargs": {}, "expected": 365},
+  {"args": ["0001-01-01"], "kwargs": {}, "expected": 1},
+  {"args": ["1999-07-04"], "kwargs": {}, "expected": 185},
+  {"args": ["9999-12-31"], "kwargs": {}, "expected": 365},
+  {"args": ["2400-10-15"], "kwargs": {}, "expected": 289},
+  {"args": ["2023-02-28"], "kwargs": {}, "expected": 59}
+]

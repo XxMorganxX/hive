@@ -1,0 +1,7 @@
+id = "regional_flags_enabled_count"
+split = "search"
+difficulty = "easy"
+theme = "config"
+question = "How many feature flags are enabled in the eu-west region once its regional flag settings are applied?"
+answers = ["35"]
+numeric = true

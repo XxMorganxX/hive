@@ -1,0 +1,15 @@
+id = "newspaper_archive_issues"
+split = "search"
+difficulty = "easy"
+theme = "dates_times"
+entry = "archive.py"
+function = "issue_numbers"
+symptom = """
+The reading-room lookup gives the wrong issue numbers for papers printed in this century. A visitor who \
+asked for the paper of 1 March 2000 was handed the issue from the day before, and asking for the paper of \
+29 February 2000 fails with "no such date", although the archive holds that issue. Lookups for dates in the \
+1800s and 1900s, and for spans that stay within them, give the numbers printed on the papers.
+
+Dates follow the Gregorian calendar, as the module documentation says, and `issue_numbers` must give the \
+right issue number and span for every real date.
+"""

@@ -1,0 +1,197 @@
+2026-11-12T00:00:00Z vpnd[301]: status pool_free=105 handshakes_ok
+2026-11-12T00:05:00Z vpnd[332]: session=s1a3a3 user=svc-backup event=connect ip=10.8.0.18 client=openvpn
+2026-11-12T00:23:38Z vpnd[307]: session=s1a134 user=rcastillo event=disconnect bytes_in=478625849
+2026-11-12T00:24:38Z vpnd[314]: session=s1a3fe user=svc-ci event=connect ip=10.8.2.219 client=openvpn
+2026-11-12T00:30:00Z vpnd[301]: status pool_free=100 handshakes_ok
+2026-11-12T00:54:00Z vpnd[300]: session=s1a3a3 user=svc-backup event=disconnect bytes_in=819585291
+2026-11-12T01:00:00Z vpnd[301]: status pool_free=200 handshakes_ok
+2026-11-12T01:26:56Z vpnd[306]: session=s1a3fe user=svc-ci event=disconnect bytes_in=256817090
+2026-11-12T01:30:00Z vpnd[301]: status pool_free=186 handshakes_ok
+2026-11-12T02:00:00Z vpnd[301]: status pool_free=135 handshakes_ok
+2026-11-12T02:05:00Z vpnd[312]: session=s1a3aa user=svc-backup event=connect ip=10.8.2.166 client=openvpn
+2026-11-12T02:30:00Z vpnd[301]: status pool_free=119 handshakes_ok
+2026-11-12T02:48:00Z vpnd[304]: session=s1a3aa user=svc-backup event=disconnect bytes_in=615870185
+2026-11-12T03:00:00Z vpnd[301]: status pool_free=94 handshakes_ok
+2026-11-12T03:26:18Z vpnd[313]: session=s1a405 user=svc-ci event=connect ip=10.8.0.238 client=wireguard
+2026-11-12T03:30:00Z vpnd[301]: status pool_free=98 handshakes_ok
+2026-11-12T04:00:00Z vpnd[301]: status pool_free=175 handshakes_ok
+2026-11-12T04:05:00Z vpnd[310]: session=s1a3b1 user=svc-backup event=connect ip=10.8.1.123 client=openvpn
+2026-11-12T04:07:27Z vpnd[308]: session=s1a41a user=svc-ci event=disconnect bytes_in=148055973
+2026-11-12T04:30:00Z vpnd[301]: status pool_free=154 handshakes_ok
+2026-11-12T05:00:00Z vpnd[301]: status pool_free=193 handshakes_ok
+2026-11-12T05:04:00Z vpnd[321]: session=s1a3b1 user=svc-backup event=disconnect bytes_in=916594846
+2026-11-12T05:30:00Z vpnd[301]: status pool_free=133 handshakes_ok
+2026-11-12T06:00:00Z vpnd[301]: status pool_free=180 handshakes_ok
+2026-11-12T06:05:00Z vpnd[324]: session=s1a3b8 user=svc-backup event=connect ip=10.8.3.206 client=openvpn
+2026-11-12T06:30:00Z vpnd[301]: status pool_free=174 handshakes_ok
+2026-11-12T06:40:31Z vpnd[334]: session=s1a405 user=svc-ci event=disconnect bytes_in=938575854
+2026-11-12T07:00:00Z vpnd[301]: status pool_free=200 handshakes_ok
+2026-11-12T07:00:00Z vpnd[327]: session=s1a3b8 user=svc-backup event=disconnect bytes_in=186243899
+2026-11-12T07:12:26Z vpnd[330]: session=s1a309 user=yfischer event=connect ip=10.8.0.12 client=wireguard
+2026-11-12T07:17:55Z vpnd[327]: session=s1a1e3 user=dnovak event=connect ip=10.8.3.158 client=wireguard
+2026-11-12T07:30:00Z vpnd[301]: status pool_free=103 handshakes_ok
+2026-11-12T07:35:32Z vpnd[317]: session=s1a1b9 user=bkaur event=connect ip=10.8.3.28 client=openvpn
+2026-11-12T07:56:45Z vpnd[312]: session=s1a23e user=jrossi event=connect ip=10.8.0.204 client=wireguard
+2026-11-12T08:00:00Z vpnd[301]: status pool_free=145 handshakes_ok
+2026-11-12T08:03:04Z vpnd[329]: session=s1a261 user=lweber event=connect ip=10.8.2.232 client=openvpn
+2026-11-12T08:04:26Z vpnd[335]: session=s1a309 user=yfischer event=disconnect bytes_in=967496486
+2026-11-12T08:05:00Z vpnd[310]: session=s1a3bf user=svc-backup event=connect ip=10.8.0.147 client=wireguard
+2026-11-12T08:08:53Z vpnd[313]: session=s1a2fb user=xpetrov event=connect ip=10.8.0.237 client=wireguard
+2026-11-12T08:30:00Z vpnd[301]: status pool_free=154 handshakes_ok
+2026-11-12T08:35:06Z vpnd[300]: session=s1a206 user=fgarcia event=connect ip=10.8.1.13 client=openvpn
+2026-11-12T08:45:04Z vpnd[339]: session=s1a1f8 user=eito event=connect ip=10.8.3.159 client=wireguard
+2026-11-12T08:54:06Z vpnd[301]: session=s1a31e user=lweber event=disconnect bytes_in=49329112
+2026-11-12T08:56:00Z vpnd[304]: session=s1a3bf user=svc-backup event=disconnect bytes_in=251368457
+2026-11-12T09:00:00Z vpnd[301]: status pool_free=192 handshakes_ok
+2026-11-12T09:01:34Z vpnd[301]: session=s1a325 user=wokafor event=disconnect bytes_in=530188880
+2026-11-12T09:04:06Z vpnd[338]: session=s1a206 user=fgarcia event=disconnect bytes_in=813402083
+2026-11-12T09:05:12Z vpnd[309]: session=s1a32c user=jrossi event=disconnect bytes_in=412119986
+2026-11-12T09:17:32Z vpnd[335]: session=s1a1b9 user=bkaur event=disconnect bytes_in=406585577
+2026-11-12T09:17:32Z vpnd[325]: session=s1a1c0 user=bkaur event=connect ip=10.8.1.177 client=wireguard
+2026-11-12T09:22:51Z vpnd[306]: session=s1a348 user=dnovak event=timeout idle_s=2257
+2026-11-12T09:23:57Z vpnd[323]: session=s1a28b user=pberg event=connect ip=10.8.2.85 client=openvpn
+2026-11-12T09:30:00Z vpnd[301]: status pool_free=102 handshakes_ok
+2026-11-12T09:35:37Z vpnd[335]: session=s1a310 user=zkaur event=connect ip=10.8.2.177 client=wireguard
+2026-11-12T09:44:09Z vpnd[325]: session=s1a333 user=zkaur event=disconnect bytes_in=874472887
+2026-11-12T09:44:59Z vpnd[334]: session=s1a2a0 user=rcastillo event=connect ip=10.8.1.108 client=openvpn
+2026-11-12T09:52:55Z vpnd[334]: session=s1a2d8 user=uquist event=connect ip=10.8.3.124 client=wireguard
+2026-11-12T09:54:53Z vpnd[315]: session=s1a2e6 user=vmoreau event=connect ip=10.8.3.59 client=wireguard
+2026-11-12T09:54:55Z vpnd[330]: session=s1a1ea user=dnovak event=connect ip=10.8.1.70 client=openvpn
+2026-11-12T09:54:55Z vpnd[314]: session=s1a1e3 user=dnovak event=disconnect bytes_in=729866165
+2026-11-12T10:00:00Z vpnd[301]: status pool_free=145 handshakes_ok
+2026-11-12T10:05:00Z vpnd[303]: session=s1a3c6 user=svc-backup event=connect ip=10.8.2.99 client=wireguard
+2026-11-12T10:05:41Z vpnd[335]: session=s1a341 user=uquist event=disconnect bytes_in=398703218
+2026-11-12T10:18:11Z vpnd[337]: session=s1a214 user=gholm event=connect ip=10.8.1.73 client=openvpn
+2026-11-12T10:30:00Z vpnd[301]: status pool_free=129 handshakes_ok
+2026-11-12T10:33:53Z vpnd[339]: session=s1a2a7 user=sabara event=connect ip=10.8.1.249 client=openvpn
+2026-11-12T10:34:41Z vpnd[332]: session=s1a1dc user=dnovak event=connect ip=10.8.2.33 client=openvpn
+2026-11-12T10:40:57Z vpnd[319]: session=s1a28b user=pberg event=disconnect bytes_in=762636674
+2026-11-12T10:58:00Z vpnd[329]: session=s1a3c6 user=svc-backup event=disconnect bytes_in=330887133
+2026-11-12T10:58:04Z vpnd[302]: session=s1a1f8 user=eito event=disconnect bytes_in=93995197
+2026-11-12T10:58:04Z vpnd[301]: session=s1a1ff user=eito event=connect ip=10.8.3.221 client=openvpn
+2026-11-12T11:00:00Z vpnd[301]: status pool_free=138 handshakes_ok
+2026-11-12T11:01:38Z vpnd[331]: session=s1a2bc user=tueda event=connect ip=10.8.3.176 client=openvpn
+2026-11-12T11:06:19Z vpnd[325]: session=s1a2f4 user=wokafor event=connect ip=10.8.0.247 client=openvpn
+2026-11-12T11:08:59Z vpnd[301]: session=s1a299 user=qtanaka event=connect ip=10.8.2.116 client=openvpn
+2026-11-12T11:28:45Z vpnd[337]: session=s1a23e user=jrossi event=disconnect bytes_in=826157552
+2026-11-12T11:30:00Z vpnd[301]: status pool_free=130 handshakes_ok
+2026-11-12T11:39:47Z vpnd[314]: session=s1a2ca user=uquist event=connect ip=10.8.2.158 client=wireguard
+2026-11-12T11:41:04Z vpnd[314]: session=s1a1ff user=eito event=timeout idle_s=2428
+2026-11-12T11:42:04Z vpnd[308]: session=s1a261 user=lweber event=timeout idle_s=2813
+2026-11-12T11:42:38Z vpnd[306]: session=s1a2bc user=tueda event=disconnect bytes_in=793950995
+2026-11-12T11:45:46Z vpnd[336]: session=s1a317 user=zkaur event=connect ip=10.8.3.94 client=wireguard
+2026-11-12T11:48:23Z vpnd[324]: session=s1a2c3 user=tueda event=connect ip=10.8.1.216 client=openvpn
+2026-11-12T11:54:59Z vpnd[332]: session=s1a302 user=yfischer event=connect ip=10.8.0.44 client=wireguard
+2026-11-12T11:56:57Z vpnd[313]: session=s1a1f1 user=eito event=connect ip=10.8.2.2 client=wireguard
+2026-11-12T11:57:53Z vpnd[305]: session=s1a2a7 user=sabara event=disconnect bytes_in=843705317
+2026-11-12T12:00:00Z vpnd[301]: status pool_free=189 handshakes_ok
+2026-11-12T12:03:32Z vpnd[315]: session=s1a1c0 user=bkaur event=timeout idle_s=2455
+2026-11-12T12:05:00Z vpnd[307]: session=s1a3cd user=svc-backup event=connect ip=10.8.3.60 client=openvpn
+2026-11-12T12:13:37Z vpnd[300]: session=s1a310 user=zkaur event=disconnect bytes_in=293987837
+2026-11-12T12:13:37Z vpnd[300]: session=s1a310 user=zkaur event=disconnect bytes_in=293987837
+2026-11-12T12:19:38Z vpnd[326]: session=s1a253 user=ksato event=connect ip=10.8.1.84 client=wireguard
+2026-11-12T12:23:46Z vpnd[300]: session=s1a317 user=zkaur event=timeout idle_s=2845
+2026-11-12T12:30:00Z vpnd[301]: status pool_free=96 handshakes_ok
+2026-11-12T12:30:03Z vpnd[333]: session=s1a268 user=mvance event=connect ip=10.8.2.39 client=wireguard
+2026-11-12T12:36:25Z vpnd[322]: session=s1a20d user=gholm event=connect ip=10.8.3.13 client=wireguard
+2026-11-12T12:36:25Z vpnd[322]: session=s1a20d user=gholm event=connect ip=10.8.3.13 client=wireguard
+2026-11-12T12:41:47Z vpnd[338]: session=s1a2ca user=uquist event=timeout idle_s=3006
+2026-11-12T12:41:47Z vpnd[305]: session=s1a2d1 user=uquist event=connect ip=10.8.2.145 client=wireguard
+2026-11-12T12:48:30Z vpnd[336]: session=s1a1d5 user=cdahl event=connect ip=10.8.0.25 client=wireguard
+2026-11-12T12:50:53Z vpnd[316]: session=s1a2fb user=xpetrov event=disconnect bytes_in=10168038
+2026-11-12T12:51:19Z vpnd[339]: session=s1a26f user=mvance event=connect ip=10.8.1.157 client=openvpn
+2026-11-12T12:56:00Z vpnd[323]: session=s1a3cd user=svc-backup event=disconnect bytes_in=488081678
+2026-11-12T13:00:00Z vpnd[301]: status pool_free=141 handshakes_ok
+2026-11-12T13:14:55Z vpnd[331]: session=s1a2df user=uquist event=connect ip=10.8.1.122 client=openvpn
+2026-11-12T13:14:55Z vpnd[332]: session=s1a2d8 user=uquist event=disconnect bytes_in=951586141
+2026-11-12T13:16:55Z vpnd[321]: session=s1a1ea user=dnovak event=disconnect bytes_in=128791137
+2026-11-12T13:24:23Z vpnd[328]: session=s1a2c3 user=tueda event=disconnect bytes_in=301904250
+2026-11-12T13:27:19Z vpnd[300]: session=s1a26f user=mvance event=disconnect bytes_in=12295704
+2026-11-12T13:30:00Z vpnd[301]: status pool_free=98 handshakes_ok
+2026-11-12T13:36:05Z vpnd[321]: session=s1a33a user=cdahl event=timeout idle_s=2921
+2026-11-12T13:40:53Z vpnd[333]: session=s1a292 user=qtanaka event=connect ip=10.8.2.159 client=wireguard
+2026-11-12T13:49:37Z vpnd[330]: session=s1a230 user=ilund event=connect ip=10.8.1.77 client=wireguard
+2026-11-12T13:53:11Z vpnd[308]: session=s1a214 user=gholm event=disconnect bytes_in=192415585
+2026-11-12T13:53:11Z vpnd[308]: session=s1a214 user=gholm event=disconnect bytes_in=192415585
+2026-11-12T13:57:03Z vpnd[314]: session=s1a268 user=mvance event=disconnect bytes_in=557658726
+2026-11-12T14:00:00Z vpnd[301]: status pool_free=81 handshakes_ok
+2026-11-12T14:00:23Z vpnd[310]: session=s1a1c7 user=bkaur event=connect ip=10.8.0.238 client=wireguard
+2026-11-12T14:05:00Z vpnd[303]: session=s1a3d4 user=svc-backup event=connect ip=10.8.2.105 client=wireguard
+2026-11-12T14:07:41Z vpnd[335]: session=s1a1dc user=dnovak event=timeout idle_s=3027
+2026-11-12T14:07:59Z vpnd[310]: session=s1a2a0 user=rcastillo event=disconnect bytes_in=862688562
+2026-11-12T14:11:17Z vpnd[308]: session=s1a2ae user=sabara event=connect ip=10.8.3.58 client=openvpn
+2026-11-12T14:13:22Z vpnd[325]: session=s1a284 user=oeze event=connect ip=10.8.3.186 client=openvpn
+2026-11-12T14:21:59Z vpnd[336]: session=s1a3f7 user=svc-ci event=connect ip=10.8.3.66 client=openvpn
+2026-11-12T14:26:21Z vpnd[309]: session=s1a237 user=ilund event=connect ip=10.8.2.162 client=wireguard
+2026-11-12T14:26:23Z vpnd[331]: session=s1a1c7 user=bkaur event=disconnect bytes_in=780330373
+2026-11-12T14:26:23Z vpnd[312]: session=s1a1ce user=bkaur event=connect ip=10.8.3.226 client=wireguard
+2026-11-12T14:27:59Z vpnd[332]: session=s1a299 user=qtanaka event=disconnect bytes_in=573634276
+2026-11-12T14:30:00Z vpnd[301]: status pool_free=120 handshakes_ok
+2026-11-12T14:44:18Z vpnd[329]: session=s1a276 user=nyilmaz event=connect ip=10.8.0.119 client=wireguard
+2026-11-12T14:47:12Z vpnd[319]: session=s1a245 user=jrossi event=connect ip=10.8.3.33 client=wireguard
+2026-11-12T14:48:53Z vpnd[335]: session=s1a2e6 user=vmoreau event=timeout idle_s=3292
+2026-11-12T14:48:53Z vpnd[338]: session=s1a2ed user=vmoreau event=connect ip=10.8.3.78 client=openvpn
+2026-11-12T14:52:47Z vpnd[307]: session=s1a2d1 user=uquist event=disconnect bytes_in=480023582
+2026-11-12T14:55:00Z vpnd[318]: session=s1a3d4 user=svc-backup event=disconnect bytes_in=872035506
+2026-11-12T14:55:38Z vpnd[327]: session=s1a253 user=ksato event=disconnect bytes_in=963120744
+2026-11-12T15:00:00Z vpnd[301]: status pool_free=83 handshakes_ok
+2026-11-12T15:03:26Z vpnd[311]: session=s1a1b2 user=ahmed event=connect ip=10.8.3.13 client=openvpn
+2026-11-12T15:15:55Z vpnd[340]: session=s1a2df user=uquist event=disconnect bytes_in=613735626
+2026-11-12T15:22:57Z vpnd[332]: session=s1a1f1 user=eito event=disconnect bytes_in=741133397
+2026-11-12T15:30:00Z vpnd[301]: status pool_free=150 handshakes_ok
+2026-11-12T15:33:19Z vpnd[340]: session=s1a2f4 user=wokafor event=disconnect bytes_in=367946426
+2026-11-12T15:33:19Z vpnd[340]: session=s1a2f4 user=wokafor event=disconnect bytes_in=367946426
+2026-11-12T15:43:25Z vpnd[300]: session=s1a20d user=gholm event=disconnect bytes_in=681280038
+2026-11-12T15:43:25Z vpnd[300]: session=s1a20d user=gholm event=disconnect bytes_in=681280038
+2026-11-12T15:48:24Z vpnd[311]: session=s1a25a user=lweber event=connect ip=10.8.1.177 client=wireguard
+2026-11-12T15:50:18Z vpnd[334]: session=s1a27d user=nyilmaz event=connect ip=10.8.0.80 client=wireguard
+2026-11-12T15:50:18Z vpnd[330]: session=s1a276 user=nyilmaz event=timeout idle_s=2564
+2026-11-12T16:00:00Z vpnd[301]: status pool_free=199 handshakes_ok
+2026-11-12T16:05:00Z vpnd[312]: session=s1a3db user=svc-backup event=connect ip=10.8.0.185 client=openvpn
+2026-11-12T16:20:21Z vpnd[314]: session=s1a237 user=ilund event=timeout idle_s=3216
+2026-11-12T16:23:54Z vpnd[338]: session=s1a413 user=svc-ci event=connect ip=10.8.1.152 client=wireguard
+2026-11-12T16:24:30Z vpnd[324]: session=s1a1d5 user=cdahl event=disconnect bytes_in=465987970
+2026-11-12T16:27:59Z vpnd[332]: session=s1a302 user=yfischer event=disconnect bytes_in=973466063
+2026-11-12T16:30:00Z vpnd[301]: status pool_free=97 handshakes_ok
+2026-11-12T16:46:00Z vpnd[319]: session=s1a3db user=svc-backup event=disconnect bytes_in=553714229
+2026-11-12T16:52:22Z vpnd[336]: session=s1a284 user=oeze event=disconnect bytes_in=524469322
+2026-11-12T16:54:17Z vpnd[337]: session=s1a2ae user=sabara event=timeout idle_s=3267
+2026-11-12T16:54:17Z vpnd[326]: session=s1a2b5 user=sabara event=connect ip=10.8.2.132 client=wireguard
+2026-11-12T17:00:00Z vpnd[301]: status pool_free=86 handshakes_ok
+2026-11-12T17:06:26Z vpnd[312]: session=s1a1b2 user=ahmed event=disconnect bytes_in=65028211
+2026-11-12T17:19:37Z vpnd[325]: session=s1a230 user=ilund event=disconnect bytes_in=998048956
+2026-11-12T17:30:00Z vpnd[301]: status pool_free=161 handshakes_ok
+2026-11-12T17:48:08Z vpnd[336]: session=s1a21b user=hjansen event=connect ip=10.8.3.97 client=wireguard
+2026-11-12T17:49:53Z vpnd[311]: session=s1a292 user=qtanaka event=disconnect bytes_in=499546049
+2026-11-12T17:51:15Z vpnd[331]: session=s1a3f7 user=svc-ci event=disconnect bytes_in=988853257
+2026-11-12T17:51:15Z vpnd[331]: session=s1a3f7 user=svc-ci event=disconnect bytes_in=988853257
+2026-11-12T17:59:40Z vpnd[327]: session=s1a24c user=ksato event=connect ip=10.8.0.70 client=openvpn
+2026-11-12T18:00:00Z vpnd[301]: status pool_free=127 handshakes_ok
+2026-11-12T18:05:00Z vpnd[312]: session=s1a3e2 user=svc-backup event=connect ip=10.8.1.156 client=openvpn
+2026-11-12T18:21:19Z vpnd[323]: session=s1a413 user=svc-ci event=disconnect bytes_in=534228024
+2026-11-12T18:30:00Z vpnd[301]: status pool_free=106 handshakes_ok
+2026-11-12T18:47:12Z vpnd[337]: session=s1a245 user=jrossi event=disconnect bytes_in=747542812
+2026-11-12T18:52:24Z vpnd[319]: session=s1a25a user=lweber event=timeout idle_s=2342
+2026-11-12T18:56:23Z vpnd[307]: session=s1a1ce user=bkaur event=disconnect bytes_in=673529121
+2026-11-12T19:00:00Z vpnd[301]: status pool_free=118 handshakes_ok
+2026-11-12T19:03:00Z vpnd[336]: session=s1a3e2 user=svc-backup event=disconnect bytes_in=236497992
+2026-11-12T19:29:53Z vpnd[316]: session=s1a2ed user=vmoreau event=disconnect bytes_in=785169384
+2026-11-12T19:30:00Z vpnd[301]: status pool_free=179 handshakes_ok
+2026-11-12T20:00:00Z vpnd[301]: status pool_free=188 handshakes_ok
+2026-11-12T20:05:00Z vpnd[303]: session=s1a3e9 user=svc-backup event=connect ip=10.8.1.94 client=openvpn
+2026-11-12T20:13:18Z vpnd[332]: session=s1a27d user=nyilmaz event=timeout idle_s=3472
+2026-11-12T20:30:00Z vpnd[301]: status pool_free=131 handshakes_ok
+2026-11-12T20:54:00Z vpnd[333]: session=s1a3e9 user=svc-backup event=disconnect bytes_in=766958889
+2026-11-12T21:00:00Z vpnd[301]: status pool_free=174 handshakes_ok
+2026-11-12T21:08:08Z vpnd[329]: session=s1a21b user=hjansen event=disconnect bytes_in=112833367
+2026-11-12T21:08:08Z vpnd[325]: session=s1a222 user=hjansen event=connect ip=10.8.2.82 client=wireguard
+2026-11-12T21:30:00Z vpnd[301]: status pool_free=180 handshakes_ok
+2026-11-12T21:35:17Z vpnd[314]: session=s1a2b5 user=sabara event=disconnect bytes_in=94114075
+2026-11-12T22:00:00Z vpnd[301]: status pool_free=136 handshakes_ok
+2026-11-12T22:05:00Z vpnd[307]: session=s1a3f0 user=svc-backup event=connect ip=10.8.0.11 client=wireguard
+2026-11-12T22:26:40Z vpnd[309]: session=s1a24c user=ksato event=disconnect bytes_in=594062050
+2026-11-12T22:30:00Z vpnd[301]: status pool_free=101 handshakes_ok
+2026-11-12T22:30:00Z vpnd[301]: status pool_free=101 handshakes_ok
+2026-11-12T23:00:00Z vpnd[301]: status pool_free=113 handshakes_ok
+2026-11-12T23:02:00Z vpnd[332]: session=s1a3f0 user=svc-backup event=disconnect bytes_in=533579975
+2026-11-12T23:30:00Z vpnd[301]: status pool_free=118 handshakes_ok

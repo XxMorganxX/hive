@@ -1,0 +1,508 @@
+{"ts": 1790553600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790554053, "probe": "eu-west", "target": "api", "event": "down", "detail": "tls_handshake_failed"}
+{"ts": 1790555172, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1790560800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790568000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790575200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790582400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790589600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790596800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790604000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790611200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790618400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790625600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790632800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790640000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790647200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790654400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790661600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790668800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790676000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790683200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790690400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790691031, "probe": "eu-west", "target": "api", "event": "down", "detail": "tls_handshake_failed"}
+{"ts": 1790692637, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1790697600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790704800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790712000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790719200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790726400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790733600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790740800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790748000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790755200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790762400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790769600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790776800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790784000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790791200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790798400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790805600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790811802, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 503"}
+{"ts": 1790812800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790814880, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1790820000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790827200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790834400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790841600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790848800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790856000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790863200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790870400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790877600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790884800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790892000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790899200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790906400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790910315, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 502"}
+{"ts": 1790911316, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1790913600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790920800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790928000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790935200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790942400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790949600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790956800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790964000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790971200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790978400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790985600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1790992800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791000000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791007200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791014400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791021600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791028800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791036000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791043200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791050400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791057600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791064800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791072000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791079200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791086400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791093600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791100800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791108000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791114363, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 503"}
+{"ts": 1791115200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791116788, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1791122400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791129600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791136800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791144000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791151200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791158400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791165600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791172800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791180000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791187200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791194400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791201600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791208800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791216000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791223200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791230400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791237600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791244800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791252000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791259200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791266400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791273600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791280800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791288000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791295200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791302400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791309600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791309732, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 503"}
+{"ts": 1791311208, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1791314423, "probe": "eu-west", "target": "api", "event": "down", "detail": "timeout"}
+{"ts": 1791314988, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1791316800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791324000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791331200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791338400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791345600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791349472, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 500"}
+{"ts": 1791350721, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1791352800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791360000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791367200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791374400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791381600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791388800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791396000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791403200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791410400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791417600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791424800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791432000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791439200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791446400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791448876, "probe": "eu-west", "target": "api", "event": "down", "detail": "tls_handshake_failed"}
+{"ts": 1791449117, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1791453600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791460800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791468000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791475200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791482400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791489294, "probe": "eu-west", "target": "api", "event": "down", "detail": "tls_handshake_failed"}
+{"ts": 1791489600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791489872, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1791496800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791504000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791511200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791513426, "probe": "eu-west", "target": "web", "event": "down", "detail": "timeout"}
+{"ts": 1791516226, "probe": "eu-west", "target": "web", "event": "up"}
+{"ts": 1791518400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791525600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791532800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791532949, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 502"}
+{"ts": 1791537080, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1791540000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791547200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791554400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791561600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791568800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791576000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791583200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791590400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791597600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791604800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791612000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791619200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791626400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791633600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791640800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791648000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791655200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791662400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791669600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791676800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791684000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791691200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791698400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791705600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791712800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791720000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791727200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791734400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791741600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791748800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791756000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791756951, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 500"}
+{"ts": 1791758353, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1791763200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791770400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791777600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791784800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791792000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791799200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791806400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791813600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791820800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791828000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791832674, "probe": "eu-west", "target": "web", "event": "down", "detail": "HTTP 500"}
+{"ts": 1791835200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791835371, "probe": "eu-west", "target": "web", "event": "up"}
+{"ts": 1791842400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791849600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791856800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791856944, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 500"}
+{"ts": 1791859600, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1791864000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791871200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791878400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791885600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791892800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791900000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791907200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791914400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791921600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791928800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791936000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791943200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791950400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791957600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791964800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791972000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791979200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791986400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1791993600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792000800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792008000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792015200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792022400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792029600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792036800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792044000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792051200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792058400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792065600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792072800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792080000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792087200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792094400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792101600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792108800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792116000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792123200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792130400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792137600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792144800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792152000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792159200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792166400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792168402, "probe": "eu-west", "target": "api", "event": "down", "detail": "timeout"}
+{"ts": 1792169178, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792173600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792180800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792188000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792195200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792202400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792209600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792216800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792224000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792231200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792238400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792242570, "probe": "eu-west", "target": "web", "event": "down", "detail": "HTTP 503"}
+{"ts": 1792244866, "probe": "eu-west", "target": "web", "event": "up"}
+{"ts": 1792245600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792252800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792260000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792267200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792274400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792281600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792288035, "probe": "eu-west", "target": "api", "event": "down", "detail": "timeout"}
+{"ts": 1792288800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792289307, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792296000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792303200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792310400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792317600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792324800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792332000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792339200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792346400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792353600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792360800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792368000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792375200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792382102, "probe": "eu-west", "target": "api", "event": "down", "detail": "tls_handshake_failed"}
+{"ts": 1792382400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792383596, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792386483, "probe": "eu-west", "target": "api", "event": "down", "detail": "timeout"}
+{"ts": 1792388654, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792389600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792396800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792404000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792411200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792418400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792425600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792432800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792433256, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 500"}
+{"ts": 1792434292, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792440000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792447200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792454400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792461600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792468800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792476000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792483200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792484637, "probe": "eu-west", "target": "api", "event": "down", "detail": "timeout"}
+{"ts": 1792485850, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792490400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792492115, "probe": "eu-west", "target": "api", "event": "down", "detail": "tls_handshake_failed"}
+{"ts": 1792492950, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792497600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792504800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792512000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792519200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792526400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792533600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792540800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792548000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792555200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792562400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792569600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792576800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792584000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792590938, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 502"}
+{"ts": 1792591200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792592340, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792595561, "probe": "eu-west", "target": "web", "event": "down", "detail": "tls_handshake_failed"}
+{"ts": 1792596745, "probe": "eu-west", "target": "web", "event": "up"}
+{"ts": 1792598400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792605600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792612800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792620000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792627200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792634400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792641600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792648800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792656000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792663200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792670400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792677600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792684800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792692000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792699200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792706400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792713600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792720800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792728000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792735200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792742400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792749600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792756800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792764000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792771200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792778400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792785600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792792800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792798175, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 500"}
+{"ts": 1792798533, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792800000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792805318, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 502"}
+{"ts": 1792807200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792809342, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1792814400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792821600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792828800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792836000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792843200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792850400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792857600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792864800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792872000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792879200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792886400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792893600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792900800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792908000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792915200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792922400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792929600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792936800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792944000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792951200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792958400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792965600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792972800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792980000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792987200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1792994400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793001600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793007926, "probe": "eu-west", "target": "api", "event": "down", "detail": "timeout"}
+{"ts": 1793008800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793009514, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1793016000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793023200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793030400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793037600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793044800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793052000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793059200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793066400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793073600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793080800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793088000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793095200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793102400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793109600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793116800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793124000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793131200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793138400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793145600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793152800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793160000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793167200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793167677, "probe": "eu-west", "target": "web", "event": "down", "detail": "timeout"}
+{"ts": 1793170416, "probe": "eu-west", "target": "web", "event": "up"}
+{"ts": 1793174400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793176935, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 503"}
+{"ts": 1793178355, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1793181600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793188800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793190297, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 503"}
+{"ts": 1793191185, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1793196000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793203200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793210400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793217600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793217853, "probe": "eu-west", "target": "api", "event": "down", "detail": "timeout"}
+{"ts": 1793218552, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1793224800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793232000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793239200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793246400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793253600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793260800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793268000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793273614, "probe": "eu-west", "target": "web", "event": "down", "detail": "tls_handshake_failed"}
+{"ts": 1793275200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793276397, "probe": "eu-west", "target": "web", "event": "up"}
+{"ts": 1793282400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793284051, "probe": "eu-west", "target": "web", "event": "down", "detail": "timeout"}
+{"ts": 1793286574, "probe": "eu-west", "target": "web", "event": "up"}
+{"ts": 1793289600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793296800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793304000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793311200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793318400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793325600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793332800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793340000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793347200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793354400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793360734, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 503"}
+{"ts": 1793361600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793362152, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1793368800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793376000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793383200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793390400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793397600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793404800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793412000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793419200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793426400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793433600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793440800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793448000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793455200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793462400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793469600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793476800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793484000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793489361, "probe": "eu-west", "target": "api", "event": "down", "detail": "HTTP 502"}
+{"ts": 1793491200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793492726, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1793498400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793505600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793512800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793520000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793527200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793534400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793541600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793548142, "probe": "eu-west", "target": "web", "event": "down", "detail": "timeout"}
+{"ts": 1793548800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793550947, "probe": "eu-west", "target": "web", "event": "up"}
+{"ts": 1793556000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793563200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793570400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793577600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793584800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793592000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793599200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793602687, "probe": "eu-west", "target": "api", "event": "down", "detail": "tls_handshake_failed"}
+{"ts": 1793604505, "probe": "eu-west", "target": "api", "event": "up"}
+{"ts": 1793606400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793613600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793620800, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793628000, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793635200, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793642400, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793649600, "probe": "eu-west", "event": "heartbeat"}
+{"ts": 1793656800, "probe": "eu-west", "event": "heartbeat"}

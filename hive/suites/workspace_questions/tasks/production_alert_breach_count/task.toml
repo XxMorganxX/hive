@@ -1,0 +1,12 @@
+id = "production_alert_breach_count"
+split = "search"
+difficulty = "hard"
+theme = "config"
+question = """
+How many threshold breaches did the production hosts have in the metric samples, judged against \
+each host's effective alert thresholds? Leave out samples from hosts in any other environment. \
+Count every metric value that breaches its threshold as one breach, so one sample row can \
+contribute several.
+"""
+answers = ["83"]
+numeric = true

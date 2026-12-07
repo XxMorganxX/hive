@@ -1,0 +1,617 @@
+[
+  {
+    "args": [
+      [
+        95,
+        83,
+        77,
+        64,
+        52,
+        88,
+        71
+      ],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      60
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 1,
+        "B": 2,
+        "C": 2,
+        "D": 1
+      },
+      "unbanded": 1,
+      "passed": 6,
+      "students": 7
+    }
+  },
+  {
+    "args": [
+      [
+        90,
+        80,
+        70,
+        60,
+        59
+      ],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      60
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "unbanded": 1,
+      "passed": 4,
+      "students": 5
+    }
+  },
+  {
+    "args": [
+      [
+        100,
+        100,
+        89,
+        79,
+        69
+      ],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      50
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 2,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "unbanded": 0,
+      "passed": 5,
+      "students": 5
+    }
+  },
+  {
+    "args": [
+      [],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      60
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "unbanded": 0,
+      "passed": 0,
+      "students": 0
+    }
+  },
+  {
+    "args": [
+      [
+        72,
+        72,
+        72,
+        70,
+        70,
+        85
+      ],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      72
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 0,
+        "B": 1,
+        "C": 5,
+        "D": 0
+      },
+      "unbanded": 0,
+      "passed": 4,
+      "students": 6
+    }
+  },
+  {
+    "args": [
+      [
+        91,
+        81,
+        71,
+        61,
+        51,
+        41
+      ],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      45
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "unbanded": 2,
+      "passed": 5,
+      "students": 6
+    }
+  },
+  {
+    "args": [
+      [
+        84.5,
+        85,
+        64.5,
+        65,
+        49.5,
+        50
+      ],
+      [
+        {
+          "name": "distinction",
+          "low": 85,
+          "high": 100
+        },
+        {
+          "name": "merit",
+          "low": 65,
+          "high": 84.5
+        },
+        {
+          "name": "pass",
+          "low": 50,
+          "high": 64.5
+        }
+      ],
+      50
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "distinction": 1,
+        "merit": 2,
+        "pass": 2
+      },
+      "unbanded": 1,
+      "passed": 5,
+      "students": 6
+    }
+  },
+  {
+    "args": [
+      [
+        66,
+        73.5,
+        91,
+        58,
+        84.6,
+        64.6,
+        100
+      ],
+      [
+        {
+          "name": "distinction",
+          "low": 85,
+          "high": 100
+        },
+        {
+          "name": "merit",
+          "low": 65,
+          "high": 84.5
+        },
+        {
+          "name": "pass",
+          "low": 50,
+          "high": 64.5
+        }
+      ],
+      60
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "distinction": 2,
+        "merit": 2,
+        "pass": 1
+      },
+      "unbanded": 2,
+      "passed": 6,
+      "students": 7
+    }
+  },
+  {
+    "args": [
+      [
+        60,
+        60,
+        60,
+        60
+      ],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      61
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 4
+      },
+      "unbanded": 0,
+      "passed": 0,
+      "students": 4
+    }
+  },
+  {
+    "args": [
+      [
+        12,
+        99,
+        45,
+        88,
+        76,
+        63,
+        81,
+        90,
+        70,
+        69,
+        59,
+        95
+      ],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      70
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 3,
+        "B": 2,
+        "C": 2,
+        "D": 2
+      },
+      "unbanded": 3,
+      "passed": 7,
+      "students": 12
+    }
+  },
+  {
+    "args": [
+      [
+        55,
+        62,
+        68,
+        71,
+        79.5,
+        83
+      ],
+      [
+        {
+          "name": "low",
+          "low": 0,
+          "high": 59
+        },
+        {
+          "name": "high",
+          "low": 60,
+          "high": 100
+        }
+      ],
+      59.5
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "low": 1,
+        "high": 5
+      },
+      "unbanded": 0,
+      "passed": 5,
+      "students": 6
+    }
+  },
+  {
+    "args": [
+      [
+        0,
+        0,
+        100
+      ],
+      [
+        {
+          "name": "zero",
+          "low": 0,
+          "high": 0
+        },
+        {
+          "name": "top",
+          "low": 100,
+          "high": 100
+        }
+      ],
+      0
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "zero": 2,
+        "top": 1
+      },
+      "unbanded": 0,
+      "passed": 3,
+      "students": 3
+    }
+  },
+  {
+    "args": [
+      [
+        33,
+        47,
+        51,
+        68,
+        77,
+        82,
+        94
+      ],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      100
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "unbanded": 3,
+      "passed": 0,
+      "students": 7
+    }
+  },
+  {
+    "args": [
+      [
+        89.9,
+        79.9,
+        69.9,
+        59.9
+      ],
+      [
+        {
+          "name": "A",
+          "low": 90,
+          "high": 100
+        },
+        {
+          "name": "B",
+          "low": 80,
+          "high": 89
+        },
+        {
+          "name": "C",
+          "low": 70,
+          "high": 79
+        },
+        {
+          "name": "D",
+          "low": 60,
+          "high": 69
+        }
+      ],
+      59.95
+    ],
+    "kwargs": {},
+    "expected": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "unbanded": 4,
+      "passed": 3,
+      "students": 4
+    }
+  }
+]

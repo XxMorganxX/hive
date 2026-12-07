@@ -1,0 +1,10 @@
+id = "warehouse_stock_value"
+split = "heldout"
+difficulty = "easy"
+theme = "finance"
+question = """
+What is the total value of all units on hand in the Rotterdam warehouse, valued the way the inventory \
+notes say stock is valued? Give it in US dollars, rounded to two decimal places.
+"""
+answers = ["1501446.36"]
+numeric = true

@@ -1,0 +1,11 @@
+id = "refund_rate_product_line"
+split = "validation"
+difficulty = "hard"
+theme = "finance"
+question = """
+Using the method in the returns analysis notes, what was the refund rate of the Outdoor product line \
+for orders placed in Q3 2026? Give it as a percentage rounded to two decimal places, without the \
+percent sign.
+"""
+answers = ["14.46"]
+numeric = true
