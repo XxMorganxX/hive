@@ -604,7 +604,7 @@ def test_the_plan_json_carries_everything_the_runtime_reads(tmp_path):
     assert agent.team.to_json() == agent.team.to_json()  # stable: sorted keys
 
 
-def test_the_stub_runtime_imports_only_node_builtins():
+def test_the_runtime_imports_only_node_builtins():
     """hive-team.ts runs inside the trial with no node_modules of its own (§3 Runtime)."""
     source = TEAM_RUNTIME.read_text(encoding="utf-8")
     specifiers = re.findall(r"""(?:from\s+|import\s*\(\s*|require\s*\(\s*)["']([^"']+)["']""", source)

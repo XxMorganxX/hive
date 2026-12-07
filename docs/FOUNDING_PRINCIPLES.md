@@ -231,7 +231,7 @@ Each principle has a rule and the reason for it. The reasons come from the Meta-
 4. It runs headless (`--mode json`, `--mode rpc`) and records per-message tokens and cost in its session files.
 
 **Pi's costs, and how we handle them:**
-- **Multi-agent is DIY.** That's acceptable, because topology is the research variable and we want to own it. We start from the reference subagent extension and make it keep child traces.
+- **Multi-agent is DIY.** That's acceptable, because topology is the research variable and we want to own it. HIVE ships its own team runtime (`hive/agents/pi/team/hive-team.ts`, read-only to candidates) instead of the reference subagent extension: it starts each helper as a separate `pi` process on the parent's binary and the locked model, keeps every child's session, and enforces the `team.toml` limits (§5.5).
 - **Churn:** pin one exact version for the semester.
 - **Untyped extension edits:** run `tsc --noEmit` and a real load check before every scored run.
 
@@ -621,7 +621,7 @@ Each item is documented behavior of the tools or a standard failure mode of eval
 
 - [ ] Exit codes don't mean success. **Count completed trials.** Pi `--mode json` doesn't signal failure through its exit code, so **parse `stopReason`**.
 - [ ] Pi silently skips project `.pi/` resources in headless mode. **Install into `PI_CODING_AGENT_DIR` and check `load_report.json`.**
-- [ ] Pi's reference subagent extension runs children with `--no-session`. **Turn on child sessions and link them in ATIF.**
+- [ ] Pi's reference subagent extension runs children with `--no-session`. **HIVE's team runtime never passes it: each child's session goes to `<trace>/children/<id>/`, linked to its parent by `team/log-*.jsonl` and a `hive_team` session entry; ATIF linking is still to come.**
 - [ ] Pi's global `settings.json` and `models.json`, and its runtime catalog refresh, can change behavior and cost numbers. **The adapter runs Pi against a per-run agent dir with locked settings and a gateway-only `models.json`, plus `--offline`.**
 - [ ] Extension TypeScript isn't typechecked when it loads. **Run `tsc --noEmit` and a real load check in `validate`.**
 - [ ] Harbor forces an old Pi (0.85.1) when MCP servers are configured. **Avoid MCP in harness specs, or override the pin.**
