@@ -522,13 +522,19 @@ Modeled on the Meta-Harness paper's proposer filesystem: every candidate's files
 
 ```
 experience/<experiment>/<run-id>/
-  run_meta.json                        # config snapshot, git commit + dirty flag, stop reason, spend (written in finally)
-  candidates/<id>/                     # snapshot of every evaluated candidate, with lineage.json
+  run_meta.json                        # config snapshot, git commit + dirty flag, process, stop reason, spend;
+                                       # rewritten live (spent_usd, updated_at, generation_times) and in finally
+  events.jsonl                         # append-only {ts, kind, generation, ...} per step, for live viewers
+  candidates/<id>/                     # snapshot of every evaluated candidate, with lineage.json and, for a
+                                       # child, diff_vs_parent.patch (neither is part of the id)
   evals/gen-000/report.json            # the seed on search (EvalReport)
   evals/gen-<NNN>/trials/<task>/<n>/   # workdir/ + trace/ for each trial of generation NNN's child
                                        # (gen-<NNN>-<scope>/ per scope with [overseer] scopes)
   heldout/seed/, heldout/final/        # scored once at the end; NEVER copied into an overseer workspace
-  overseer/gen-<NNN>/                  # archived overseer workspace + proposal.json (gen-<NNN>-<scope>/ likewise)
+  overseer/gen-<NNN>/                  # archived overseer workspace + proposal.json (with the session's id,
+                                       # duration, turns and token usage) + transcript.jsonl or transcript.MISSING
+                                       # (gen-<NNN>-<scope>/ likewise)
+  crosssuite/<suite>/                  # `hive eval --suite <suite> --into <run>`: another suite's report
   generations.jsonl                    # one row per proposal: one per generation without scopes
   summary.json
 ```

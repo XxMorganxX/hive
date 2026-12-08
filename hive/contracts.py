@@ -414,11 +414,32 @@ class OverseerBrief:
 
 
 @dataclass(frozen=True)
+class OverseerSession:
+    """What an overseer's own model session reported, for the run record; never used to decide.
+
+    Every field is optional because what a session reports depends on the overseer. `usage`
+    holds whichever of these numbers the session gave: input_tokens, output_tokens,
+    cache_creation_input_tokens, cache_read_input_tokens, num_turns, duration_ms,
+    duration_api_ms, total_cost_usd. `transcript` is the session's transcript file, which
+    the loop copies into the run; when there is none, `transcript_missing_reason` says why.
+    """
+
+    session_id: str | None = None
+    duration_s: float | None = None
+    num_turns: int | None = None
+    usage: Mapping[str, Any] = field(default_factory=dict)
+    transcript: Path | None = None
+    transcript_missing_reason: str | None = None
+
+
+@dataclass(frozen=True)
 class Proposal:
     candidate_dir: Path | None  # None when the overseer produced nothing usable
     rationale: str
     cost_usd: float = 0.0
     error: str | None = None
+    # The session behind the proposal, when the overseer runs one (None: it does not, e.g. null).
+    session: OverseerSession | None = None
 
 
 @runtime_checkable

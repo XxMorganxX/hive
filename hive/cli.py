@@ -2,6 +2,7 @@
 
     hive run CONFIG [--run-id ID] [--output-dir DIR]
     hive eval CONFIG [--candidate DIR] [--split SPLIT] [--trials K] [--output-dir DIR]
+              [--suite NAME [--into RUN_DIR]]
     hive noise CONFIG --runs N [--trials K] [--output-dir DIR]
     hive validate CANDIDATE_DIR
 
@@ -23,6 +24,11 @@ would pass the config's `max_usd` and records the runs that fit, unless fewer th
 finished, which is a user error. `run` warns, without failing, when no noise record backs the
 margin.
 
+`eval --suite NAME` scores on another suite than the config's, keeping everything else (model,
+trials, backend); the config's suite settings apply only when NAME is its own suite. With
+`--into RUN_DIR` the evaluation is filed in that run as RUN_DIR/crosssuite/NAME/ (report.json,
+execution.json, trials/), so a final harness's cross-suite held-out score stays with its run.
+
 All three run trials where `[execution] backend` says (hive/sandbox): `eval` writes the backend's
 record to execution.json next to report.json, `noise` puts it in noise.json, and all three print
 it. Docker being unavailable or an image missing is a user error, reported before anything runs.
@@ -35,6 +41,7 @@ import dataclasses
 import datetime
 import json
 import logging
+import re
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -45,8 +52,10 @@ from hive.config import ConfigError, ExperimentConfig, load_experiment
 from hive.contracts import SPLITS
 from hive.evaluate import REPORT_FILE, EvalReport, EvaluationError, evaluate
 from hive.loop import (
+    CROSSSUITE_DIR,
     LOGGER,
     RUN_ID_FORMAT,
+    RUN_META_FILE,
     STOPPED_BUDGET,
     STOPPED_COMPLETED,
     ExperimentSummary,
@@ -125,6 +134,8 @@ def _build_parser() -> argparse.ArgumentParser:
     eval_.add_argument("--split", choices=SPLITS, default="search", help="split to score (default: search)")
     eval_.add_argument("--trials", type=int, help="trials per task (default: the config's trials_per_task)")
     eval_.add_argument("--output-dir", type=Path, help="override the config's output_dir")
+    eval_.add_argument("--suite", help="score on this suite instead of the config's (cross-suite evaluation)")
+    eval_.add_argument("--into", type=Path, help="a run directory: write to RUN_DIR/crosssuite/SUITE/ (needs --suite)")
     eval_.set_defaults(handler=_eval_command)
 
     noise = commands.add_parser("noise", help="measure the noise floor: score the unchanged seed N times on search")
@@ -211,10 +222,15 @@ def _format_statuses(summary: ExperimentSummary) -> str:
 
 def _eval_command(args: argparse.Namespace) -> int:
     config = _load_config(args)
+    if args.suite is not None and args.suite != config.suite_name:
+        # Another suite's settings are not this config's to give; it runs with its defaults.
+        config = dataclasses.replace(config, suite_name=args.suite, suite_settings={})
+    out_dir = config.output_dir / config.name / f"{EVAL_DIR_PREFIX}{_timestamp()}"
+    if args.into is not None:
+        out_dir = _crosssuite_dir(args.into, args.suite)
     candidate, adapter, suite, key = _prepare_evaluation(
         config, args.candidate if args.candidate is not None else config.seed_candidate
     )
-    out_dir = config.output_dir / config.name / f"{EVAL_DIR_PREFIX}{_timestamp()}"
     if out_dir.exists():
         raise EvaluationError(f"{out_dir} already exists; wait a second and run again")
     with model_gateway(config, key) as gateway, open_backend(config.execution_backend, gateway) as sandbox:
@@ -239,6 +255,18 @@ def _eval_command(args: argparse.Namespace) -> int:
     if report.n_trials_with_denied_egress:
         print(f"denied egress: {report.n_trials_with_denied_egress} trial(s), {report.egress_denied_attempts} attempt(s)")
     return EXIT_OK
+
+
+def _crosssuite_dir(run_dir: Path, suite_name: str | None) -> Path:
+    """RUN_DIR/crosssuite/SUITE for `eval --into`, after checking RUN_DIR is a run's directory."""
+    if suite_name is None:
+        raise EvaluationError("--into needs --suite: the evaluation is filed under crosssuite/<suite>/")
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", suite_name) or suite_name in (".", ".."):
+        raise EvaluationError(f"--suite {suite_name!r} is not a suite name")
+    run_dir = run_dir.expanduser().resolve()
+    if not (run_dir / RUN_META_FILE).is_file():
+        raise EvaluationError(f"--into {run_dir} is not a run directory (it has no {RUN_META_FILE})")
+    return run_dir / CROSSSUITE_DIR / suite_name
 
 
 def _prepare_evaluation(config: ExperimentConfig, candidate_path: Path) -> tuple[Candidate, Any, Any, str | None]:

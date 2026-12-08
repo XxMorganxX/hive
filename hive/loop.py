@@ -64,18 +64,32 @@ Run directory, `<output_dir>/<experiment name>/<run id>/`:
 
     run_meta.json              config snapshot, versions, git commit, times, stop reason or
                                error, spend, and the process (pid, hostname) so a viewer can tell
-                               a killed run from a live one; written at the start and again in a
-                               finally block
-    candidates/<id>/           snapshot of every evaluated candidate, with lineage.json
+                               a killed run from a live one; written at the start, rewritten after
+                               every evaluation, proposal and generation boundary (spent_usd,
+                               updated_at, generation_times [{generation, started_at, ended_at}]),
+                               and again in a finally block; every JSON record is written through a
+                               temp file and a rename, so it is never read half-written
+    events.jsonl               append-only log, one JSON object per line {ts, kind, generation, ...}:
+                               run_start, generation_start, proposal_done, eval_start, eval_done,
+                               decision, heldout_done, run_end, or error
+    candidates/<id>/           snapshot of every evaluated candidate, with lineage.json and, for a
+                               child, diff_vs_parent.patch (unified diff of its content files
+                               against its parent; neither file is part of the candidate's id)
     evals/gen-000/             the seed on search: report.json + trials/<task>/<n>/
     evals/gen-<NNN>/           the child evaluated in generation NNN (absent when not evaluated);
                                gen-<NNN>-<scope>/ per scope when [overseer] scopes is set
-    overseer/gen-<NNN>/        workspace/ (copy of the overseer's workspace) + proposal.json;
+    overseer/gen-<NNN>/        workspace/ (copy of the overseer's workspace) + proposal.json (with
+                               the overseer session's id, duration, turns and token usage when it
+                               reports one) + transcript.jsonl (the session's transcript), or
+                               transcript.MISSING saying why there is none;
                                gen-<NNN>-<scope>/ per scope, likewise
     heldout/seed/              the seed on held-out
     heldout/final/             the final incumbent on held-out (absent when it is the seed)
+    crosssuite/<suite>/        another suite's evaluation of a candidate, written later by
+                               `hive eval --suite <suite> --into <run dir>`: report.json,
+                               execution.json, trials/
     generations.jsonl          one row per proposal (one per generation without scopes), appended
-                               when its generation ends
+                               when its generation ends, with the generation's start and end times
     summary.json               the ExperimentSummary
 
 Evaluations are stored per generation, not per candidate id as §6.1 sketches, because
@@ -105,7 +119,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from hive.candidate import Candidate, CandidateError, content_files, content_hash
+from hive.candidate import DIFF_VS_PARENT, Candidate, CandidateError, content_files, content_hash
 from hive.config import ExperimentConfig, snapshot
 from hive.contracts import (
     SPLITS,
@@ -135,10 +149,14 @@ RUN_META_FILE = "run_meta.json"
 GENERATIONS_FILE = "generations.jsonl"
 SUMMARY_FILE = "summary.json"
 PROPOSAL_FILE = "proposal.json"
+EVENTS_FILE = "events.jsonl"
+TRANSCRIPT_FILE = "transcript.jsonl"
+TRANSCRIPT_MISSING_FILE = "transcript.MISSING"
 CANDIDATES_DIR = "candidates"
 EVALS_DIR = "evals"
 OVERSEER_DIR = "overseer"
 HELDOUT_DIR = "heldout"
+CROSSSUITE_DIR = "crosssuite"  # written by `hive eval --suite S --into RUN_DIR`, never by the loop
 WORKSPACE_DIR = "workspace"
 # Written into the brief's evidence dir when some trial files could not be copied. The space
 # keeps it from colliding with a task directory: safe_task_dirname never produces one.
@@ -330,7 +348,6 @@ def _run(config: ExperimentConfig, run_id: str, run_dir: Path, suite: Suite, ove
          sandbox: DockerBackend | None = None) -> ExperimentSummary:  # fmt: skip
     run_dir.mkdir(parents=True)
 
-    experiment = _Experiment(config, run_dir, suite, overseer, adapter, gateway, sandbox)
     meta: dict[str, Any] = {
         "run_id": run_id,
         "config": snapshot(config),
@@ -352,15 +369,23 @@ def _run(config: ExperimentConfig, run_id: str, run_dir: Path, suite: Suite, ove
         # A SIGKILLed run never reaches the finally block below, so ended_at stays null; the pid
         # and host let a viewer on the same machine check whether the run is still alive.
         "process": {"pid": os.getpid(), "hostname": socket.gethostname()},
+        # Rewritten as the run goes (with spent_usd), so a viewer sees progress before the end.
+        "updated_at": None,
+        "generation_times": [],
     }
+    experiment = _Experiment(config, run_dir, suite, overseer, adapter, gateway, sandbox, meta=meta)
     # Written now as well as at the end, so even a killed process leaves a record (P13).
     _write_json(run_dir / RUN_META_FILE, meta)
+    experiment.event("run_start", None, run_id=run_id, seed_id=seed.id, arm=config.arm)
     try:
         summary = experiment.run(seed)
         meta["stopped_reason"] = summary.stopped_reason
+        experiment.event("run_end", None, stopped_reason=summary.stopped_reason, final_id=summary.final_id,
+                         spent_usd=experiment.spent_usd)  # fmt: skip
         return summary
     except BaseException as error:
         meta["error"] = repr(error)
+        experiment.event("error", None, error=repr(error), spent_usd=experiment.spent_usd)
         raise
     finally:
         meta["ended_at"] = _utc_now().isoformat()
@@ -373,8 +398,10 @@ class _Experiment:
     """The mutable state of one run: the incumbent, the spend and what has been evaluated."""
 
     def __init__(self, config: ExperimentConfig, run_dir: Path, suite: Suite, overseer: Overseer, adapter: AgentAdapter,
-                 gateway: ModelGateway | None = None, sandbox: DockerBackend | None = None):  # fmt: skip
+                 gateway: ModelGateway | None = None, sandbox: DockerBackend | None = None,
+                 meta: dict[str, Any] | None = None):  # fmt: skip
         self.config = config
+        self.meta = meta  # run_meta.json's contents, rewritten by checkpoint() as the run goes
         self.gateway = gateway  # every evaluation's trials go through it (None: scripted provider)
         self.sandbox = sandbox  # every trial runs in its own container (None: on the host)
         self.egress_trials = 0  # trials with denied egress, over every evaluation of the run
@@ -437,6 +464,30 @@ class _Experiment:
         LOGGER.info("done: %s, final %s, spent $%.4f", stopped_reason, incumbent.candidate.id, self.spent_usd)
         return summary
 
+    # --- live records ----------------------------------------------------------------------
+
+    def event(self, kind: str, generation: int | None, **payload: Any) -> None:
+        """Append one line to events.jsonl, closed (so flushed) at once: a viewer reads it live."""
+        line = {"ts": _utc_now().isoformat(), "kind": kind, "generation": generation, **payload}
+        with (self.run_dir / EVENTS_FILE).open("a") as handle:
+            handle.write(json.dumps(line) + "\n")
+
+    def checkpoint(self) -> None:
+        """Rewrite run_meta.json with the spend so far."""
+        if self.meta is None:
+            return
+        self.meta["spent_usd"] = self.spent_usd
+        self.meta["updated_at"] = _utc_now().isoformat()
+        _write_json(self.run_dir / RUN_META_FILE, self.meta)
+
+    def _generation_time(self, generation: int) -> dict[str, Any]:
+        """This generation's {generation, started_at, ended_at} entry in run_meta.json."""
+        assert self.meta is not None
+        times = self.meta["generation_times"]
+        if not times or times[-1]["generation"] != generation:
+            times.append({"generation": generation, "started_at": None, "ended_at": None})
+        return times[-1]
+
     # --- candidates and evaluation -------------------------------------------------------
 
     def _snapshot_seed(self, seed: Candidate) -> Candidate:
@@ -454,6 +505,8 @@ class _Experiment:
         copy = child.copy_to(destination)
         copy.write_lineage(parents=[parent.id], origin=self.overseer.name, rationale=rationale,
                            topology=self._topology(copy))  # fmt: skip
+        # Not content (hive.candidate ignores it), so the snapshot's id is unchanged.
+        (destination / DIFF_VS_PARENT).write_text(_candidate_diff(parent.root, copy.root))
         return copy
 
     def _topology(self, candidate: Candidate) -> dict[str, Any] | None:
@@ -468,8 +521,13 @@ class _Experiment:
     def _fits(self, expected_cost: float) -> bool:
         return self.spent_usd < self.config.max_usd and self.spent_usd + expected_cost <= self.config.max_usd
 
-    def _evaluate(self, candidate: Candidate, split: Split, out_dir: Path) -> EvalReport:
+    def _evaluate(self, candidate: Candidate, split: Split, out_dir: Path, generation: int | None = None,
+                  scope: str | None = None) -> EvalReport:  # fmt: skip
         _verify_intact(candidate)
+        where = out_dir.relative_to(self.run_dir).as_posix() if out_dir.is_relative_to(self.run_dir) else str(out_dir)
+        self.event("eval_start", generation, scope=scope, split=split, candidate_id=candidate.id, eval_dir=where,
+                   n_tasks=len(self.suite.tasks(split)), trials_per_task=self.config.trials_per_task)  # fmt: skip
+        spent_before = self.spent_usd
         report = evaluate(
             candidate,
             self.adapter,
@@ -487,6 +545,10 @@ class _Experiment:
         )
         self.egress_trials += report.n_trials_with_denied_egress
         self.egress_attempts += report.egress_denied_attempts
+        self.event("eval_done", generation, scope=scope, split=split, candidate_id=candidate.id, eval_dir=where,
+                   selection_score=report.selection_score, measured_mean=report.measured_mean,
+                   n_trials=report.n_trials, cost_usd=self.spent_usd - spent_before)  # fmt: skip
+        self.checkpoint()
         return report
 
     def _execution_summary(self) -> dict[str, Any]:
@@ -498,9 +560,10 @@ class _Experiment:
     def _record_trial_cost(self, cost_usd: float) -> None:
         self.spent_usd += cost_usd
 
-    def _evaluate_search(self, candidate: Candidate, generation: int, name: str | None = None) -> _Evaluated:
+    def _evaluate_search(self, candidate: Candidate, generation: int, name: str | None = None,
+                         scope: str | None = None) -> _Evaluated:  # fmt: skip
         eval_dir = self.run_dir / EVALS_DIR / (name or _generation_dirname(generation))
-        report = self._evaluate(candidate, "search", eval_dir)
+        report = self._evaluate(candidate, "search", eval_dir, generation, scope)
         evaluated = _Evaluated(candidate=candidate, report=report, eval_dir=eval_dir, generation=generation)
         self.evaluated[candidate.id] = evaluated
         return evaluated
@@ -517,6 +580,11 @@ class _Experiment:
         identical child is scored once (P4), and the best eligible child is promoted (P9).
         """
         scopes: list[str | None] = list(self.config.scopes) or [None]
+        if self.meta is not None:
+            self._generation_time(generation)["started_at"] = _utc_now().isoformat()
+            self.checkpoint()
+        self.event("generation_start", generation, incumbent_id=incumbent.candidate.id,
+                   incumbent_score=incumbent.report.selection_score, scopes=[scope for scope in scopes if scope])  # fmt: skip
         affordable = self._evaluations_that_fit(len(scopes))
         proposed: list[_Proposed] = []
         first_by_id: dict[str, _Proposed] = {}  # child id -> the first proposal of it to be evaluated
@@ -545,7 +613,7 @@ class _Experiment:
                 continue
             snapshot_candidate = self._snapshot_child(entry.child, incumbent.candidate, entry.rationale)
             spent_before = self.spent_usd
-            evaluated = self._evaluate_search(snapshot_candidate, generation, entry.name)
+            evaluated = self._evaluate_search(snapshot_candidate, generation, entry.name, entry.scope)
             decision = decide(evaluated.report, incumbent.report, seed.report, self.config.promotion_margin)
             row.update(
                 child_selection_score=evaluated.report.selection_score,
@@ -556,6 +624,11 @@ class _Experiment:
             contenders.append((entry, evaluated, decision))
 
         next_incumbent = self._promote(contenders, incumbent)
+        started_at = ended_at = None
+        if self.meta is not None:
+            times = self._generation_time(generation)
+            times["ended_at"] = _utc_now().isoformat()
+            started_at, ended_at = times["started_at"], times["ended_at"]
         for entry in proposed:
             twin = entry.twin
             if twin is not None and twin.row["child_selection_score"] is not None:
@@ -564,12 +637,18 @@ class _Experiment:
             elif twin is not None:
                 entry.row["reason"] += f"; the {twin.label} proposal was not evaluated either ({twin.row['status']})"
             entry.row["spent_usd"] = self.spent_usd
+            entry.row["generation_started_at"], entry.row["generation_ended_at"] = started_at, ended_at
             self.rows.append(entry.row)
             with (self.run_dir / GENERATIONS_FILE).open("a") as handle:
                 handle.write(json.dumps(entry.row) + "\n")
             LOGGER.info("generation %d%s: %s%s; %s", generation, f" ({entry.scope})" if entry.scope else "",
                         entry.row["status"], " (promoted)" if entry.row["promoted"] else "",
                         entry.row["reason"])  # fmt: skip
+            row = entry.row
+            self.event("decision", generation, scope=entry.scope, status=row["status"], child_id=row["child_id"],
+                       child_selection_score=row["child_selection_score"], promoted=row["promoted"],
+                       reason=row["reason"])  # fmt: skip
+        self.checkpoint()
         return next_incumbent
 
     def _promote(self, contenders: list[tuple[_Proposed, _Evaluated, Decision]], incumbent: _Evaluated) -> _Evaluated:
@@ -653,6 +732,7 @@ class _Experiment:
             proposal, archived_candidate = self._propose(brief, record_dir)
         overseer_cost = _checked_cost(proposal, self.overseer.name)
         self.spent_usd += overseer_cost
+        self.checkpoint()
 
         row = self._new_row(generation, scope, incumbent)
         row.update(rationale=proposal.rationale, error=proposal.error, overseer_cost_usd=overseer_cost)
@@ -673,6 +753,8 @@ class _Experiment:
             earlier = self.evaluated[child.id]
             row["child_selection_score"] = earlier.report.selection_score
             row["child_measured_mean"] = earlier.report.measured_mean
+        self.event("proposal_done", generation, scope=scope, record=f"{OVERSEER_DIR}/{name}", status=status,
+                   child_id=row["child_id"], cost_usd=overseer_cost, error=proposal.error)  # fmt: skip
         return _Proposed(generation=generation, scope=scope, name=name, row=row, child=child,
                          rationale=proposal.rationale, twin=twin)  # fmt: skip
 
@@ -805,6 +887,8 @@ class _Experiment:
             shutil.rmtree(workspace, ignore_errors=True)
 
         archived_candidate = archive / relative if relative is not None else None
+        transcript = self._archive_transcript(proposal, record_dir)
+        session = proposal.session
         _write_json(
             record_dir / PROPOSAL_FILE,
             {
@@ -813,9 +897,37 @@ class _Experiment:
                 "rationale": proposal.rationale,
                 "cost_usd": proposal.cost_usd,
                 "error": proposal.error,
+                # The overseer's own session (contracts.OverseerSession); null when it has none.
+                "session_id": session.session_id if session is not None else None,
+                "duration_s": session.duration_s if session is not None else None,
+                "num_turns": session.num_turns if session is not None else None,
+                "usage": dict(session.usage) if session is not None else None,
+                "transcript": transcript,
             },
         )
         return proposal, archived_candidate
+
+    def _archive_transcript(self, proposal: Proposal, record_dir: Path) -> str | None:
+        """Copy the session transcript to TRANSCRIPT_FILE, or write TRANSCRIPT_MISSING_FILE saying why.
+
+        Never raises: a lost transcript costs the record, not the run.
+        """
+        session = proposal.session
+        if session is None:
+            reason = f"overseer {self.overseer.name!r} reports no session"
+        elif session.transcript is None:
+            reason = session.transcript_missing_reason or "the overseer named no transcript"
+        else:
+            try:
+                shutil.copyfile(session.transcript, record_dir / TRANSCRIPT_FILE)
+                return TRANSCRIPT_FILE
+            except OSError as error:
+                reason = f"could not copy {session.transcript}: {error}"
+        try:
+            (record_dir / TRANSCRIPT_MISSING_FILE).write_text(reason + "\n")
+        except OSError as error:
+            LOGGER.warning("could not record the missing transcript (%s): %s", reason, error)
+        return None
 
     def _classify(
         self, proposal: Proposal, archived_candidate: Path | None, incumbent: Candidate,
@@ -891,6 +1003,8 @@ class _Experiment:
         out_dir = self.run_dir / HELDOUT_DIR / label
         report = self._evaluate(candidate, "heldout", out_dir)
         LOGGER.info("held-out %s %s: score %.4f", label, candidate.id, report.selection_score)
+        self.event("heldout_done", None, label=label, candidate_id=candidate.id,
+                   selection_score=report.selection_score, measured_mean=report.measured_mean)  # fmt: skip
         return {
             "candidate_id": candidate.id,
             "selection_score": report.selection_score,
@@ -1174,4 +1288,7 @@ def _utc_now() -> datetime.datetime:
 
 
 def _write_json(path: Path, data: Mapping[str, Any]) -> None:
-    path.write_text(json.dumps(data, indent=2) + "\n")
+    """Write through a temp file and rename, so a viewer polling the file never reads half of it."""
+    temporary = path.with_name(f".{path.name}.tmp")
+    temporary.write_text(json.dumps(data, indent=2) + "\n")
+    os.replace(temporary, path)

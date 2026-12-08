@@ -19,11 +19,13 @@ from typing import Any
 
 MANIFEST = "candidate.toml"
 LINEAGE = "lineage.json"
+# Written by the loop into each child snapshot: the unified diff against its parent (§6.1).
+DIFF_VS_PARENT = "diff_vs_parent.patch"
 SUPPORTED_SCHEMA_VERSIONS = (1,)
 
-# Never part of a candidate's identity: lineage is metadata about the candidate,
-# and the rest is OS or tool debris that must not create spurious "new" candidates.
-_IGNORED_NAMES = {LINEAGE, "__pycache__", "node_modules"}
+# Never part of a candidate's identity: lineage and the diff against the parent are metadata
+# about the candidate, and the rest is OS or tool debris that must not create spurious "new" candidates.
+_IGNORED_NAMES = {LINEAGE, DIFF_VS_PARENT, "__pycache__", "node_modules"}
 
 
 class CandidateError(Exception):

@@ -54,7 +54,7 @@ from string import Template
 from typing import Any
 
 from hive.candidate import MANIFEST, Candidate, CandidateError
-from hive.contracts import AttemptEvidence, OverseerBrief, Proposal
+from hive.contracts import AttemptEvidence, OverseerBrief, OverseerSession, Proposal
 
 PROMPT_TEMPLATE_PATH = Path(__file__).with_name("prompt.md")
 EXTENSIONS_PROMPT_PATH = Path(__file__).with_name("extensions_prompt.md")
@@ -162,10 +162,12 @@ class ClaudeCodeOverseer:
             # spend before the kill is unknown. Charging nothing would let the dollar cap
             # undercount every timed-out generation (P12).
             charged = self.settings.max_usd_per_proposal
-            return _failed(f"claude timed out after {self.settings.timeout_s}s; {_unknown_cost_note(charged)}", charged)
+            return _failed(f"claude timed out after {self.settings.timeout_s}s; {_unknown_cost_note(charged)}", charged,
+                           OverseerSession(transcript_missing_reason=_NO_RESULT_REASON))
         except OSError as error:
             # The binary never started, so nothing was spent.
-            return _failed(f"could not run claude binary {self.settings.claude_bin!r}: {error}")
+            return _failed(f"could not run claude binary {self.settings.claude_bin!r}: {error}",
+                           session=OverseerSession(transcript_missing_reason="the claude binary never started"))
 
         _save_output(workspace, completed.stdout, completed.stderr)
         return harvest(brief, workspace, completed, unknown_cost_usd=self.settings.max_usd_per_proposal)
@@ -521,12 +523,14 @@ def harvest(
         result = json.loads(completed.stdout)
     except json.JSONDecodeError:
         result = None
+    session = read_session(result, workspace)
     if not isinstance(result, dict):
         # A crash or kill mid-run: the run may have spent up to its limit before dying.
         return _failed(
             f"claude output is not a JSON result object (exit code {completed.returncode}); "
             f"{_unknown_cost_note(unknown_cost_usd)}; stderr: {_excerpt(completed.stderr)}",
             unknown_cost_usd,
+            session,
         )
 
     read_cost = _cost(result)
@@ -538,27 +542,89 @@ def harvest(
             f"claude exited with exit code {completed.returncode}: "
             f"{_excerpt(result_text or completed.stderr)}{cost_note}",
             cost_usd,
+            session,
         )
     if result.get("is_error") is True:
         return _failed(
-            f"claude reported an error ({result.get('subtype')}): {_excerpt(result_text)}{cost_note}", cost_usd
+            f"claude reported an error ({result.get('subtype')}): {_excerpt(result_text)}{cost_note}", cost_usd,
+            session,
         )
 
     candidate_dir = workspace / CANDIDATE_DIR
     try:
         child = Candidate.load(candidate_dir)
     except CandidateError as error:
-        return _failed(f"the edited candidate no longer loads: {error}{cost_note}", cost_usd)
+        return _failed(f"the edited candidate no longer loads: {error}{cost_note}", cost_usd, session)
     # The agent field picks the adapter; a child that switches it is not a harness edit.
     if child.agent != brief.incumbent.agent:
         return _failed(
             f"the edited candidate changed its agent from {brief.incumbent.agent!r} to {child.agent!r}{cost_note}",
             cost_usd,
+            session,
         )
 
     rationale_path = workspace / RATIONALE_FILE
     rationale = rationale_path.read_text() if rationale_path.is_file() else result_text
-    return Proposal(candidate_dir=candidate_dir, rationale=rationale, cost_usd=cost_usd)
+    return Proposal(candidate_dir=candidate_dir, rationale=rationale, cost_usd=cost_usd, session=session)
+
+
+# The numbers copied from the result object into OverseerSession.usage: its usage block's
+# token counts, then its top-level counters. Anything else in the result is left out.
+_USAGE_TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+_USAGE_TOP_KEYS = ("num_turns", "duration_ms", "duration_api_ms", "total_cost_usd")
+_NO_RESULT_REASON = "claude printed no result object, so there is no session id to find a transcript by"
+# A session id is a UUID; anything else is not looked up, so it can't act as a path or a glob.
+_SESSION_ID = re.compile(r"[A-Za-z0-9-]+")
+
+
+def read_session(result: Any, workspace: Path) -> OverseerSession:
+    """The session record from claude's result object, with the transcript it left, if found.
+
+    Claude Code keeps each session as <config dir>/projects/<cwd slug>/<session id>.jsonl,
+    the config dir being $CLAUDE_CONFIG_DIR or ~/.claude. Nothing here raises: a missing
+    transcript is recorded with its reason and the proposal goes on.
+    """
+    if not isinstance(result, dict):
+        return OverseerSession(transcript_missing_reason=_NO_RESULT_REASON)
+    block = result.get("usage") if isinstance(result.get("usage"), dict) else {}
+    usage = {key: _number(block.get(key)) for key in _USAGE_TOKEN_KEYS}
+    usage.update({key: _number(result.get(key)) for key in _USAGE_TOP_KEYS})
+    session_id = result.get("session_id") if isinstance(result.get("session_id"), str) else None
+    duration_ms = usage["duration_ms"]
+    num_turns = usage["num_turns"]
+    transcript, missing = _find_transcript(session_id, workspace)
+    return OverseerSession(
+        session_id=session_id,
+        duration_s=duration_ms / 1000 if duration_ms is not None else None,
+        num_turns=int(num_turns) if num_turns is not None else None,
+        usage=usage,
+        transcript=transcript,
+        transcript_missing_reason=missing,
+    )
+
+
+def _find_transcript(session_id: str | None, workspace: Path) -> tuple[Path | None, str | None]:
+    if session_id is None or not _SESSION_ID.fullmatch(session_id):
+        return None, f"claude's result object has no session id (got {session_id!r})"
+    projects = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects"
+    name = f"{session_id}.jsonl"
+    try:
+        expected = projects / re.sub(r"[^a-zA-Z0-9]", "-", str(workspace)) / name
+        if expected.is_file():
+            return expected, None
+        # The slug follows the cwd Claude Code saw, which can differ (/var vs /private/var).
+        found = sorted(path for path in projects.glob(f"*/{name}") if path.is_file())
+    except OSError as error:
+        return None, f"could not search {projects} for session {session_id}: {error}"
+    if found:
+        return found[0], None
+    return None, f"no transcript for session {session_id} under {projects}"
+
+
+def _number(value: Any) -> int | float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return None
+    return value
 
 
 def _cost(result: Mapping[str, Any]) -> float | None:
@@ -595,5 +661,5 @@ def _excerpt(text: str) -> str:
     return text if len(text) <= _ERROR_EXCERPT_CHARS else text[:_ERROR_EXCERPT_CHARS] + "..."
 
 
-def _failed(error: str, cost_usd: float = 0.0) -> Proposal:
-    return Proposal(candidate_dir=None, rationale="", cost_usd=cost_usd, error=error)
+def _failed(error: str, cost_usd: float = 0.0, session: OverseerSession | None = None) -> Proposal:
+    return Proposal(candidate_dir=None, rationale="", cost_usd=cost_usd, error=error, session=session)
