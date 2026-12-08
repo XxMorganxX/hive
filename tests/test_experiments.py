@@ -21,6 +21,10 @@ EXPERIMENTS = sorted((REPO_ROOT / "experiments").glob("*.toml"))
 # The phase 4 climb (tasks/eval-sets-and-first-climb.md): per suite, a claude_code arm and a null arm.
 CLIMB_SUITES = ("python-functions", "bug-fix", "workspace-questions")
 CLIMB_ARMS = [REPO_ROOT / "experiments" / f"pi-{suite}{arm}.toml" for suite in CLIMB_SUITES for arm in ("", "-null")]
+# The fixed team arms (tasks/pi-team-topologies.md §7, D14): each pre-registered team seed is scored
+# on search and then held-out once, with no climb, next to the single-agent seed of the same suite.
+TEAM_SHAPES = ("manager-worker", "hierarchical", "peer", "self-decomposing")
+TEAM_ARMS = [REPO_ROOT / "experiments" / f"pi-{suite}-team-{shape}.toml" for suite in CLIMB_SUITES for shape in TEAM_SHAPES]
 
 
 @pytest.fixture(autouse=True)
@@ -40,6 +44,7 @@ def test_the_shipped_experiments_exist():
         "dryrun-bug-fix",
         "dryrun-workspace-questions",
         *(path.stem for path in CLIMB_ARMS),
+        *(path.stem for path in TEAM_ARMS),
     }
 
 
@@ -51,15 +56,54 @@ def test_climb_arms_use_the_planned_budget(path):
     assert config.execution_backend == "docker"
     assert Candidate.load(config.seed_candidate).agent == "pi"
     assert config.overseer_kind == ("null" if path.stem.endswith("-null") else "claude_code")
+    assert config.arm == ("null" if path.stem.endswith("-null") else "overseer")
+
+
+@pytest.mark.parametrize("path", TEAM_ARMS, ids=lambda path: path.stem)
+def test_team_arms_score_their_fixed_team_seed_without_a_climb(path):
+    config = load_experiment(path)
+    shape = path.stem.split("-team-", 1)[1]
+    assert config.arm == f"fixed:{shape}"
+    assert config.generations == 0
+    assert config.seed_candidate == REPO_ROOT / "harnesses" / f"pi-team-{shape}"
+    seed = Candidate.load(config.seed_candidate)
+    assert make_agent_adapter(seed.agent).describe_topology(seed)["shape"] == shape
 
 
 @pytest.mark.parametrize("suite", CLIMB_SUITES)
-def test_the_null_arm_differs_from_the_overseer_arm_only_in_name_and_overseer(suite):
+def test_suite_arm_configs_differ_only_in_name_seed_arm_generations_scopes(suite):
+    # D8 / P12: every arm of a suite shares the model, the agent settings (timeout included), the
+    # suite, k, the call cap, the budget and the backend, so a difference in reward is the arm's.
+    # The null arm also differs in its overseer: that is the treatment it controls for (P9).
+    reference = load_experiment(REPO_ROOT / "experiments" / f"pi-{suite}.toml")
+    arms = [REPO_ROOT / "experiments" / f"pi-{suite}-null.toml",
+            *(REPO_ROOT / "experiments" / f"pi-{suite}-team-{shape}.toml" for shape in TEAM_SHAPES)]  # fmt: skip
+    for path in arms:
+        arm = load_experiment(path)
+        normalized = dataclasses.replace(
+            arm,
+            name=reference.name,
+            config_path=reference.config_path,
+            seed_candidate=reference.seed_candidate,
+            arm=reference.arm,
+            generations=reference.generations,
+            scopes=reference.scopes,
+        )
+        if arm.arm == "null":
+            normalized = dataclasses.replace(
+                normalized, overseer_kind=reference.overseer_kind, overseer_settings=reference.overseer_settings
+            )
+        assert normalized == reference, path.name
+
+
+@pytest.mark.parametrize("suite", CLIMB_SUITES)
+def test_the_null_arm_differs_from_the_overseer_arm_only_in_name_arm_and_overseer(suite):
     overseer_arm = load_experiment(REPO_ROOT / "experiments" / f"pi-{suite}.toml")
     null_arm = load_experiment(REPO_ROOT / "experiments" / f"pi-{suite}-null.toml")
     as_overseer_arm = dataclasses.replace(
         null_arm,
         name=overseer_arm.name,
+        arm=overseer_arm.arm,
         config_path=overseer_arm.config_path,
         overseer_kind=overseer_arm.overseer_kind,
         overseer_settings=overseer_arm.overseer_settings,

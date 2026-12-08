@@ -1,0 +1,26 @@
+# Pre-registered fixed arm (tasks/pi-team-topologies.md §4, D14). Do not tune: a change is a new seed.
+schema = 1
+
+[roles.general]
+description = "A general-purpose agent with main's tools. Its role is whatever the task text it receives says; it may split its work further."
+tools = ["read", "bash", "edit", "write"]
+
+[[edges]]
+from = "main"
+to = "general"
+mode = "delegate"
+
+[[edges]]
+from = "general"
+to = "general"
+mode = "delegate"
+
+[limits]
+max_depth = 2
+max_fanout = 4
+max_concurrent = 3
+max_agents_total = 8
+max_turns_per_child = 30
+child_timeout_s = 240
+max_result_chars = 20000
+read_wait_max_s = 120

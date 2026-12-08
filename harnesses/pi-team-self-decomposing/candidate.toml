@@ -1,0 +1,6 @@
+schema_version = 1
+agent = "pi"
+description = "Fixed self-decomposing team: one agent that may split its work among general-purpose copies, which may split further, two levels deep."
+
+[valves]
+tools = ["read", "bash", "edit", "write"]

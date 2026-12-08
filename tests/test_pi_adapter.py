@@ -550,7 +550,37 @@ def test_seed_harness_is_valid():
     assert PiAdapter().validate(seed) == []
 
 
-# --- pinned version (P13) ---------------------------------------------------------------
+# The fixed team arms (tasks/pi-team-topologies.md §4, D14): pre-registered seeds, one per shape.
+TEAM_SEEDS = {
+    "pi-team-manager-worker": ("manager-worker", ["read", "ls", "grep", "find", "bash"]),
+    "pi-team-hierarchical": ("hierarchical", ["read", "ls", "grep", "find"]),
+    "pi-team-peer": ("peer", ["read", "bash", "edit", "write"]),
+    "pi-team-self-decomposing": ("self-decomposing", ["read", "bash", "edit", "write"]),
+}
+
+
+@pytest.mark.parametrize("name", sorted(TEAM_SEEDS))
+def test_each_team_seed_validates_and_has_expected_shape(name, monkeypatch):
+    shape, main_tools = TEAM_SEEDS[name]
+    root = REPO_ROOT / "harnesses" / name
+    seed = Candidate.load(root)
+    adapter = PiAdapter()
+    assert seed.agent == "pi"
+    assert adapter.validate(seed) == []
+    assert adapter.describe_topology(seed)["shape"] == shape
+    assert seed.manifest["valves"]["tools"] == main_tools
+    # Every agent sits on Pi's stock prompt (D10): main's rules append to it, roles append theirs.
+    assert not (root / "SYSTEM.md").exists()
+    assert (root / "APPEND_SYSTEM.md").read_text().strip()
+    assert (root / "README.md").read_text().strip()
+    # It builds under the climb's own agent settings (child_timeout_s below the trial timeout).
+    monkeypatch.setattr(pi_adapter, "check_pi_version", lambda binary, version: None)
+    agent = adapter.build(seed, ModelSpec(provider="openai", id="gpt-5-nano", thinking="low"),
+                          {"pi_version": "0.75.3", "timeout_s": 300})  # fmt: skip
+    assert agent.team is not None and agent.team.shape == shape
+
+
+# --- pinned version (P13)---------------------------------------------------------------
 
 
 def test_version_check_reads_the_version_pi_prints_to_stderr_without_a_tty(fake_pi):

@@ -1,0 +1,39 @@
+# Pre-registered fixed arm (tasks/pi-team-topologies.md §4, D14). Do not tune: a change is a new seed.
+schema = 1
+
+[roles.lead]
+description = "Plans the work, sends each change to the coder and each verification to the tester, and reports the result with evidence."
+tools = ["read", "ls", "grep", "find", "bash"]
+
+[roles.coder]
+description = "Makes one planned change in the files it is given and reports what it changed."
+tools = ["read", "bash", "edit", "write"]
+
+[roles.tester]
+description = "Runs and reads tests, never writes code, and reports pass or fail with the evidence."
+tools = ["read", "bash"]
+
+[[edges]]
+from = "main"
+to = "lead"
+mode = "delegate"
+
+[[edges]]
+from = "lead"
+to = "coder"
+mode = "delegate"
+
+[[edges]]
+from = "lead"
+to = "tester"
+mode = "delegate"
+
+[limits]
+max_depth = 2
+max_fanout = 1
+max_concurrent = 1
+max_agents_total = 8
+max_turns_per_child = 30
+child_timeout_s = 240
+max_result_chars = 20000
+read_wait_max_s = 120

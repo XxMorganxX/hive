@@ -3,7 +3,7 @@
 # the incumbent unchanged, so the gap between the two arms is what the overseer adds over chance.
 # Every tunable for this experiment lives here; relative paths resolve against this file.
 #
-# [experiment]  name of the run directory, the seed harness, and where run outputs go
+# [experiment]  name of the run directory, the seed harness, the §6.3 arm label, and where run outputs go
 # [model]       the frozen model under test, its reasoning effort and its price table (never part of a
 #               candidate, P3); every model call goes through HIVE's gateway, which computes cost from
 #               the prices (P12) and reads the key from OPENAI_API_KEY
@@ -20,6 +20,7 @@
 [experiment]
 name = "pi-python-functions-null"
 seed_candidate = "../harnesses/pi-baseline"
+arm = "null"  # §6.3 arm label, recorded in run_meta.json and summary.json
 output_dir = "../experience"
 
 [model]
