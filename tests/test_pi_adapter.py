@@ -2207,3 +2207,230 @@ def test_real_pi_loads_the_team_runtime_and_offers_its_tools(tmp_path, user_agen
     tasks = tools["delegate"]["parameters"]["properties"]["tasks"]
     assert tasks["items"]["properties"]["to"]["enum"] == ["worker"]
     assert tasks["maxItems"] == agent.team.limits.max_fanout
+
+
+# --- a team run's trace: records, markers and the post-run checks (§5 Adapter, D13) -------
+
+# A hand-built trace of a hierarchical run, as HIVE's runtime leaves it: main delegated to
+# lead-0, which delegated to coder-1 and tester-2 (stopped at its turn limit) and was refused a
+# fourth agent. Every session runs on MODEL at the default thinking level.
+TEAM_TRACE = Path(__file__).parent / "fixtures" / "pi_team" / "hierarchical"
+HIERARCHICAL_FILES = {
+    "team.toml": (
+        'schema = 1\n\n'
+        '[roles.lead]\ndescription = "Plans and delegates."\ntools = ["read", "bash"]\n\n'
+        '[roles.coder]\ndescription = "Writes code."\ntools = ["read", "bash", "edit", "write"]\n\n'
+        '[roles.tester]\ndescription = "Runs tests."\ntools = ["read", "bash"]\n\n'
+        '[[edges]]\nfrom = "main"\nto = "lead"\nmode = "delegate"\n\n'
+        '[[edges]]\nfrom = "lead"\nto = "coder"\nmode = "delegate"\n\n'
+        '[[edges]]\nfrom = "lead"\nto = "tester"\nmode = "delegate"\n\n'
+        '[limits]\nmax_depth = 2\nmax_fanout = 2\nmax_concurrent = 2\nmax_agents_total = 3\n'
+    ),
+    "agents/lead.md": "You lead.\n",
+    "agents/coder.md": "You code.\n",
+    "agents/tester.md": "You test.\n",
+}
+
+
+def team_trace_candidate(tmp_path: Path, monkeypatch, edit=None) -> Candidate:
+    """The hierarchical candidate, with the fake pi set to leave the fixture trace (after `edit`)."""
+    trace = tmp_path / "fixture-trace"
+    shutil.copytree(TEAM_TRACE, trace)
+    if edit is not None:
+        edit(trace)
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "team_trace")
+    monkeypatch.setenv("FAKE_PI_TEAM_TRACE", str(trace))
+    return write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=HIERARCHICAL_FILES)
+
+
+def team_trace_run(tmp_path: Path, monkeypatch, edit=None):
+    return run(build_agent(team_trace_candidate(tmp_path, monkeypatch, edit)), tmp_path)
+
+
+def rewrite(path: Path, old: str, new: str) -> None:
+    text = path.read_text()
+    assert old in text
+    path.write_text(text.replace(old, new))
+
+
+def evaluate_once(candidate: Candidate, tmp_path: Path):
+    report = evaluate(candidate, PiAdapter(), OneTaskSuite(), "search", model=MODEL,
+                      agent_settings={"pi_bin": str(FAKE_PI)}, trials_per_task=1, out_dir=tmp_path / "eval")  # fmt: skip
+    return report.tasks[0].trials[0]
+
+
+def test_reads_team_logs_into_agent_records(tmp_path, fake_pi, monkeypatch):
+    from hive.contracts import TeamAgent
+
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch)
+    assert result.status == "completed", result.error
+    team = result.team
+    assert team.shape == "hierarchical"
+    assert team.agents == (
+        TeamAgent("main", "main", None, 0, "completed", result.wall_clock_s),
+        TeamAgent("lead-0", "lead", "main", 1, "completed", 8.0),
+        TeamAgent("coder-1", "coder", "lead-0", 2, "completed", 3.0),
+        TeamAgent("tester-2", "tester", "lead-0", 2, "turn_limit", 2.5),
+    )
+    assert team.refusals == ("lead-0: agent limit reached (max_agents_total = 3)",)
+    assert (team.messages, team.max_agents, team.missing, team.unregistered) == (0, 3, (), ())
+
+    summary = json.loads((trace_dir / "team_summary.json").read_text())
+    assert (summary["shape"], summary["agents_spawned"], summary["max_depth"]) == ("hierarchical", 3, 2)
+    agents = {agent["id"]: agent for agent in summary["agents"]}
+    assert list(agents) == ["main", "lead-0", "coder-1", "tester-2"]
+    assert agents["main"]["sessions"] == ["session/2026-01-01T00-00-00_fake-session.jsonl"]
+    assert agents["lead-0"]["sessions"] == ["children/lead-0/2026-12-07T10-00-01_lead.jsonl"]
+    assert agents["coder-1"]["parent_tool_call_id"] == "call-lead-1"
+    assert (agents["tester-2"]["turns"], agents["tester-2"]["stop_reason"]) == (26, "toolUse")
+    assert summary["refusals"] == [{"agent": "lead-0", "reason": "agent limit reached (max_agents_total = 3)",
+                                    "to": "coder"}]  # fmt: skip
+    assert (summary["missing"], summary["unregistered"], summary["messages"]) == ([], [], 0)
+    assert summary["limits"]["max_agents_total"] == 3
+
+
+def test_registered_child_without_session_gets_missing_marker(tmp_path, fake_pi, monkeypatch):
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch, lambda trace: shutil.rmtree(trace / "children" / "tester-2"))
+    assert result.status == "completed"  # a lost trace is recorded, not a failed run (P6)
+    assert result.team.missing == ("tester-2",)
+    marker = (trace_dir / "children" / "tester-2.MISSING").read_text()
+    assert "tester-2" in marker and "turn_limit" in marker
+    summary = json.loads((trace_dir / "team_summary.json").read_text())
+    assert summary["missing"] == ["tester-2"]
+    assert {agent["id"]: agent["sessions"] for agent in summary["agents"]}["tester-2"] == []
+
+
+def test_a_child_with_no_end_record_is_recorded_as_such(tmp_path, fake_pi, monkeypatch):
+    def drop_end(trace: Path) -> None:
+        log = trace / "team" / "log-lead-0.jsonl"
+        log.write_text("".join(line + "\n" for line in log.read_text().splitlines() if '"tester-2", "status"' not in line))
+
+    result, _, _ = team_trace_run(tmp_path, monkeypatch, drop_end)
+    tester = {agent.agent_id: agent for agent in result.team.agents}["tester-2"]
+    assert (tester.status, tester.wall_clock_s) == ("no_end_record", None)
+
+
+def test_unregistered_child_session_is_team_violation(tmp_path, fake_pi, monkeypatch):
+    def rogue_session(trace: Path) -> None:
+        # What a `pi` started from main's own bash tool leaves: a session nobody registered.
+        rogue = trace / "children" / "--work--" / "rogue.jsonl"
+        rogue.parent.mkdir(parents=True)
+        shutil.copy(trace / "children" / "coder-1" / "2026-12-07T10-00-02_coder.jsonl", rogue)
+
+    candidate = team_trace_candidate(tmp_path, monkeypatch, rogue_session)
+    result, _, trace_dir = run(build_agent(candidate), tmp_path)
+    assert result.team.unregistered == ("children/--work--/rogue.jsonl",)
+    assert json.loads((trace_dir / "team_summary.json").read_text())["unregistered"] == ["children/--work--/rogue.jsonl"]
+
+    trial = evaluate_once(candidate, tmp_path)
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert "children/--work--/rogue.jsonl" in trial.detail
+
+
+def test_a_team_run_with_only_registered_sessions_is_scored_with_its_team_block(tmp_path, fake_pi, monkeypatch):
+    trial = evaluate_once(team_trace_candidate(tmp_path, monkeypatch), tmp_path)
+    assert trial.status == "scored", trial.detail
+    block = trial.to_dict()["team"]
+    assert (block["shape"], block["agents_spawned"], block["max_depth"], block["max_agents"]) == ("hierarchical", 3, 2, 3)
+
+
+def test_child_on_other_model_is_model_mismatch(tmp_path, fake_pi, monkeypatch):
+    def other_model(trace: Path) -> None:
+        session = trace / "children" / "coder-1" / "2026-12-07T10-00-02_coder.jsonl"
+        session.write_text(session.read_text().replace('"gpt-5-nano"', '"gpt-5.5-pro"'))
+
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch, other_model)
+    assert result.error_class == "model_mismatch"
+    assert "gpt-5.5-pro" in result.error
+    assert result.team is not None and (trace_dir / "team_summary.json").is_file()  # still recorded
+
+
+def test_usage_sums_all_agents(tmp_path, fake_pi, monkeypatch):
+    result, _, _ = team_trace_run(tmp_path, monkeypatch)
+    # main's stream (a delegate turn and its answer) plus every helper's session.
+    assert result.usage.input_tokens == 300 + 200 + 100 + 50 + 200 + 60 + 120
+    assert result.usage.output_tokens == 30 + 30 + 10 + 5 + 20 + 6 + 12
+    assert (result.usage.cache_read_tokens, result.usage.cache_write_tokens) == (7 + 8, 2)
+    assert result.usage.cost_usd == pytest.approx(0.03 + 0.02 + 5 * 0.001)
+
+
+def test_classifies_coordination_work_answer_tokens(tmp_path, fake_pi, monkeypatch):
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch)
+    # coordination: main's and lead-0's delegate-only turns; work: coder-1's bash+edit turn and
+    # tester-2's bash turn; answer: the text-only turns of main, lead-0 and coder-1.
+    assert result.team.coordination_tokens == 330 + 110
+    assert result.team.work_tokens == 220 + 140
+    assert result.team.answer_tokens == 239 + 55 + 66
+    summary = json.loads((trace_dir / "team_summary.json").read_text())
+    assert summary["token_classes"]["coordination"] == 440
+    assert "estimate" in summary["token_classes"]["basis"]
+    tokens = {agent["id"]: agent["tokens"] for agent in summary["agents"]}
+    assert tokens["main"] == {"coordination": 330, "work": 0, "answer": 239}
+    assert tokens["tester-2"] == {"coordination": 0, "work": 140, "answer": 0}
+
+
+@pytest.mark.parametrize("content, expected", [
+    ([{"type": "toolCall", "name": "delegate"}], "coordination"),
+    ([{"type": "text", "text": "x"}, {"type": "toolCall", "name": "send_message"},
+      {"type": "toolCall", "name": "read_messages"}], "coordination"),
+    ([{"type": "toolCall", "name": "delegate"}, {"type": "toolCall", "name": "bash"}], "work"),
+    ([{"type": "toolCall", "name": "read"}], "work"),
+    ([{"type": "text", "text": "done"}], "answer"),
+    ([], "answer"),
+])  # fmt: skip
+def test_a_turn_is_coordination_only_when_every_tool_call_is_a_team_tool(content, expected):
+    assert pi_adapter.token_class({"role": "assistant", "content": content}) == expected
+
+
+def test_a_team_run_reports_hive_team_in_its_load_report(tmp_path, fake_pi, monkeypatch):
+    from hive.contracts import ExtensionLoad
+
+    result, _, _ = team_trace_run(tmp_path, monkeypatch)
+    assert ExtensionLoad("hive:team", loaded=True, registered=("tool:delegate",)) in result.load_report.extensions
+
+
+def test_a_single_agent_run_has_no_team_record_summary_or_runtime_entry(tmp_path, fake_pi):
+    result, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.team is None
+    assert not (trace_dir / "team_summary.json").exists()
+    assert all(not load.path.startswith("hive:") for load in result.load_report.extensions)
+
+
+def test_hive_team_load_failure_is_harness_load_error(tmp_path, fake_pi, monkeypatch):
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=HIERARCHICAL_FILES)
+    agent = build_agent(candidate)
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "extension_load_error")
+    monkeypatch.setenv("FAKE_PI_FAILING_EXTENSION", str(agent.team.runtime))
+    result, _, _ = run(agent, tmp_path)
+    assert result.error_class == "harness_load_error"
+    assert "HIVE's team runtime" in result.error
+    [entry] = [load for load in result.load_report.extensions if load.path == "hive:team"]
+    assert not entry.loaded and "HIVE's team runtime" in entry.error
+    assert evaluate_once(candidate, tmp_path).error_class == "harness_load_error"  # the controller agrees
+
+
+def test_a_child_load_failure_is_harness_load_error(tmp_path, fake_pi, monkeypatch):
+    def child_load_failure(trace: Path) -> None:
+        rewrite(trace / "team" / "log-lead-0.jsonl", '"status": "turn_limit"', '"status": "load_failed"')
+        (trace / "children" / "tester-2" / "stderr.txt").write_text(
+            'Error: Failed to load extension "/opt/hive-team.ts": boom at load\n')
+
+    result, _, _ = team_trace_run(tmp_path, monkeypatch, child_load_failure)
+    assert result.error_class == "harness_load_error"
+    assert "tester-2" in result.error and "boom at load" in result.error
+
+
+def test_malformed_team_log_lines_and_unsafe_ids_are_ignored(tmp_path, fake_pi, monkeypatch):
+    def tamper(trace: Path) -> None:
+        with open(trace / "team" / "log-main.jsonl", "a") as log:
+            log.write("not json\n[1, 2]\n")
+            log.write(json.dumps({"event": "spawn", "id": "../../escape-0", "role": "lead", "parent": "main",
+                                  "depth": 1, "mono_ms": 1}) + "\n")  # fmt: skip
+            log.write(json.dumps({"event": "spawn", "id": "ghost-5", "role": "ghost", "parent": "main",
+                                  "depth": 1, "mono_ms": 1}) + "\n")  # fmt: skip
+
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch, tamper)
+    assert result.status == "completed"
+    assert [agent.agent_id for agent in result.team.agents] == ["main", "lead-0", "coder-1", "tester-2"]
+    assert not list(tmp_path.rglob("escape-0*"))
+    assert result.team.missing == ()

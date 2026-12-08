@@ -132,6 +132,7 @@ container:
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import shutil
@@ -141,13 +142,15 @@ import tempfile
 import time
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path, PurePosixPath
 from typing import Any
 
 from hive.agents.pi.surface import PI_SURFACE, SETTINGS_FILE_KEYS
 from hive.agents.pi.team import (
     AGENTS_DIR,
+    ENTRY_AGENT,
+    ROLE_NAME,
     TEAM_DEADLINE_RESERVE_S,
     TEAM_FILE,
     TEAM_TOOLS,
@@ -172,9 +175,11 @@ from hive.contracts import (
     ModelEndpoint,
     ModelSpec,
     Task,
+    TeamAgent,
+    TeamRecord,
     Usage,
 )
-from hive.extensions import load_problem
+from hive.extensions import HIVE_EXTENSION_PREFIX, load_problem
 from hive.sandbox.docker import ContainerRun, DockerBackend, DockerTrial, Mount
 from hive.sandbox.images import PI_IMAGE, ImageSpec
 
@@ -223,6 +228,23 @@ PROJECT_SETTINGS = Path(".pi") / SETTINGS_FILE
 SESSION_TRACE_DIR = "session"
 CHILDREN_TRACE_DIR = "children"
 AGENT_DIR_SESSIONS = "sessions"
+# What HIVE's team runtime (team/hive-team.ts) leaves in the trace of a team run: one record log
+# per process in team/, and each helper's session, event stream and stderr in children/<id>/.
+TEAM_TRACE_DIR = "team"
+TEAM_LOG_FILE = re.compile(r"^log-(.+)\.jsonl$")
+CHILD_STDERR_FILE = "stderr.txt"
+TEAM_SUMMARY_FILE = "team_summary.json"
+MISSING_SUFFIX = ".MISSING"
+# A helper's label: "<role>-<n>" (the runtime's slot index). Records naming anything else are not
+# trusted: the trace is writable by the agent, and an id becomes a file name here.
+HELPER_ID = re.compile(r"^([a-z][a-z0-9_]{0,31})-([0-9]{1,6})$")
+# The load-report name of HIVE's team runtime (hive.extensions.HIVE_EXTENSION_PREFIX).
+TEAM_RUNTIME_EXTENSION = f"{HIVE_EXTENSION_PREFIX}team"
+TOKEN_CLASSES = ("coordination", "work", "answer")
+TOKEN_CLASS_BASIS = (
+    "estimate from the agents' own sessions: each assistant turn's tokens (input, output, cache read and "
+    "write) as coordination (every tool call is a team tool), work (any other tool call) or answer (no tool call)"
+)
 AGENT_DIR_SESSIONS_COPY = "agent-dir-sessions"
 # Linked, never copied, from the user's real agent dir: credentials are secrets, and bin/
 # holds the fd/rg binaries Pi's grep/find tools need when it can't download them offline.
@@ -1228,6 +1250,11 @@ class RawRun:
     timed_out: bool
     wall_clock_s: float
     child_sessions: tuple[tuple[dict[str, Any], ...], ...] = ()  # one per child agent's session file
+    child_session_paths: tuple[str, ...] = ()  # each one's path under children/, in the same order
+    # A team run's: every record of every team/log-<agent>.jsonl, with "logged_by" (that agent),
+    # and the tail of each helper's children/<id>/stderr.txt.
+    team_log: tuple[dict[str, Any], ...] = ()
+    child_stderr: Mapping[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -1325,6 +1352,7 @@ class PiAgent:
             # Nothing loaded or failed: there is no load report (see load_report_of).
             message = f"could not start Pi ({self.pi_bin}): {outcome.launch_error}"
             return errored("agent_error", message, Usage(), wall_clock_s, None)
+        child_paths = session_paths(children_dir)
         raw = RawRun(
             stdout=outcome.stdout.decode(errors="replace"),
             stderr=outcome.stderr.decode(errors="replace"),
@@ -1332,15 +1360,28 @@ class PiAgent:
             returncode=outcome.returncode,
             timed_out=outcome.timed_out,
             wall_clock_s=wall_clock_s,
-            child_sessions=read_sessions(children_dir),
+            child_sessions=tuple(read_session_file(path) for path in child_paths),
+            child_session_paths=tuple(path.relative_to(children_dir).as_posix() for path in child_paths),
+            team_log=read_team_log(trace_dir / TEAM_TRACE_DIR) if self.team is not None else (),
+            child_stderr=read_child_stderr(children_dir) if self.team is not None else {},
         )
-        return interpret_run(
+        extensions = self.extensions
+        team = None
+        if self.team is not None:
+            # HIVE's runtime is loaded with -e like a candidate file, so Pi reports it the same way.
+            extensions = (*self.extensions, team_runtime_extension(self.team))
+            team = analyze_team(raw, self.team)
+        result = interpret_run(
             raw,
             model=self.model,
-            extensions=self.extensions,
+            extensions=extensions,
             timeout_s=self.timeout_s,
             compaction_reserve_tokens=compaction_reserve_tokens(self.settings),
+            team=team,
         )
+        if team is not None:
+            write_team_files(trace_dir, team, result)
+        return result
 
     def _execute(self, argv: list[str], workdir: Path, stdin_text: str | None, env: Mapping[str, str]) -> ProcessOutcome:
         marker = new_trial_marker()
@@ -1501,11 +1542,19 @@ def read_session_entries(session_dir: Path) -> tuple[dict[str, Any], ...]:
 
 def read_sessions(directory: Path) -> tuple[tuple[dict[str, Any], ...], ...]:
     """One tuple of entries per session file under `directory`, at any depth, in path order."""
+    return tuple(read_session_file(path) for path in session_paths(directory))
+
+
+def session_paths(directory: Path) -> list[Path]:
+    """Every session file under `directory`, at any depth, in path order; links are skipped."""
     paths = []
     for parent, _, names in os.walk(directory):  # never follows a linked directory
         paths += [Path(parent) / name for name in names if name.endswith(".jsonl")]
-    sessions = (path for path in sorted(paths) if path.is_file() and not path.is_symlink())
-    return tuple(tuple(parse_events(path.read_text(encoding="utf-8", errors="replace"))) for path in sessions)
+    return [path for path in sorted(paths) if path.is_file() and not path.is_symlink()]
+
+
+def read_session_file(path: Path) -> tuple[dict[str, Any], ...]:
+    return tuple(parse_events(path.read_text(encoding="utf-8", errors="replace")))
 
 
 def errored(
@@ -1529,13 +1578,34 @@ def interpret_run(
     extensions: Sequence[ExtensionFile],
     timeout_s: float,
     compaction_reserve_tokens: int = COMPACTION_RESERVE_TOKENS,
+    team: TeamAnalysis | None = None,
 ) -> AgentResult:
-    """Turn Pi's event stream, session file and stderr into one result.
+    """Turn Pi's event stream, session files and stderr into one result.
 
     The checks run from "this run is not the experiment" to "the provider failed", so a run
     that broke P3 is never reported as an ordinary error. Every result carries a load report,
-    except one from a Pi that stopped before loading anything (see load_report_of).
+    except one from a Pi that stopped before loading anything (see load_report_of). Usage is
+    every agent's: main's stream plus every child session (the gateway ledger, when there is
+    one, still overrides it). A team run's result also carries its TeamRecord, whatever its
+    outcome; the controller's team check (D13) reads it.
     """
+    result = _interpret_run(raw, model=model, extensions=extensions, timeout_s=timeout_s,
+                            compaction_reserve_tokens=compaction_reserve_tokens, team=team)  # fmt: skip
+    if team is None:
+        return result
+    main_status = result.status if result.status == "completed" else (result.error_class or result.status)
+    return replace(result, team=team.record(main_status, result.wall_clock_s))
+
+
+def _interpret_run(
+    raw: RawRun,
+    *,
+    model: ModelSpec,
+    extensions: Sequence[ExtensionFile],
+    timeout_s: float,
+    compaction_reserve_tokens: int,
+    team: TeamAnalysis | None,
+) -> AgentResult:
     events = parse_events(raw.stdout)
     assistant_indexes = [
         index
@@ -1550,6 +1620,11 @@ def interpret_run(
     usage += compaction_usage(
         raw.session_entries, input_rate=input_rate, output_rate=output_rate, reserve_tokens=compaction_reserve_tokens
     )
+    for child in raw.child_sessions:
+        # Never in main's stream: a helper's (or any child pi's) calls are only in its own session.
+        usage += sum((usage_of(message) for message in session_assistant_messages(child)), Usage())
+        usage += compaction_usage(child, input_rate=input_rate, output_rate=output_rate,
+                                  reserve_tokens=compaction_reserve_tokens)  # fmt: skip
     wall_clock_s = raw.wall_clock_s
     tail = raw.stderr.strip()[-STDERR_TAIL_CHARS:] or "(no stderr)"
     report, report_is_evidence = load_report_of(raw, events, extensions)
@@ -1570,6 +1645,12 @@ def interpret_run(
         problem = load_problem([extension.relative for extension in extensions], report)
         if problem is not None:
             return failed(*problem)
+
+    if team is not None and team.load_failures:
+        # Helpers load only HIVE's runtime (D9), so a helper that could not load it is a run that
+        # did not run as built, not a failed subtask the parent could have handled (D11).
+        failures = "; ".join(f"helper {agent_id}: {detail}" for agent_id, detail in team.load_failures)
+        return failed("harness_load_error", f"a helper could not load HIVE's team runtime: {failures}")
 
     if raw.returncode is not None and raw.returncode < 0:
         killed_by = signal_name(-raw.returncode)
@@ -1727,7 +1808,7 @@ def load_report_of(
         if unattributed:
             others += f" (failures Pi reported: {unattributed})"
         loads = [
-            ExtensionLoad(e.relative, loaded=False, error=f"failed to load: {named[e.relative]}")
+            ExtensionLoad(e.relative, loaded=False, error=load_failure_text(e, named[e.relative]))
             if e.relative in named
             else unknown_load(e, others)
             for e in extensions
@@ -1748,6 +1829,13 @@ def load_report_of(
         ]
         return LoadReport(tuple(loads), tuple(runtime_errors)), True
     return None, False
+
+
+def load_failure_text(extension: ExtensionFile, message: str) -> str:
+    if extension.relative.startswith(HIVE_EXTENSION_PREFIX):
+        # Not candidate code: say so, or a reader would look for the bug in the candidate.
+        return f"HIVE's team runtime ({extension.path.name}, HIVE's own code) could not be loaded: {message}"
+    return f"failed to load: {message}"
 
 
 def unknown_load(extension: ExtensionFile, why: str) -> ExtensionLoad:
@@ -1819,6 +1907,308 @@ def signal_name(signum: int) -> str:
         return signal.Signals(signum).name
     except ValueError:
         return f"signal {signum}"
+
+
+# --- a team run's trace (tasks/pi-team-topologies.md §5 Adapter, D13) -----------------------
+#
+# HIVE's runtime leaves one record log per process (team/log-<agent>.jsonl: spawn, end, refused,
+# message) and each helper's session, event stream and stderr in children/<id>/. Every file is in
+# the writable trace, so nothing here is trusted beyond what it can be checked against: a record
+# names a helper only in the "<role>-<n>" form of a role the plan has, files are read without
+# following links, and nothing is written through one. The hard limits are checked by the
+# controller after the run (hive.evaluate, D13); this side reports what it finds.
+
+
+def team_runtime_extension(plan: TeamPlan) -> ExtensionFile:
+    """HIVE's team runtime as main loads it (`-e`), named hive:team in the load report."""
+    tools = tuple(f"tool:{tool}" for tool in plan.main.tools if tool in TEAM_TOOLS)
+    return ExtensionFile(relative=TEAM_RUNTIME_EXTENSION, path=plan.runtime, registered=tools)
+
+
+def read_team_log(team_dir: Path) -> tuple[dict[str, Any], ...]:
+    """Every record of every team/log-<agent>.jsonl, in file then line order, each with
+    `logged_by`: the agent whose process wrote that file."""
+    if not team_dir.is_dir() or team_dir.is_symlink():
+        return ()
+    records = []
+    for path in sorted(team_dir.iterdir()):
+        match = TEAM_LOG_FILE.match(path.name)
+        if match is None or path.is_symlink() or not path.is_file():
+            continue
+        records += [{**record, "logged_by": match.group(1)}
+                    for record in parse_events(path.read_text(encoding="utf-8", errors="replace"))]  # fmt: skip
+    return tuple(records)
+
+
+def read_child_stderr(children_dir: Path) -> dict[str, str]:
+    """The tail of each helper's children/<id>/stderr.txt, by id."""
+    tails: dict[str, str] = {}
+    if not children_dir.is_dir() or children_dir.is_symlink():
+        return tails
+    for child in sorted(children_dir.iterdir()):
+        path = child / CHILD_STDERR_FILE
+        if not HELPER_ID.match(child.name) or child.is_symlink() or path.is_symlink() or not path.is_file():
+            continue
+        with open(path, "rb") as handle:
+            handle.seek(max(0, path.stat().st_size - 4 * STDERR_TAIL_CHARS))
+            tails[child.name] = handle.read().decode(errors="replace")
+    return tails
+
+
+def session_assistant_messages(entries: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """The assistant messages a session file recorded."""
+    return [
+        entry["message"]
+        for entry in entries
+        if entry.get("type") == "message"
+        and isinstance(entry.get("message"), dict)
+        and entry["message"].get("role") == "assistant"
+    ]
+
+
+def token_class(message: Mapping[str, Any]) -> str:
+    """coordination (it called tools, all of them team tools), work (it called any other tool)
+    or answer (it called none)."""
+    content = message.get("content")
+    names = [block.get("name") for block in (content if isinstance(content, list) else [])
+             if isinstance(block, dict) and block.get("type") == "toolCall"]  # fmt: skip
+    if not names:
+        return "answer"
+    return "coordination" if all(name in TEAM_TOOLS for name in names) else "work"
+
+
+def token_classes(messages: Sequence[Mapping[str, Any]]) -> dict[str, int]:
+    tokens = dict.fromkeys(TOKEN_CLASSES, 0)
+    for message in messages:
+        usage = usage_of(message)
+        tokens[token_class(message)] += (usage.input_tokens + usage.output_tokens + usage.cache_read_tokens
+                                         + usage.cache_write_tokens)  # fmt: skip
+    return tokens
+
+
+@dataclass(frozen=True)
+class HelperTrace:
+    """One helper the runtime started, as its records and its own sessions show it."""
+
+    id: str  # its label, "<role>-<n>": what its model calls carried
+    role: str
+    parent: str
+    parent_tool_call_id: str | None
+    depth: int
+    mode: str | None
+    status: str  # its end record's, or "no_end_record" (killed with its parent, say)
+    stop_reason: str | None
+    turns: int | None
+    wall_clock_s: float | None
+    result_chars: int | None
+    truncated: bool | None
+    sessions: tuple[str, ...]  # trace-relative; empty when its trace is missing
+    usage: Usage  # from its sessions (Pi's own accounting; the gateway ledger is authoritative)
+    tokens: Mapping[str, int]  # by token class
+
+
+@dataclass(frozen=True)
+class TeamAnalysis:
+    """What a team run's trace shows, before the run's own verdict is known."""
+
+    plan: TeamPlan
+    helpers: tuple[HelperTrace, ...]  # in the order they started
+    main_usage: Usage
+    main_tokens: Mapping[str, int]
+    refusals: tuple[Mapping[str, str], ...]  # {"agent", "reason"} and "to" when it named a role
+    messages: int
+    missing: tuple[str, ...]  # helpers with a spawn record and no session file
+    unregistered: tuple[str, ...]  # trace-relative session files no helper accounts for
+    load_failures: tuple[tuple[str, str], ...]  # (helper id, why) for each load_failed helper
+
+    def tokens(self, kind: str) -> int:
+        return self.main_tokens[kind] + sum(helper.tokens[kind] for helper in self.helpers)
+
+    def record(self, main_status: str, main_wall_clock_s: float) -> TeamRecord:
+        main = TeamAgent(ENTRY_AGENT, ENTRY_AGENT, None, 0, main_status, main_wall_clock_s)
+        helpers = tuple(TeamAgent(helper.id, helper.role, helper.parent, helper.depth, helper.status,
+                                  helper.wall_clock_s) for helper in self.helpers)  # fmt: skip
+        return TeamRecord(
+            shape=self.plan.shape,
+            agents=(main, *helpers),
+            coordination_tokens=self.tokens("coordination"),
+            work_tokens=self.tokens("work"),
+            answer_tokens=self.tokens("answer"),
+            messages=self.messages,
+            refusals=tuple(f"{refusal['agent']}: {refusal['reason']}" for refusal in self.refusals),
+            max_agents=self.plan.limits.max_agents_total,
+            missing=self.missing,
+            unregistered=self.unregistered,
+        )
+
+
+def analyze_team(raw: RawRun, plan: TeamPlan) -> TeamAnalysis:
+    """Read a team run's records and sessions into per-agent traces, token classes, refusals,
+    the helpers whose trace is missing and the sessions no helper accounts for."""
+    roles = {role.name for role in plan.roles}
+    spawns: dict[str, Mapping[str, Any]] = {}
+    ends: dict[str, Mapping[str, Any]] = {}
+    refusals: list[Mapping[str, str]] = []
+    messages = 0
+    for record in raw.team_log:
+        event = record.get("event")
+        if event == "spawn" and is_helper_spawn(record, roles):
+            spawns.setdefault(record["id"], record)
+        elif event == "end" and isinstance(record.get("id"), str):
+            ends.setdefault(record["id"], record)
+        elif event == "refused" and isinstance(record.get("reason"), str):
+            to = record.get("to")
+            refusals.append({"agent": record["logged_by"], "reason": record["reason"],
+                             **({"to": to} if isinstance(to, str) and to else {})})  # fmt: skip
+        elif event == "message":
+            messages += 1
+
+    sessions: dict[str, list[tuple[str, Sequence[Mapping[str, Any]]]]] = {}
+    unregistered = []
+    for relative, entries in zip(raw.child_session_paths, raw.child_sessions, strict=True):
+        owner, separator, _ = relative.partition("/")
+        if separator and owner in spawns:
+            sessions.setdefault(owner, []).append((f"{CHILDREN_TRACE_DIR}/{relative}", entries))
+        else:
+            unregistered.append(f"{CHILDREN_TRACE_DIR}/{relative}")
+
+    helpers = []
+    for spawn in sorted(spawns.values(), key=lambda record: (number(record.get("mono_ms")), record["id"])):
+        agent_id = spawn["id"]
+        end = ends.get(agent_id, {})
+        own = sessions.get(agent_id, [])
+        own_messages = [message for _, entries in own for message in session_assistant_messages(entries)]
+        wall_ms = end.get("wall_ms")
+        helpers.append(HelperTrace(
+            id=agent_id,
+            role=spawn["role"],
+            parent=spawn["parent"],
+            parent_tool_call_id=text_or_none(spawn.get("parent_tool_call_id")),
+            depth=spawn["depth"],
+            mode=text_or_none(spawn.get("mode")),
+            status=end["status"] if isinstance(end.get("status"), str) else "no_end_record",
+            stop_reason=text_or_none(end.get("stop_reason")),
+            turns=count_or_none(end.get("turns")),
+            wall_clock_s=number(wall_ms) / 1000 if is_finite_count(wall_ms) else None,
+            result_chars=count_or_none(end.get("result_chars")),
+            truncated=end.get("truncated") if isinstance(end.get("truncated"), bool) else None,
+            sessions=tuple(path for path, _ in own),
+            usage=sum((usage_of(message) for message in own_messages), Usage()),
+            tokens=token_classes(own_messages),
+        ))  # fmt: skip
+
+    main_messages = [event["message"] for event in parse_events(raw.stdout)
+                     if event.get("type") == "message_end" and isinstance(event.get("message"), dict)
+                     and event["message"].get("role") == "assistant"]  # fmt: skip
+    return TeamAnalysis(
+        plan=plan,
+        helpers=tuple(helpers),
+        main_usage=sum((usage_of(message) for message in main_messages), Usage()),
+        main_tokens=token_classes(main_messages),
+        refusals=tuple(refusals),
+        messages=messages,
+        missing=tuple(helper.id for helper in helpers if not helper.sessions),
+        unregistered=tuple(unregistered),
+        load_failures=tuple((helper.id, helper_load_failure(raw.child_stderr.get(helper.id, "")))
+                            for helper in helpers if helper.status == "load_failed"),  # fmt: skip
+    )
+
+
+def is_helper_spawn(record: Mapping[str, Any], roles: set[str]) -> bool:
+    """A spawn record that names a helper of this plan, in the only form the runtime writes."""
+    agent_id, role, parent, depth = record.get("id"), record.get("role"), record.get("parent"), record.get("depth")
+    match = HELPER_ID.match(agent_id) if isinstance(agent_id, str) else None
+    return (
+        match is not None
+        and match.group(1) == role
+        and role in roles
+        and isinstance(parent, str)
+        and (parent == ENTRY_AGENT or HELPER_ID.match(parent) is not None)
+        and is_count(depth)
+        and depth >= 1
+    )
+
+
+def helper_load_failure(stderr: str) -> str:
+    """What a helper that could not load an extension printed about it."""
+    match = next((m for line in ANSI_ESCAPE.sub("", stderr).splitlines() if (m := LOAD_ERROR_LINE.search(line))), None)
+    if match is not None:
+        return f"{match.group(1)}: {match.group(2)}"
+    return stderr.strip()[-STDERR_TAIL_CHARS:] or "(no stderr)"
+
+
+def write_team_files(trace_dir: Path, team: TeamAnalysis, result: AgentResult) -> None:
+    """A .MISSING marker for each helper whose trace is missing (P6), and team_summary.json.
+    Never raises: the run's outcome stands whatever happens to its records."""
+    for helper in team.helpers:
+        if not helper.sessions:
+            write_trace_file(
+                trace_dir / CHILDREN_TRACE_DIR / f"{helper.id}{MISSING_SUFFIX}",
+                f"no session file for helper {helper.id} (role {helper.role}, started by {helper.parent} at depth "
+                f"{helper.depth}); its end record says status {helper.status}\n",
+            )
+    summary = team_summary(trace_dir, team, result)
+    write_trace_file(trace_dir / TEAM_SUMMARY_FILE, json.dumps(summary, indent=2) + "\n")
+
+
+def team_summary(trace_dir: Path, team: TeamAnalysis, result: AgentResult) -> dict[str, Any]:
+    """team_summary.json: who ran, how each ended, what each spent and on what, and what the
+    post-run checks found."""
+    main_status = result.team.agents[0].status if result.team is not None else result.status
+    main = {
+        "id": ENTRY_AGENT, "role": ENTRY_AGENT, "parent": None, "parent_tool_call_id": None, "depth": 0,
+        "mode": None, "status": main_status, "stop_reason": None, "turns": None,
+        "wall_clock_s": result.wall_clock_s, "result_chars": None, "truncated": None,
+        "sessions": [path.relative_to(trace_dir).as_posix() for path in session_paths(trace_dir / SESSION_TRACE_DIR)],
+        "usage": asdict(team.main_usage), "tokens": dict(team.main_tokens),
+    }  # fmt: skip
+    helpers = [{**asdict(helper), "sessions": list(helper.sessions), "usage": asdict(helper.usage),
+                "tokens": dict(helper.tokens)} for helper in team.helpers]  # fmt: skip
+    return {
+        "schema": 1,
+        "shape": team.plan.shape,
+        "agents_spawned": len(team.helpers),
+        "max_depth": max((helper.depth for helper in team.helpers), default=0),
+        "limits": asdict(team.plan.limits),
+        "agents": [main, *helpers],
+        "token_classes": {kind: team.tokens(kind) for kind in TOKEN_CLASSES} | {"basis": TOKEN_CLASS_BASIS},
+        "messages": team.messages,
+        "refusals": [dict(refusal) for refusal in team.refusals],
+        "missing": list(team.missing),
+        "unregistered": list(team.unregistered),
+    }
+
+
+def write_trace_file(path: Path, text: str) -> None:
+    """Write a file HIVE owns into the trace, which the agent could write too: never through a
+    link it left there. Never raises."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.parent.is_symlink():
+            return
+        if path.is_symlink():
+            path.unlink()
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o644)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+    except OSError:
+        pass
+
+
+def text_or_none(value: Any) -> str | None:
+    return value if isinstance(value, str) else None
+
+
+def is_count(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def count_or_none(value: Any) -> int | None:
+    return value if is_count(value) else None
+
+
+def is_finite_count(value: Any) -> bool:
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value) and value >= 0
 
 
 def parse_events(stdout: str) -> list[dict[str, Any]]:

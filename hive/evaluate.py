@@ -90,6 +90,9 @@ What the week-8 arm comparison reads (§6.3, §7), recorded for every run:
 - A multi-agent run's framework-neutral `TeamRecord` becomes the outcome's `team` block, joined
   with the ledger per agent, and the report's `coordination` roll-up. Single-agent runs write
   neither key.
+- A team run is recounted after it ends (tasks/pi-team-topologies.md D13): more distinct agent
+  labels in the ledger than the team's `max_agents` plus main, or an agent trace no started agent
+  accounts for, makes the trial `team_violation` (scored 0). Only model_mismatch outranks it.
 """
 
 from __future__ import annotations
@@ -131,7 +134,9 @@ if TYPE_CHECKING:
     from hive.gateway import ModelGateway, TrialLedger
     from hive.sandbox import DockerBackend
 
-TRIAL_ERROR_CLASSES = AGENT_ERROR_CLASSES + ("grader_error", "workspace_error")
+# team_violation is the controller's own verdict (D13): a team run that started more agents than its
+# team allows, or left a trace no team agent accounts for. No adapter reports it.
+TRIAL_ERROR_CLASSES = AGENT_ERROR_CLASSES + ("grader_error", "workspace_error", "team_violation")
 
 TrialStatus = Literal["scored", "errored"]
 
@@ -323,6 +328,9 @@ def _team_block(team: TeamRecord, gateway: GatewaySummary | None, wall_s: float 
         "refusals": list(team.refusals),
         "unattributed_calls": None if gateway is None else gateway.unattributed_calls,
         "parallelism": _parallelism(team, wall_s),
+        "max_agents": team.max_agents,
+        "missing": list(team.missing),
+        "unregistered": list(team.unregistered),
     }
 
 
@@ -338,6 +346,10 @@ def _team_from_block(data: Mapping[str, Any] | None) -> TeamRecord | None:
         answer_tokens=data["answer_tokens"],
         messages=data["messages"],
         refusals=tuple(data["refusals"]),
+        # Blocks written before the D13 check have none of these.
+        max_agents=data.get("max_agents"),
+        missing=tuple(data.get("missing", ())),
+        unregistered=tuple(data.get("unregistered", ())),
     )
 
 
@@ -865,6 +877,7 @@ def _run_and_grade(context: _TrialContext, task: Task, trial_dir: Path, workdir:
         error_class, detail = _apply_load_check(account.error_class, account.detail, context.expected_extensions,
                                                 account.load_report)  # fmt: skip
         account = dataclasses.replace(account, error_class=error_class, detail=detail)
+    account = _apply_team_check(account, ledger)
     summary = GatewaySummary.of(ledger) if ledger is not None else None
     egress_summary = EgressSummary.of(egress) if egress is not None else None
     if egress_summary is not None and egress_summary.denied:
@@ -996,6 +1009,36 @@ def _apply_ledger(account: _Account, ledger: TrialLedger, model: ModelSpec, max_
     if quota_codes and account.error_class != "quota":
         return errored("quota", f"the model provider refused calls ({', '.join(quota_codes)})")
     return account
+
+
+def _apply_team_check(account: _Account, ledger: TrialLedger | None) -> _Account:
+    """The account after the controller recounts a team run's agents (D13).
+
+    The runtime's own limit counters live where the agent can rewrite them, so they are advisory.
+    Counted here instead: the distinct labels on the gateway's calls (calls with no usable label
+    count as one more agent), against the team's cap plus its entry agent; and any agent trace the
+    adapter found that no started agent accounts for. Either makes the trial team_violation, which
+    outranks every class but model_mismatch (P3): tampering with the team's limits can't pay."""
+    team = account.team
+    if team is None or account.error_class == "model_mismatch":
+        return account
+    problems = []
+    if team.max_agents is not None and ledger is not None:
+        labels = sorted({call.agent for call in ledger.calls if call.agent is not None})
+        unlabelled = any(call.agent is None for call in ledger.calls)
+        count = len(labels) + (1 if unlabelled else 0)
+        if count > team.max_agents + 1:
+            shown = ", ".join(labels) + (", and unlabelled calls" if unlabelled else "")
+            problems.append(f"the gateway saw calls from {count} agents ({shown}); the team allows main plus "
+                            f"max_agents_total = {team.max_agents}")  # fmt: skip
+    if team.unregistered:
+        problems.append("agent traces the team runtime never started: " + ", ".join(team.unregistered))
+    if not problems:
+        return account
+    detail = "team limits broken: " + "; ".join(problems)
+    if account.error_class is not None and account.detail:
+        detail = f"{detail} (the agent reported {account.error_class}: {account.detail})"
+    return dataclasses.replace(account, error_class="team_violation", detail=detail)
 
 
 def _lower_bound_note(ledger: TrialLedger) -> str:
@@ -1140,9 +1183,15 @@ def _checked_team(team: object) -> tuple[TeamRecord | None, str | None]:
             problems.append(f"team {name} {getattr(team, name)!r} is not an int >= 0")
     if refusals is None or not all(isinstance(refusal, str) for refusal in refusals):
         problems.append("team refusals is not a sequence of strings")
+    if team.max_agents is not None and not _is_count(team.max_agents):
+        problems.append(f"team max_agents {team.max_agents!r} is not an int >= 0 or None")
+    missing, unregistered = _as_tuple(team.missing), _as_tuple(team.unregistered)
+    for name, values in (("missing", missing), ("unregistered", unregistered)):
+        if values is None or not all(isinstance(value, str) for value in values):
+            problems.append(f"team {name} is not a sequence of strings")
     if problems:
         return None, "; ".join(problems)
-    return dataclasses.replace(team, agents=agents, refusals=refusals), None
+    return dataclasses.replace(team, agents=agents, refusals=refusals, missing=missing, unregistered=unregistered), None
 
 
 def _is_count(value: object) -> bool:

@@ -19,12 +19,16 @@ Its behaviour mirrors Pi 0.75.3 where the adapter depends on it:
 - A child `pi` process writes its session into $PI_CODING_AGENT_SESSION_DIR (main.js); an
   in-process child session (createAgentSession) writes into <agent dir>/sessions/<cwd>/
   (session-manager.js getDefaultSessionDir).
+- In a team run, HIVE's runtime (hive-team.ts) leaves `team/log-<agent>.jsonl` and each
+  helper's `children/<id>/` next to the children dir; the "team_trace" scenario copies a
+  hand-built trace of that shape (FAKE_PI_TEAM_TRACE) into the trace dir.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -408,6 +412,17 @@ def main() -> int:
         write_session()
         write_child_sessions()
         emit(SUCCESS_EVENTS)
+    elif scenario == "team_trace":
+        # Main delegated once (a team-tools-only turn), then answered; what its helpers left
+        # behind is copied from a fixture trace (tests/fixtures/pi_team/).
+        write_session()
+        trace_dir = Path(os.environ["PI_CODING_AGENT_SESSION_DIR"]).parent
+        shutil.copytree(os.environ["FAKE_PI_TEAM_TRACE"], trace_dir, dirs_exist_ok=True)
+        delegate_call = assistant([{"type": "toolCall", "id": "call-main-1", "name": "delegate", "arguments": {}}],
+                                  "toolUse", usage(300, 30, 0, 0, 0.03))  # fmt: skip
+        delegate_result = {"type": "message_end", "message": {"role": "toolResult", "toolCallId": "call-main-1",
+                           "toolName": "delegate", "content": [{"type": "text", "text": "## lead (lead-0)"}]}}  # fmt: skip
+        emit([HEADER, AGENT_START, USER, delegate_call, delegate_result, final_answer(), AGENT_END])
     elif scenario == "nested_session_model_change":
         write_session([{"type": "model_change", "id": "e3", "provider": "openai", "modelId": "gpt-5.5-pro"}], "nested")
         emit(SUCCESS_EVENTS)

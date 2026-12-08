@@ -153,6 +153,22 @@ def test_completed_run_with_a_file_marked_not_loaded_without_a_reason_is_a_load_
     assert "no reason given" in detail
 
 
+def test_a_hive_supplied_extension_that_failed_to_load_is_a_load_error_though_not_expected():
+    # HIVE's own runtimes (hive:<name>, e.g. Pi's team runtime) are not candidate files, so no
+    # expected list names them; a run that needed one and could not load it did not run as written.
+    error_class, detail = load_problem([], report(ExtensionLoad("hive:team", False, "SyntaxError")), run_errored=True)
+    assert error_class == "harness_load_error"
+    assert "hive:team: failed to load: SyntaxError" in detail
+
+
+def test_a_hive_supplied_extension_that_loaded_is_fine():
+    assert load_problem([], report(ExtensionLoad("hive:team", True))) is None
+
+
+def test_an_unexpected_candidate_path_in_the_report_is_still_ignored():
+    assert load_problem([], report(ExtensionLoad("extensions/stale.ts", False, "gone"))) is None
+
+
 # --- the guide for the overseer ----------------------------------------------------------------
 
 

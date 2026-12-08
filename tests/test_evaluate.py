@@ -169,7 +169,7 @@ def only_trial(report: EvalReport) -> TrialOutcome:
 
 
 def test_trial_error_classes_extend_agent_error_classes():
-    assert TRIAL_ERROR_CLASSES == AGENT_ERROR_CLASSES + ("grader_error", "workspace_error")
+    assert TRIAL_ERROR_CLASSES == AGENT_ERROR_CLASSES + ("grader_error", "workspace_error", "team_violation")
 
 
 def test_empty_split_raises_evaluation_error(candidate, tmp_path):
@@ -1651,3 +1651,92 @@ def test_team_report_has_a_coordination_roll_up(candidate, tmp_path, upstream):
     assert coordination["mean_parallelism"] is not None
     assert report.to_dict()["limit_reached_rate"] == 0.0
     assert EvalReport.from_dict(json.loads((tmp_path / "out" / "report.json").read_text())) == report
+
+
+# --- the D13 team check: the controller recounts agents after the run ---------------------------
+
+
+def test_too_many_agent_labels_is_team_violation(candidate, tmp_path, upstream):
+    team = dataclasses.replace(TEAM, max_agents=1)  # main plus at most one helper
+    trial = only_trial(gateway_eval(candidate, team_run(team), tmp_path, upstream=upstream))
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert "3 agents" in trial.detail and "worker-1" in trial.detail and "max_agents_total" in trial.detail
+    assert trial.team == team  # the record is kept for the reader
+    assert trial.usage == CHAT_BILL + CHAT_BILL + CHAT_BILL + CHAT_BILL  # still billed
+
+
+def test_agent_labels_within_the_limit_are_scored(candidate, tmp_path, upstream):
+    team = dataclasses.replace(TEAM, max_agents=2)  # main, worker-0, worker-1: exactly the limit
+    trial = only_trial(gateway_eval(candidate, team_run(team), tmp_path, upstream=upstream))
+    assert trial.status == "scored", trial.detail
+
+
+def test_unattributed_calls_count_as_one_more_agent(candidate, tmp_path, upstream):
+    team = dataclasses.replace(TEAM, max_agents=1)
+    trial = only_trial(gateway_eval(candidate, team_run(team, ("main", "worker-0", None, None)), tmp_path,
+                                    upstream=upstream))  # fmt: skip
+    assert trial.error_class == "team_violation"
+    assert "unlabelled" in trial.detail
+
+
+def test_a_team_without_a_declared_limit_is_not_counted(candidate, tmp_path, upstream):
+    trial = only_trial(gateway_eval(candidate, team_run(), tmp_path, upstream=upstream))  # max_agents None
+    assert trial.status == "scored"
+
+
+def test_an_unregistered_child_session_is_team_violation_without_a_gateway(candidate, tmp_path):
+    team = dataclasses.replace(TEAM, unregistered=("children/--work--/rogue.jsonl",))
+    adapter = FakeAdapter(lambda task, workdir, trace_dir: AgentResult(
+        status="completed", final_text="ok", usage=Usage(), wall_clock_s=1.0, team=team))  # fmt: skip
+    trial = only_trial(run_eval(candidate, adapter, FakeSuite([search_task("t1")]), tmp_path / "out"))
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert "children/--work--/rogue.jsonl" in trial.detail
+
+
+def test_team_violation_outranks_the_agents_own_error_and_keeps_its_account(candidate, tmp_path):
+    team = dataclasses.replace(TEAM, unregistered=("children/x.jsonl",))
+    adapter = FakeAdapter(lambda task, workdir, trace_dir: AgentResult(
+        status="errored", final_text="", usage=Usage(), wall_clock_s=1.0, error="ran out of time",
+        error_class="timeout", team=team))  # fmt: skip
+    trial = only_trial(run_eval(candidate, adapter, FakeSuite([search_task("t1")]), tmp_path / "out"))
+    assert trial.error_class == "team_violation"
+    assert "timeout: ran out of time" in trial.detail
+
+
+def test_model_mismatch_outranks_team_violation(candidate, tmp_path, upstream):
+    team = dataclasses.replace(TEAM, unregistered=("children/x.jsonl",))
+
+    def other_model(task, workdir, trace_dir, endpoint):
+        model_call(endpoint, model="gpt-5.5-pro", agent="main")
+        return AgentResult(status="completed", final_text="ok", usage=Usage(), wall_clock_s=1.0, team=team)
+
+    trial = only_trial(gateway_eval(candidate, other_model, tmp_path, upstream=upstream))
+    assert trial.error_class == "model_mismatch"
+
+
+def test_the_team_block_records_the_limit_missing_and_unregistered(candidate, tmp_path, upstream):
+    team = dataclasses.replace(TEAM, max_agents=8, missing=("worker-1",))
+    trial = only_trial(gateway_eval(candidate, team_run(team), tmp_path, upstream=upstream))
+    block = outcome_json(tmp_path)["team"]
+    assert (block["max_agents"], block["missing"], block["unregistered"]) == (8, ["worker-1"], [])
+    assert TrialOutcome.from_dict(outcome_json(tmp_path)) == trial
+
+
+def test_a_team_block_written_before_the_check_still_loads(candidate, tmp_path, upstream):
+    only_trial(gateway_eval(candidate, team_run(), tmp_path, upstream=upstream))
+    block = outcome_json(tmp_path)
+    for key in ("max_agents", "missing", "unregistered"):
+        del block["team"][key]
+    assert TrialOutcome.from_dict(block).team == TEAM
+
+
+@pytest.mark.parametrize("team", [
+    TeamRecord(shape="peer", agents=TEAM.agents, max_agents=-1),
+    TeamRecord(shape="peer", agents=TEAM.agents, max_agents=True),  # type: ignore[arg-type]
+    TeamRecord(shape="peer", agents=TEAM.agents, missing=(3,)),  # type: ignore[arg-type]
+    TeamRecord(shape="peer", agents=TEAM.agents, unregistered="children/x.jsonl"),  # type: ignore[arg-type]
+])  # fmt: skip
+def test_a_malformed_team_check_field_makes_the_trial_an_agent_error(candidate, tmp_path, upstream, team):
+    trial = only_trial(gateway_eval(candidate, team_run(team), tmp_path, upstream=upstream))
+    assert (trial.status, trial.error_class) == ("errored", "agent_error")
+    assert "malformed" in trial.detail

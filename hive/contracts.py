@@ -225,6 +225,10 @@ class TeamRecord:
     answer_tokens: int = 0
     messages: int = 0  # messages passed between peers
     refusals: tuple[str, ...] = ()  # team limits that refused a request (depth, fan-out, agent count, ...)
+    # What the controller's after-the-run team check reads (tasks/pi-team-topologies.md D13):
+    max_agents: int | None = None  # helpers the team may start per trial; None when it declares no cap
+    missing: tuple[str, ...] = ()  # agents the framework started whose trace is missing (P6)
+    unregistered: tuple[str, ...] = ()  # agent traces (trace-relative paths) no team agent accounts for
 
 
 @dataclass(frozen=True)
