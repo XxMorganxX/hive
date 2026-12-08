@@ -1203,10 +1203,12 @@ class PiAdapter:
             )
             for unit in layout.extensions
         )
-        for extension in extensions:
-            options += ["-e", str(extension.path)]
+        # HIVE's runtime first: Pi loads -e files in order, so it copies its plan and environment
+        # before any candidate code runs in the process (a candidate could rewrite process.env).
         if team is not None:
             options += ["-e", str(team.runtime)]
+        for extension in extensions:
+            options += ["-e", str(extension.path)]
         for skill in layout.skills:
             options += ["--skill", str(skill)]
         for prompt in layout.prompts:
@@ -1353,6 +1355,7 @@ class PiAgent:
             argv.append(task.instruction)
 
         started = time.monotonic()
+        tampered: tuple[str, ...] = ()
         team_env: dict[str, str] = {}
         if self.team is not None:
             # Wall clock, not monotonic: helpers in other processes (and a container) compare it.
@@ -1374,6 +1377,8 @@ class PiAgent:
                            ENV_SESSION_DIR: str(children_dir)}  # fmt: skip
                     outcome = self._execute_in_container(sandbox, argv, workdir, trace_dir, agent_dir, stdin_text, env)
                 keep_agent_dir_sessions(agent_dir, children_dir)
+                if self.team is not None:
+                    tampered = locked_settings_changes(agent_dir, workdir, self.settings)
         except OSError as error:  # the temp agent dir could not be made; Pi never ran
             outcome = ProcessOutcome(b"", b"", None, False, error)
         wall_clock_s = time.monotonic() - started
@@ -1403,7 +1408,7 @@ class PiAgent:
         if self.team is not None:
             # HIVE's runtime is loaded with -e like a candidate file, so Pi reports it the same way.
             extensions = (*self.extensions, team_runtime_extension(self.team))
-            team = analyze_team(raw, self.team)
+            team = replace(analyze_team(raw, self.team), tampered=tampered)
         result = interpret_run(
             raw,
             model=self.model,
@@ -1414,6 +1419,13 @@ class PiAgent:
         )
         if team is not None:
             write_team_files(trace_dir, team, result)
+        elif raw.child_session_paths:
+            # No team runtime ran, so every agent session under children/ is a `pi` the run started
+            # itself (D12): reported for the controller's check like a team's unregistered child.
+            main = TeamAgent(ENTRY_AGENT, ENTRY_AGENT, None, 0, result.status, result.wall_clock_s)
+            unregistered = tuple(f"{CHILDREN_TRACE_DIR}/{path}" for path in raw.child_session_paths)
+            result = replace(result, team=TeamRecord(shape="single", agents=(main,), max_agents=0,
+                                                     unregistered=unregistered))  # fmt: skip
         return result
 
     def _execute(self, argv: list[str], workdir: Path, stdin_text: str | None, env: Mapping[str, str]) -> ProcessOutcome:
@@ -2038,6 +2050,7 @@ class HelperTrace:
     sessions: tuple[str, ...]  # trace-relative; empty when its trace is missing
     usage: Usage  # from its sessions (Pi's own accounting; the gateway ledger is authoritative)
     tokens: Mapping[str, int]  # by token class
+    blocked_s: float = 0.0  # time it waited on helpers it delegated to (its delegate children's spans)
 
 
 @dataclass(frozen=True)
@@ -2053,14 +2066,19 @@ class TeamAnalysis:
     missing: tuple[str, ...]  # helpers with a spawn record and no session file
     unregistered: tuple[str, ...]  # trace-relative session files no helper accounts for
     load_failures: tuple[tuple[str, str], ...]  # (helper id, why) for each load_failed helper
+    main_blocked_s: float = 0.0
+    # How long main's shutdown waited on standing peers after it had answered (its "shutdown"
+    # record); counted in the trial's wall clock. None when main logged none.
+    entry_shutdown_wait_s: float | None = None
+    tampered: tuple[str, ...] = ()  # locked settings changed during the run (locked_settings_changes)
 
     def tokens(self, kind: str) -> int:
         return self.main_tokens[kind] + sum(helper.tokens[kind] for helper in self.helpers)
 
     def record(self, main_status: str, main_wall_clock_s: float) -> TeamRecord:
-        main = TeamAgent(ENTRY_AGENT, ENTRY_AGENT, None, 0, main_status, main_wall_clock_s)
+        main = TeamAgent(ENTRY_AGENT, ENTRY_AGENT, None, 0, main_status, main_wall_clock_s, self.main_blocked_s)
         helpers = tuple(TeamAgent(helper.id, helper.role, helper.parent, helper.depth, helper.status,
-                                  helper.wall_clock_s) for helper in self.helpers)  # fmt: skip
+                                  helper.wall_clock_s, helper.blocked_s) for helper in self.helpers)  # fmt: skip
         return TeamRecord(
             shape=self.plan.shape,
             agents=(main, *helpers),
@@ -2072,6 +2090,7 @@ class TeamAnalysis:
             max_agents=self.plan.limits.max_agents_total,
             missing=self.missing,
             unregistered=self.unregistered,
+            tampered=self.tampered,
         )
 
 
@@ -2083,8 +2102,11 @@ def analyze_team(raw: RawRun, plan: TeamPlan) -> TeamAnalysis:
     ends: dict[str, Mapping[str, Any]] = {}
     refusals: list[Mapping[str, str]] = []
     messages = 0
+    shutdown_wait_s = None
     for record in raw.team_log:
         event = record.get("event")
+        if event == "shutdown" and record.get("logged_by") == ENTRY_AGENT and is_finite_count(record.get("waited_ms")):
+            shutdown_wait_s = number(record["waited_ms"]) / 1000
         if event == "spawn" and is_helper_spawn(record, roles):
             spawns.setdefault(record["id"], record)
         elif event == "end" and isinstance(record.get("id"), str):
@@ -2104,6 +2126,21 @@ def analyze_team(raw: RawRun, plan: TeamPlan) -> TeamAnalysis:
             sessions.setdefault(owner, []).append((f"{CHILDREN_TRACE_DIR}/{relative}", entries))
         else:
             unregistered.append(f"{CHILDREN_TRACE_DIR}/{relative}")
+
+    def blocked_s(parent: str) -> float:
+        """The union of the spans (spawn to end, on the shared monotonic clock) of the helpers
+        `parent` delegated to: the time it waited in delegate rather than working."""
+        spans = sorted((number(spawn.get("mono_ms")), number(ends[agent_id].get("mono_ms")))
+                       for agent_id, spawn in spawns.items()
+                       if spawn["parent"] == parent and spawn.get("mode") == "delegate" and agent_id in ends
+                       and is_finite_count(spawn.get("mono_ms")) and is_finite_count(ends[agent_id].get("mono_ms")))  # fmt: skip
+        total, reached = 0.0, -math.inf
+        for start, end in spans:
+            start = max(start, reached)
+            if end > start:
+                total += end - start
+                reached = end
+        return total / 1000
 
     helpers = []
     for spawn in sorted(spawns.values(), key=lambda record: (number(record.get("mono_ms")), record["id"])):
@@ -2128,6 +2165,7 @@ def analyze_team(raw: RawRun, plan: TeamPlan) -> TeamAnalysis:
             sessions=tuple(path for path, _ in own),
             usage=sum((usage_of(message) for message in own_messages), Usage()),
             tokens=token_classes(own_messages),
+            blocked_s=blocked_s(agent_id),
         ))  # fmt: skip
 
     main_messages = [event["message"] for event in parse_events(raw.stdout)
@@ -2144,6 +2182,8 @@ def analyze_team(raw: RawRun, plan: TeamPlan) -> TeamAnalysis:
         unregistered=tuple(unregistered),
         load_failures=tuple((helper.id, helper_load_failure(raw.child_stderr.get(helper.id, "")))
                             for helper in helpers if helper.status == "load_failed"),  # fmt: skip
+        main_blocked_s=blocked_s(ENTRY_AGENT),
+        entry_shutdown_wait_s=shutdown_wait_s,
     )
 
 
@@ -2209,7 +2249,31 @@ def team_summary(trace_dir: Path, team: TeamAnalysis, result: AgentResult) -> di
         "refusals": [dict(refusal) for refusal in team.refusals],
         "missing": list(team.missing),
         "unregistered": list(team.unregistered),
+        "entry_shutdown_wait_s": team.entry_shutdown_wait_s,
+        "tampered": list(team.tampered),
     }
+
+
+def locked_settings_changes(agent_dir: Path, workdir: Path, settings: Mapping[str, Any]) -> tuple[str, ...]:
+    """What an agent changed during a team run in the settings later helpers start with: a
+    project settings file in the working directory (Pi reads it over the agent dir's, and the run
+    refused to start with one), or a key HIVE wrote into the agent dir's settings.json. Keys Pi
+    adds on its own are not HIVE's, so they are not compared."""
+    changes = []
+    if (workdir / PROJECT_SETTINGS).exists():
+        changes.append(f"{PROJECT_SETTINGS.as_posix()} in the working directory")
+    path = agent_dir / SETTINGS_FILE
+    try:
+        written = json.loads(path.read_text(encoding="utf-8")) if not path.is_symlink() else None
+    except (OSError, ValueError):
+        written = None
+    if not isinstance(written, dict):
+        changes.append(f"the agent dir's {SETTINGS_FILE} (unreadable or replaced)")
+    else:
+        changed = sorted(key for key, value in settings.items() if written.get(key) != value)
+        if changed:
+            changes.append(f"the agent dir's {SETTINGS_FILE}: {', '.join(changed)}")
+    return tuple(changes)
 
 
 def write_trace_file(path: Path, text: str) -> None:

@@ -44,6 +44,11 @@ NODE_TESTS = [
     "read_messages_waits_without_model_turns",
     "stop_sentinel_terminates_read_messages",
     "peers_killed_after_grace_are_terminated_by_entry_end",
+    "the_plan_and_env_are_fixed_when_the_runtime_is_created",
+    "two_delegate_calls_at_once_from_one_helper_share_its_lent_slot",
+    "a_stopped_helper_does_not_leak_its_childrens_running_slots",
+    "a_helpers_children_must_end_before_the_helpers_own_deadline",
+    "main_records_how_long_its_shutdown_waited_on_peers",
 ]
 
 

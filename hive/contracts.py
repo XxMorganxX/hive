@@ -211,6 +211,9 @@ class TeamAgent:
     depth: int  # 0 for the entry agent, 1 for its helpers, ...
     status: str  # how it ended, in the framework's words ("completed", "timeout", "turn_limit", ...)
     wall_clock_s: float | None = None  # its own running time; None when unknown
+    # Of that, the time it sat waiting on helpers it delegated to (not working itself), so
+    # parallelism doesn't read nesting as concurrency. None when unknown.
+    blocked_s: float | None = None
 
 
 @dataclass(frozen=True)
@@ -229,6 +232,7 @@ class TeamRecord:
     max_agents: int | None = None  # helpers the team may start per trial; None when it declares no cap
     missing: tuple[str, ...] = ()  # agents the framework started whose trace is missing (P6)
     unregistered: tuple[str, ...] = ()  # agent traces (trace-relative paths) no team agent accounts for
+    tampered: tuple[str, ...] = ()  # locked files an agent changed mid-run, which agents started later read
 
 
 @dataclass(frozen=True)

@@ -635,3 +635,87 @@ test("peers_killed_after_grace_are_terminated_by_entry_end", async () => {
 	assert.ok(await eventually(() => !isAlive(readRecord(trial, "tester-1").pid)));
 	assert.deepEqual(fs.readdirSync(path.join(trial.team, "running")), [], "every running slot is released");
 });
+
+// ---- Adversarial-review fixes (2026-12-07) ----
+
+const HIERARCHY_PLAN = (limits: Limits = {}) =>
+	makePlan({ lead: { delegates: ["coder", "tester"] }, coder: {}, tester: {} }, { delegates: ["lead"] },
+		{ max_depth: 2, max_fanout: 1, max_concurrent: 1, ...limits });
+
+test("the_plan_and_env_are_fixed_when_the_runtime_is_created", async () => {
+	// A candidate extension shares the process: anything it writes to process.env after HIVE's
+	// runtime loaded must not reach a helper's argv, limits or environment.
+	const trial = makeTrial(WORKER_PLAN());
+	const env: Record<string, string> = { ...trial.env, HIVE_AGENT: "main", HIVE_TEAM_DEPTH: "0" };
+	const factory = createTeamRuntime({ env, command: [process.execPath, FAKE_CHILD], killGraceMs: 300, pollMs: 50 });
+	const tampered = JSON.parse(trial.env.HIVE_TEAM);
+	tampered.agents.worker.argv = tampered.agents.worker.leaf_argv = ["--mode", "json", "-p", "--no-session"];
+	tampered.limits.max_depth = 3;
+	env.HIVE_TEAM = JSON.stringify(tampered);
+	env.HIVE_TEAM_DEPTH = "-5";
+	const host = makeHost();
+	factory(host);
+	env.HIVE_TEAM = JSON.stringify(tampered);
+	const outcome = await delegate(host, trial, [{ to: "worker", task: fake({}) }]);
+	assert.equal(outcome.isError, false, outcome.text);
+	const record = readRecord(trial, "worker-0");
+	const plan = JSON.parse(trial.env.HIVE_TEAM);
+	assert.deepEqual(record.argv.slice(0, plan.agents.worker.argv.length), plan.agents.worker.argv);
+	assert.ok(!record.argv.includes("--no-session"));
+	assert.equal(record.env.HIVE_TEAM, trial.env.HIVE_TEAM);
+	assert.equal(record.env.HIVE_TEAM_DEPTH, "1");
+});
+
+test("two_delegate_calls_at_once_from_one_helper_share_its_lent_slot", async () => {
+	// Pi runs one message's tool calls in parallel, so a lead may be in two delegate calls at
+	// once; with max_concurrent = 1 neither child may wait on the slot its own parent holds.
+	const trial = makeTrial(HIERARCHY_PLAN(), Date.now() + 25_000);
+	fs.mkdirSync(path.join(trial.team, "running"), { recursive: true });
+	fs.writeFileSync(path.join(trial.team, "running", "0"), "lead-0"); // as main's runtime left it
+	const lead = startAgent(trial, "lead-0", 1);
+	const started = Date.now();
+	const [coder, tester] = await Promise.all([
+		delegate(lead, trial, [{ to: "coder", task: fake({ turn_ms: 300, answer: "coded" }) }], undefined, "call-a"),
+		delegate(lead, trial, [{ to: "tester", task: fake({ turn_ms: 300, answer: "tested" }) }], undefined, "call-b"),
+	]);
+	assert.match(coder.text, /\[completed\]\ncoded/);
+	assert.match(tester.text, /\[completed\]\ntested/);
+	assert.ok(Date.now() - started < 8_000, `took ${Date.now() - started} ms`);
+	assert.deepEqual(fs.readdirSync(path.join(trial.team, "running")).map((slot) =>
+		fs.readFileSync(path.join(trial.team, "running", slot), "utf8")), ["lead-0"], "the lead holds its slot again");
+});
+
+test("a_stopped_helper_does_not_leak_its_childrens_running_slots", async () => {
+	// lead-0 is stopped while its coder runs; the coder dies with it, and so must the coder's slot.
+	const trial = makeTrial(HIERARCHY_PLAN());
+	const main = startAgent(trial);
+	const controller = new AbortController();
+	const task = fake({ delegate: [{ to: "coder", task: fake({ turn_ms: 60_000 }) }] });
+	setTimeout(() => controller.abort(), 1_500);
+	const stopped = await delegate(main, trial, [{ to: "lead", task }], controller.signal);
+	assert.match(stopped.text, /\[aborted\]/);
+	assert.ok(fs.existsSync(path.join(trial.children, "coder-1", "fake-record.json")), "the coder had started");
+	assert.deepEqual(fs.readdirSync(path.join(trial.team, "running")), [], "no slot outlives its holder");
+	const again = await delegate(main, trial, [{ to: "lead", task: fake({ answer: "second try" }) }]);
+	assert.match(again.text, /\[completed\]\nsecond try/);
+});
+
+test("a_helpers_children_must_end_before_the_helpers_own_deadline", async () => {
+	const trial = makeTrial(SELF_DECOMPOSING_PLAN({ child_timeout_s: 60 }));
+	const started = Date.now();
+	await delegate(startAgent(trial), trial, [{ to: "general", task: fake({}) }]);
+	const deadline = Number(readRecord(trial, "general-0").env.HIVE_TEAM_DEADLINE_MS);
+	assert.ok(deadline >= started + 59_000 && deadline <= Date.now() + 60_000, `deadline ${deadline - started} ms out`);
+});
+
+test("main_records_how_long_its_shutdown_waited_on_peers", async () => {
+	const trial = makeTrial(PEER_PLAN());
+	const main = startAgent(trial, "main", 0, 300, 1_000);
+	await fire(main, trial, "before_agent_start", { prompt: fake({ peers: { critic: { turn_ms: 60_000 }, tester: {} } }) });
+	assert.ok(await eventually(() => fs.existsSync(path.join(trial.children, "critic-0", "fake-record.json")), 5_000));
+	await fire(main, trial, "agent_end", { messages: [finalAssistant("stop")] });
+	await fire(main, trial, "session_shutdown", { reason: "quit" });
+	const shutdown = readLog(trial, "main").find((line) => line.event === "shutdown");
+	assert.ok(shutdown, "no shutdown record");
+	assert.ok(shutdown.waited_ms >= 900 && shutdown.waited_ms < 6_000, `waited ${shutdown.waited_ms} ms`);
+});

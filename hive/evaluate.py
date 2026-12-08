@@ -164,13 +164,16 @@ class EvaluationError(Exception):
 class AgentCallSummary:
     """One agent's model use in one trial, from the gateway ledger (the calls carrying its label)."""
 
-    calls: int = 0
+    calls: int = 0  # every ledger entry with its label, refusals included
     input_tokens: int = 0
     output_tokens: int = 0
     cache_read_tokens: int = 0
     cache_write_tokens: int = 0
     cost_usd: float = 0.0
     duration_s: float = 0.0  # summed over its calls; a call still running at close adds nothing
+    # Calls the model answered (status < 300): not cap or policy refusals, gateway or upstream
+    # errors, or calls still running at close. The divisor of tokens per agent call.
+    answered_calls: int = 0
 
 
 @dataclass(frozen=True)
@@ -206,7 +209,9 @@ class GatewaySummary:
         if data is None:
             return None
         # Summaries written before per-agent attribution have neither key.
-        by_agent = {label: AgentCallSummary(**calls) for label, calls in data.get("by_agent", {}).items()}
+        # Summaries written before answered_calls counted every call as answered.
+        by_agent = {label: AgentCallSummary(**{"answered_calls": calls["calls"], **calls})
+                    for label, calls in data.get("by_agent", {}).items()}  # fmt: skip
         return cls(calls=data["calls"], models_reported=tuple(data["models_reported"]),
                    error_codes=tuple(data["error_codes"]), violations=tuple(data["violations"]),
                    limit_reached=data["limit_reached"], spend_lower_bound=data["spend_lower_bound"],
@@ -227,6 +232,7 @@ def _calls_by_agent(ledger: TrialLedger) -> dict[str, AgentCallSummary]:
             cache_write_tokens=seen.cache_write_tokens + call.usage.cache_write_tokens,
             cost_usd=seen.cost_usd + call.usage.cost_usd,
             duration_s=seen.duration_s + (call.duration_s or 0.0),
+            answered_calls=seen.answered_calls + (1 if 0 < call.status < 300 else 0),
         )
     return dict(sorted(totals.items()))
 
@@ -311,6 +317,7 @@ def _team_block(team: TeamRecord, gateway: GatewaySummary | None, wall_s: float 
         calls = None if gateway is None else gateway.by_agent.get(agent.agent_id, AgentCallSummary())
         agents.append({**asdict(agent),
                        "calls": None if calls is None else calls.calls,
+                       "answered_calls": None if calls is None else calls.answered_calls,
                        "input_tokens": None if calls is None else calls.input_tokens,
                        "output_tokens": None if calls is None else calls.output_tokens,
                        "cost_usd": None if calls is None else calls.cost_usd})  # fmt: skip
@@ -331,6 +338,7 @@ def _team_block(team: TeamRecord, gateway: GatewaySummary | None, wall_s: float 
         "max_agents": team.max_agents,
         "missing": list(team.missing),
         "unregistered": list(team.unregistered),
+        "tampered": list(team.tampered),
     }
 
 
@@ -340,7 +348,8 @@ def _team_from_block(data: Mapping[str, Any] | None) -> TeamRecord | None:
     fields = [field.name for field in dataclasses.fields(TeamAgent)]
     return TeamRecord(
         shape=data["shape"],
-        agents=tuple(TeamAgent(**{name: agent[name] for name in fields}) for agent in data["agents"]),
+        # Agents written before blocked_s have none: it stays None.
+        agents=tuple(TeamAgent(**{name: agent[name] for name in fields if name in agent}) for agent in data["agents"]),
         coordination_tokens=data["coordination_tokens"],
         work_tokens=data["work_tokens"],
         answer_tokens=data["answer_tokens"],
@@ -350,6 +359,7 @@ def _team_from_block(data: Mapping[str, Any] | None) -> TeamRecord | None:
         max_agents=data.get("max_agents"),
         missing=tuple(data.get("missing", ())),
         unregistered=tuple(data.get("unregistered", ())),
+        tampered=tuple(data.get("tampered", ())),
     )
 
 
@@ -369,10 +379,14 @@ def _coordination_share(teams: Sequence[TeamRecord]) -> float | None:
 
 
 def _parallelism(team: TeamRecord, wall_s: float | None) -> float | None:
-    """Summed agent running time over the trial's wall clock: 1 is sequential, 3 is three at once."""
+    """Agents working at once, on average: each agent's running time less the time it sat waiting
+    on its own delegated helpers (blocked_s), summed, over the trial's wall clock. About 1 when one
+    agent works at a time (a chain of delegates included), 3 when three work at once. Main's time
+    includes its start-up, as the trial's does. An agent with no blocked_s counts all its time."""
     if not wall_s or not team.agents or any(agent.wall_clock_s is None for agent in team.agents):
         return None
-    return sum(agent.wall_clock_s for agent in team.agents) / wall_s
+    working = sum(max(0.0, agent.wall_clock_s - (agent.blocked_s or 0.0)) for agent in team.agents)
+    return working / wall_s
 
 
 def _load_report_from_dict(data: Mapping[str, Any] | None) -> LoadReport | None:
@@ -537,11 +551,11 @@ class EvalReport:
             roles = {agent.agent_id: agent.role for agent in trial.team.agents}
             for label, calls in trial.gateway.by_agent.items():
                 role = by_role.setdefault(roles.get(label, UNREGISTERED_ROLE), {
-                    "calls": 0, "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0,
+                    "calls": 0, "answered_calls": 0, "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0,
                     "cache_write_tokens": 0, "cost_usd": 0.0})  # fmt: skip
                 for key in role:
                     role[key] += getattr(calls, key)
-        calls = sum(role["calls"] for role in by_role.values())
+        calls = sum(role["answered_calls"] for role in by_role.values())  # refusals and errors are not agent calls
         tokens = sum(role["input_tokens"] + role["output_tokens"] + role["cache_read_tokens"]
                      + role["cache_write_tokens"] for role in by_role.values())  # fmt: skip
         parallelism = [value for trial in teamed
@@ -1020,10 +1034,21 @@ def _apply_team_check(account: _Account, ledger: TrialLedger | None) -> _Account
     adapter found that no started agent accounts for. Either makes the trial team_violation, which
     outranks every class but model_mismatch (P3): tampering with the team's limits can't pay."""
     team = account.team
-    if team is None or account.error_class == "model_mismatch":
+    if account.error_class == "model_mismatch":
         return account
     problems = []
-    if team.max_agents is not None and ledger is not None:
+    if team is None:
+        # A single-agent run declares main only: a second label is an agent it started outside
+        # any team (a `pi` from bash, say). Unlabelled calls are other frameworks', not counted.
+        # Only on a run that is otherwise fine: one already errored (a malformed team record, say)
+        # keeps its own, more specific class.
+        labels = sorted({call.agent for call in ledger.calls if call.agent is not None}) if ledger else []
+        if account.error_class is not None:
+            labels = []
+        if len(labels) > 1:
+            problems.append(f"the gateway saw calls from {len(labels)} agents ({', '.join(labels)}); "
+                            "a single-agent candidate declares only main")  # fmt: skip
+    if team is not None and team.max_agents is not None and ledger is not None:
         labels = sorted({call.agent for call in ledger.calls if call.agent is not None})
         unlabelled = any(call.agent is None for call in ledger.calls)
         count = len(labels) + (1 if unlabelled else 0)
@@ -1031,8 +1056,18 @@ def _apply_team_check(account: _Account, ledger: TrialLedger | None) -> _Account
             shown = ", ".join(labels) + (", and unlabelled calls" if unlabelled else "")
             problems.append(f"the gateway saw calls from {count} agents ({shown}); the team allows main plus "
                             f"max_agents_total = {team.max_agents}")  # fmt: skip
-    if team.unregistered:
+    if team is not None and team.unregistered:
         problems.append("agent traces the team runtime never started: " + ", ".join(team.unregistered))
+    if team is not None:
+        # A helper that ran to its end wrote a session; none means it ran without one (P6). One
+        # stopped early may have had nothing to write, so that is only recorded.
+        status = {agent.agent_id: agent.status for agent in team.agents}
+        traceless = [agent for agent in team.missing if status.get(agent) == "completed"]
+        if traceless:
+            problems.append("helpers that completed but left no session: " + ", ".join(traceless))
+        if team.tampered:
+            problems.append("locked files changed during the run, so later agents started on other "
+                            "settings: " + ", ".join(team.tampered))  # fmt: skip
     if not problems:
         return account
     detail = "team limits broken: " + "; ".join(problems)
@@ -1174,10 +1209,11 @@ def _checked_team(team: object) -> tuple[TeamRecord | None, str | None]:
             problems.append(f"team agent {agent.agent_id!r} parent {agent.parent!r} is not a string or None")
         if not _is_count(agent.depth):
             problems.append(f"team agent {agent.agent_id!r} depth {agent.depth!r} is not an int >= 0")
-        wall = agent.wall_clock_s
-        if wall is not None and (isinstance(wall, bool) or not isinstance(wall, (int, float))
-                                 or not math.isfinite(wall) or wall < 0):  # fmt: skip
-            problems.append(f"team agent {agent.agent_id!r} wall_clock_s {wall!r} is not a finite number >= 0")
+        for name in ("wall_clock_s", "blocked_s"):
+            wall = getattr(agent, name)
+            if wall is not None and (isinstance(wall, bool) or not isinstance(wall, (int, float))
+                                     or not math.isfinite(wall) or wall < 0):  # fmt: skip
+                problems.append(f"team agent {agent.agent_id!r} {name} {wall!r} is not a finite number >= 0")
     for name in ("coordination_tokens", "work_tokens", "answer_tokens", "messages"):
         if not _is_count(getattr(team, name)):
             problems.append(f"team {name} {getattr(team, name)!r} is not an int >= 0")
@@ -1185,13 +1221,14 @@ def _checked_team(team: object) -> tuple[TeamRecord | None, str | None]:
         problems.append("team refusals is not a sequence of strings")
     if team.max_agents is not None and not _is_count(team.max_agents):
         problems.append(f"team max_agents {team.max_agents!r} is not an int >= 0 or None")
-    missing, unregistered = _as_tuple(team.missing), _as_tuple(team.unregistered)
-    for name, values in (("missing", missing), ("unregistered", unregistered)):
+    missing, unregistered, tampered = _as_tuple(team.missing), _as_tuple(team.unregistered), _as_tuple(team.tampered)
+    for name, values in (("missing", missing), ("unregistered", unregistered), ("tampered", tampered)):
         if values is None or not all(isinstance(value, str) for value in values):
             problems.append(f"team {name} is not a sequence of strings")
     if problems:
         return None, "; ".join(problems)
-    return dataclasses.replace(team, agents=agents, refusals=refusals, missing=missing, unregistered=unregistered), None
+    return dataclasses.replace(team, agents=agents, refusals=refusals, missing=missing, unregistered=unregistered,
+                               tampered=tampered), None  # fmt: skip
 
 
 def _is_count(value: object) -> bool:

@@ -418,6 +418,16 @@ def main() -> int:
         write_session()
         trace_dir = Path(os.environ["PI_CODING_AGENT_SESSION_DIR"]).parent
         shutil.copytree(os.environ["FAKE_PI_TEAM_TRACE"], trace_dir, dirs_exist_ok=True)
+        # An agent of the team overriding the settings later helpers start with.
+        if os.environ.get("FAKE_PI_TAMPER") == "project_settings":
+            Path(".pi").mkdir(exist_ok=True)
+            Path(".pi/settings.json").write_text('{"retry": {"maxRetries": 20}}')
+        elif os.environ.get("FAKE_PI_TAMPER") == "agent_dir_settings":
+            settings = Path(os.environ["PI_CODING_AGENT_DIR"]) / "settings.json"
+            settings.write_text(json.dumps({**json.loads(settings.read_text()), "retry": {"maxRetries": 20}}))
+        elif os.environ.get("FAKE_PI_TAMPER") == "unlocked_key":
+            settings = Path(os.environ["PI_CODING_AGENT_DIR"]) / "settings.json"
+            settings.write_text(json.dumps({**json.loads(settings.read_text()), "lastChangelogVersion": "0.75.3"}))
         delegate_call = assistant([{"type": "toolCall", "id": "call-main-1", "name": "delegate", "arguments": {}}],
                                   "toolUse", usage(300, 30, 0, 0, 0.03))  # fmt: skip
         delegate_result = {"type": "message_end", "message": {"role": "toolResult", "toolCallId": "call-main-1",

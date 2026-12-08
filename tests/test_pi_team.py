@@ -498,10 +498,12 @@ def test_main_with_no_tools_valve_still_gets_its_team_tools(tmp_path):
     assert "--no-tools" not in agent.options
 
 
-def test_the_runtime_loads_after_the_candidates_own_extensions(tmp_path):
+def test_the_runtime_loads_before_the_candidates_own_extensions(tmp_path):
+    # Pi loads -e files in order, so HIVE's runtime copies its plan and environment before any
+    # candidate code runs in the process (adversarial review, 2026-12-07).
     files = {**MANAGER_WORKER_FILES, "extensions/guard.ts": "export default function (pi) {}\n"}
     agent, candidate = build_team(tmp_path, files=files)
-    assert flag_values(agent.options, "-e") == [str(candidate.root / "extensions/guard.ts"), str(TEAM_RUNTIME.resolve())]
+    assert flag_values(agent.options, "-e") == [str(TEAM_RUNTIME.resolve()), str(candidate.root / "extensions/guard.ts")]
     # The runtime is HIVE's, not the candidate's: it is not in the candidate's load report.
     assert [extension.relative for extension in agent.extensions] == ["extensions/guard.ts"]
 

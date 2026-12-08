@@ -2405,10 +2405,10 @@ def test_reads_team_logs_into_agent_records(tmp_path, fake_pi, monkeypatch):
     team = result.team
     assert team.shape == "hierarchical"
     assert team.agents == (
-        TeamAgent("main", "main", None, 0, "completed", result.wall_clock_s),
-        TeamAgent("lead-0", "lead", "main", 1, "completed", 8.0),
-        TeamAgent("coder-1", "coder", "lead-0", 2, "completed", 3.0),
-        TeamAgent("tester-2", "tester", "lead-0", 2, "turn_limit", 2.5),
+        TeamAgent("main", "main", None, 0, "completed", result.wall_clock_s, blocked_s=8.0),
+        TeamAgent("lead-0", "lead", "main", 1, "completed", 8.0, blocked_s=3.0),
+        TeamAgent("coder-1", "coder", "lead-0", 2, "completed", 3.0, blocked_s=0.0),
+        TeamAgent("tester-2", "tester", "lead-0", 2, "turn_limit", 2.5, blocked_s=0.0),
     )
     assert team.refusals == ("lead-0: agent limit reached (max_agents_total = 3)",)
     assert (team.messages, team.max_agents, team.missing, team.unregistered) == (0, 3, (), ())
@@ -2572,3 +2572,72 @@ def test_malformed_team_log_lines_and_unsafe_ids_are_ignored(tmp_path, fake_pi, 
     assert [agent.agent_id for agent in result.team.agents] == ["main", "lead-0", "coder-1", "tester-2"]
     assert not list(tmp_path.rglob("escape-0*"))
     assert result.team.missing == ()
+
+
+# --- adversarial review fixes (2026-12-07) -------------------------------------------------------
+
+
+def test_a_single_agent_run_that_left_child_sessions_reports_them_as_unregistered(tmp_path, fake_pi, monkeypatch):
+    # A single-agent candidate has no team runtime: any agent session under children/ is a `pi`
+    # it started itself (D12), so the controller must see it.
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "child_sessions")
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.team is not None and result.team.shape == "single"
+    assert [agent.agent_id for agent in result.team.agents] == ["main"]
+    assert result.team.max_agents == 0
+    assert result.team.unregistered == ("children/agent-dir-sessions/--work--/in-process.jsonl",
+                                        "children/process-child.jsonl")
+
+
+def test_a_single_agent_run_with_child_sessions_is_team_violation(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "child_sessions")
+    trial = evaluate_once(write_candidate(tmp_path / "c"), tmp_path)
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert "children/process-child.jsonl" in trial.detail
+
+
+def test_blocked_time_counts_only_delegate_children(tmp_path, fake_pi, monkeypatch):
+    def as_peer(trace: Path) -> None:
+        rewrite(trace / "team" / "log-main.jsonl", '"mode": "delegate"', '"mode": "peer"')
+
+    result, _, _ = team_trace_run(tmp_path, monkeypatch, as_peer)
+    assert result.team.agents[0].blocked_s == 0.0  # main never waited on a standing peer
+
+
+def test_a_completed_helper_without_a_session_is_team_violation(tmp_path, fake_pi, monkeypatch):
+    # A helper that ran to its end wrote a session; none means it ran without one (P6).
+    candidate = team_trace_candidate(tmp_path, monkeypatch, lambda trace: shutil.rmtree(trace / "children" / "coder-1"))
+    trial = evaluate_once(candidate, tmp_path)
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert "coder-1" in trial.detail
+
+
+def test_main_shutdown_wait_is_in_the_team_summary(tmp_path, fake_pi, monkeypatch):
+    def with_shutdown(trace: Path) -> None:
+        with open(trace / "team" / "log-main.jsonl", "a") as log:
+            log.write(json.dumps({"time": "2026-12-07T10:00:20.000Z", "mono_ms": 20000, "event": "shutdown",
+                                  "waited_ms": 15500}) + "\n")  # fmt: skip
+
+    _, _, trace_dir = team_trace_run(tmp_path, monkeypatch, with_shutdown)
+    assert json.loads((trace_dir / "team_summary.json").read_text())["entry_shutdown_wait_s"] == 15.5
+    _, _, plain = team_trace_run(tmp_path / "plain", monkeypatch)
+    assert json.loads((plain / "team_summary.json").read_text())["entry_shutdown_wait_s"] is None
+
+
+@pytest.mark.parametrize("tamper, where", [("project_settings", ".pi/settings.json"),
+                                          ("agent_dir_settings", "retry")])  # fmt: skip
+def test_settings_changed_during_a_team_run_are_team_violation(tmp_path, fake_pi, monkeypatch, tamper, where):
+    monkeypatch.setenv("FAKE_PI_TAMPER", tamper)
+    candidate = team_trace_candidate(tmp_path, monkeypatch)
+    (tmp_path / "direct").mkdir()
+    result, _, _ = run(build_agent(candidate), tmp_path / "direct")
+    assert any(where in entry for entry in result.team.tampered)
+    trial = evaluate_once(candidate, tmp_path)
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert where in trial.detail
+
+
+def test_pi_writing_an_unlocked_settings_key_is_not_tampering(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_TAMPER", "unlocked_key")
+    result, _, _ = team_trace_run(tmp_path, monkeypatch)
+    assert result.team.tampered == ()

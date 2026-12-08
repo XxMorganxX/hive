@@ -204,7 +204,11 @@ function killGroup(pid: number | undefined, signal: "SIGTERM" | "SIGKILL"): void
 }
 
 export function createTeamRuntime(options: RuntimeOptions) {
-	const { env, command } = options;
+	// A copy, taken now: a candidate extension runs in the same process and loads after this
+	// runtime (the adapter passes HIVE's -e first), so whatever it later writes to process.env
+	// never reaches this agent's plan or a helper's argv, limits or environment.
+	const env: Env = { ...options.env };
+	const command = [...options.command];
 	const killGraceMs = options.killGraceMs ?? KILL_GRACE_MS;
 	const pollMs = options.pollMs ?? POLL_MS;
 	const peerGraceMs = options.peerGraceMs ?? PEER_GRACE_MS;
@@ -288,6 +292,31 @@ export function createTeamRuntime(options: RuntimeOptions) {
 				return await spawnChild({ to, id, deadlineMs, task, toolCallId, cwd, signal, mode: "delegate" });
 			} finally {
 				releaseSlots(runningDir, id);
+				releaseDescendantSlots(id);
+			}
+		}
+
+		// A helper that is stopped never runs its own release for the helpers it started (they die
+		// with it), so their running slots are released here, found through its spawn records.
+		function releaseDescendantSlots(id: string, seen = new Set<string>()): void {
+			if (seen.has(id)) return;
+			seen.add(id);
+			let lines: string[];
+			try {
+				lines = fs.readFileSync(path.join(teamDir, `log-${id}.jsonl`), "utf8").split("\n");
+			} catch {
+				return;
+			}
+			for (const line of lines) {
+				let entry: any;
+				try {
+					entry = JSON.parse(line);
+				} catch {
+					continue;
+				}
+				if (entry?.event !== "spawn" || typeof entry.id !== "string") continue;
+				releaseSlots(runningDir, entry.id);
+				releaseDescendantSlots(entry.id, seen);
 			}
 		}
 
@@ -319,6 +348,9 @@ export function createTeamRuntime(options: RuntimeOptions) {
 				HIVE_AGENT: id,
 				HIVE_AGENT_PARENT: label,
 				HIVE_TEAM_DEPTH: String(childDepth),
+				// The helper's own deadline is the one its helpers must end before, so it can still
+				// answer after they stop (otherwise it always hits its deadline first).
+				HIVE_TEAM_DEADLINE_MS: String(deadlineMs),
 				HIVE_TEAM_TOOLCALL: toolCallId ?? undefined, // a peer was started by no tool call
 			};
 			if (toolCallId === null) delete childEnv.HIVE_TEAM_TOOLCALL;
@@ -481,13 +513,22 @@ export function createTeamRuntime(options: RuntimeOptions) {
 		// While a helper waits for its own helpers it calls no model, so it gives back its
 		// running slot and takes one again afterwards; otherwise a chain deeper than
 		// max_concurrent would wait on itself until the deadline.
+		// Pi runs one message's tool calls at once, so several delegate calls can overlap: the slot
+		// is given back by the first and taken again only after the last. Taking it again stops
+		// as soon as another call lends it once more.
+		let lends = 0;
 		async function withRunningSlotLent<T>(work: () => Promise<T>, signal?: AbortSignal): Promise<T> {
 			if (label === ENTRY_AGENT) return work();
-			releaseSlots(runningDir, label);
+			lends += 1;
+			if (lends === 1) releaseSlots(runningDir, label);
 			try {
 				return await work();
 			} finally {
-				await waitForRunningSlot(label, trialDeadlineMs, signal);
+				lends -= 1;
+				while (lends === 0 && claimSlot(runningDir, limits.max_concurrent, label) === null) {
+					if (signal?.aborted || Date.now() + pollMs >= trialDeadlineMs) break;
+					await sleep(pollMs);
+				}
 			}
 		}
 
@@ -732,6 +773,7 @@ export function createTeamRuntime(options: RuntimeOptions) {
 					});
 				} finally {
 					releaseSlots(runningDir, id);
+					releaseDescendantSlots(id);
 					peerStops.delete(id);
 					// Nobody reads this peer's mailbox any more.
 					fs.mkdirSync(boxOf(peerRole), { recursive: true });
@@ -768,12 +810,16 @@ export function createTeamRuntime(options: RuntimeOptions) {
 			});
 
 			pi.on?.("session_shutdown", async () => {
+				const started = Date.now();
 				writeStop("session_shutdown");
 				const allDone = Promise.all(peerRuns);
 				await Promise.race([allDone, sleepUnref(peerGraceMs)]);
 				for (const stop of peerStops.values()) stop("terminated_by_entry_end");
 				await Promise.race([allDone, sleepUnref(killGraceMs + PIPE_DRAIN_MS + 1_000)]);
 				killOwnChildren();
+				// Main had answered before this wait, which still counts in the trial's wall clock:
+				// recorded so latency can be read with and without it.
+				record("shutdown", { waited_ms: Date.now() - started });
 			});
 		} else {
 			pi.on?.("session_shutdown", killOwnChildren);

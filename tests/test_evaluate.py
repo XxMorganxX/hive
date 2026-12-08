@@ -1514,7 +1514,8 @@ def test_per_agent_usage_from_ledger(candidate, tmp_path, upstream):
     assert outcome["gateway"]["by_agent"]["worker-0"] == {
         "calls": 1, "input_tokens": CHAT_BILL.input_tokens, "output_tokens": CHAT_BILL.output_tokens,
         "cache_read_tokens": CHAT_BILL.cache_read_tokens, "cache_write_tokens": 0,
-        "cost_usd": pytest.approx(CHAT_BILL.cost_usd), "duration_s": pytest.approx(worker.duration_s)}  # fmt: skip
+        "cost_usd": pytest.approx(CHAT_BILL.cost_usd), "duration_s": pytest.approx(worker.duration_s),
+        "answered_calls": 1}  # fmt: skip
     assert TrialOutcome.from_dict(outcome) == trial
 
 
@@ -1581,7 +1582,7 @@ def test_a_team_record_reaches_the_outcome_with_ledger_usage_per_agent(candidate
     agents = {agent["agent_id"]: agent for agent in block["agents"]}
     assert agents["worker-1"] == {
         "agent_id": "worker-1", "role": "worker", "parent": "main", "depth": 1, "status": "timeout",
-        "wall_clock_s": 1.0, "calls": 1, "input_tokens": CHAT_BILL.input_tokens,
+        "wall_clock_s": 1.0, "blocked_s": None, "calls": 1, "answered_calls": 1, "input_tokens": CHAT_BILL.input_tokens,
         "output_tokens": CHAT_BILL.output_tokens, "cost_usd": pytest.approx(CHAT_BILL.cost_usd)}  # fmt: skip
     assert agents["main"]["calls"] == 2
     assert TrialOutcome.from_dict(outcome_json(tmp_path)) == trial
@@ -1740,3 +1741,91 @@ def test_a_malformed_team_check_field_makes_the_trial_an_agent_error(candidate, 
     trial = only_trial(gateway_eval(candidate, team_run(team), tmp_path, upstream=upstream))
     assert (trial.status, trial.error_class) == ("errored", "agent_error")
     assert "malformed" in trial.detail
+
+
+# --- adversarial review fixes (2026-12-07) -------------------------------------------------------
+
+
+def test_refused_calls_are_not_answered_calls(candidate, tmp_path, upstream):
+    def over_the_cap(task, workdir, trace_dir, endpoint):
+        for agent in ("main", "worker-0", "worker-0"):  # the third call is over the cap of 2
+            model_call(endpoint, agent=agent)
+        return AgentResult(status="completed", final_text="ok", usage=Usage(), wall_clock_s=1.0, team=TEAM)
+
+    report = gateway_eval(candidate, over_the_cap, tmp_path, upstream=upstream, max_calls=2)
+    worker = only_trial(report).gateway.by_agent["worker-0"]
+    assert (worker.calls, worker.answered_calls) == (2, 1)
+    coordination = report.coordination
+    tokens_per_call = CHAT_BILL.input_tokens + CHAT_BILL.output_tokens + CHAT_BILL.cache_read_tokens
+    assert coordination["tokens_per_agent_call"] == pytest.approx(tokens_per_call)  # 2 answered, not 3
+    assert coordination["cost_by_role"]["worker"]["answered_calls"] == 1
+
+
+def test_gateway_summaries_written_before_answered_calls_count_every_call(candidate, tmp_path, upstream):
+    data = only_trial(gateway_eval(candidate, team_run(), tmp_path, upstream=upstream)).to_dict()
+    for calls in data["gateway"]["by_agent"].values():
+        del calls["answered_calls"]
+    loaded = TrialOutcome.from_dict(data)
+    assert loaded.gateway.by_agent["main"].answered_calls == 2
+
+
+def test_parallelism_counts_only_time_spent_working(candidate, tmp_path, upstream):
+    # Hierarchical, one at a time: main waits on lead-0, which waits on coder-1 then tester-2.
+    team = TeamRecord(shape="hierarchical", agents=(
+        TeamAgent("main", "main", None, 0, "completed", 100.0, blocked_s=95.0),
+        TeamAgent("lead-0", "lead", "main", 1, "completed", 95.0, blocked_s=80.0),
+        TeamAgent("coder-1", "coder", "lead-0", 2, "completed", 40.0, blocked_s=0.0),
+        TeamAgent("tester-2", "tester", "lead-0", 2, "completed", 40.0, blocked_s=0.0),
+    ))  # fmt: skip
+    trial = only_trial(gateway_eval(candidate, team_run(team, ("main",)), tmp_path, upstream=upstream))
+    block = outcome_json(tmp_path)["team"]
+    assert block["parallelism"] * trial.controller_wall_clock_s == pytest.approx(100.0)
+    assert {agent["agent_id"]: agent["blocked_s"] for agent in block["agents"]}["lead-0"] == 80.0
+    assert TrialOutcome.from_dict(outcome_json(tmp_path)) == trial
+
+
+def test_a_team_block_written_before_blocked_time_still_loads(candidate, tmp_path, upstream):
+    only_trial(gateway_eval(candidate, team_run(), tmp_path, upstream=upstream))
+    data = outcome_json(tmp_path)
+    for agent in data["team"]["agents"]:
+        del agent["blocked_s"]
+    del data["team"]["tampered"]
+    assert TrialOutcome.from_dict(data).team == TEAM
+
+
+def test_a_single_agent_run_whose_calls_carry_two_labels_is_team_violation(candidate, tmp_path, upstream):
+    def hidden_helper(task, workdir, trace_dir, endpoint):
+        model_call(endpoint, agent="main")
+        model_call(endpoint, agent="HIVE_AGENT")  # a pi started from bash with no label of its own
+        return completed()
+
+    trial = only_trial(gateway_eval(candidate, hidden_helper, tmp_path, upstream=upstream))
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert "HIVE_AGENT" in trial.detail
+
+
+def test_a_single_agent_run_with_unlabelled_calls_only_is_scored(candidate, tmp_path, upstream):
+    statuses: list[int] = []
+    trial = only_trial(gateway_eval(candidate, calls_then(statuses, ["ok", "ok"]), tmp_path, upstream=upstream))
+    assert trial.status == "scored", trial.detail
+
+
+def test_a_completed_agent_without_a_trace_is_team_violation(candidate, tmp_path, upstream):
+    trial = only_trial(gateway_eval(candidate, team_run(dataclasses.replace(TEAM, missing=("worker-0",))), tmp_path,
+                                    upstream=upstream))  # fmt: skip
+    assert trial.error_class == "team_violation"
+    assert "worker-0" in trial.detail
+
+
+def test_a_stopped_agent_without_a_trace_is_only_recorded(candidate, tmp_path, upstream):
+    trial = only_trial(gateway_eval(candidate, team_run(dataclasses.replace(TEAM, missing=("worker-1",))), tmp_path,
+                                    upstream=upstream))  # fmt: skip
+    assert trial.status == "scored", trial.detail  # worker-1 timed out: it may have had nothing to write
+
+
+def test_tampered_locked_files_are_team_violation(candidate, tmp_path, upstream):
+    team = dataclasses.replace(TEAM, tampered=(".pi/settings.json in the working directory",))
+    trial = only_trial(gateway_eval(candidate, team_run(team), tmp_path, upstream=upstream))
+    assert trial.error_class == "team_violation"
+    assert ".pi/settings.json" in trial.detail
+    assert outcome_json(tmp_path)["team"]["tampered"] == [".pi/settings.json in the working directory"]
