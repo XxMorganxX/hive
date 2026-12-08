@@ -218,3 +218,31 @@ def test_experiment_scopes_are_ones_its_overseer_has_a_remit_for(path):
     config = load_experiment(path)
     if config.scopes:
         assert make_overseer(config.overseer_kind, config.overseer_settings).check_scopes(list(config.scopes)) == []
+
+
+# Week 6-7 refinement (tasks/research-oversight.md, 2026-12-08): the team smoke showed the
+# pre-registered manager, which has bash but no edit tools, rewriting files through the shell
+# instead of delegating. The refined arm is that team with bash taken from the manager and
+# nothing else changed, so a difference from fixed:manager-worker is the loophole's alone.
+REFINED_SEED = REPO_ROOT / "harnesses" / "pi-team-manager-worker-strict"
+REFINED_ARM = REPO_ROOT / "experiments" / "pi-bug-fix-team-manager-worker-strict.toml"
+
+
+def test_the_refined_manager_worker_team_differs_from_its_parent_only_in_the_managers_bash():
+    parent = Candidate.load(REPO_ROOT / "harnesses" / "pi-team-manager-worker")
+    refined = Candidate.load(REFINED_SEED)
+    assert "bash" in parent.valves["tools"]
+    assert refined.valves["tools"] == [tool for tool in parent.valves["tools"] if tool != "bash"]
+    for name in ("team.toml", "agents/worker.md", "agents/checker.md"):
+        assert (REFINED_SEED / name).read_bytes() == (parent.root / name).read_bytes()
+    assert make_agent_adapter(refined.agent).describe_topology(refined)["shape"] == "manager-worker"
+
+
+def test_the_refined_arm_is_scored_like_the_pre_registered_one():
+    reference = load_experiment(REPO_ROOT / "experiments" / "pi-bug-fix-team-manager-worker.toml")
+    refined = load_experiment(REFINED_ARM)
+    assert refined.arm == "fixed:manager-worker-strict"
+    assert refined.seed_candidate == REFINED_SEED
+    normalized = dataclasses.replace(refined, name=reference.name, config_path=reference.config_path,
+                                     seed_candidate=reference.seed_candidate, arm=reference.arm)  # fmt: skip
+    assert normalized == reference

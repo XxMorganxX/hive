@@ -1,0 +1,6 @@
+schema_version = 1
+agent = "pi"
+description = "Refined manager-worker team: the pre-registered team with bash taken from the manager, so it cannot rewrite files through the shell and must delegate every change."
+
+[valves]
+tools = ["read", "ls", "grep", "find"]
