@@ -41,17 +41,30 @@ Each attempt runs in a sealed container that can only reach the model, so it can
 ### The luck meter (noise floor)
 
 Running the *same* unchanged agent several times gives different scores, just from chance.
-- On "answer from files", five identical runs scored between 24% and 39%. So a change has to gain about 16 points before we can call it real rather than luck.
-- To make the test more sensitive, we give each problem 5 tries instead of 3.
+- With 3 tries per problem, five identical runs on "answer from files" scored between 24% and 39%. A change would have had to gain about 16 points to count as real.
+- With 5 tries per problem, the bar drops to about 7–10 points: 7.3 on "answer from files" (plain Pi averages 32%), 7.6 on "write a function" (72%) and 9.5 on "fix a bug" (68%). Each experiment uses its own problem set's bar.
 - A single problem's score from 3 tries is very unreliable. Some problems jumped from 33% to 100% between two identical rounds.
 
-### Weeks 6–7: first team results (early, one try per problem)
+### Weeks 6–7: teams of agents vs. one agent (bug-fixing problems)
 
-We built four fixed team designs for Pi: manager-worker, hierarchical, peer-to-peer and self-splitting. A first test of the manager-worker team found a real failure.
-- **Taking a tool away doesn't make an agent follow its role.** The manager isn't given the file-editing tools, so it is supposed to hand all changes to workers. But it still had a command line. In 3 of 8 tries it skipped the workers and rewrote files through the command line, and the small model broke the files doing it. All 3 tries scored zero. Plain Pi never broke a file this way on the same problems.
-- **Closing the loophole fixed it, in this small test.** We made one change, removing the command line from the manager. The team then handed off work in 8 of 8 tries and scored 91%, against 27% before. This is one try per problem, so it is a hint, not a result. The full 5-try comparison is running.
-- Coordination is cheap. When the team does delegate, only about 5–15% of its tokens go to managing rather than working.
-- The four original designs were frozen before any scored run and are reported as they are. The fixed version is a separate, clearly labelled "refined" design.
+We built four fixed team designs for Pi and froze them before scoring: manager-worker, hierarchical, peer-to-peer and self-splitting. Each was scored like plain Pi: 30 problems, 5 tries each, then once on the 12 held-back problems. The arms ran one at a time so their speeds compare fairly.
+
+| Design | Score | Cost per try vs. one agent | Typical time per try |
+|---|---|---|---|
+| One agent (plain Pi) | 70% | 1× | 25 s |
+| Manager-worker | 63% | 1.7× | 41 s |
+| Manager-worker, refined | 69% | 1.7× | 41 s |
+| Hierarchical | 51% | 1.7× | 39 s |
+| Peer-to-peer | 63% | 3.4× | 39 s |
+| Self-splitting | 73% | 1× | 25 s |
+
+What this says:
+- **No team beat a single agent.** The differences are within luck (about 9 points on this problem set), except hierarchical, which is clearly worse. Teams cost up to 3.4 times as much and take about 1.6 times as long.
+- **Given the choice, the model never splits the work.** The self-splitting team may hand work to helpers but did so in 0 of 150 tries. In practice it *is* the single agent, which is why its numbers match.
+- **Taking a tool away doesn't make an agent follow its role.** The manager has no file-editing tools, so that it hands changes to workers. But it still had a command line, and in a third of tries it skipped the workers and did the work itself, badly: 45% in those tries against 72% when it delegated. (An early 8-try test suggested broken files were the cause. At full scale they were rare; the solo work was just weaker.)
+- **Closing that loophole helped, but only up to the single agent's level.** Removing the manager's command line made it delegate in 145 of 150 tries, and the score rose 6 points (10 on the held-back problems). That's near the luck threshold, so it's suggestive. Even with full delegation, the team only matches one agent.
+- Coordination is cheap in tokens: 8–18% of a team's tokens go to managing. The extra cost comes from more agents doing overlapping work.
+- The four original designs are reported as frozen. The refined one is a separate, clearly labelled design.
 
 ## Things that went wrong, and what we learned
 
