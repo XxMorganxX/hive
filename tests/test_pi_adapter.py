@@ -2209,6 +2209,113 @@ def test_real_pi_loads_the_team_runtime_and_offers_its_tools(tmp_path, user_agen
     assert tasks["maxItems"] == agent.team.limits.max_fanout
 
 
+# --- real-Pi team smoke: real main and real helpers through the gateway, no paid calls -----
+# The fake upstream picks each scripted reply by text in the request body, since the gateway
+# strips the agent label before the upstream (step 2 (c)). Every `when` below is a marker only
+# one request carries; earlier entries are checked first, and a request's body holds its whole
+# conversation, so the reply that needs the most context is listed first.
+
+
+def run_real_pi_team(tmp_path: Path, files: dict[str, str], instruction: str, *replies: ScriptedReply):
+    model = ModelSpec(provider="openai", id="gpt-5-nano", thinking="low")
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=files)
+    agent = PiAdapter().build(candidate, model, {"pi_bin": "pi", "timeout_s": 180})
+    with FakeOpenAIUpstream() as upstream, ModelGateway(
+        model=model, prices=Prices(input=0.05, output=0.40), upstream_url=upstream.url,
+        upstream_key="sk-fake-upstream-placeholder", max_calls_per_trial=20,
+    ) as gateway:  # fmt: skip
+        upstream.script(*replies)
+        trial_key, endpoint = gateway.open_trial()
+        result, _, trace_dir = run_via_gateway(agent, tmp_path, endpoint, Task(id="t", split="search", instruction=instruction))
+        ledger = gateway.close_trial(trial_key)
+        received = list(upstream.requests)
+        left = upstream.scripted_left
+    return result, ledger, received, left, trace_dir, endpoint
+
+
+def assert_no_token_in_trace(trace_dir: Path, token: str) -> None:
+    for path in (path for path in trace_dir.rglob("*") if path.is_file()):
+        assert token not in path.read_text(errors="replace"), path
+
+
+def test_real_pi_team_delegates_through_gateway_with_labels(tmp_path, user_agent_dir):
+    """Real main delegates to a real worker process; the worker answers through the same gateway
+    under its own label; main answers from the delegate result."""
+    require_real_pi()
+    files = {**TEAM_FILES, "team.toml": TEAM_FILES["team.toml"] + "\n[limits]\nchild_timeout_s = 90\n"}
+    result, ledger, received, left, trace_dir, endpoint = run_real_pi_team(
+        tmp_path, files, "SMOKE-DELEGATE: ask a worker for the code word.",
+        ScriptedReply(text="Main heard WORKER-ANSWER-42.", when="WORKER-ANSWER-42"),  # main, after the delegate
+        ScriptedReply(text="WORKER-ANSWER-42", when="Task from main"),  # the worker's only turn
+        ScriptedReply(tool_calls=(("delegate", {"tasks": [{"to": "worker", "task": "Reply with the code word."}]}),),
+                      when="SMOKE-DELEGATE"),  # main's first turn  # fmt: skip
+    )
+
+    assert result.status == "completed", result.error
+    assert result.final_text == "Main heard WORKER-ANSWER-42."
+    assert left == 0
+    assert ledger.violations == ()
+    assert [call.agent for call in ledger.calls].count("main") == 2
+    assert [call.agent for call in ledger.calls].count("worker-0") == 1
+    assert all(call.status == 200 for call in ledger.calls)
+    for request in received:
+        assert AGENT_LABEL_HEADER not in request.headers
+    # main's second request carries the worker's answer as the delegate result block
+    assert b"## worker (worker-0) [completed]" in received[-1].body
+    sessions = list((trace_dir / "children" / "worker-0").glob("*.jsonl"))
+    assert len(sessions) == 1
+    assert not list((trace_dir / "children").glob("*.MISSING"))
+    summary = json.loads((trace_dir / "team_summary.json").read_text())
+    assert summary["agents_spawned"] == 1 and summary["unregistered"] == [] and summary["missing"] == []
+    assert {agent.agent_id: agent.status for agent in result.team.agents} == {"main": "completed", "worker-0": "completed"}
+    assert_no_token_in_trace(trace_dir, endpoint.api_key)
+
+
+PEER_FILES = {
+    "team.toml": (
+        'schema = 1\n\n[roles.critic]\ndescription = "Reviews main\'s work and messages defects."\n'
+        'tools = ["read"]\n\n'
+        '[[edges]]\nfrom = "main"\nto = "critic"\nmode = "message"\n\n'
+        '[limits]\nmax_concurrent = 1\nmax_agents_total = 1\nchild_timeout_s = 90\nread_wait_max_s = 60\n'
+    ),
+    "agents/critic.md": "You review main's work.\n",
+}
+
+
+def test_real_pi_peer_message_roundtrip(tmp_path, user_agent_dir):
+    """Real main starts a real standing peer on its first prompt. Main waits in read_messages;
+    the peer sends it a message and finishes; main reads it and answers. Both labels reach the
+    ledger, the message is recorded, and the peer ends on its own (not killed at main's end)."""
+    require_real_pi()
+    result, ledger, received, left, trace_dir, endpoint = run_real_pi_team(
+        tmp_path, PEER_FILES, "SMOKE-PEER: wait for your critic's note.",
+        ScriptedReply(text="Main heard PEER-NOTE-7.", when="## from critic (critic-0)"),  # main, after reading
+        ScriptedReply(text="Critic done.", when="queued for main"),  # the peer, after sending
+        ScriptedReply(tool_calls=(("send_message", {"to": "main", "text": "PEER-NOTE-7"}),),
+                      when="You are critic-0"),  # the peer's first turn  # fmt: skip
+        ScriptedReply(tool_calls=(("read_messages", {"wait_s": 60}),), when="SMOKE-PEER"),  # main's first turn
+    )
+
+    assert result.status == "completed", result.error
+    assert result.final_text == "Main heard PEER-NOTE-7."
+    assert left == 0
+    assert ledger.violations == ()
+    labels = [call.agent for call in ledger.calls]
+    assert labels.count("main") == 2 and labels.count("critic-0") == 2
+    for request in received:
+        assert AGENT_LABEL_HEADER not in request.headers
+    log = [json.loads(line) for line in (trace_dir / "team" / "log-main.jsonl").read_text().splitlines()]
+    [spawn] = [record for record in log if record["event"] == "spawn"]
+    assert spawn["id"] == "critic-0" and spawn["mode"] == "peer"
+    critic_log = [json.loads(line) for line in (trace_dir / "team" / "log-critic-0.jsonl").read_text().splitlines()]
+    assert [(r["from"], r["to"]) for r in critic_log if r["event"] == "message"] == [("critic-0", "main")]
+    assert (trace_dir / "team" / "STOP").is_file()
+    assert len(list((trace_dir / "children" / "critic-0").glob("*.jsonl"))) == 1
+    assert {agent.agent_id: agent.status for agent in result.team.agents} == {"main": "completed", "critic-0": "completed"}
+    assert result.team.messages == 1
+    assert_no_token_in_trace(trace_dir, endpoint.api_key)
+
+
 # --- a team run's trace: records, markers and the post-run checks (§5 Adapter, D13) -------
 
 # A hand-built trace of a hierarchical run, as HIVE's runtime leaves it: main delegated to
