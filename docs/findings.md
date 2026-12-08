@@ -45,9 +45,18 @@ Running the *same* unchanged agent several times gives different scores, just fr
 - To make the test more sensitive, we give each problem 5 tries instead of 3.
 - A single problem's score from 3 tries is very unreliable. Some problems jumped from 33% to 100% between two identical rounds.
 
+### Weeks 6–7: first team results (early, one try per problem)
+
+We built four fixed team designs for Pi: manager-worker, hierarchical, peer-to-peer and self-splitting. A first test of the manager-worker team found a real failure.
+- **Taking a tool away doesn't make an agent follow its role.** The manager isn't given the file-editing tools, so it is supposed to hand all changes to workers. But it still had a command line. In 3 of 8 tries it skipped the workers and rewrote files through the command line, and the small model broke the files doing it. All 3 tries scored zero. Plain Pi never broke a file this way on the same problems.
+- **Closing the loophole fixed it, in this small test.** We made one change, removing the command line from the manager. The team then handed off work in 8 of 8 tries and scored 91%, against 27% before. This is one try per problem, so it is a hint, not a result. The full 5-try comparison is running.
+- Coordination is cheap. When the team does delegate, only about 5–15% of its tokens go to managing rather than working.
+- The four original designs were frozen before any scored run and are reported as they are. The fixed version is a separate, clearly labelled "refined" design.
+
 ## Things that went wrong, and what we learned
 
 - The first real run failed because the OpenAI account had no billing. The system recorded it correctly as a "quota" error and didn't score it as a wrong answer. That's the behavior we want.
 - **A problem was missing a file in git.** An ignore rule meant for run outputs also hid one problem's data folder. Every fresh copy of the project had an unanswerable problem, and plain Pi scored 0 on it every time. The test suite missed it because the original laptop folder still had the file. Fixed, and the affected measurements were redone. Lesson: always test from a fresh copy.
-- **A time limit wasn't enforced.** A few tries that hung waiting on OpenAI ran 20–35 minutes despite a 5-minute limit. It's being fixed before the main experiments.
+- **A time limit wasn't enforced.** A few tries that hung waiting on OpenAI ran 20–35 minutes despite a 5-minute limit. Fixed: every call to OpenAI now has a hard deadline.
 - **The coach works end to end.** In a first one-round test, it proposed a sensible change and cited evidence from the records, and the change was correctly rejected because there was no room to improve.
+- **The disk filled up.** The agent's activity logs repeated the whole message on every word it streamed, so the files grew with the square of the answer length. One log was 39 MB for a conversation that is 44 KB on its own, and the logs totalled 58 GB. The runs stopped. The logs no longer save that repetition, and the old ones were compressed without losing anything (58 GB became 6 GB). Lesson: check how fast output grows before running at scale.
