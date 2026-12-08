@@ -76,6 +76,33 @@ Every change to the controller, loop, graders, sandbox, gateway or recorded data
 | 2026-12-07 | calibration, 3 suites × search × k=3 | $0.384 |
 | 2026-12-07 | calibration, python_functions + bug_fix × validation + held-out × k=3 | $0.121 |
 | 2026-12-07 | `hive noise` workspace_questions, 5 runs × 90 trials | $0.905 |
+| 2026-12-07 | overseer smoke (exact_answer, 1 generation, k = 1) | $0.003 (the overseer's own ~$0.11 is a subscription estimate) |
+| 2026-12-07 | calibration round 1 (rewritten code suites, all splits, k = 3) | $0.443 |
+| 2026-12-07 | `hive noise` workspace_questions re-run (fixed fixture) | $0.933 |
+| 2026-12-07 | calibration round 2 (`_calibration3`) | ~$0.43 |
+| | **Running total** | **≈ $3.22 of $20** |
+
+## Current state and next steps (resume here)
+
+Written 2026-12-07 before a context compaction.
+
+**Worktrees** (all under `~/Development/Fall_27_Class/`):
+- `CS 4701`: the main tree, on branch `run-console` (the console session's work, unpushed). **Don't run from it or commit there.**
+- `hive-dev`, branch `run-data-tracking`: the Pi team build (spec steps 1–11, run by the workflow `pi-teams-build`, wf_441d2757-cfa) plus these task logs and `docs/findings.md`.
+- `hive-suites`, branch `harder-suites`: the rewritten code suites (fde55a9) and the `.gitignore` fixture fix (513c054).
+- `hive-runs`, branch `runs`: where real runs execute. It holds 8f2ba84 + the fixture fix + a call cap of 150 on the workspace arms. Runs write to `CS 4701/experience/`.
+
+**Next steps, in order:**
+1. When the team build finishes, check its final verify output (re-run `uv run pytest -q` yourself).
+2. Fix the gateway upstream timeout bug (above), test first.
+3. Merge `harder-suites` and `run-data-tracking` (and later `run-console`) into one branch. Move `hive-runs` onto it. Set k = 5 and the 150 call cap on every arm of every suite.
+4. Close the remaining data gaps for the console: the overseer transcript and its usage (tokens, turns, duration, session id) in `overseer/gen-NNN/`; a diff against the parent per candidate; live `spent_usd`; generation start and end times; `hive eval --suite` cross-suite mode writing `crosssuite/<suite>/`. Tell the console session (`cs-4701-b5`) the exact files and keys before merging.
+5. Measure noise at k = 5: workspace_questions, then python_functions and bug_fix (set `promotion_margin` from it).
+6. The climbs: overseer and null arms per suite (workspace_questions first), 5 generations.
+7. Fixed team arms on `bug_fix` (manager-worker, hierarchical, peer, self-decomposing), `generations = 0`, with a noise run per arm.
+8. Week 8: compare seed vs. fixed teams vs. climbed harness on reward, cost, latency (controller wall clock) and consistency. Cross-suite held-out for the specialization claim. Write it all up in `docs/findings.md`.
+
+**Decisions in force:** $20 OpenAI cap (ledger above); runs on the laptop with `caffeinate`; findings in `docs/findings.md`; call cap 150 for every arm; team arms on `bug_fix` first; the self-decomposing team included; k = 5 for the climbs. Push to `main` only with Morgan's explicit OK.
 
 ## Open questions
 
