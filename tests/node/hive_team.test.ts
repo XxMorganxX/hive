@@ -1,10 +1,11 @@
-// HIVE's team runtime (hive/agents/pi/team/hive-team.ts), delegation half
-// (tasks/pi-team-topologies.md §3 Runtime, step 6). Run by tests/test_team_runtime.py with
+// HIVE's team runtime (hive/agents/pi/team/hive-team.ts): delegation (step 6) and standing
+// peers (step 8) (tasks/pi-team-topologies.md §3 Runtime). Run by tests/test_team_runtime.py with
 // `node --test`; no model, no Pi: each helper is tests/fakes/fake_pi_child.mjs, which plays the
 // directive in its task text and records how it was started.
 //
 // Every test drives the runtime the way Pi does: it calls the extension factory with a host
-// (registerTool, on, appendEntry), then calls a registered tool's execute().
+// (registerTool, on, appendEntry), then calls a registered tool's execute() or fires an event
+// (before_agent_start, agent_end, session_shutdown) at the handlers the runtime registered.
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -49,24 +50,32 @@ function roleTail(name: string, tools: string[], withRuntime: boolean): string[]
 }
 
 // A plan shaped like team.py's compile_team output (TeamPlan.to_json).
+const MESSAGE_TOOLS = ["send_message", "read_messages"];
+
 function makePlan(roles: Record<string, Edges>, mainEdges: Edges, limits: Limits = {}) {
+	const teamTools = (edges: Edges) => [
+		...(edges.delegates?.length ? ["delegate"] : []),
+		...(edges.peers?.length ? MESSAGE_TOOLS : []),
+	];
 	const agents: Record<string, unknown> = {
 		main: {
-			tools: ["read", ...(mainEdges.delegates?.length ? ["delegate"] : [])],
+			tools: ["read", ...teamTools(mainEdges)],
 			delegates: mainEdges.delegates ?? [],
 			peers: mainEdges.peers ?? [],
 		},
 	};
 	for (const [name, edges] of Object.entries(roles)) {
 		const delegates = edges.delegates ?? [];
-		const tools = ["read", "bash", ...(delegates.length ? ["delegate"] : [])];
+		const peers = edges.peers ?? [];
+		const tools = ["read", "bash", ...teamTools(edges)];
+		const leafTools = ["read", "bash", ...(peers.length ? MESSAGE_TOOLS : [])];
 		agents[name] = {
 			tools,
 			delegates,
-			peers: edges.peers ?? [],
+			peers,
 			description: `The ${name}.`,
-			argv: roleTail(name, tools, delegates.length > 0),
-			leaf_argv: roleTail(name, ["read", "bash"], false),
+			argv: roleTail(name, tools, delegates.length > 0 || peers.length > 0),
+			leaf_argv: roleTail(name, leafTools, peers.length > 0),
 		};
 	}
 	return { schema: 1, shape: "manager-worker", runtime: RUNTIME, limits: { ...DEFAULT_LIMITS, ...limits }, agents };
@@ -75,24 +84,38 @@ function makePlan(roles: Record<string, Edges>, mainEdges: Edges, limits: Limits
 const WORKER_PLAN = (limits: Limits = {}) => makePlan({ worker: {} }, { delegates: ["worker"] }, limits);
 const SELF_DECOMPOSING_PLAN = (limits: Limits = {}) =>
 	makePlan({ general: { delegates: ["general"] } }, { delegates: ["general"] }, { max_depth: 2, ...limits });
+// The peer preset's graph: message edges between every pair of main, critic and tester.
+const PEER_PLAN = (limits: Limits = {}) =>
+	makePlan(
+		{ critic: { peers: ["main", "tester"] }, tester: { peers: ["critic", "main"] } },
+		{ peers: ["critic", "tester"] },
+		{ max_concurrent: 2, max_agents_total: 2, ...limits },
+	);
 
 type Host = {
 	tools: Map<string, any>;
+	handlers: Map<string, ((event: any, ctx: any) => unknown)[]>;
 	entries: { customType: string; data: any }[];
 	registerTool(tool: any): void;
-	on(event: string, handler: unknown): void;
+	on(event: string, handler: (event: any, ctx: any) => unknown): void;
 	appendEntry(customType: string, data?: unknown): void;
 };
 
 function makeHost(): Host {
 	const host: Host = {
 		tools: new Map(),
+		handlers: new Map(),
 		entries: [],
 		registerTool: (tool) => host.tools.set(tool.name, tool),
-		on: () => {},
+		on: (event, handler) => host.handlers.set(event, [...(host.handlers.get(event) ?? []), handler]),
 		appendEntry: (customType, data) => host.entries.push({ customType, data }),
 	};
 	return host;
+}
+
+// Fires an event at every handler the runtime registered for it, awaiting each, as Pi does.
+async function fire(host: Host, trial: Trial, event: string, fields: Record<string, unknown> = {}): Promise<void> {
+	for (const handler of host.handlers.get(event) ?? []) await handler({ type: event, ...fields }, { cwd: trial.workdir });
 }
 
 type Trial = { trace: string; children: string; team: string; workdir: string; env: Record<string, string> };
@@ -111,10 +134,10 @@ function makeTrial(plan: unknown, deadlineMs = Date.now() + 600_000): Trial {
 	return { trace, children, team: path.join(trace, "team"), workdir, env };
 }
 
-function startAgent(trial: Trial, label = "main", depth = 0, killGraceMs = 300): Host {
+function startAgent(trial: Trial, label = "main", depth = 0, killGraceMs = 300, peerGraceMs = 1_000): Host {
 	const host = makeHost();
 	const env = { ...trial.env, HIVE_AGENT: label, HIVE_TEAM_DEPTH: String(depth) };
-	createTeamRuntime({ env, command: [process.execPath, FAKE_CHILD], killGraceMs })(host);
+	createTeamRuntime({ env, command: [process.execPath, FAKE_CHILD], killGraceMs, peerGraceMs, pollMs: 50 })(host);
 	return host;
 }
 
@@ -126,6 +149,18 @@ async function delegate(host: Host, trial: Trial, tasks: { to: string; task: str
 	assert.ok(tool, "the runtime registered no delegate tool");
 	try {
 		const result = await tool.execute(toolCallId, { tasks }, signal, undefined, { cwd: trial.workdir });
+		return { text: result.content.map((part: any) => part.text).join(""), isError: false, details: result.details };
+	} catch (error: any) {
+		return { text: error.message, isError: true, details: undefined };
+	}
+}
+
+// Calls any registered tool the way Pi does; a thrown error is an error result.
+async function callTool(host: Host, trial: Trial, name: string, params: unknown, signal?: AbortSignal): Promise<Outcome> {
+	const tool = host.tools.get(name);
+	assert.ok(tool, `the runtime registered no ${name} tool`);
+	try {
+		const result = await tool.execute(`call-${name}`, params, signal, undefined, { cwd: trial.workdir });
 		return { text: result.content.map((part: any) => part.text).join(""), isError: false, details: result.details };
 	} catch (error: any) {
 		return { text: error.message, isError: true, details: undefined };
@@ -418,4 +453,185 @@ test("child_failures_come_back_as_statuses", async () => {
 	assert.match(outcome.text, /## worker \(worker-\d\) \[crashed\]\n[^#]*exited with code 1/);
 	assert.match(outcome.text, /## worker \(worker-\d\) \[error\]\n[^#]*fake upstream error/);
 	assert.match(outcome.text, /## worker \(worker-\d\) \[completed\]\nfine/);
+});
+
+// ---- Standing peers (step 8) ----
+
+const finalAssistant = (stopReason: string) => ({ role: "assistant", content: [{ type: "text", text: "x" }], stopReason });
+
+test("mailbox_send_read_roundtrip", async () => {
+	const trial = makeTrial(PEER_PLAN());
+	const main = startAgent(trial);
+	const critic = startAgent(trial, "critic-0", 1);
+	assert.deepEqual([...main.tools.keys()].sort(), ["read_messages", "send_message"]);
+	assert.deepEqual(main.tools.get("send_message").parameters.properties.to.enum, ["critic", "tester", "all"]);
+
+	const sent = await callTool(main, trial, "send_message", { to: "critic", text: "look at foo.py" });
+	assert.equal(sent.isError, false, sent.text);
+	assert.match(sent.text, /queued for critic/);
+
+	const got = await callTool(critic, trial, "read_messages", { wait_s: 1 });
+	assert.equal(got.isError, false, got.text);
+	assert.equal(got.text, "## from main (main)\nlook at foo.py");
+	assert.deepEqual(got.details, { messages: 1, terminate: false });
+	const again = await callTool(critic, trial, "read_messages", { wait_s: 0 });
+	assert.equal(again.text, "none");
+	assert.deepEqual(again.details, { messages: 0, terminate: false });
+
+	await callTool(critic, trial, "send_message", { to: "main", text: "found a bug" });
+	const reply = await callTool(main, trial, "read_messages", { wait_s: 1 });
+	assert.equal(reply.text, "## from critic (critic-0)\nfound a bug");
+
+	// Written atomically (no temp file left behind) and kept in the trace once read.
+	const box = path.join(trial.team, "mailbox", "critic");
+	assert.deepEqual(fs.readdirSync(box), ["read"]);
+	const [delivered] = fs.readdirSync(path.join(box, "read"));
+	assert.match(delivered, /^\d{15}-\d{6}-main\.json$/);
+	const stored = JSON.parse(fs.readFileSync(path.join(box, "read", delivered), "utf8"));
+	assert.equal(stored.from, "main");
+	assert.equal(stored.to, "critic");
+	assert.equal(stored.text, "look at foo.py");
+	const message = readLog(trial, "main").find((line) => line.event === "message");
+	assert.deepEqual([message.from, message.to, message.chars], ["main", "critic", "look at foo.py".length]);
+
+	// A message to someone the sender has no edge with is refused.
+	const stranger = await callTool(main, trial, "send_message", { to: "worker", text: "hi" });
+	assert.equal(stranger.isError, true);
+	assert.match(stranger.text, /worker/);
+});
+
+test("send_to_all_fans_out", async () => {
+	const trial = makeTrial(PEER_PLAN());
+	const main = startAgent(trial);
+	const critic = startAgent(trial, "critic-0", 1);
+	const tester = startAgent(trial, "tester-1", 1);
+
+	const sent = await callTool(main, trial, "send_message", { to: "all", text: "hello team" });
+	assert.match(sent.text, /queued for critic, tester/);
+	for (const peer of [critic, tester]) {
+		const got = await callTool(peer, trial, "read_messages", { wait_s: 1 });
+		assert.equal(got.text, "## from main (main)\nhello team");
+	}
+	assert.equal((await callTool(main, trial, "read_messages", { wait_s: 0 })).text, "none", "not to the sender");
+	assert.deepEqual(
+		readLog(trial, "main").filter((line) => line.event === "message").map((line) => line.to),
+		["critic", "tester"],
+	);
+
+	// From a peer, "all" means its own peers: main and the other peer.
+	await callTool(critic, trial, "send_message", { to: "all", text: "diff looks off" });
+	assert.equal((await callTool(main, trial, "read_messages", { wait_s: 1 })).text, "## from critic (critic-0)\ndiff looks off");
+	assert.equal((await callTool(tester, trial, "read_messages", { wait_s: 1 })).text, "## from critic (critic-0)\ndiff looks off");
+});
+
+test("read_messages_waits_without_model_turns", async () => {
+	// In the tool: the call stays open, polling the filesystem, until a message arrives.
+	const trial = makeTrial(PEER_PLAN());
+	const main = startAgent(trial);
+	const critic = startAgent(trial, "critic-0", 1);
+	const started = Date.now();
+	const pending = callTool(critic, trial, "read_messages", { wait_s: 10 });
+	const early = await Promise.race([pending.then(() => "settled"), new Promise((resolve) => setTimeout(resolve, 300, "open"))]);
+	assert.equal(early, "open", "read_messages returned before any message arrived");
+	setTimeout(() => void callTool(main, trial, "send_message", { to: "critic", text: "ping" }), 600);
+	const got = await pending;
+	const waited = Date.now() - started;
+	assert.equal(got.text, "## from main (main)\nping");
+	assert.ok(waited >= 550 && waited < 5_000, `waited ${waited} ms`);
+
+	// A timeout is "none", not an error; wait_s is capped at read_wait_max_s.
+	const capped = startAgent(makeTrial(PEER_PLAN({ read_wait_max_s: 1 })), "critic-0", 1);
+	const before = Date.now();
+	const none = await callTool(capped, trial, "read_messages", { wait_s: 30 });
+	assert.equal(none.text, "none");
+	assert.ok(Date.now() - before < 3_000);
+
+	// In a real peer process: one turn holds the wait, so waiting cost no model turn.
+	const live = makeTrial(PEER_PLAN());
+	const host = startAgent(live);
+	await fire(host, live, "before_agent_start", { prompt: fake({ peers: { critic: { read: 30 } } }) });
+	assert.ok(await eventually(() => fs.existsSync(path.join(live.children, "critic-0", "fake-record.json")), 5_000));
+	await new Promise((resolve) => setTimeout(resolve, 800));
+	await callTool(host, live, "send_message", { to: "critic", text: "the answer is 7" });
+	assert.ok(await eventually(() => readLog(live, "main").some((line) => line.event === "end" && line.id === "critic-0"), 5_000));
+	const end = readLog(live, "main").find((line) => line.event === "end" && line.id === "critic-0");
+	assert.equal(end.status, "completed");
+	assert.equal(end.turns, 1);
+	assert.match(readRecord(live, "critic-0").answer, /the answer is 7/);
+	await fire(host, live, "agent_end", { messages: [finalAssistant("stop")] });
+	await fire(host, live, "session_shutdown", { reason: "quit" });
+});
+
+test("stop_sentinel_terminates_read_messages", async () => {
+	const trial = makeTrial(PEER_PLAN());
+	const main = startAgent(trial);
+	const critic = startAgent(trial, "critic-0", 1);
+	const stopFile = path.join(trial.team, "STOP");
+
+	// An agent_end that Pi will retry (its last message failed) is not the end of the team.
+	await fire(main, trial, "agent_end", { messages: [finalAssistant("error")] });
+	assert.equal(fs.existsSync(stopFile), false);
+
+	const started = Date.now();
+	const pending = callTool(critic, trial, "read_messages", { wait_s: 60 });
+	setTimeout(() => void fire(main, trial, "agent_end", { messages: [finalAssistant("stop")] }), 300);
+	const got = await pending;
+	assert.ok(Date.now() - started < 3_000);
+	assert.equal(got.isError, false);
+	assert.match(got.text, /terminate: true/);
+	assert.equal(got.details.terminate, true);
+	assert.ok(fs.existsSync(stopFile));
+	assert.ok(readLog(trial, "main").some((line) => line.event === "stop"));
+
+	// After STOP a message has nobody to read it.
+	const late = await callTool(critic, trial, "send_message", { to: "main", text: "one more thing" });
+	assert.equal(late.isError, false);
+	assert.match(late.text, /dropped for main/);
+	const dropped = readLog(trial, "critic-0").filter((line) => line.event === "message_dropped");
+	assert.deepEqual(dropped.map((line) => [line.from, line.to]), [["critic-0", "main"]]);
+	assert.ok(!fs.existsSync(path.join(trial.team, "mailbox", "main")) ||
+		fs.readdirSync(path.join(trial.team, "mailbox", "main")).every((name) => name === "read"));
+});
+
+test("peers_killed_after_grace_are_terminated_by_entry_end", async () => {
+	const trial = makeTrial(PEER_PLAN());
+	const main = startAgent(trial, "main", 0, 300, 1_000);
+	const prompt = fake({ peers: { critic: { read_until_stop: 5 }, tester: { turn_ms: 60_000 } } });
+	await fire(main, trial, "before_agent_start", { prompt });
+	await fire(main, trial, "before_agent_start", { prompt }); // a second prompt starts no second team
+	const ready = () => ["critic-0", "tester-1"].every((id) => fs.existsSync(path.join(trial.children, id, "fake-record.json")));
+	assert.ok(await eventually(ready, 5_000));
+
+	const spawns = readLog(trial, "main").filter((line) => line.event === "spawn");
+	assert.deepEqual(
+		spawns.map(({ id, role, parent, parent_tool_call_id, depth, mode }) => ({ id, role, parent, parent_tool_call_id, depth, mode })),
+		[
+			{ id: "critic-0", role: "critic", parent: "main", parent_tool_call_id: null, depth: 1, mode: "peer" },
+			{ id: "tester-1", role: "tester", parent: "main", parent_tool_call_id: null, depth: 1, mode: "peer" },
+		],
+	);
+	const critic = readRecord(trial, "critic-0");
+	const plan = JSON.parse(trial.env.HIVE_TEAM);
+	assert.deepEqual(critic.argv.slice(0, plan.agents.critic.argv.length), plan.agents.critic.argv);
+	assert.ok(critic.argv.includes("-e"), "a peer loads the runtime for its message tools");
+	const task = critic.argv.at(-1);
+	assert.match(task, /^Task from main:\nYou are critic-0/);
+	assert.match(task, /main, tester/);
+	assert.ok(task.endsWith(prompt), "the task text is main's own prompt");
+	assert.equal(critic.env.HIVE_AGENT, "critic-0");
+	assert.equal(critic.env.HIVE_TEAM_DEPTH, "1");
+	assert.equal(critic.env.HIVE_TEAM_TOOLCALL, undefined);
+
+	await fire(main, trial, "agent_end", { messages: [finalAssistant("stop")] });
+	const started = Date.now();
+	await fire(main, trial, "session_shutdown", { reason: "quit" });
+	const took = Date.now() - started;
+	assert.ok(took >= 900 && took < 6_000, `shutdown took ${took} ms`);
+
+	const ends = Object.fromEntries(readLog(trial, "main").filter((line) => line.event === "end").map((line) => [line.id, line]));
+	assert.equal(ends["critic-0"].status, "completed", "a peer that heard STOP finished on its own");
+	assert.match(readRecord(trial, "critic-0").answer, /terminate: true/);
+	assert.equal(ends["tester-1"].status, "terminated_by_entry_end");
+	assert.ok(await eventually(() => !isAlive(readRecord(trial, "tester-1").pid)));
+	assert.deepEqual(fs.readdirSync(path.join(trial.team, "running")), [], "every running slot is released");
 });

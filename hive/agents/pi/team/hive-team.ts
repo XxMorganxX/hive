@@ -18,7 +18,16 @@
 // The limits enforced here are advisory (D13): the slot files live in the writable trace, and
 // the controller re-counts agents from the gateway ledger after the run.
 //
-// The message tools are registered with their schemas but not built yet (step 8).
+// Standing peers (step 8, D7): main's runtime starts every role with message edges as a `pi`
+// process when main's prompt arrives (`before_agent_start`, the first event that carries the
+// prompt; `session_start` does not), with main's task and a note naming its peers. Peers run at
+// the same time as main and talk through file mailboxes, <trace>/team/mailbox/<to>/<seq>-<from>.json,
+// each written to a temp file and then linked into place. `read_messages` waits inside the tool,
+// polling the filesystem, so a wait costs one model turn per delivery or timeout, not per poll.
+// When main ends (`agent_end`) its runtime writes <trace>/team/STOP; a peer's next
+// `read_messages` says `terminate: true`. On main's `session_shutdown` (which Pi awaits) the
+// runtime gives peers a grace period to finish, then stops the rest, recorded as
+// `terminated_by_entry_end`.
 
 import { spawn } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
@@ -55,13 +64,21 @@ export type RuntimeOptions = {
 	command: string[];
 	// SIGTERM to SIGKILL, for a helper being stopped.
 	killGraceMs?: number;
-	// How often a delegate waiting for a running slot looks again.
+	// How often a delegate waiting for a running slot, or read_messages, looks again.
 	pollMs?: number;
+	// How long main's shutdown waits for peers to finish after STOP before stopping them.
+	peerGraceMs?: number;
 };
 
 type Usage = { input: number; output: number; cacheRead: number; cacheWrite: number; cost: number };
 
-type ChildStatus = "completed" | "error" | "crashed" | "timeout" | "turn_limit" | "aborted" | "load_failed";
+type ChildStatus =
+	| "completed" | "error" | "crashed" | "timeout" | "turn_limit" | "aborted" | "load_failed"
+	| "terminated_by_entry_end";
+
+type SpawnMode = "delegate" | "peer";
+
+type Message = { from: string; from_id: string; to: string; text: string; time: string };
 
 type TaskOutcome = {
 	to: string;
@@ -78,6 +95,14 @@ const BROADCAST_ADDRESS = "all";
 const LOG_ENTRY_TYPE = "hive_team";
 const KILL_GRACE_MS = 5_000;
 const POLL_MS = 200;
+// After main ends, how long peers get to hear STOP and finish before they are stopped.
+const PEER_GRACE_MS = 15_000;
+// Delivered message files: <15-digit ms>-<6-digit sequence>-<sender's address>.json.
+const MESSAGE_FILE = /^\d{15}-\d{6}-[a-z][a-z0-9_]*\.json$/;
+// Written into a peer's mailbox by main's runtime when that peer's process has ended.
+const CLOSED_MARKER = "CLOSED";
+const TERMINATE_TEXT =
+	"terminate: true. main has finished and the team is done: stop now and give your final answer.";
 // A helper must be gone this long before the trial's deadline (itself 20 s before the trial
 // timeout), so the agent that delegated can still answer after its helpers die.
 const DEADLINE_RESERVE_MS = 10_000;
@@ -111,11 +136,17 @@ function roleOf(label: string): string {
 	return label === ENTRY_AGENT ? ENTRY_AGENT : label.split("-")[0];
 }
 
-function notYet(tool: string): never {
-	throw new Error(`hive-team: '${tool}' is not available in this build of HIVE's team runtime`);
+// What a standing peer is told before main's task text.
+function peerIntro(id: string, role: string, peers: string[]): string {
+	return `You are ${id}, a standing peer on a team (role ${role}). Your peers are: ${peers.join(", ")}. ` +
+		"They work on the same task at the same time, in the same working directory. Message them with " +
+		"send_message and wait for their messages with read_messages. When read_messages returns " +
+		"\"terminate: true\", main has finished and the team is done: stop and give your final answer.";
 }
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+// A wait that never keeps the process alive by itself (a bound on another promise).
+const sleepUnref = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms).unref());
 
 // Monotonic milliseconds shared by every process on the machine (hrtime is the system's
 // monotonic clock), so lines from different agents' logs can be ordered.
@@ -176,6 +207,7 @@ export function createTeamRuntime(options: RuntimeOptions) {
 	const { env, command } = options;
 	const killGraceMs = options.killGraceMs ?? KILL_GRACE_MS;
 	const pollMs = options.pollMs ?? POLL_MS;
+	const peerGraceMs = options.peerGraceMs ?? PEER_GRACE_MS;
 
 	return function (pi: any) {
 		const plan = readPlan(env);
@@ -195,12 +227,20 @@ export function createTeamRuntime(options: RuntimeOptions) {
 		const slotsDir = path.join(teamDir, "slots");
 		const runningDir = path.join(teamDir, "running");
 		const logFile = path.join(teamDir, `log-${label}.jsonl`);
+		const mailboxDir = path.join(teamDir, "mailbox");
+		const stopFile = path.join(teamDir, "STOP");
+		// This agent's address: its role (each peer role has one standing process).
+		const address = role;
+		// Helpers this agent started that are still running, so its own shutdown stops only them.
+		const ownChildren = new Set<ChildProcess>();
 
 		if (!exitHookInstalled) {
 			exitHookInstalled = true;
 			process.once("exit", killLiveChildren);
 		}
-		pi.on?.("session_shutdown", killLiveChildren);
+		const killOwnChildren = () => {
+			for (const child of ownChildren) killGroup(child.pid, "SIGKILL");
+		};
 
 		// One log file per process, so lines never interleave. The same record goes into this
 		// agent's own session, which links each helper to the call that started it.
@@ -245,14 +285,27 @@ export function createTeamRuntime(options: RuntimeOptions) {
 				return refuse(`${why} before a running slot freed (max_concurrent = ${limits.max_concurrent})`, to);
 			}
 			try {
-				return await spawnChild(to, id, deadlineMs, task, toolCallId, cwd, signal);
+				return await spawnChild({ to, id, deadlineMs, task, toolCallId, cwd, signal, mode: "delegate" });
 			} finally {
 				releaseSlots(runningDir, id);
 			}
 		}
 
-		function spawnChild(to: string, id: string, deadlineMs: number, task: string, toolCallId: string, cwd: string,
-			signal?: AbortSignal): Promise<TaskOutcome> {
+		type SpawnRequest = {
+			to: string;
+			id: string;
+			deadlineMs: number;
+			task: string;
+			toolCallId: string | null; // null for a standing peer, which no tool call started
+			cwd: string;
+			signal?: AbortSignal;
+			mode: SpawnMode;
+			// Receives the function that stops this helper with a given status.
+			onStart?: (stop: (status: ChildStatus) => void) => void;
+		};
+
+		function spawnChild(request: SpawnRequest): Promise<TaskOutcome> {
+			const { to, id, deadlineMs, task, toolCallId, cwd, signal, mode } = request;
 			const childDepth = depth + 1;
 			const rolePlan = plan.agents[to];
 			// At max_depth a helper gets its role's leaf form: no delegate and, unless it has
@@ -266,11 +319,12 @@ export function createTeamRuntime(options: RuntimeOptions) {
 				HIVE_AGENT: id,
 				HIVE_AGENT_PARENT: label,
 				HIVE_TEAM_DEPTH: String(childDepth),
-				HIVE_TEAM_TOOLCALL: toolCallId,
+				HIVE_TEAM_TOOLCALL: toolCallId ?? undefined, // a peer was started by no tool call
 			};
+			if (toolCallId === null) delete childEnv.HIVE_TEAM_TOOLCALL;
 			fs.mkdirSync(sessionDir, { recursive: true });
 			record("spawn", {
-				id, role: to, parent: label, parent_tool_call_id: toolCallId, depth: childDepth, mode: "delegate",
+				id, role: to, parent: label, parent_tool_call_id: toolCallId, depth: childDepth, mode,
 				argv_sha256: createHash("sha256").update(JSON.stringify([command[0], ...args])).digest("hex"),
 			});
 			const started = Date.now();
@@ -285,6 +339,7 @@ export function createTeamRuntime(options: RuntimeOptions) {
 					cwd, env: childEnv as NodeJS.ProcessEnv, stdio: ["ignore", "pipe", "pipe"], detached: true,
 				});
 				liveChildren.add(child);
+				ownChildren.add(child);
 				let stopped: ChildStatus | null = null;
 				let killTimer: ReturnType<typeof setTimeout> | undefined;
 				let turns = 0;
@@ -306,6 +361,7 @@ export function createTeamRuntime(options: RuntimeOptions) {
 					killTimer = setTimeout(() => killGroup(child.pid, "SIGKILL"), killGraceMs);
 				};
 				const deadlineTimer = setTimeout(() => stop("timeout"), Math.max(0, deadlineMs - Date.now()));
+				request.onStart?.(stop);
 				const onAbort = () => stop("aborted");
 				signal?.addEventListener("abort", onAbort, { once: true });
 				if (signal?.aborted) onAbort();
@@ -359,6 +415,7 @@ export function createTeamRuntime(options: RuntimeOptions) {
 					if (stopped) killGroup(child.pid, "SIGKILL"); // anything left in its group
 					signal?.removeEventListener("abort", onAbort);
 					liveChildren.delete(child);
+					ownChildren.delete(child);
 					fs.closeSync(eventsFd);
 					fs.closeSync(stderrFd);
 
@@ -376,6 +433,9 @@ export function createTeamRuntime(options: RuntimeOptions) {
 					} else if (stopped === "aborted") {
 						status = "aborted";
 						text = "stopped: the delegate call was aborted";
+					} else if (stopped === "terminated_by_entry_end") {
+						status = "terminated_by_entry_end";
+						text = `stopped: main had finished and the ${peerGraceMs / 1000} s grace period ran out`;
 					} else if (loadFailure !== null) {
 						status = "load_failed";
 						text = `the helper could not load an extension: ${loadFailure}`;
@@ -499,11 +559,76 @@ export function createTeamRuntime(options: RuntimeOptions) {
 			});
 		}
 
+		// ---- Mailboxes (step 8) ----
+
+		const boxOf = (to: string) => path.join(mailboxDir, to);
+		let sentCount = 0;
+
+		// Why a message to `to` can't be delivered, or null if it can.
+		function undeliverable(to: string): string | null {
+			if (fs.existsSync(stopFile)) return "the team has stopped";
+			if (fs.existsSync(path.join(boxOf(to), CLOSED_MARKER))) return "it has finished";
+			return null;
+		}
+
+		// Writes one message into `to`'s mailbox: a temp file, then a hard link to its final name,
+		// which never replaces another message and is never seen half-written.
+		function deliver(to: string, text: string): void {
+			const box = boxOf(to);
+			fs.mkdirSync(box, { recursive: true });
+			const message: Message = { from: address, from_id: label, to, text, time: new Date().toISOString() };
+			const temp = path.join(box, `.tmp-${process.pid}-${label}-${sentCount}`);
+			fs.writeFileSync(temp, JSON.stringify(message));
+			try {
+				for (;;) {
+					sentCount += 1;
+					const seq = `${String(Date.now()).padStart(15, "0")}-${String(sentCount % 1_000_000).padStart(6, "0")}`;
+					try {
+						fs.linkSync(temp, path.join(box, `${seq}-${address}.json`));
+						return;
+					} catch (error: any) {
+						if (error?.code !== "EEXIST") throw error;
+					}
+				}
+			} finally {
+				fs.rmSync(temp, { force: true });
+			}
+		}
+
+		// Takes every message waiting for this agent, oldest first, and moves it to read/, so the
+		// trace keeps every message.
+		function takeMessages(): Message[] {
+			const box = boxOf(address);
+			let names: string[];
+			try {
+				names = fs.readdirSync(box).filter((name) => MESSAGE_FILE.test(name)).sort();
+			} catch {
+				return [];
+			}
+			const taken: Message[] = [];
+			const readDir = path.join(box, "read");
+			for (const name of names) {
+				const file = path.join(box, name);
+				try {
+					const message = JSON.parse(fs.readFileSync(file, "utf8")) as Message;
+					fs.mkdirSync(readDir, { recursive: true });
+					fs.renameSync(file, path.join(readDir, name));
+					taken.push(message);
+				} catch {
+					// Unreadable or taken already: skip it.
+				}
+			}
+			return taken;
+		}
+
+		const formatMessage = (message: Message) => `## from ${message.from} (${message.from_id})\n${message.text}`;
+
 		if (self.peers.length > 0) {
 			pi.registerTool({
 				name: "send_message",
 				label: "Send message",
-				description: `Send a message to a peer (${self.peers.join(", ")}) or to "${BROADCAST_ADDRESS}". Returns at once.`,
+				description: `Send a message to a peer (${self.peers.join(", ")}) or to "${BROADCAST_ADDRESS}" (every peer). ` +
+					"Returns at once; the peer sees it the next time it calls read_messages.",
 				parameters: {
 					type: "object",
 					properties: {
@@ -513,15 +638,42 @@ export function createTeamRuntime(options: RuntimeOptions) {
 					required: ["to", "text"],
 					additionalProperties: false,
 				},
-				async execute() {
-					notYet("send_message");
+				async execute(_toolCallId: string, params: any) {
+					const to = params?.to;
+					const text = params?.text;
+					if (to !== BROADCAST_ADDRESS && !self.peers.includes(to)) {
+						const known = [...self.peers, BROADCAST_ADDRESS].join(", ");
+						throw new Error(refuse(`'${to}' is not a peer of this agent (${known})`).text);
+					}
+					if (typeof text !== "string" || text.length === 0) throw new Error(refuse("a message needs non-empty text").text);
+					const targets = to === BROADCAST_ADDRESS ? self.peers : [to];
+					const queued: string[] = [];
+					const dropped: { to: string; why: string }[] = [];
+					for (const target of targets) {
+						const why = undeliverable(target);
+						if (why === null) {
+							deliver(target, text);
+							record("message", { from: label, to: target, chars: text.length });
+							queued.push(target);
+						} else {
+							record("message_dropped", { from: label, to: target });
+							dropped.push({ to: target, why });
+						}
+					}
+					const parts = [
+						...(queued.length ? [`queued for ${queued.join(", ")}`] : []),
+						...dropped.map(({ to: target, why }) => `dropped for ${target}: ${why}`),
+					];
+					return { content: [{ type: "text", text: parts.join("; ") }], details: { queued, dropped: dropped.map((d) => d.to) } };
 				},
 			});
 			pi.registerTool({
 				name: "read_messages",
 				label: "Read messages",
 				description:
-					"Wait up to wait_s seconds for messages from your peers and return them; \"none\" if none arrived.",
+					`Wait up to wait_s seconds (at most ${limits.read_wait_max_s}) for messages from your peers and return ` +
+					"them, oldest first; \"none\" if none arrived. Waiting costs nothing. \"terminate: true\" means main " +
+					"has finished and the team is done.",
 				parameters: {
 					type: "object",
 					properties: {
@@ -530,10 +682,101 @@ export function createTeamRuntime(options: RuntimeOptions) {
 					required: ["wait_s"],
 					additionalProperties: false,
 				},
-				async execute() {
-					notYet("read_messages");
+				async execute(_toolCallId: string, params: any, signal: AbortSignal | undefined) {
+					const asked = Number(params?.wait_s);
+					const waitS = Number.isFinite(asked) ? Math.min(Math.max(asked, 0), limits.read_wait_max_s) : 0;
+					const until = Date.now() + waitS * 1000;
+					// The wait happens here, polling the filesystem, not in the model.
+					for (;;) {
+						const messages = takeMessages();
+						const terminate = fs.existsSync(stopFile);
+						if (messages.length > 0 || terminate || Date.now() >= until || signal?.aborted) {
+							const blocks = messages.map(formatMessage);
+							if (terminate) blocks.push(TERMINATE_TEXT);
+							const text = blocks.length ? blocks.join("\n\n") : "none";
+							return { content: [{ type: "text", text }], details: { messages: messages.length, terminate } };
+						}
+						await sleep(Math.min(pollMs, Math.max(0, until - Date.now())));
+					}
 				},
 			});
+		}
+
+		// ---- Standing peers, started and stopped by main (step 8) ----
+
+		if (label === ENTRY_AGENT && self.peers.length > 0) {
+			// Every role with a message edge is a standing peer, whether or not it talks to main.
+			const standing = Object.keys(plan.agents)
+				.filter((name) => name !== ENTRY_AGENT && (plan.agents[name].peers ?? []).length > 0)
+				.sort();
+			const peerRuns: Promise<TaskOutcome>[] = [];
+			const peerStops = new Map<string, (status: ChildStatus) => void>();
+			let peersStarted = false;
+
+			async function startPeer(peerRole: string, prompt: string, cwd: string): Promise<TaskOutcome> {
+				const deadlineMs = Math.min(trialDeadlineMs - DEADLINE_RESERVE_MS, Date.now() + limits.child_timeout_s * 1000);
+				if (deadlineMs <= Date.now()) return refuse("the trial deadline is too close to start a peer", peerRole);
+				const slot = claimSlot(slotsDir, limits.max_agents_total, peerRole);
+				if (slot === null) return refuse(`agent limit reached (max_agents_total = ${limits.max_agents_total})`, peerRole);
+				const id = `${peerRole}-${slot}`;
+				fs.writeFileSync(path.join(slotsDir, String(slot)), id);
+				if (!(await waitForRunningSlot(id, deadlineMs))) {
+					fs.rmSync(path.join(slotsDir, String(slot)), { force: true });
+					return refuse(`the deadline arrived before a running slot freed (max_concurrent = ${limits.max_concurrent})`, peerRole);
+				}
+				const task = `${peerIntro(id, peerRole, plan.agents[peerRole].peers)}\n\n${prompt}`;
+				try {
+					return await spawnChild({
+						to: peerRole, id, deadlineMs, task, toolCallId: null, cwd, mode: "peer",
+						onStart: (stop) => peerStops.set(id, stop),
+					});
+				} finally {
+					releaseSlots(runningDir, id);
+					peerStops.delete(id);
+					// Nobody reads this peer's mailbox any more.
+					fs.mkdirSync(boxOf(peerRole), { recursive: true });
+					fs.writeFileSync(path.join(boxOf(peerRole), CLOSED_MARKER), id);
+				}
+			}
+
+			function writeStop(reason: string): void {
+				fs.mkdirSync(teamDir, { recursive: true });
+				try {
+					fs.writeFileSync(stopFile, JSON.stringify({ by: label, reason, time: new Date().toISOString() }), { flag: "wx" });
+				} catch (error: any) {
+					if (error?.code === "EEXIST") return;
+					throw error;
+				}
+				record("stop", { reason });
+			}
+
+			pi.on?.("before_agent_start", (event: any, ctx: any) => {
+				if (peersStarted) return;
+				peersStarted = true;
+				const prompt = typeof event?.prompt === "string" ? event.prompt : "";
+				const cwd: string = ctx?.cwd ?? process.cwd();
+				for (const peerRole of standing) peerRuns.push(startPeer(peerRole, prompt, cwd));
+			});
+
+			pi.on?.("agent_end", (event: any) => {
+				// Pi retries a run whose last message failed with a retryable error, so that
+				// agent_end is not the end; session_shutdown writes STOP in any case.
+				const messages: any[] = Array.isArray(event?.messages) ? event.messages : [];
+				const last = [...messages].reverse().find((message) => message?.role === "assistant");
+				if (last?.stopReason === "error") return;
+				writeStop("agent_end");
+			});
+
+			pi.on?.("session_shutdown", async () => {
+				writeStop("session_shutdown");
+				const allDone = Promise.all(peerRuns);
+				await Promise.race([allDone, sleepUnref(peerGraceMs)]);
+				for (const stop of peerStops.values()) stop("terminated_by_entry_end");
+				await Promise.race([allDone, sleepUnref(killGraceMs + PIPE_DRAIN_MS + 1_000)]);
+				killOwnChildren();
+			});
+		} else {
+			pi.on?.("session_shutdown", killOwnChildren);
 		}
 	};
 }

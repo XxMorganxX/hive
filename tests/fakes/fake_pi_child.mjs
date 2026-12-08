@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A stand-in for a helper `pi` process that HIVE's team runtime (hive-team.ts) starts, so the
-// runtime's tests never call a model (tasks/pi-team-topologies.md step 6).
+// runtime's tests never call a model (tasks/pi-team-topologies.md steps 6 and 8).
 //
 // The runtime runs `<node> <cli> <argv tail> --session-dir <dir> "Task from <caller>:\n<task>"`.
 // In the tests <cli> is this file. What it does comes from a directive in the task text,
@@ -15,11 +15,18 @@
 //   load_fail     write Pi's "Failed to load extension" line for the runtime to stderr
 //   delegate      [{to, task}]: load the runtime named by `-e` into a minimal extension host
 //                 (as Pi would), call its `delegate` tool, and answer with the tool's text
+//   peers         {<role>: {...}}: for a standing peer, the directive is the entry for its own
+//                 role (from HIVE_AGENT), or {} if there is none; every peer gets the same task
+//   send          [{to, text}]: in the last turn, call the runtime's `send_message` for each
+//   read          wait_s: in the last turn, call `read_messages` once; answer with its text
+//   read_until_stop  wait_s: in the last turn, call `read_messages` until it says terminate;
+//                 answer with every text it returned
 //
+// The peer actions all happen inside one turn, as tool calls inside a real Pi turn would.
 // Like Pi 0.75.3 in `--mode json`: a session header line, then one JSON line per session event
 // (agent_start, turn_start, message_end, agent_end), a session file in --session-dir, and exit
 // 143 on SIGTERM. It also records how it was started in <session dir>/fake-record.json (argv,
-// the HIVE_* environment, pid, start and end times), which is what the tests inspect.
+// the HIVE_* environment, pid, start and end times, its answer), which is what the tests inspect.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -35,7 +42,9 @@ function flagValue(flag) {
 const sessionDir = flagValue("--session-dir");
 const task = argv[argv.length - 1] ?? "";
 const marker = task.indexOf("FAKE:");
-const directive = marker >= 0 ? JSON.parse(task.slice(marker + "FAKE:".length)) : {};
+const fullDirective = marker >= 0 ? JSON.parse(task.slice(marker + "FAKE:".length)) : {};
+const ownRole = (process.env.HIVE_AGENT ?? "").split("-")[0];
+const directive = fullDirective.peers ? (fullDirective.peers[ownRole] ?? {}) : fullDirective;
 const runtimePath = flagValue("-e");
 
 const recordPath = sessionDir ? path.join(sessionDir, "fake-record.json") : undefined;
@@ -47,6 +56,7 @@ const record = {
 	started_ms: Date.now(),
 	ended_ms: null,
 	signal: null,
+	answer: null,
 };
 
 function saveRecord() {
@@ -92,23 +102,47 @@ function assistant(content, stopReason, extra = {}) {
 }
 
 // The smallest extension host the runtime needs: registerTool, on, appendEntry.
-async function delegateThroughRuntime(tasks) {
-	if (!runtimePath) return "fake child: asked to delegate but was given no -e runtime";
+let runtimeTools;
+async function loadRuntime() {
+	if (runtimeTools) return runtimeTools;
+	if (!runtimePath) throw new Error("fake child: asked to use the team runtime but was given no -e runtime");
 	const module = await import(runtimePath);
-	const tools = new Map();
+	runtimeTools = new Map();
 	const host = {
-		registerTool: (tool) => tools.set(tool.name, tool),
+		registerTool: (tool) => runtimeTools.set(tool.name, tool),
 		on: () => {},
 		appendEntry: (customType, data) => appendSession({ type: "custom", customType, data }),
 	};
 	module.default(host);
-	const delegate = tools.get("delegate");
-	if (!delegate) return "fake child: the runtime registered no delegate tool";
+	return runtimeTools;
+}
+
+async function callRuntimeTool(name, params) {
+	const tool = (await loadRuntime()).get(name);
+	if (!tool) throw new Error(`fake child: the runtime registered no ${name} tool`);
+	return tool.execute(`fake-${name}`, params, undefined, undefined, { cwd: process.cwd() });
+}
+
+const resultText = (result) => result.content.map((part) => part.text).join("");
+
+async function delegateThroughRuntime(tasks) {
 	try {
-		const result = await delegate.execute("fake-call", { tasks }, undefined, undefined, { cwd: process.cwd() });
-		return result.content.map((part) => part.text).join("");
+		return resultText(await callRuntimeTool("delegate", { tasks }));
 	} catch (error) {
 		return `delegate failed: ${error.message}`;
+	}
+}
+
+// What a peer does in its last turn: send, then read once or until the team stops.
+async function actAsPeer() {
+	for (const message of directive.send ?? []) await callRuntimeTool("send_message", message);
+	if (directive.read !== undefined) return resultText(await callRuntimeTool("read_messages", { wait_s: directive.read }));
+	if (directive.read_until_stop === undefined) return "";
+	const heard = [];
+	for (;;) {
+		const result = await callRuntimeTool("read_messages", { wait_s: directive.read_until_stop });
+		heard.push(resultText(result));
+		if (result.details?.terminate) return heard.join("\n");
 	}
 }
 
@@ -142,7 +176,14 @@ async function main() {
 				"toolUse",
 			);
 		} else {
-			const text = directive.delegate ? await delegateThroughRuntime(directive.delegate) : (directive.answer ?? "done");
+			let text;
+			if (directive.delegate) text = await delegateThroughRuntime(directive.delegate);
+			else if (directive.read !== undefined || directive.read_until_stop !== undefined) text = await actAsPeer();
+			else {
+				if (directive.send) await actAsPeer();
+				text = directive.answer ?? "done";
+			}
+			record.answer = text;
 			const stopReason = directive.stop_reason ?? "stop";
 			const extra = stopReason === "error" ? { errorMessage: "fake upstream error" } : {};
 			message = assistant([{ type: "text", text }], stopReason, extra);

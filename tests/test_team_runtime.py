@@ -39,6 +39,11 @@ NODE_TESTS = [
     "writes_spawn_and_end_records_with_parent_links",
     "child_load_failure_is_recorded",
     "child_failures_come_back_as_statuses",
+    "mailbox_send_read_roundtrip",
+    "send_to_all_fans_out",
+    "read_messages_waits_without_model_turns",
+    "stop_sentinel_terminates_read_messages",
+    "peers_killed_after_grace_are_terminated_by_entry_end",
 ]
 
 
