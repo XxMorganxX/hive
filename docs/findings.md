@@ -32,7 +32,7 @@ Each attempt runs in a sealed container that can only reach the model, so it can
 - The problem authors' own difficulty labels were far too pessimistic: the small model solved almost every problem rated "hard".
 
 **How the problem sets were made harder.**
-- We replaced 49 of 50 function problems' worth of easy material (two rounds: 33, then 16) and 32 bug problems (20, then 12).
+- We replaced 49 function problems (two rounds: 33, then 16) and 32 bug problems (20, then 12).
 - Each new problem was based on evidence of what actually trips this model.
 - The biggest finding there: **the agent writes its code once and almost never runs it.** It ran its own code in 2 of 150 tries. So a problem is hard only when the natural first draft gets one rule wrong *and* that rule affects most of the hidden checks.
 - Every new problem was solved perfectly by an independent reviewer who saw only its description, so the problems are fair, not tricky.
