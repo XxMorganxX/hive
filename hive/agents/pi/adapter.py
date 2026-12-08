@@ -1383,7 +1383,10 @@ class PiAgent:
             outcome = ProcessOutcome(b"", b"", None, False, error)
         wall_clock_s = time.monotonic() - started
 
-        (trace_dir / "events.jsonl").write_bytes(outcome.stdout)
+        # message_update lines dropped: each repeats the whole partial message, so they grow quadratically
+        # (38 of 39 MB in one trial); final messages are in message_end and in the session file.
+        stdout = without_message_updates(outcome.stdout)
+        (trace_dir / "events.jsonl").write_bytes(stdout)
         (trace_dir / "stderr.txt").write_bytes(outcome.stderr)
 
         if outcome.launch_error is not None:
@@ -1392,7 +1395,7 @@ class PiAgent:
             return errored("agent_error", message, Usage(), wall_clock_s, None)
         child_paths = session_paths(children_dir)
         raw = RawRun(
-            stdout=outcome.stdout.decode(errors="replace"),
+            stdout=stdout.decode(errors="replace"),
             stderr=outcome.stderr.decode(errors="replace"),
             session_entries=read_session_entries(session_dir),
             returncode=outcome.returncode,
@@ -2306,6 +2309,24 @@ def count_or_none(value: Any) -> int | None:
 
 def is_finite_count(value: Any) -> bool:
     return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value) and value >= 0
+
+
+def without_message_updates(stdout: bytes) -> bytes:
+    """Pi's JSON stream without its per-token message_update events; every other line, JSON or
+    not, kept byte for byte and in order."""
+    lines = stdout.split(b"\n")
+    pieces = [line + b"\n" for line in lines[:-1]] + ([lines[-1]] if lines[-1] else [])
+    return b"".join(piece for piece in pieces if not is_message_update(piece))
+
+
+def is_message_update(line: bytes) -> bool:
+    if b'"message_update"' not in line:  # cheap test first: most lines are not
+        return False
+    try:
+        event = json.loads(line)
+    except ValueError:  # a truncated line, or not JSON at all: keep it
+        return False
+    return isinstance(event, dict) and event.get("type") == "message_update"
 
 
 def parse_events(stdout: str) -> list[dict[str, Any]]:

@@ -11,6 +11,8 @@
 //   turn_ms       sleep at the start of each turn, in ms (default 0)
 //   stop_reason   the final message's stopReason (default "stop"); "error" adds errorMessage
 //   crash         exit 1 after the first turn_start, with no agent_end
+//   stream_updates  n: before each assistant message_end, n message_update events (as Pi prints
+//                 per streamed token), the last written in two halves a moment apart
 //   stderr        text written to stderr at start
 //   load_fail     write Pi's "Failed to load extension" line for the runtime to stderr
 //   delegate      [{to, task}]: load the runtime named by `-e` into a minimal extension host
@@ -187,6 +189,16 @@ async function main() {
 			const stopReason = directive.stop_reason ?? "stop";
 			const extra = stopReason === "error" ? { errorMessage: "fake upstream error" } : {};
 			message = assistant([{ type: "text", text }], stopReason, extra);
+		}
+		for (let update = 0; update < (directive.stream_updates ?? 0); update++) {
+			const line = `${JSON.stringify({ type: "message_update", message: { ...message, content: [] } })}\n`;
+			if (update < directive.stream_updates - 1) process.stdout.write(line);
+			else {
+				const half = Math.floor(line.length / 2);
+				process.stdout.write(line.slice(0, half));
+				await sleep(30);
+				process.stdout.write(line.slice(half));
+			}
 		}
 		emit({ type: "message_end", message });
 		appendSession({ type: "message", message });

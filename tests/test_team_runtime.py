@@ -37,6 +37,7 @@ NODE_TESTS = [
     "abort_kills_children",
     "truncates_result_with_marker",
     "writes_spawn_and_end_records_with_parent_links",
+    "child_events_omit_streamed_message_updates",
     "child_load_failure_is_recorded",
     "child_failures_come_back_as_statuses",
     "mailbox_send_read_roundtrip",

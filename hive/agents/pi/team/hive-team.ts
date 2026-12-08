@@ -162,6 +162,15 @@ function messageText(message: any): string {
 		.join("");
 }
 
+// A truncated or non-JSON line is not one: it is kept.
+function isMessageUpdate(line: string): boolean {
+	try {
+		return JSON.parse(line)?.type === "message_update";
+	} catch {
+		return false;
+	}
+}
+
 // Claims the lowest free slot file below `limit` in `dir` (O_EXCL), writing `owner` into it.
 function claimSlot(dir: string, limit: number, owner: string): number | null {
 	fs.mkdirSync(dir, { recursive: true });
@@ -378,7 +387,7 @@ export function createTeamRuntime(options: RuntimeOptions) {
 				let sawEnd = false;
 				let lastAssistant: any = null;
 				let lastText = "";
-				let stdoutBuffer = "";
+				let stdoutPending = Buffer.alloc(0); // the trailing partial line, held until its "\n" arrives
 				let stderrText = "";
 				let loadFailure: string | null = null;
 				const usage: Usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0 };
@@ -424,12 +433,22 @@ export function createTeamRuntime(options: RuntimeOptions) {
 					}
 				};
 
+				// Whole lines only, so message_update can be dropped: each repeats the whole partial
+				// message, so they grow quadratically; final messages are in message_end and the session file.
+				const onLine = (line: Buffer) => {
+					const text = line.toString("utf8");
+					if (text.includes('"message_update"') && isMessageUpdate(text)) return;
+					fs.writeSync(eventsFd, line);
+					onEvent(text);
+				};
 				child.stdout?.on("data", (chunk: Buffer) => {
-					fs.writeSync(eventsFd, chunk);
-					stdoutBuffer += chunk.toString("utf8");
-					const lines = stdoutBuffer.split("\n");
-					stdoutBuffer = lines.pop() ?? "";
-					for (const line of lines) onEvent(line);
+					if (finished) return;
+					let pending = Buffer.concat([stdoutPending, chunk]);
+					for (let end = pending.indexOf(0x0a); end >= 0; end = pending.indexOf(0x0a)) {
+						onLine(pending.subarray(0, end + 1));
+						pending = pending.subarray(end + 1);
+					}
+					stdoutPending = Buffer.from(pending);
 				});
 				child.stderr?.on("data", (chunk: Buffer) => {
 					fs.writeSync(stderrFd, chunk);
@@ -441,7 +460,7 @@ export function createTeamRuntime(options: RuntimeOptions) {
 				const finish = () => {
 					if (finished) return;
 					finished = true;
-					onEvent(stdoutBuffer);
+					if (stdoutPending.length > 0) onLine(stdoutPending);
 					clearTimeout(deadlineTimer);
 					if (killTimer) clearTimeout(killTimer);
 					if (stopped) killGroup(child.pid, "SIGKILL"); // anything left in its group

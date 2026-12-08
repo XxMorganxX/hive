@@ -430,6 +430,20 @@ test("writes_spawn_and_end_records_with_parent_links", async () => {
 	assert.equal(fs.readFileSync(path.join(childDir, "stderr.txt"), "utf8"), "a warning\n");
 });
 
+test("child_events_omit_streamed_message_updates", async () => {
+	const trial = makeTrial(WORKER_PLAN());
+	const host = startAgent(trial);
+	const result = await delegate(host, trial, [{ to: "worker", task: fake({ turns: 2, stream_updates: 3, answer: "streamed" }) }]);
+	assert.match(result.text, /streamed/);
+
+	const text = fs.readFileSync(path.join(trial.children, "worker-0", "events.ndjson"), "utf8");
+	assert.ok(!text.includes("message_update"), "events.ndjson keeps message_update lines");
+	assert.ok(text.endsWith("\n"));
+	assert.deepEqual(text.trim().split("\n").map((line) => JSON.parse(line).type), [
+		"session", "agent_start", "message_end", "turn_start", "message_end", "turn_start", "message_end", "agent_end",
+	]);
+});
+
 test("child_load_failure_is_recorded", async () => {
 	const trial = makeTrial(WORKER_PLAN());
 	const outcome = await delegate(startAgent(trial), trial, [{ to: "worker", task: fake({ load_fail: true }) }]);

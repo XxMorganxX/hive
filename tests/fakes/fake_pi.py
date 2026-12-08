@@ -321,6 +321,13 @@ def main() -> int:
     elif scenario == "malformed":
         sys.stdout.write('this is not json\n{"truncated": \n42\n\n')
         emit(SUCCESS_EVENTS)
+    elif scenario == "streaming":
+        # Real Pi prints one message_update per streamed token, each with the whole partial message.
+        write_session()
+        partial = {"role": "assistant", "content": [{"type": "text", "text": "Let"}]}
+        update = {"type": "message_update", "message": partial}
+        sys.stdout.write("this is not json\n")
+        emit([HEADER, AGENT_START, USER, update, update, TOOL_USE, TOOL_RESULT, update, final_answer(), AGENT_END])
     elif scenario == "model_switch":
         # An extension called pi.setModel(): later turns go to a different model.
         write_session([{"type": "model_change", "id": "e3", "provider": "openai", "modelId": "gpt-5.5-pro"}])

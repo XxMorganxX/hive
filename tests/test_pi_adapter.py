@@ -264,6 +264,19 @@ def test_raw_stdout_and_stderr_are_saved_to_trace_dir(tmp_path, fake_pi, monkeyp
     assert "Extension error" in (trace_dir / "stderr.txt").read_text()
 
 
+def test_trace_events_drop_streamed_message_updates_and_keep_the_rest_in_order(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "streaming")
+    result, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    text = (trace_dir / "events.jsonl").read_text()
+    assert "message_update" not in text
+    lines = text.splitlines()
+    assert lines[0] == "this is not json"
+    types = [json.loads(line)["type"] for line in lines[1:]]
+    assert types == ["session", "agent_start", "message_end", "message_end", "message_end", "message_end", "agent_end"]
+    assert text.endswith("\n")
+    assert result.status == "completed"
+
+
 def test_provider_error_is_errored_provider_error(tmp_path, fake_pi, monkeypatch):
     monkeypatch.setenv("FAKE_PI_SCENARIO", "provider_error")
     result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
