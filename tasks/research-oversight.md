@@ -93,7 +93,7 @@ Written 2026-12-07 before a context compaction.
 - `hive-runs`, branch `runs`: where real runs execute. It holds 8f2ba84 + the fixture fix + a call cap of 150 on the workspace arms. Runs write to `CS 4701/experience/`.
 
 **Next steps, in order:**
-1. When the team build finishes, check its final verify output (re-run `uv run pytest -q` yourself).
+1. ~~Team build~~ **Done 2026-12-07:** spec steps 1–11 are on `run-data-tracking` (19 commits since 8f2ba84). Each step had an independent review, all `ok`. Reviewers' non-blocking notes are in the workflow journal wf_441d2757-cfa and in the spec's progress log. The adversarial review found 9 real defects, all fixed with tests in 69df045. Observed (my own re-run): `uv run pytest -q` 2562 passed, 1 failed. The failure is the known `server_build_wirefmt_version` fixture test, fixed on `harder-suites` and resolved by the merge. One timing flake was reported by the build. A note to act on: a Pi process with no `HIVE_AGENT` sends the literal label `HIVE_AGENT`, so per-agent tables must treat that label as unattributed (check whether step 7 did).
 2. Fix the gateway upstream timeout bug (above), test first.
 3. Merge `harder-suites` and `run-data-tracking` (and later `run-console`) into one branch. Move `hive-runs` onto it. Set k = 5 and the 150 call cap on every arm of every suite.
 4. Close the remaining data gaps for the console: the overseer transcript and its usage (tokens, turns, duration, session id) in `overseer/gen-NNN/`; a diff against the parent per candidate; live `spent_usd`; generation start and end times; `hive eval --suite` cross-suite mode writing `crosssuite/<suite>/`. Tell the console session (`cs-4701-b5`) the exact files and keys before merging.
