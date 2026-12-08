@@ -1,0 +1,501 @@
+[
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Okafor",
+     "given": "Chidi"
+    },
+    "phones": [
+     [
+      "cell",
+      "+44 7700 900123"
+     ]
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Chidi Okafor\r\nN:Okafor;Chidi;;;\r\nTEL;TYPE=cell:+44 7700 900123\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Lindqvist",
+     "given": "Maja",
+     "additional": [
+      "Elin"
+     ],
+     "prefixes": [
+      "Dr."
+     ],
+     "suffixes": [
+      "PhD"
+     ]
+    },
+    "organization": [
+     "Nordic Labs",
+     "Research"
+    ],
+    "note": "Met at the expo; prefers email, not calls.\nSpeaks Swedish"
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Dr. Maja Elin Lindqvist\\, PhD\r\nN:Lindqvist;Maja;Elin;Dr.;PhD\r\nORG:Nordic Labs;Research\r\nNOTE:Met at the expo\\; prefers email\\, not calls.\\nSpeaks Swedish\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Brown",
+     "given": "Sam",
+     "suffixes": [
+      "Jr."
+     ]
+    },
+    "organization": [
+     "Brown and Sons Ltd."
+    ],
+    "addresses": [
+     {
+      "type": "work",
+      "street": [
+       "12 Market St."
+      ],
+      "locality": "York",
+      "postcode": "YO1 8RB",
+      "country": "UK"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Sam Brown\\, Jr.\r\nN:Brown;Sam;;;Jr.\r\nORG:Brown and Sons Ltd.\r\nADR;TYPE=work:;;12 Market St.;York;;YO1 8RB;UK\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "given": "Priya"
+    },
+    "note": "C:\\Users\\priya\\cv.pdf"
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Priya\r\nN:;Priya;;;\r\nNOTE:C:\\\\Users\\\\priya\\\\cv.pdf\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Tanaka",
+     "given": "Yui",
+     "additional": [
+      "Mei",
+      "Rin"
+     ]
+    },
+    "organization": [
+     "Kumo Inc."
+    ],
+    "addresses": [
+     {
+      "type": "home",
+      "street": [
+       "Flat 9",
+       "4 Cherry Lane"
+      ],
+      "locality": "Bristol",
+      "region": "Avon",
+      "postcode": "BS1 4DJ",
+      "country": "UK"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Yui Mei Rin Tanaka\r\nN:Tanaka;Yui;Mei,Rin;;\r\nORG:Kumo Inc.\r\nADR;TYPE=home:;;Flat 9,4 Cherry Lane;Bristol;Avon;BS1 4DJ;UK\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Moreau",
+     "given": "Luc",
+     "prefixes": [
+      "M."
+     ]
+    },
+    "phones": [
+     [
+      "work",
+      "+33 1 23 45 67 89"
+     ],
+     [
+      "cell",
+      "+33 6 12 34 56 78"
+     ]
+    ],
+    "organization": [
+     "Atelier Moreau",
+     "Design",
+     "Print"
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:M. Luc Moreau\r\nN:Moreau;Luc;;M.;\r\nORG:Atelier Moreau;Design;Print\r\nTEL;TYPE=work:+33 1 23 45 67 89\r\nTEL;TYPE=cell:+33 6 12 34 56 78\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Hart",
+     "given": "Olivia"
+    },
+    "organization": [
+     "Hart, Bell & Co",
+     "Conveyancing"
+    ],
+    "addresses": [
+     {
+      "type": "work",
+      "street": [
+       "Suite 2, Exchange Court",
+       "1 Quay St."
+      ],
+      "locality": "Leeds",
+      "postcode": "LS1 4AP",
+      "country": "UK"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Olivia Hart\r\nN:Hart;Olivia;;;\r\nORG:Hart\\, Bell & Co;Conveyancing\r\nADR;TYPE=work:;;Suite 2\\, Exchange Court,1 Quay St.;Leeds;;LS1 4AP;UK\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Nguyen",
+     "given": "Anh",
+     "suffixes": [
+      "MD",
+      "FRCP, retired"
+     ]
+    },
+    "organization": [
+     "St. Mary's Clinic; Outpatients",
+     "Cardiology"
+    ],
+    "phones": [
+     [
+      "cell",
+      "+44 7700 900456"
+     ]
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Anh Nguyen\\, MD\\, FRCP\\, retired\r\nN:Nguyen;Anh;;;MD,FRCP\\, retired\r\nORG:St. Mary's Clinic\\; Outpatients;Cardiology\r\nTEL;TYPE=cell:+44 7700 900456\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "García Ruiz",
+     "given": "Ana",
+     "additional": [
+      "María"
+     ],
+     "prefixes": [
+      "Dra."
+     ]
+    },
+    "organization": [
+     "Ruiz, Ortega y Asociados",
+     "Tax; VAT"
+    ],
+    "addresses": [
+     {
+      "type": "home",
+      "street": [
+       "Calle Mayor 5, 2º B"
+      ],
+      "locality": "Madrid",
+      "postcode": "28013",
+      "country": "Spain"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Dra. Ana María García Ruiz\r\nN:García Ruiz;Ana;María;Dra.;\r\nORG:Ruiz\\, Ortega y Asociados;Tax\\; VAT\r\nADR;TYPE=home:;;Calle Mayor 5\\, 2º B;Madrid;;28013;Spain\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "O'Neill",
+     "given": "Ciara"
+    },
+    "organization": [
+     "Fern Design, LLC",
+     "Studio"
+    ],
+    "addresses": [
+     {
+      "type": "home",
+      "street": [
+       "Apt 4B",
+       "220 West 98th St, Floor 4"
+      ],
+      "locality": "New York",
+      "region": "NY",
+      "postcode": "10025",
+      "country": "USA"
+     }
+    ],
+    "note": "Prefers texts, not calls"
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Ciara O'Neill\r\nN:O'Neill;Ciara;;;\r\nORG:Fern Design\\, LLC;Studio\r\nADR;TYPE=home:;;Apt 4B,220 West 98th St\\, Floor 4;New York;NY;10025;USA\r\nNOTE:Prefers texts\\, not calls\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Weber",
+     "given": "Jonas",
+     "additional": [
+      "Karl, Friedrich"
+     ]
+    },
+    "organization": [
+     "Müller, Weber GmbH",
+     "IT",
+     "Backup, Storage"
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Jonas Karl\\, Friedrich Weber\r\nN:Weber;Jonas;Karl\\, Friedrich;;\r\nORG:Müller\\, Weber GmbH;IT;Backup\\, Storage\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Smith",
+     "given": "Pat",
+     "suffixes": [
+      "Jr.",
+      "Esq."
+     ]
+    },
+    "organization": [
+     "Smith; Jones",
+     "Litigation"
+    ],
+    "addresses": [
+     {
+      "type": "work",
+      "street": [
+       "Floor 3",
+       "Chancery House, 53 Chancery Ln"
+      ],
+      "locality": "London",
+      "postcode": "WC2A 1QS",
+      "country": "UK"
+     },
+     {
+      "type": "home",
+      "street": [
+       "7 Elm Rd"
+      ],
+      "locality": "Hove",
+      "region": "East Sussex",
+      "country": "UK"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Pat Smith\\, Jr.\\, Esq.\r\nN:Smith;Pat;;;Jr.,Esq.\r\nORG:Smith\\; Jones;Litigation\r\nADR;TYPE=work:;;Floor 3,Chancery House\\, 53 Chancery Ln;London;;WC2A 1QS;UK\r\nADR;TYPE=home:;;7 Elm Rd;Hove;East Sussex;;UK\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Dubois",
+     "given": "Claire"
+    },
+    "organization": [
+     "Café, Bar \\ Bistro"
+    ],
+    "addresses": [
+     {
+      "type": "work",
+      "street": [
+       "2 Rue de la Paix"
+      ],
+      "locality": "Paris",
+      "postcode": "75002",
+      "country": "France"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Claire Dubois\r\nN:Dubois;Claire;;;\r\nORG:Café\\, Bar \\\\ Bistro\r\nADR;TYPE=work:;;2 Rue de la Paix;Paris;;75002;France\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Kowalski",
+     "given": "Piotr",
+     "prefixes": [
+      "Prof.",
+      "Dr. hab."
+     ]
+    },
+    "organization": [
+     "University of Gdańsk",
+     "Faculty of Chemistry, Lab 4"
+    ],
+    "addresses": [
+     {
+      "type": "work",
+      "street": [
+       "ul. Wita Stwosza 63, room 2.14"
+      ],
+      "locality": "Gdańsk",
+      "postcode": "80-308",
+      "country": "Poland"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Prof. Dr. hab. Piotr Kowalski\r\nN:Kowalski;Piotr;;Prof.,Dr. hab.;\r\nORG:University of Gdańsk;Faculty of Chemistry\\, Lab 4\r\nADR;TYPE=work:;;ul. Wita Stwosza 63\\, room 2.14;Gdańsk;;80-308;Poland\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Lee",
+     "given": "Min-jun",
+     "suffixes": [
+      "CPA, CFA"
+     ]
+    },
+    "organization": [
+     "Lee & Park, Accountants",
+     "Tax"
+    ],
+    "phones": [
+     [
+      "work",
+      "+82 2 1234 5678"
+     ]
+    ],
+    "note": "Year-end; send ledger"
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Min-jun Lee\\, CPA\\, CFA\r\nN:Lee;Min-jun;;;CPA\\, CFA\r\nORG:Lee & Park\\, Accountants;Tax\r\nTEL;TYPE=work:+82 2 1234 5678\r\nNOTE:Year-end\\; send ledger\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Rossi",
+     "given": "Giulia",
+     "additional": [
+      "Anna",
+      "Maria"
+     ]
+    },
+    "organization": [
+     "Rossi, Bianchi e Figli",
+     "Export"
+    ],
+    "addresses": [
+     {
+      "type": "home",
+      "street": [
+       "Via Roma 10",
+       "Scala B, int. 7"
+      ],
+      "locality": "Torino",
+      "region": "TO",
+      "postcode": "10121",
+      "country": "Italy"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Giulia Anna Maria Rossi\r\nN:Rossi;Giulia;Anna,Maria;;\r\nORG:Rossi\\, Bianchi e Figli;Export\r\nADR;TYPE=home:;;Via Roma 10,Scala B\\, int. 7;Torino;TO;10121;Italy\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Ahmed",
+     "given": "Yusuf"
+    },
+    "organization": [
+     "Ahmed; Partners",
+     "Audit",
+     "Banks, Insurers"
+    ],
+    "addresses": [
+     {
+      "type": "work",
+      "street": [
+       "Unit 5; Block C",
+       "Harbour Park"
+      ],
+      "locality": "Cardiff",
+      "postcode": "CF10 4PA",
+      "country": "UK"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Yusuf Ahmed\r\nN:Ahmed;Yusuf;;;\r\nORG:Ahmed\\; Partners;Audit;Banks\\, Insurers\r\nADR;TYPE=work:;;Unit 5\\; Block C,Harbour Park;Cardiff;;CF10 4PA;UK\r\nEND:VCARD\r\n"
+ },
+ {
+  "args": [
+   {
+    "name": {
+     "family": "Svensson",
+     "given": "Erik",
+     "suffixes": [
+      "Sr."
+     ]
+    },
+    "organization": [
+     "Svensson, Holm & Berg AB"
+    ],
+    "addresses": [
+     {
+      "type": "home",
+      "street": [
+       "Storgatan 3, lgh 1102"
+      ],
+      "locality": "Uppsala",
+      "postcode": "753 20",
+      "country": "Sweden"
+     }
+    ]
+   }
+  ],
+  "kwargs": {},
+  "expected": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Erik Svensson\\, Sr.\r\nN:Svensson;Erik;;;Sr.\r\nORG:Svensson\\, Holm & Berg AB\r\nADR;TYPE=home:;;Storgatan 3\\, lgh 1102;Uppsala;;753 20;Sweden\r\nEND:VCARD\r\n"
+ }
+]

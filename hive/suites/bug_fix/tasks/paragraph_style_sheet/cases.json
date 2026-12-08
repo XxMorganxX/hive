@@ -1,0 +1,883 @@
+[
+ {
+  "args": [
+   []
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Quote",
+     "Normal"
+    ],
+    [
+     "set",
+     "Quote",
+     "italic",
+     true
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Quote": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": true,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Quote",
+     "Normal"
+    ],
+    [
+     "set",
+     "Normal",
+     "font",
+     "sans"
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "sans",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Quote": {
+    "font": "sans",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Quote",
+     "Normal"
+    ],
+    [
+     "set",
+     "Quote",
+     "italic",
+     true
+    ],
+    [
+     "set",
+     "Normal",
+     "font",
+     "sans"
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "sans",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Quote": {
+    "font": "sans",
+    "size": 11,
+    "bold": false,
+    "italic": true,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Heading",
+     "Normal"
+    ],
+    [
+     "set",
+     "Heading",
+     "bold",
+     true
+    ],
+    [
+     "define",
+     "Title",
+     "Heading"
+    ],
+    [
+     "set",
+     "Title",
+     "size",
+     20
+    ],
+    [
+     "set",
+     "Normal",
+     "font",
+     "sans"
+    ],
+    [
+     "set",
+     "Heading",
+     "align",
+     "center"
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "sans",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Heading": {
+    "font": "sans",
+    "size": 11,
+    "bold": true,
+    "italic": false,
+    "align": "center"
+   },
+   "Title": {
+    "font": "sans",
+    "size": 20,
+    "bold": true,
+    "italic": false,
+    "align": "center"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Heading",
+     "Normal"
+    ],
+    [
+     "set",
+     "Heading",
+     "size",
+     16
+    ],
+    [
+     "clear",
+     "Heading",
+     "size"
+    ],
+    [
+     "set",
+     "Normal",
+     "size",
+     10
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 10,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Heading": {
+    "font": "serif",
+    "size": 10,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Caption",
+     "Normal"
+    ],
+    [
+     "set",
+     "Caption",
+     "size",
+     9
+    ],
+    [
+     "set",
+     "Normal",
+     "size",
+     12
+    ],
+    [
+     "clear",
+     "Caption",
+     "size"
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 12,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Caption": {
+    "font": "serif",
+    "size": 12,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "A",
+     "Normal"
+    ],
+    [
+     "define",
+     "B",
+     "A"
+    ],
+    [
+     "define",
+     "C",
+     "B"
+    ],
+    [
+     "set",
+     "B",
+     "bold",
+     true
+    ],
+    [
+     "set",
+     "A",
+     "bold",
+     false
+    ],
+    [
+     "set",
+     "Normal",
+     "italic",
+     true
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": true,
+    "align": "left"
+   },
+   "A": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": true,
+    "align": "left"
+   },
+   "B": {
+    "font": "serif",
+    "size": 11,
+    "bold": true,
+    "italic": true,
+    "align": "left"
+   },
+   "C": {
+    "font": "serif",
+    "size": 11,
+    "bold": true,
+    "italic": true,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Code",
+     "Normal"
+    ],
+    [
+     "set",
+     "Code",
+     "font",
+     "mono"
+    ],
+    [
+     "define",
+     "Shell",
+     "Code"
+    ],
+    [
+     "set",
+     "Shell",
+     "size",
+     9
+    ],
+    [
+     "clear",
+     "Shell",
+     "font"
+    ],
+    [
+     "set",
+     "Code",
+     "font",
+     "courier"
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Code": {
+    "font": "courier",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Shell": {
+    "font": "courier",
+    "size": 9,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "Normal",
+     "align",
+     "justify"
+    ],
+    [
+     "define",
+     "List",
+     "Normal"
+    ],
+    [
+     "set",
+     "List",
+     "align",
+     "left"
+    ],
+    [
+     "clear",
+     "Normal",
+     "align"
+    ],
+    [
+     "define",
+     "Sub",
+     "List"
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "List": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Sub": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Left",
+     "Normal"
+    ],
+    [
+     "define",
+     "Right",
+     "Normal"
+    ],
+    [
+     "set",
+     "Right",
+     "align",
+     "right"
+    ],
+    [
+     "set",
+     "Left",
+     "bold",
+     true
+    ],
+    [
+     "set",
+     "Normal",
+     "size",
+     14
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 14,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Left": {
+    "font": "serif",
+    "size": 14,
+    "bold": true,
+    "italic": false,
+    "align": "left"
+   },
+   "Right": {
+    "font": "serif",
+    "size": 14,
+    "bold": false,
+    "italic": false,
+    "align": "right"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Note",
+     "Normal"
+    ],
+    [
+     "clear",
+     "Note",
+     "bold"
+    ],
+    [
+     "set",
+     "Normal",
+     "bold",
+     true
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 11,
+    "bold": true,
+    "italic": false,
+    "align": "left"
+   },
+   "Note": {
+    "font": "serif",
+    "size": 11,
+    "bold": true,
+    "italic": false,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "H1",
+     "Normal"
+    ],
+    [
+     "define",
+     "H2",
+     "H1"
+    ],
+    [
+     "set",
+     "H1",
+     "size",
+     18
+    ],
+    [
+     "set",
+     "H2",
+     "size",
+     15
+    ],
+    [
+     "set",
+     "H1",
+     "bold",
+     true
+    ],
+    [
+     "clear",
+     "H2",
+     "size"
+    ],
+    [
+     "set",
+     "Normal",
+     "font",
+     "sans"
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "sans",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "H1": {
+    "font": "sans",
+    "size": 18,
+    "bold": true,
+    "italic": false,
+    "align": "left"
+   },
+   "H2": {
+    "font": "sans",
+    "size": 18,
+    "bold": true,
+    "italic": false,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Quote",
+     "Normal"
+    ],
+    [
+     "set",
+     "Quote",
+     "italic",
+     true
+    ],
+    [
+     "define",
+     "Epigraph",
+     "Quote"
+    ],
+    [
+     "set",
+     "Epigraph",
+     "align",
+     "right"
+    ],
+    [
+     "clear",
+     "Quote",
+     "italic"
+    ],
+    [
+     "set",
+     "Normal",
+     "italic",
+     true
+    ],
+    [
+     "set",
+     "Normal",
+     "italic",
+     false
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Quote": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Epigraph": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "right"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Body",
+     "Normal"
+    ],
+    [
+     "set",
+     "Body",
+     "size",
+     10
+    ],
+    [
+     "set",
+     "Normal",
+     "size",
+     10
+    ],
+    [
+     "set",
+     "Normal",
+     "size",
+     13
+    ],
+    [
+     "define",
+     "Small",
+     "Body"
+    ],
+    [
+     "set",
+     "Body",
+     "size",
+     9
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 13,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Body": {
+    "font": "serif",
+    "size": 9,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Small": {
+    "font": "serif",
+    "size": 9,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Table",
+     "Normal"
+    ],
+    [
+     "define",
+     "Figure",
+     "Normal"
+    ],
+    [
+     "set",
+     "Table",
+     "size",
+     9
+    ],
+    [
+     "set",
+     "Figure",
+     "align",
+     "center"
+    ],
+    [
+     "set",
+     "Normal",
+     "font",
+     "sans"
+    ],
+    [
+     "clear",
+     "Table",
+     "size"
+    ],
+    [
+     "set",
+     "Normal",
+     "size",
+     12
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "sans",
+    "size": 12,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Table": {
+    "font": "sans",
+    "size": 12,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Figure": {
+    "font": "sans",
+    "size": 12,
+    "bold": false,
+    "italic": false,
+    "align": "center"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "define",
+     "Aside",
+     "Normal"
+    ],
+    [
+     "define",
+     "Tip",
+     "Aside"
+    ],
+    [
+     "set",
+     "Tip",
+     "bold",
+     true
+    ],
+    [
+     "set",
+     "Aside",
+     "italic",
+     true
+    ],
+    [
+     "set",
+     "Aside",
+     "bold",
+     false
+    ],
+    [
+     "clear",
+     "Tip",
+     "bold"
+    ]
+   ]
+  ],
+  "expected": {
+   "Normal": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": false,
+    "align": "left"
+   },
+   "Aside": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": true,
+    "align": "left"
+   },
+   "Tip": {
+    "font": "serif",
+    "size": 11,
+    "bold": false,
+    "italic": true,
+    "align": "left"
+   }
+  }
+ }
+]

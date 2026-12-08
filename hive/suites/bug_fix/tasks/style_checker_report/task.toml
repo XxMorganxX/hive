@@ -1,6 +1,6 @@
 id = "style_checker_report"
-split = "validation"
-difficulty = "hard"
+split = "heldout"
+difficulty = "medium"
 theme = "output_encoding"
 entry = "report.py"
 function = "checker_report"

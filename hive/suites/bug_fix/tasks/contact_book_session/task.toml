@@ -1,6 +1,6 @@
 id = "contact_book_session"
 split = "search"
-difficulty = "hard"
+difficulty = "medium"
 theme = "shared_state"
 entry = "contacts.py"
 function = "run_script"

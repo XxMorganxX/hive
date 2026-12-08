@@ -1,0 +1,45 @@
+id = "apply_json_patch"
+split = "search"
+difficulty = "medium"
+theme = "nested_data"
+function = "apply_json_patch"
+description = """
+`apply_json_patch(document, patch: list[dict])` applies a list of edit operations to a JSON-like document \
+and returns the edited document, or `None` if any operation fails.
+
+`document` is built from dicts with string keys, lists, strings, numbers, booleans and `None`. Never modify \
+`document` or the values inside `patch`; build the result separately.
+
+**Pointers.** A location is written as a pointer string. The empty pointer `""` means the whole document. \
+Any other pointer is `/` followed by one or more tokens separated by `/`, as in `/users/0/name`. Inside a \
+token, `~1` stands for `/` and `~0` stands for `~`. Decode each token by replacing every `~1` with `/` first, \
+and only then every `~0` with `~`, so the token `a~01` means the key `a~1` (not `a~/`), and `x~1y` means the \
+key `x/y`. Walk the decoded tokens from the root: in a dict a token is a key (matched exactly); in a list a \
+token is an index written in decimal without leading zeros (`0`, `1`, `12`, but never `01`). The **parent** \
+of a pointer is the location named by all of its tokens but the last.
+
+**Operations.** Each operation is a dict with an `"op"` key, applied in list order, each one to the document \
+as the previous operations left it:
+
+- `{"op": "add", "path": P, "value": V}`: the parent of `P` must exist and be a dict or a list. In a dict, \
+set the key to `V` (replacing any existing value). In a list, the last token must be an index from `0` to the \
+list's length, or `-`, which means the list's length; `V` is **inserted** before the element at that index, \
+shifting the later elements right (the length appends at the end). It never overwrites a list element. With \
+`P` equal to `""`, the whole document becomes `V`.
+- `{"op": "remove", "path": P}`: the value at `P` must exist; delete it. Removing a list element shifts the \
+later elements left. `P` must not be `""`.
+- `{"op": "replace", "path": P, "value": V}`: the value at `P` must exist (a list index from `0` to length \
+minus 1, or an existing dict key); overwrite it with `V`. With `P` equal to `""`, the whole document becomes \
+`V`.
+- `{"op": "move", "from": F, "path": P}`: the value at `F` must exist. If `P` equals `F`, nothing changes. \
+If `F`'s tokens are a prefix of `P`'s tokens (moving a value inside itself), the operation fails. Otherwise \
+**remove** the value at `F` first, and then **add** it at `P` exactly as `add` would, with `P` read against \
+the document as it is after the removal. So in the list `["a", "b", "c"]`, moving `/0` to `/2` gives \
+`["b", "c", "a"]`.
+- `{"op": "test", "path": P, "value": V}`: the value at `P` must exist and be equal to `V` (Python `==`).
+
+An operation **fails** when a pointer walks into a missing key, an index that is out of range or not a valid \
+index token, or a value that is neither a dict nor a list, or when any condition above does not hold. If any \
+operation fails, return `None`: the patch is applied completely or not at all. Every operation in the patch \
+has the keys shown above.
+"""

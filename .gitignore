@@ -22,7 +22,7 @@ build/
 
 # Run outputs (traces, Harbor jobs) are large; commit summaries, not raw runs
 runs/
-jobs/
+/jobs/
 
 # OS / editor
 .DS_Store

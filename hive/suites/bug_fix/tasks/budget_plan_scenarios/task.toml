@@ -1,0 +1,15 @@
+id = "budget_plan_scenarios"
+split = "validation"
+difficulty = "medium"
+theme = "shared_state"
+entry = "scenarios.py"
+function = "simulate"
+symptom = """
+What-if scenarios leak into the plans they were copied from. A user forked their "March" plan to \
+try a smaller grocery budget, lowered groceries from 400.00 to 300.00 in the fork, and found the \
+original March plan showing 300.00 as well. Users also report that numbers in one plan move when \
+they only touched another one, and that the saved template looks different after a session.
+
+Plans must behave as the module docstrings describe: changing one plan never changes another plan \
+or the template.
+"""

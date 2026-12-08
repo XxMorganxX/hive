@@ -1,0 +1,1448 @@
+[
+ {
+  "args": [
+   [
+    {
+     "name": "Eli",
+     "rating": 1180,
+     "points": 0.0
+    },
+    {
+     "name": "Dana",
+     "rating": 1250,
+     "points": 0.0
+    },
+    {
+     "name": "Yara",
+     "rating": 1920,
+     "points": 0.0
+    },
+    {
+     "name": "Vik",
+     "rating": 1900,
+     "points": 0.0
+    },
+    {
+     "name": "Kofi",
+     "rating": 1550,
+     "points": 0.0
+    },
+    {
+     "name": "Jun",
+     "rating": 1970,
+     "points": 0.0
+    },
+    {
+     "name": "Sol",
+     "rating": 1330,
+     "points": 0.0
+    },
+    {
+     "name": "Chen",
+     "rating": 1830,
+     "points": 0.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Jun",
+     "Kofi"
+    ],
+    [
+     "Yara",
+     "Sol"
+    ],
+    [
+     "Vik",
+     "Dana"
+    ],
+    [
+     "Chen",
+     "Eli"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Ravi",
+     "rating": 1310,
+     "points": 0.0
+    },
+    {
+     "name": "Uma",
+     "rating": 1410,
+     "points": 0.0
+    },
+    {
+     "name": "Hana",
+     "rating": 1410,
+     "points": 0.0
+    },
+    {
+     "name": "Ada",
+     "rating": 1450,
+     "points": 0.0
+    },
+    {
+     "name": "Gus",
+     "rating": 1630,
+     "points": 0.0
+    },
+    {
+     "name": "Mira",
+     "rating": 1910,
+     "points": 0.0
+    },
+    {
+     "name": "Nils",
+     "rating": 1970,
+     "points": 0.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": "Ravi",
+   "boards": [
+    [
+     "Nils",
+     "Ada"
+    ],
+    [
+     "Mira",
+     "Hana"
+    ],
+    [
+     "Gus",
+     "Uma"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Tess",
+     "rating": 1470,
+     "points": 0.0
+    },
+    {
+     "name": "Pia",
+     "rating": 1980,
+     "points": 0.0
+    },
+    {
+     "name": "Uma",
+     "rating": 1210,
+     "points": 0.0
+    },
+    {
+     "name": "Wren",
+     "rating": 1940,
+     "points": 0.0
+    },
+    {
+     "name": "Ivo",
+     "rating": 1960,
+     "points": 0.0
+    },
+    {
+     "name": "Mira",
+     "rating": 1270,
+     "points": 0.0
+    },
+    {
+     "name": "Eli",
+     "rating": 1940,
+     "points": 0.0
+    },
+    {
+     "name": "Yara",
+     "rating": 1280,
+     "points": 0.0
+    },
+    {
+     "name": "Jun",
+     "rating": 1880,
+     "points": 0.0
+    },
+    {
+     "name": "Kofi",
+     "rating": 1360,
+     "points": 0.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Pia",
+     "Tess"
+    ],
+    [
+     "Ivo",
+     "Kofi"
+    ],
+    [
+     "Eli",
+     "Yara"
+    ],
+    [
+     "Wren",
+     "Mira"
+    ],
+    [
+     "Jun",
+     "Uma"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Dana",
+     "rating": 1800,
+     "points": 0.0
+    },
+    {
+     "name": "Ada",
+     "rating": 2050,
+     "points": 0.0
+    },
+    {
+     "name": "Hana",
+     "rating": 1160,
+     "points": 0.0
+    },
+    {
+     "name": "Lena",
+     "rating": 2090,
+     "points": 0.0
+    },
+    {
+     "name": "Vik",
+     "rating": 1630,
+     "points": 0.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": "Hana",
+   "boards": [
+    [
+     "Lena",
+     "Dana"
+    ],
+    [
+     "Ada",
+     "Vik"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Vik",
+     "rating": 2120,
+     "points": 2.5
+    },
+    {
+     "name": "Uma",
+     "rating": 1800,
+     "points": 2.5
+    },
+    {
+     "name": "Mira",
+     "rating": 2040,
+     "points": 2.5
+    },
+    {
+     "name": "Chen",
+     "rating": 2000,
+     "points": 2.5
+    },
+    {
+     "name": "Farah",
+     "rating": 1780,
+     "points": 2.5
+    },
+    {
+     "name": "Wren",
+     "rating": 2000,
+     "points": 2.5
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Vik",
+     "Wren"
+    ],
+    [
+     "Mira",
+     "Uma"
+    ],
+    [
+     "Chen",
+     "Farah"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Uma",
+     "rating": 1500,
+     "points": 1.0
+    },
+    {
+     "name": "Yara",
+     "rating": 2000,
+     "points": 1.5
+    },
+    {
+     "name": "Farah",
+     "rating": 1600,
+     "points": 2.0
+    },
+    {
+     "name": "Eli",
+     "rating": 1500,
+     "points": 1.0
+    },
+    {
+     "name": "Ravi",
+     "rating": 1680,
+     "points": 1.5
+    },
+    {
+     "name": "Bram",
+     "rating": 1980,
+     "points": 1.0
+    },
+    {
+     "name": "Mira",
+     "rating": 1900,
+     "points": 1.0
+    },
+    {
+     "name": "Wren",
+     "rating": 2080,
+     "points": 1.0
+    },
+    {
+     "name": "Vik",
+     "rating": 1370,
+     "points": 0.5
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": "Vik",
+   "boards": [
+    [
+     "Farah",
+     "Yara"
+    ],
+    [
+     "Ravi",
+     "Mira"
+    ],
+    [
+     "Wren",
+     "Eli"
+    ],
+    [
+     "Bram",
+     "Uma"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Hana",
+     "rating": 1780,
+     "points": 1.5
+    },
+    {
+     "name": "Vik",
+     "rating": 1660,
+     "points": 2.0
+    },
+    {
+     "name": "Jun",
+     "rating": 2040,
+     "points": 1.0
+    },
+    {
+     "name": "Ravi",
+     "rating": 1210,
+     "points": 1.5
+    },
+    {
+     "name": "Quinn",
+     "rating": 1170,
+     "points": 0.5
+    },
+    {
+     "name": "Ivo",
+     "rating": 1920,
+     "points": 1.0
+    },
+    {
+     "name": "Pia",
+     "rating": 1320,
+     "points": 1.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": "Quinn",
+   "boards": [
+    [
+     "Vik",
+     "Hana"
+    ],
+    [
+     "Ravi",
+     "Ivo"
+    ],
+    [
+     "Jun",
+     "Pia"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Dana",
+     "rating": 1270,
+     "points": 1.5
+    },
+    {
+     "name": "Yara",
+     "rating": 1650,
+     "points": 0.5
+    },
+    {
+     "name": "Lena",
+     "rating": 1730,
+     "points": 1.0
+    },
+    {
+     "name": "Jun",
+     "rating": 1160,
+     "points": 0.0
+    },
+    {
+     "name": "Chen",
+     "rating": 1430,
+     "points": 1.0
+    },
+    {
+     "name": "Vik",
+     "rating": 1460,
+     "points": 0.5
+    },
+    {
+     "name": "Sol",
+     "rating": 1170,
+     "points": 1.0
+    },
+    {
+     "name": "Farah",
+     "rating": 1840,
+     "points": 1.5
+    },
+    {
+     "name": "Eli",
+     "rating": 2130,
+     "points": 1.5
+    },
+    {
+     "name": "Pia",
+     "rating": 1840,
+     "points": 1.5
+    },
+    {
+     "name": "Ada",
+     "rating": 1470,
+     "points": 1.5
+    },
+    {
+     "name": "Gus",
+     "rating": 2040,
+     "points": 0.5
+    },
+    {
+     "name": "Kofi",
+     "rating": 1190,
+     "points": 0.5
+    },
+    {
+     "name": "Quinn",
+     "rating": 1570,
+     "points": 1.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Eli",
+     "Pia"
+    ],
+    [
+     "Farah",
+     "Ada"
+    ],
+    [
+     "Dana",
+     "Quinn"
+    ],
+    [
+     "Lena",
+     "Chen"
+    ],
+    [
+     "Sol",
+     "Yara"
+    ],
+    [
+     "Gus",
+     "Vik"
+    ],
+    [
+     "Kofi",
+     "Jun"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Dana",
+     "rating": 1260,
+     "points": 3.0
+    },
+    {
+     "name": "Nils",
+     "rating": 1150,
+     "points": 1.5
+    },
+    {
+     "name": "Bram",
+     "rating": 1320,
+     "points": 3.0
+    },
+    {
+     "name": "Mira",
+     "rating": 1290,
+     "points": 3.5
+    },
+    {
+     "name": "Chen",
+     "rating": 1160,
+     "points": 0.0
+    },
+    {
+     "name": "Yara",
+     "rating": 1420,
+     "points": 1.5
+    },
+    {
+     "name": "Hana",
+     "rating": 1400,
+     "points": 2.5
+    },
+    {
+     "name": "Vik",
+     "rating": 1960,
+     "points": 2.5
+    },
+    {
+     "name": "Quinn",
+     "rating": 1380,
+     "points": 3.0
+    },
+    {
+     "name": "Tess",
+     "rating": 1190,
+     "points": 4.0
+    },
+    {
+     "name": "Kofi",
+     "rating": 1240,
+     "points": 3.0
+    },
+    {
+     "name": "Wren",
+     "rating": 1240,
+     "points": 3.5
+    },
+    {
+     "name": "Gus",
+     "rating": 1930,
+     "points": 2.5
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": "Chen",
+   "boards": [
+    [
+     "Tess",
+     "Mira"
+    ],
+    [
+     "Wren",
+     "Bram"
+    ],
+    [
+     "Quinn",
+     "Dana"
+    ],
+    [
+     "Kofi",
+     "Gus"
+    ],
+    [
+     "Vik",
+     "Hana"
+    ],
+    [
+     "Yara",
+     "Nils"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Eli",
+     "rating": 1660,
+     "points": 2.5
+    },
+    {
+     "name": "Uma",
+     "rating": 2030,
+     "points": 2.0
+    },
+    {
+     "name": "Bram",
+     "rating": 2060,
+     "points": 1.5
+    },
+    {
+     "name": "Pia",
+     "rating": 1950,
+     "points": 1.5
+    },
+    {
+     "name": "Yara",
+     "rating": 1600,
+     "points": 2.0
+    },
+    {
+     "name": "Mira",
+     "rating": 1580,
+     "points": 2.5
+    },
+    {
+     "name": "Tess",
+     "rating": 1760,
+     "points": 2.5
+    },
+    {
+     "name": "Sol",
+     "rating": 2120,
+     "points": 1.5
+    },
+    {
+     "name": "Dana",
+     "rating": 1440,
+     "points": 1.5
+    },
+    {
+     "name": "Nils",
+     "rating": 1390,
+     "points": 2.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Tess",
+     "Eli"
+    ],
+    [
+     "Mira",
+     "Yara"
+    ],
+    [
+     "Uma",
+     "Nils"
+    ],
+    [
+     "Sol",
+     "Pia"
+    ],
+    [
+     "Bram",
+     "Dana"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Eli",
+     "rating": 1220,
+     "points": 1.0
+    },
+    {
+     "name": "Pia",
+     "rating": 1380,
+     "points": 0.5
+    },
+    {
+     "name": "Sol",
+     "rating": 1720,
+     "points": 1.0
+    },
+    {
+     "name": "Nils",
+     "rating": 1510,
+     "points": 2.0
+    },
+    {
+     "name": "Yara",
+     "rating": 2010,
+     "points": 0.5
+    },
+    {
+     "name": "Gus",
+     "rating": 1750,
+     "points": 1.5
+    },
+    {
+     "name": "Hana",
+     "rating": 2020,
+     "points": 1.0
+    },
+    {
+     "name": "Mira",
+     "rating": 1990,
+     "points": 0.5
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Nils",
+     "Gus"
+    ],
+    [
+     "Hana",
+     "Sol"
+    ],
+    [
+     "Eli",
+     "Mira"
+    ],
+    [
+     "Yara",
+     "Pia"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Farah",
+     "rating": 1490,
+     "points": 1.0
+    },
+    {
+     "name": "Jun",
+     "rating": 1400,
+     "points": 2.0
+    },
+    {
+     "name": "Omar",
+     "rating": 1600,
+     "points": 2.0
+    },
+    {
+     "name": "Dana",
+     "rating": 1170,
+     "points": 1.0
+    },
+    {
+     "name": "Quinn",
+     "rating": 2140,
+     "points": 2.0
+    },
+    {
+     "name": "Mira",
+     "rating": 1740,
+     "points": 2.0
+    },
+    {
+     "name": "Nils",
+     "rating": 1860,
+     "points": 1.0
+    },
+    {
+     "name": "Chen",
+     "rating": 1790,
+     "points": 2.5
+    },
+    {
+     "name": "Bram",
+     "rating": 1840,
+     "points": 1.0
+    },
+    {
+     "name": "Pia",
+     "rating": 1600,
+     "points": 1.0
+    },
+    {
+     "name": "Hana",
+     "rating": 1180,
+     "points": 1.0
+    },
+    {
+     "name": "Sol",
+     "rating": 1770,
+     "points": 1.0
+    },
+    {
+     "name": "Kofi",
+     "rating": 1320,
+     "points": 1.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": "Dana",
+   "boards": [
+    [
+     "Chen",
+     "Mira"
+    ],
+    [
+     "Quinn",
+     "Omar"
+    ],
+    [
+     "Jun",
+     "Pia"
+    ],
+    [
+     "Nils",
+     "Farah"
+    ],
+    [
+     "Bram",
+     "Kofi"
+    ],
+    [
+     "Sol",
+     "Hana"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Dana",
+     "rating": 1300,
+     "points": 1.0
+    },
+    {
+     "name": "Jun",
+     "rating": 1680,
+     "points": 2.5
+    },
+    {
+     "name": "Vik",
+     "rating": 1630,
+     "points": 1.0
+    },
+    {
+     "name": "Pia",
+     "rating": 1640,
+     "points": 2.5
+    },
+    {
+     "name": "Yara",
+     "rating": 1500,
+     "points": 3.0
+    },
+    {
+     "name": "Wren",
+     "rating": 1800,
+     "points": 2.0
+    },
+    {
+     "name": "Kofi",
+     "rating": 1290,
+     "points": 1.0
+    },
+    {
+     "name": "Gus",
+     "rating": 1350,
+     "points": 1.5
+    },
+    {
+     "name": "Mira",
+     "rating": 1240,
+     "points": 2.0
+    },
+    {
+     "name": "Quinn",
+     "rating": 2000,
+     "points": 1.5
+    },
+    {
+     "name": "Ravi",
+     "rating": 1700,
+     "points": 2.5
+    },
+    {
+     "name": "Farah",
+     "rating": 1720,
+     "points": 2.5
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Yara",
+     "Ravi"
+    ],
+    [
+     "Farah",
+     "Jun"
+    ],
+    [
+     "Pia",
+     "Wren"
+    ],
+    [
+     "Mira",
+     "Quinn"
+    ],
+    [
+     "Gus",
+     "Dana"
+    ],
+    [
+     "Vik",
+     "Kofi"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Ravi",
+     "rating": 1490,
+     "points": 3.5
+    },
+    {
+     "name": "Chen",
+     "rating": 2130,
+     "points": 1.5
+    },
+    {
+     "name": "Farah",
+     "rating": 2070,
+     "points": 1.5
+    },
+    {
+     "name": "Sol",
+     "rating": 1890,
+     "points": 1.5
+    },
+    {
+     "name": "Kofi",
+     "rating": 1480,
+     "points": 2.5
+    },
+    {
+     "name": "Gus",
+     "rating": 1780,
+     "points": 2.5
+    },
+    {
+     "name": "Wren",
+     "rating": 1210,
+     "points": 3.0
+    },
+    {
+     "name": "Nils",
+     "rating": 1340,
+     "points": 1.5
+    },
+    {
+     "name": "Omar",
+     "rating": 1360,
+     "points": 4.0
+    },
+    {
+     "name": "Quinn",
+     "rating": 1920,
+     "points": 3.5
+    },
+    {
+     "name": "Ada",
+     "rating": 1540,
+     "points": 3.0
+    },
+    {
+     "name": "Jun",
+     "rating": 1670,
+     "points": 1.5
+    },
+    {
+     "name": "Yara",
+     "rating": 1270,
+     "points": 2.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": "Nils",
+   "boards": [
+    [
+     "Omar",
+     "Quinn"
+    ],
+    [
+     "Ravi",
+     "Ada"
+    ],
+    [
+     "Wren",
+     "Gus"
+    ],
+    [
+     "Kofi",
+     "Yara"
+    ],
+    [
+     "Chen",
+     "Sol"
+    ],
+    [
+     "Farah",
+     "Jun"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Bram",
+     "rating": 1400,
+     "points": 1.5
+    },
+    {
+     "name": "Nils",
+     "rating": 1590,
+     "points": 0.5
+    },
+    {
+     "name": "Farah",
+     "rating": 1880,
+     "points": 1.0
+    },
+    {
+     "name": "Pia",
+     "rating": 1330,
+     "points": 0.0
+    },
+    {
+     "name": "Tess",
+     "rating": 1850,
+     "points": 1.0
+    },
+    {
+     "name": "Eli",
+     "rating": 1390,
+     "points": 1.0
+    },
+    {
+     "name": "Sol",
+     "rating": 1730,
+     "points": 1.0
+    },
+    {
+     "name": "Quinn",
+     "rating": 1660,
+     "points": 0.5
+    },
+    {
+     "name": "Dana",
+     "rating": 1510,
+     "points": 1.0
+    },
+    {
+     "name": "Kofi",
+     "rating": 2140,
+     "points": 2.0
+    },
+    {
+     "name": "Lena",
+     "rating": 1250,
+     "points": 0.5
+    },
+    {
+     "name": "Omar",
+     "rating": 1410,
+     "points": 0.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Kofi",
+     "Bram"
+    ],
+    [
+     "Farah",
+     "Sol"
+    ],
+    [
+     "Tess",
+     "Dana"
+    ],
+    [
+     "Eli",
+     "Nils"
+    ],
+    [
+     "Quinn",
+     "Lena"
+    ],
+    [
+     "Omar",
+     "Pia"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Pia",
+     "rating": 1910,
+     "points": 4.0
+    },
+    {
+     "name": "Eli",
+     "rating": 1210,
+     "points": 2.0
+    },
+    {
+     "name": "Jun",
+     "rating": 1340,
+     "points": 2.5
+    },
+    {
+     "name": "Dana",
+     "rating": 1990,
+     "points": 2.0
+    },
+    {
+     "name": "Vik",
+     "rating": 1890,
+     "points": 2.0
+    },
+    {
+     "name": "Quinn",
+     "rating": 1680,
+     "points": 1.0
+    },
+    {
+     "name": "Lena",
+     "rating": 1930,
+     "points": 2.5
+    },
+    {
+     "name": "Yara",
+     "rating": 1570,
+     "points": 1.5
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Pia",
+     "Lena"
+    ],
+    [
+     "Jun",
+     "Vik"
+    ],
+    [
+     "Dana",
+     "Eli"
+    ],
+    [
+     "Yara",
+     "Quinn"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Eli",
+     "rating": 2020,
+     "points": 0.5
+    },
+    {
+     "name": "Kofi",
+     "rating": 1770,
+     "points": 2.5
+    },
+    {
+     "name": "Wren",
+     "rating": 1570,
+     "points": 0.5
+    },
+    {
+     "name": "Quinn",
+     "rating": 1150,
+     "points": 1.0
+    },
+    {
+     "name": "Ravi",
+     "rating": 1790,
+     "points": 1.5
+    },
+    {
+     "name": "Vik",
+     "rating": 1580,
+     "points": 1.0
+    },
+    {
+     "name": "Sol",
+     "rating": 1770,
+     "points": 1.0
+    },
+    {
+     "name": "Pia",
+     "rating": 1930,
+     "points": 1.0
+    },
+    {
+     "name": "Lena",
+     "rating": 1480,
+     "points": 1.0
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": "Wren",
+   "boards": [
+    [
+     "Kofi",
+     "Ravi"
+    ],
+    [
+     "Pia",
+     "Vik"
+    ],
+    [
+     "Sol",
+     "Lena"
+    ],
+    [
+     "Quinn",
+     "Eli"
+    ]
+   ]
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "name": "Pia",
+     "rating": 2130,
+     "points": 4.0
+    },
+    {
+     "name": "Omar",
+     "rating": 1780,
+     "points": 3.5
+    },
+    {
+     "name": "Sol",
+     "rating": 1480,
+     "points": 2.5
+    },
+    {
+     "name": "Ada",
+     "rating": 1360,
+     "points": 2.0
+    },
+    {
+     "name": "Farah",
+     "rating": 1830,
+     "points": 1.0
+    },
+    {
+     "name": "Chen",
+     "rating": 1660,
+     "points": 2.5
+    },
+    {
+     "name": "Kofi",
+     "rating": 1920,
+     "points": 3.0
+    },
+    {
+     "name": "Dana",
+     "rating": 1580,
+     "points": 3.0
+    },
+    {
+     "name": "Yara",
+     "rating": 1390,
+     "points": 2.5
+    },
+    {
+     "name": "Lena",
+     "rating": 1900,
+     "points": 2.0
+    },
+    {
+     "name": "Tess",
+     "rating": 1200,
+     "points": 3.0
+    },
+    {
+     "name": "Eli",
+     "rating": 1860,
+     "points": 2.5
+    },
+    {
+     "name": "Bram",
+     "rating": 1410,
+     "points": 2.0
+    },
+    {
+     "name": "Ravi",
+     "rating": 1320,
+     "points": 1.5
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "bye": null,
+   "boards": [
+    [
+     "Pia",
+     "Omar"
+    ],
+    [
+     "Kofi",
+     "Dana"
+    ],
+    [
+     "Tess",
+     "Chen"
+    ],
+    [
+     "Eli",
+     "Sol"
+    ],
+    [
+     "Yara",
+     "Bram"
+    ],
+    [
+     "Lena",
+     "Ada"
+    ],
+    [
+     "Ravi",
+     "Farah"
+    ]
+   ]
+  }
+ }
+]

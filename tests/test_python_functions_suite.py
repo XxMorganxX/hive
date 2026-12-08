@@ -166,11 +166,17 @@ def test_tuple_results_compare_equal_to_json_lists(suite, tmp_path):
 
 
 def test_integer_result_does_not_pass_for_a_boolean_expectation(suite, tmp_path):
-    task = task_by_id(suite, "is_balanced")
-    reference = (SHIPPED_TASKS_DIR / "is_balanced" / "reference.py").read_text()
-    as_ints = reference + "\n_original = is_balanced\ndef is_balanced(text):\n    return int(_original(text))\n"
+    # parse_ini_config's expected sections hold true/false values; the wrapper turns each into 1/0.
+    task = task_by_id(suite, "parse_ini_config")
+    reference = (SHIPPED_TASKS_DIR / "parse_ini_config" / "reference.py").read_text()
+    as_ints = (reference + "\n_original = parse_ini_config\n"
+               "def parse_ini_config(text):\n"
+               "    return {name: {key: int(value) if isinstance(value, bool) else value for key, value in section.items()}\n"
+               "            for name, section in _original(text).items()}\n")  # fmt: skip
+    assert grade_solution(suite, task, reference, tmp_path / "reference").reward == 1.0
     grade = grade_solution(suite, task, as_ints, tmp_path / "work")
-    assert grade.reward == 0.0
+    # 14 of its 16 cases expect a boolean somewhere; only the 2 without one may still pass.
+    assert grade.detail == "passed 2/16 hidden cases; failures: 14 wrong answer"
 
 
 def test_unserializable_result_counts_as_wrong_answer(suite, slugify_task, tmp_path):

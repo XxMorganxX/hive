@@ -1,0 +1,14 @@
+id = "supplier_invoice_intake"
+split = "heldout"
+difficulty = "medium"
+theme = "shared_state"
+entry = "intake.py"
+function = "check_period"
+symptom = """
+Accounts payable says the intake reports get muddled after the first batch of the month. The \
+second batch's report listed a "missing purchase order" error for an invoice that had arrived in \
+the first batch, and the clerk spent an hour looking for it among invoices that weren't there. \
+When the month has only one batch, its report is right.
+
+Make each batch's report follow the code's docstrings, however many batches a period has.
+"""

@@ -1,0 +1,14 @@
+id = "grocery_multibuy_receipt"
+split = "search"
+difficulty = "easy"
+theme = "money_numbers"
+entry = "receipt.py"
+function = "receipt_totals"
+symptom = """
+Our "3 for 2" offers don't discount mixed baskets. A shopper bought two bottles of shampoo at 4.20 and one \
+conditioner at 3.10, which are in the same hair-care offer, and the till gave no discount at all. She \
+should have got the conditioner free, saving 3.10. Three of the same product does get a discount.
+
+Every receipt must apply the offer rules in the code's docstrings, for any mix of products and any \
+number of units.
+"""

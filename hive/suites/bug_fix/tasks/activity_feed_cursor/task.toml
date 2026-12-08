@@ -1,6 +1,6 @@
 id = "activity_feed_cursor"
-split = "search"
-difficulty = "hard"
+split = "validation"
+difficulty = "medium"
 theme = "ordering_boundaries"
 entry = "feed.py"
 function = "walk_pages"

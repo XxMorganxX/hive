@@ -1,0 +1,30 @@
+id = "earliest_smallest_task_order"
+split = "search"
+difficulty = "medium"
+theme = "graphs_grids"
+function = "earliest_smallest_task_order"
+description = """
+`earliest_smallest_task_order(tasks: list[str], dependencies: list[list[str]]) -> list[str] | None` orders \
+tasks so that every task comes after the tasks it depends on, putting the tasks with the smallest names as \
+early as the dependencies allow.
+
+`tasks` lists every task name once, in no particular order, and may be empty. Each entry of `dependencies` is \
+a pair `[before, after]` meaning `before` must come earlier than `after`. Every name in `dependencies` also \
+appears in `tasks`, and the same pair may be listed more than once. Names are compared by ordinary Python \
+string comparison (`<` on `str`), so `"Zeta" < "alpha"` and `"step10" < "step2"`.
+
+A **valid order** lists every task exactly once with each `before` earlier than its `after`. Among all valid \
+orders, return the one that is best by this rule: the smallest name sits at the earliest position any valid \
+order can give it; among the orders that achieve that, the second-smallest name sits as early as possible; \
+then the third-smallest, and so on through every name. (Equivalently: for each valid order, list the \
+positions of the names taken in ascending name order, and pick the order whose list of positions is \
+lexicographically smallest.) Exactly one order is best.
+
+This is not the same as repeatedly taking the smallest name whose dependencies are already placed. For \
+example, with tasks `["a", "b", "c"]` and the single dependency `["c", "a"]`, the answer is \
+`["c", "a", "b"]`: `a` can be second at best, and it is, whereas picking the smallest ready name each time \
+would give `["b", "c", "a"]` and leave `a` third.
+
+If no valid order exists, because the dependencies form a cycle (including a task that depends on itself), \
+return `None`.
+"""

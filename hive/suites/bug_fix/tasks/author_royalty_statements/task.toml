@@ -1,0 +1,16 @@
+id = "author_royalty_statements"
+split = "search"
+difficulty = "medium"
+theme = "money_numbers"
+entry = "statements.py"
+function = "royalty_statements"
+symptom = """
+Our authors' royalty statements underpay once a book starts selling well. The contract's escalator pays \
+a higher rate once a book's lifetime sales pass each threshold, but a novelist who sold 3,000 copies in \
+her first half-year and 3,500 in her second was paid the starting rate on every one of the 3,500, when \
+the 1,500 copies past the 5,000 mark should have earned the higher rate. Statements for books that never \
+leave the first tier are right.
+
+Every statement must follow the royalty rules in the code's docstrings, for sales and for returns, and \
+for what is payable against the advance.
+"""

@@ -1,0 +1,1866 @@
+[
+ {
+  "args": [
+   [
+    [
+     "loan",
+     "book"
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "set",
+     "item",
+     "loan_days",
+     14
+    ],
+    [
+     "loan",
+     "audiobook"
+    ],
+    [
+     "loan",
+     "reference"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "book",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "dvd",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 14,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "reference",
+     "loan_days": 14,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 14,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 14,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 14,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 14,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 14,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "dvd": {
+     "loan_days": 14,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "audiobook": {
+     "loan_days": 14,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "item",
+     "renewals",
+     3
+    ],
+    [
+     "clear",
+     "item",
+     "daily_fine_cents"
+    ],
+    [
+     "loan",
+     "periodical"
+    ],
+    [
+     "loan",
+     "reference"
+    ],
+    [
+     "loan",
+     "media"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "periodical",
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    },
+    {
+     "kind": "reference",
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    },
+    {
+     "kind": "media",
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    },
+    "dvd": {
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    },
+    "audiobook": {
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": null
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "loan",
+     "magazine"
+    ],
+    [
+     "loan",
+     "periodical"
+    ],
+    [
+     "set",
+     "item",
+     "daily_fine_cents",
+     25
+    ],
+    [
+     "loan",
+     "book"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "dvd",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "periodical",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "book",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 25
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 25
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 25
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 25
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 25
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 25
+    },
+    "dvd": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 25
+    },
+    "audiobook": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 25
+    }
+   },
+   "skipped": 1
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "item",
+     "daily_fine_cents",
+     25
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "set",
+     "item",
+     "daily_fine_cents",
+     30
+    ],
+    [
+     "loan",
+     "book"
+    ],
+    [
+     "set",
+     "item",
+     "loan_days",
+     28
+    ],
+    [
+     "loan",
+     "audiobook"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "dvd",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 25
+    },
+    {
+     "kind": "book",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 30
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 30
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 30
+    },
+    "book": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 30
+    },
+    "reference": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 30
+    },
+    "periodical": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 30
+    },
+    "media": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 30
+    },
+    "dvd": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 30
+    },
+    "audiobook": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 30
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "clear",
+     "item",
+     "renewals"
+    ],
+    [
+     "loan",
+     "media"
+    ],
+    [
+     "set",
+     "item",
+     "renewals",
+     1
+    ],
+    [
+     "loan",
+     "audiobook"
+    ],
+    [
+     "set",
+     "comics",
+     "loan_days",
+     3
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "media",
+     "loan_days": 21,
+     "renewals": null,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "dvd": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "audiobook": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    }
+   },
+   "skipped": 1
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "dvd",
+     "loan_days",
+     7
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "loan",
+     "media"
+    ],
+    [
+     "loan",
+     "book"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "dvd",
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "media",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "book",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "dvd": {
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "audiobook": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "item",
+     "loan_days",
+     28
+    ],
+    [
+     "set",
+     "book",
+     "renewals",
+     3
+    ],
+    [
+     "set",
+     "periodical",
+     "loan_days",
+     7
+    ],
+    [
+     "clear",
+     "audiobook",
+     "renewals"
+    ],
+    [
+     "loan",
+     "audiobook"
+    ],
+    [
+     "loan",
+     "reference"
+    ],
+    [
+     "loan",
+     "periodical"
+    ],
+    [
+     "loan",
+     "dvd"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "audiobook",
+     "loan_days": 28,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "reference",
+     "loan_days": 28,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "periodical",
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "dvd",
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 28,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 28,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "dvd": {
+     "loan_days": 28,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "audiobook": {
+     "loan_days": 28,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "dvd",
+     "loan_days",
+     7
+    ],
+    [
+     "set",
+     "media",
+     "daily_fine_cents",
+     50
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "set",
+     "item",
+     "renewals",
+     0
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "clear",
+     "audiobook",
+     "daily_fine_cents"
+    ],
+    [
+     "loan",
+     "audiobook"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "dvd",
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 50
+    },
+    {
+     "kind": "dvd",
+     "loan_days": 7,
+     "renewals": 0,
+     "daily_fine_cents": 50
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 21,
+     "renewals": 0,
+     "daily_fine_cents": 50
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 0,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 0,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 0,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 0,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 0,
+     "daily_fine_cents": 50
+    },
+    "dvd": {
+     "loan_days": 7,
+     "renewals": 0,
+     "daily_fine_cents": 50
+    },
+    "audiobook": {
+     "loan_days": 21,
+     "renewals": 0,
+     "daily_fine_cents": 50
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "reference",
+     "loan_days",
+     2
+    ],
+    [
+     "set",
+     "book",
+     "loan_days",
+     14
+    ],
+    [
+     "clear",
+     "audiobook",
+     "loan_days"
+    ],
+    [
+     "set",
+     "item",
+     "renewals",
+     1
+    ],
+    [
+     "loan",
+     "reference"
+    ],
+    [
+     "loan",
+     "book"
+    ],
+    [
+     "loan",
+     "audiobook"
+    ],
+    [
+     "loan",
+     "periodical"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "reference",
+     "loan_days": 2,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "book",
+     "loan_days": 14,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 14,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "periodical",
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 14,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 2,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "dvd": {
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    },
+    "audiobook": {
+     "loan_days": 14,
+     "renewals": 1,
+     "daily_fine_cents": 20
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "book",
+     "daily_fine_cents",
+     10
+    ],
+    [
+     "set",
+     "audiobook",
+     "loan_days",
+     10
+    ],
+    [
+     "set",
+     "media",
+     "daily_fine_cents",
+     40
+    ],
+    [
+     "loan",
+     "audiobook"
+    ],
+    [
+     "loan",
+     "book"
+    ],
+    [
+     "set",
+     "item",
+     "renewals",
+     4
+    ],
+    [
+     "loan",
+     "audiobook"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "audiobook",
+     "loan_days": 10,
+     "renewals": 2,
+     "daily_fine_cents": 40
+    },
+    {
+     "kind": "book",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 10,
+     "renewals": 4,
+     "daily_fine_cents": 40
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": 10
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": 10
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": 40
+    },
+    "dvd": {
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": 40
+    },
+    "audiobook": {
+     "loan_days": 10,
+     "renewals": 4,
+     "daily_fine_cents": 40
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "periodical",
+     "renewals",
+     0
+    ],
+    [
+     "loan",
+     "periodical"
+    ],
+    [
+     "set",
+     "item",
+     "loan_days",
+     10
+    ],
+    [
+     "set",
+     "item",
+     "daily_fine_cents",
+     15
+    ],
+    [
+     "loan",
+     "periodical"
+    ],
+    [
+     "clear",
+     "dvd",
+     "loan_days"
+    ],
+    [
+     "loan",
+     "dvd"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "periodical",
+     "loan_days": 21,
+     "renewals": 0,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "periodical",
+     "loan_days": 10,
+     "renewals": 0,
+     "daily_fine_cents": 15
+    },
+    {
+     "kind": "dvd",
+     "loan_days": 10,
+     "renewals": 2,
+     "daily_fine_cents": 15
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 10,
+     "renewals": 2,
+     "daily_fine_cents": 15
+    },
+    "book": {
+     "loan_days": 10,
+     "renewals": 2,
+     "daily_fine_cents": 15
+    },
+    "reference": {
+     "loan_days": 10,
+     "renewals": 2,
+     "daily_fine_cents": 15
+    },
+    "periodical": {
+     "loan_days": 10,
+     "renewals": 0,
+     "daily_fine_cents": 15
+    },
+    "media": {
+     "loan_days": 10,
+     "renewals": 2,
+     "daily_fine_cents": 15
+    },
+    "dvd": {
+     "loan_days": 10,
+     "renewals": 2,
+     "daily_fine_cents": 15
+    },
+    "audiobook": {
+     "loan_days": 10,
+     "renewals": 2,
+     "daily_fine_cents": 15
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "dvd",
+     "renewals",
+     0
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "clear",
+     "dvd",
+     "renewals"
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "loan",
+     "media"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "dvd",
+     "loan_days": 21,
+     "renewals": 0,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "dvd",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "media",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "dvd": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "audiobook": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "media",
+     "loan_days",
+     7
+    ],
+    [
+     "clear",
+     "dvd",
+     "loan_days"
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "loan",
+     "media"
+    ],
+    [
+     "loan",
+     "audiobook"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "dvd",
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "media",
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "dvd": {
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "audiobook": {
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "book",
+     "renewals",
+     4
+    ],
+    [
+     "clear",
+     "reference",
+     "renewals"
+    ],
+    [
+     "clear",
+     "item",
+     "daily_fine_cents"
+    ],
+    [
+     "loan",
+     "reference"
+    ],
+    [
+     "loan",
+     "periodical"
+    ],
+    [
+     "loan",
+     "audiobook"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "reference",
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": null
+    },
+    {
+     "kind": "periodical",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": null
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": null
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": null
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": null
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": null
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": null
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": null
+    },
+    "dvd": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": null
+    },
+    "audiobook": {
+     "loan_days": 21,
+     "renewals": 4,
+     "daily_fine_cents": null
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "audiobook",
+     "daily_fine_cents",
+     5
+    ],
+    [
+     "set",
+     "book",
+     "daily_fine_cents",
+     12
+    ],
+    [
+     "clear",
+     "audiobook",
+     "daily_fine_cents"
+    ],
+    [
+     "loan",
+     "audiobook"
+    ],
+    [
+     "set",
+     "media",
+     "daily_fine_cents",
+     35
+    ],
+    [
+     "loan",
+     "audiobook"
+    ],
+    [
+     "loan",
+     "reference"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "audiobook",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 12
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 35
+    },
+    {
+     "kind": "reference",
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 12
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 12
+    },
+    "reference": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 12
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 35
+    },
+    "dvd": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 35
+    },
+    "audiobook": {
+     "loan_days": 21,
+     "renewals": 2,
+     "daily_fine_cents": 35
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "dvd",
+     "loan_days",
+     3
+    ],
+    [
+     "set",
+     "dvd",
+     "daily_fine_cents",
+     100
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "set",
+     "media",
+     "loan_days",
+     10
+    ],
+    [
+     "set",
+     "book",
+     "renewals",
+     3
+    ],
+    [
+     "loan",
+     "audiobook"
+    ],
+    [
+     "clear",
+     "media",
+     "loan_days"
+    ],
+    [
+     "loan",
+     "audiobook"
+    ],
+    [
+     "set",
+     "item",
+     "loan_days",
+     30
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "clear",
+     "dvd",
+     "loan_days"
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "loan",
+     "vinyl"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "dvd",
+     "loan_days": 3,
+     "renewals": 2,
+     "daily_fine_cents": 100
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 10,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": 21,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "dvd",
+     "loan_days": 3,
+     "renewals": 2,
+     "daily_fine_cents": 100
+    },
+    {
+     "kind": "dvd",
+     "loan_days": 30,
+     "renewals": 2,
+     "daily_fine_cents": 100
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 30,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 30,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 30,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 30,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 30,
+     "renewals": 2,
+     "daily_fine_cents": 20
+    },
+    "dvd": {
+     "loan_days": 30,
+     "renewals": 2,
+     "daily_fine_cents": 100
+    },
+    "audiobook": {
+     "loan_days": 30,
+     "renewals": 3,
+     "daily_fine_cents": 20
+    }
+   },
+   "skipped": 1
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "reference",
+     "loan_days",
+     1
+    ],
+    [
+     "set",
+     "reference",
+     "renewals",
+     0
+    ],
+    [
+     "loan",
+     "reference"
+    ],
+    [
+     "set",
+     "book",
+     "loan_days",
+     14
+    ],
+    [
+     "clear",
+     "book",
+     "renewals"
+    ],
+    [
+     "set",
+     "item",
+     "renewals",
+     5
+    ],
+    [
+     "loan",
+     "reference"
+    ],
+    [
+     "loan",
+     "book"
+    ],
+    [
+     "clear",
+     "reference",
+     "renewals"
+    ],
+    [
+     "loan",
+     "reference"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "reference",
+     "loan_days": 1,
+     "renewals": 0,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "reference",
+     "loan_days": 1,
+     "renewals": 0,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "book",
+     "loan_days": 14,
+     "renewals": 5,
+     "daily_fine_cents": 20
+    },
+    {
+     "kind": "reference",
+     "loan_days": 1,
+     "renewals": 5,
+     "daily_fine_cents": 20
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": 21,
+     "renewals": 5,
+     "daily_fine_cents": 20
+    },
+    "book": {
+     "loan_days": 14,
+     "renewals": 5,
+     "daily_fine_cents": 20
+    },
+    "reference": {
+     "loan_days": 1,
+     "renewals": 5,
+     "daily_fine_cents": 20
+    },
+    "periodical": {
+     "loan_days": 21,
+     "renewals": 5,
+     "daily_fine_cents": 20
+    },
+    "media": {
+     "loan_days": 21,
+     "renewals": 5,
+     "daily_fine_cents": 20
+    },
+    "dvd": {
+     "loan_days": 21,
+     "renewals": 5,
+     "daily_fine_cents": 20
+    },
+    "audiobook": {
+     "loan_days": 14,
+     "renewals": 5,
+     "daily_fine_cents": 20
+    }
+   },
+   "skipped": 0
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "set",
+     "periodical",
+     "loan_days",
+     7
+    ],
+    [
+     "set",
+     "media",
+     "renewals",
+     1
+    ],
+    [
+     "clear",
+     "periodical",
+     "renewals"
+    ],
+    [
+     "set",
+     "item",
+     "daily_fine_cents",
+     10
+    ],
+    [
+     "loan",
+     "periodical"
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "clear",
+     "item",
+     "loan_days"
+    ],
+    [
+     "loan",
+     "book"
+    ],
+    [
+     "loan",
+     "periodical"
+    ],
+    [
+     "set",
+     "dvd",
+     "renewals",
+     2
+    ],
+    [
+     "clear",
+     "media",
+     "renewals"
+    ],
+    [
+     "loan",
+     "dvd"
+    ],
+    [
+     "loan",
+     "audiobook"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "loans": [
+    {
+     "kind": "periodical",
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    {
+     "kind": "dvd",
+     "loan_days": 21,
+     "renewals": 1,
+     "daily_fine_cents": 10
+    },
+    {
+     "kind": "book",
+     "loan_days": null,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    {
+     "kind": "periodical",
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    {
+     "kind": "dvd",
+     "loan_days": null,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    {
+     "kind": "audiobook",
+     "loan_days": null,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    }
+   ],
+   "rules": {
+    "item": {
+     "loan_days": null,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    "book": {
+     "loan_days": null,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    "reference": {
+     "loan_days": null,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    "periodical": {
+     "loan_days": 7,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    "media": {
+     "loan_days": null,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    "dvd": {
+     "loan_days": null,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    },
+    "audiobook": {
+     "loan_days": null,
+     "renewals": 2,
+     "daily_fine_cents": 10
+    }
+   },
+   "skipped": 0
+  }
+ }
+]

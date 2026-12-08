@@ -1,0 +1,41 @@
+id = "mutex_holder_segments"
+split = "search"
+difficulty = "medium"
+theme = "rule_simulation"
+function = "mutex_holder_segments"
+description = """
+`mutex_holder_segments(events: list[list]) -> list[list]` simulates a reentrant lock with a first-come, \
+first-served wait queue and reports who held it over time.
+
+Each event is `[time, name, action]`: an integer time (0 or more), a string name (compared exactly, so \
+`"Ann"` and `"ann"` are different names) and an action, one of `"acquire"`, `"try"` or `"release"`. Times \
+never decrease along the list; several events may share a time. Process the events in list order. The list \
+may be empty.
+
+The lock starts free, with an empty wait queue. When the lock is held it has a **holder** and a **hold \
+count**.
+
+- `"acquire"`: if the lock is free, `name` becomes the holder with hold count 1. If `name` already holds it, \
+the hold count goes up by 1. Otherwise, if `name` is not already in the wait queue, it joins the end of the \
+queue; if it is already waiting, nothing happens.
+- `"try"`: if the lock is free or `name` holds it, exactly as `"acquire"`. Otherwise nothing happens (it does \
+not join the queue).
+- `"release"`: if `name` holds the lock, the hold count goes down by 1; when it reaches 0, `name` stops \
+holding, and at that same time the first name in the queue leaves the queue and becomes the holder with hold \
+count 1 (if the queue is empty, the lock becomes free). If `name` does not hold the lock but is in the queue, \
+it leaves the queue. Otherwise nothing happens.
+
+**Output.** Every time a name becomes the holder, it starts a **hold** `[name, start, end]`, where `start` is \
+the event's time and `end` is the time of the event that makes it stop holding. A hold that has not ended \
+after the last event has `end` equal to `None`. Then, taking the holds in the order they started:
+
+1. drop every hold whose `end` equals its `start` (it lasted no time);
+2. of what is left, merge each hold into the one before it when both have the same name and it starts \
+exactly when the one before it ends; the merged hold keeps the earlier `start` and takes the later `end`.
+
+Return the resulting list of `[name, start, end]` lists.
+
+For example, the events `[[0, "x", "acquire"], [2, "x", "release"], [2, "y", "try"], [2, "y", "release"], \
+[2, "x", "acquire"], [5, "x", "release"]]` give the holds `["x", 0, 2]`, `["y", 2, 2]`, `["x", 2, 5]`. The \
+`y` hold lasted no time, so it is dropped, and the two `x` holds then merge: the result is `[["x", 0, 5]]`.
+"""

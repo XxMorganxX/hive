@@ -1,0 +1,15 @@
+id = "helpdesk_ticket_rotation"
+split = "search"
+difficulty = "hard"
+theme = "shared_state"
+entry = "desk.py"
+function = "route_tickets"
+symptom = """
+Help desk agents say tickets stop being shared out in turn once people come and go during a shift. \
+One queue's line was Omar, Priya, Quinn and Rosa; Omar and Priya each took a ticket, then Omar \
+signed off, and the next ticket went to Rosa: Quinn, who was next in line, was skipped. Shifts in \
+which nobody signs on or off part-way through are handled correctly.
+
+Make the router follow the line rules in the code's docstrings whatever changes are made to the \
+lines during a shift.
+"""

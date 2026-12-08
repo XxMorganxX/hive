@@ -1,0 +1,30 @@
+id = "timed_gates_route"
+split = "heldout"
+difficulty = "easy"
+theme = "graphs_grids"
+function = "timed_gates_route"
+description = """
+`timed_gates_route(grid: list[str]) -> str | None` finds the quickest walk across a grid map whose gates \
+open and close on a timer.
+
+**Map.** `grid` is a list of rows, top row first, all of the same length; there are at most 8 rows and 8 \
+columns. Each character is `.` (open floor), `#` (wall), `S` (the start, open floor), `T` (the target, open \
+floor) or a digit `1` to `4` (a **gate**). There is exactly one `S` and one `T`, in different cells.
+
+**Time and gates.** Time is counted in whole steps from 0. A gate with digit `k` is open at time `t` when \
+`t // k` is even and closed when it is odd: it starts open for `k` steps, then is closed for `k` steps, and \
+so on. So a `2` gate is open at times 0, 1, 4, 5, 8, ... and closed at 2, 3, 6, 7, .... Walls are never \
+open; `.`, `S` and `T` are always open.
+
+**Moves.** The walker is at `S` at time 0. Each move takes exactly one step of time and is one of `U` (up), \
+`D` (down), `L` (left), `R` (right) or `W` (wait in place). A move made at time `t` puts the walker in a \
+cell at time `t + 1`, and **that cell must be open at time `t + 1`**, the moment of arrival (it does not \
+matter whether it was open at time `t`). A move may not leave the grid. Waiting is allowed only where the \
+current cell is still open at `t + 1`. Cells, including `S`, may be visited any number of times. The walk \
+ends the moment the walker first arrives at `T`.
+
+**Choice.** Return the walk with the fewest moves, as a string of move letters. If several walks have that \
+fewest number of moves, return the smallest by ordinary Python string comparison (`<` on `str`), so \
+`"D" < "L" < "R" < "U" < "W"`. For example, `timed_gates_route(["S1T"])` is `"WRR"`: the gate is \
+closed at time 1, so the walker waits once and passes it at time 2. Return `None` if no walk reaches `T`.
+"""

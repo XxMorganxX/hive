@@ -1,0 +1,32 @@
+id = "widest_route"
+split = "search"
+difficulty = "medium"
+theme = "graphs_grids"
+function = "widest_route"
+description = """
+`widest_route(links: list[list], start: str, goal: str) -> list | None` finds the route between two nodes \
+of a network that carries the most traffic, preferring short routes among equally wide ones.
+
+**Links.** Each link is `[a, b, capacity]`: two different node names (non-empty strings) and a positive \
+`int` capacity. Links are undirected: traffic flows both ways. Two nodes may be joined by several links; only \
+the one with the largest capacity matters, since a route always uses the widest link between two neighbours. \
+The list may be empty. A node exists only if some link names it.
+
+**Routes.** A route is a list of node names that begins with `start`, ends with `goal`, never repeats a node, \
+and has a link between every two consecutive names. Its **width** is the smallest capacity among the links it \
+uses (taking the widest link between each consecutive pair), and its **length** is its number of links. \
+`start` and `goal` are always different.
+
+**Choice.** Among all routes, pick the one that ranks first by these rules, in order:
+
+1. the largest width;
+2. then the smallest length, counted only among the routes of that largest width;
+3. then the smallest list of names by ordinary Python list comparison (`<` on `list[str]`).
+
+For example, with links `[["s", "x", 3], ["x", "g", 8], ["s", "y", 6], ["y", "z", 7], ["z", "g", 6]]`, the \
+route `s x g` has width 3 and length 2, and `s y z g` has width 6 and length 3, so the answer from `"s"` to \
+`"g"` is `[6, ["s", "y", "z", "g"]]`.
+
+Return `[width, route]`, with `width` an `int` and `route` the list of names. Return `None` when `start` or \
+`goal` is not a node, or when no route joins them.
+"""

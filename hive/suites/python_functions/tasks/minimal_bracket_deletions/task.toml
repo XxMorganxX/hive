@@ -1,0 +1,38 @@
+id = "minimal_bracket_deletions"
+split = "search"
+difficulty = "medium"
+theme = "escapes_patterns"
+function = "minimal_bracket_deletions"
+description = """
+`minimal_bracket_deletions(text: str) -> list[int]` finds the fewest bracket characters to delete from a \
+line of code so that its brackets balance, ignoring brackets that are quoted or escaped.
+
+**Which brackets count.** Scan `text` from left to right, keeping track of whether you are outside quotes, \
+inside a single-quoted string or inside a double-quoted string:
+
+- Outside quotes: a backslash `\\` escapes the character right after it, so that character is never a \
+bracket or a quote (a backslash at the very end of the text escapes nothing). A `'` starts a single-quoted \
+string and a `"` starts a double-quoted string. Each of `(`, `)`, `[`, `]`, `{`, `}` is a **counted \
+bracket**. Every other character is ignored.
+- Inside a double-quoted string: a backslash escapes the character right after it, as outside, so `\\"` does \
+not end the string. An unescaped `"` ends the string. Nothing inside is counted.
+- Inside a single-quoted string: a backslash is an ordinary character and escapes nothing, so the string \
+ends at the very next `'` (`'a\\'` is a complete string whose content is `a\\`). Nothing inside is counted.
+- A string that is still open at the end of the text simply runs to the end.
+
+**Balanced.** The pairs are `()`, `[]` and `{}`. A sequence of brackets is balanced when, reading left to right, \
+every closing bracket has an unmatched opening bracket before it and the most recent such one is of the same \
+kind (the two are then matched), and no opening bracket is left unmatched at the end. An empty sequence is balanced.
+
+**The answer.** Consider every set of counted brackets whose deletion leaves the remaining counted brackets \
+(in their original order) balanced. Only counted brackets may be deleted. Among those sets, take the ones \
+with the fewest elements; if there are several, return the one whose sorted list of indices is \
+lexicographically smallest (the smaller first index wins; if the first indices are equal, the smaller \
+second index wins, and so on). Return that list of 0-based indices into `text`, in ascending order. Return \
+`[]` when the counted brackets are already balanced.
+
+For example, in `"a(b)c)"` both closing parentheses are candidates, and deleting either one leaves `()`; \
+the answer is `[3]`, not `[5]`. In `"(]"` both brackets must go, so the answer is `[0, 1]`.
+
+The text has at most 16 counted brackets.
+"""

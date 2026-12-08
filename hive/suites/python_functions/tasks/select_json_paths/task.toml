@@ -1,0 +1,43 @@
+id = "select_json_paths"
+split = "validation"
+difficulty = "hard"
+theme = "nested_data"
+function = "select_json_paths"
+description = """
+`select_json_paths(data, pattern: str) -> list[list]` finds every value inside nested dicts and lists that a \
+path pattern matches, and returns each one with its canonical path.
+
+`data` is built from dicts with string keys, lists, and plain values (strings, numbers, booleans, `None`). \
+The children of a dict are its values in the dict's own key order; the children of a list are its elements \
+in order; plain values have no children.
+
+**Pattern.** `pattern` is `$` followed by zero or more steps, written one after another with nothing \
+between them. A NAME below is an ASCII identifier: `[A-Za-z_][A-Za-z0-9_]*`.
+
+- `.NAME`: the child under key NAME, if the node is a dict that has that key.
+- `.*`: every child of the node.
+- `[n]`: `n` is a decimal integer, possibly negative. If the node is a list, its element at Python index \
+`n` (so `-1` is the last), when that index is in range; otherwise nothing. A dict never matches `[n]`.
+- `..NAME`: go through the node itself and then all of its descendants in pre-order (a node first, then \
+each child's whole subtree in child order); for each of those that is a dict having key NAME, take its \
+child under NAME.
+- `..*`: all descendants of the node (not the node itself), in pre-order.
+
+Start with the list holding just the root `data`. Apply the steps left to right: each step replaces the \
+list by the concatenation, in order, of what the step gives for each node in the list. After each step, \
+drop any node whose path already appeared earlier in the list. `$` alone matches `data` itself.
+
+**Canonical path.** A node's path starts with `$` and adds one part per step from the root down to it:
+
+- a dict key that is an ASCII identifier (the NAME pattern above, ASCII letters only) is written `.key`, \
+as in `$.menu.price`;
+- any other dict key is written `["key"]`: the key in double quotes, with each `\\` and `"` in it preceded \
+by a `\\`, and every other character written as itself. So the key `a b` gives `["a b"]`, the key `2x` \
+gives `["2x"]`, and the key `año` gives `["año"]` (not escaped, and not `.año`, because `ñ` is not an \
+ASCII letter);
+- a list element is written `[i]` with its index counted from the start (0 or more), even when the \
+pattern reached it with a negative index.
+
+Return `[path, value]` pairs in the final list's order, where `value` is the matched value itself. If nothing \
+matches, return `[]`. Patterns are always well formed.
+"""

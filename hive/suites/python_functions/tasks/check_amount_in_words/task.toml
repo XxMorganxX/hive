@@ -1,0 +1,34 @@
+id = "check_amount_in_words"
+split = "search"
+difficulty = "easy"
+theme = "numbers_money"
+function = "check_amount_in_words"
+description = """
+`check_amount_in_words(cents: int) -> str` writes an amount the way it is spelled out on the amount line \
+of a US bank cheque. `cents` is an integer with `0 <= cents < 1_000_000_000` (under ten million dollars). \
+Let `D = cents // 100` be the whole dollars and `C = cents % 100` the cents.
+
+**Words for numbers below 100.** `zero`, `one` ... `nineteen` as usual; the tens are `twenty`, `thirty`, \
+`forty`, `fifty`, `sixty`, `seventy`, `eighty`, `ninety`, and 21-99 that are not multiples of ten join the \
+tens and the unit with a hyphen: `forty-two`, `ninety-nine`.
+
+**Words for 100-999.** `<hundreds digit> hundred`, followed by a space and the words for the last two \
+digits when they are not `00`: `three hundred`, `three hundred seven`, `three hundred forty-two`. Never use \
+the word `and` inside a number.
+
+**Words for D.**
+
+1. **Cheque hundreds.** If `1100 <= D <= 9999` and the hundreds digit of `D` is not 0, say `D` in hundreds: \
+the words for `D // 100` (11 to 99), then ` hundred`, then a space and the words for `D % 100` when it is \
+not 0. So 1500 is `fifteen hundred` and 4321 is `forty-three hundred twenty-one`. This rule applies only \
+to the whole of `D`; it is never used for a part of a larger number.
+2. **Otherwise**, say `D` in the usual short scale: the millions group (`D // 1_000_000`, said as a number \
+below 1000) followed by ` million`, then the thousands group (`(D // 1000) % 1000`) followed by \
+` thousand`, then the last three digits, skipping every group that is 0 and separating the parts with \
+single spaces. So 2005 is `two thousand five`, 23456 is `twenty-three thousand four hundred fifty-six` and \
+5000200 is `five million two hundred`. `D = 0` is `zero`.
+
+**The amount line.** Capitalize only the first letter of the dollar words, then append ` and `, the cents \
+as exactly two digits, `/100 ` and the unit: `dollar` when `D == 1`, otherwise `dollars`. For example \
+36015 cents is `Three hundred sixty and 15/100 dollars`, and 7 cents is `Zero and 07/100 dollars`.
+"""

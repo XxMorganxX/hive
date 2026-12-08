@@ -1,0 +1,32 @@
+id = "room_occupancy_timeline"
+split = "validation"
+difficulty = "hard"
+theme = "dates_intervals"
+function = "room_occupancy_timeline"
+description = """
+`room_occupancy_timeline(bookings: list[list[str]]) -> list[str]` turns one day's bookings of a shared room \
+into a timeline of who is in the room.
+
+Each booking is `[name, start, end]`. `name` is a non-empty string without spaces or `+`, compared exactly \
+(`"Ola"` and `"ola"` are different people). `start` and `end` are times written `"HH:MM"` with two-digit \
+hours and minutes, from `"00:00"` up to `"24:00"`, where `"24:00"` means the end of the day and appears only \
+as an `end`. Every booking has `start` earlier than `end`. A booking covers the time from `start` up to but \
+not including `end`, so bookings that touch (one ends at `"10:00"`, the next starts at `"10:00"`) do not \
+overlap. Bookings come in any order and the list may be empty. The same name may have several bookings, and \
+they may touch or overlap.
+
+At any moment, the people **present** are the distinct names with a booking covering that moment (a name \
+with two overlapping bookings is present once). Split the day into **stretches**: maximal periods during \
+which the set of people present stays the same and is not empty. A booking that starts or ends therefore \
+only ends a stretch if it changes who is present: when someone's booking ends exactly as another booking of \
+theirs starts, or one of their bookings ends inside another of theirs, the stretch carries on. Times when \
+nobody is present belong to no stretch.
+
+Return one string per stretch, in time order, written `"HH:MM-HH:MM names"`: the stretch's start and end as \
+two-digit `"HH:MM"` times (an end at the end of the day is `"24:00"`), a hyphen between them, one space, and \
+the names present sorted by ordinary Python string comparison and joined with `+`.
+
+For example, the bookings `[["ann", "09:00", "10:00"], ["bo", "09:30", "11:00"], ["ann", "10:00", \
+"12:00"]]` give `["09:00-09:30 ann", "09:30-11:00 ann+bo", "11:00-12:00 ann"]`: at 10:00 `ann` changes \
+booking but stays present, so nothing changes then.
+"""

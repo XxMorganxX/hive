@@ -1,0 +1,14 @@
+id = "rail_timetable_rows"
+split = "validation"
+difficulty = "easy"
+theme = "parsing"
+entry = "timetable.py"
+function = "read_row"
+symptom = """
+Journey times are wrong for late trains. The last train from Harbour leaves at 23:40 and reaches \
+Millbrook at 00:15, a 35-minute run, but the journey planner shows it taking -1405 minutes and \
+sorts it first among the evening's trains. Rows that use times such as "24:15" after midnight read \
+correctly, and so do trains that run entirely before midnight.
+
+Read rows the way the module docstring describes, wherever midnight falls in the row.
+"""

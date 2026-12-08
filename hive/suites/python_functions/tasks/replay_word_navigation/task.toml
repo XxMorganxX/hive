@@ -1,0 +1,43 @@
+id = "replay_word_navigation"
+split = "validation"
+difficulty = "medium"
+theme = "rule_simulation"
+function = "replay_word_navigation"
+description = """
+`replay_word_navigation(commands: list[str]) -> str` replays the commands sent to a one-line text editor that \
+moves and deletes by words, and returns the final text with the cursor marked.
+
+**State.** A text (initially `""`) and a cursor between characters, from `0` (before the first character) \
+to the text's length (initially `0`).
+
+**Character kinds.** Every character is one of three kinds:
+
+- a **space**: the space character `" "` only;
+- a **word character**: a character for which `str.isalnum()` is true, or `_`;
+- a **symbol**: any other character, such as `.`, `,`, `(`, `-`, `=` or `/`.
+
+A **run** is a maximal stretch of adjacent characters of the same kind, so `foo.bar` is three runs (`foo`, \
+`.`, `bar`) and `a==b` is three runs (`a`, `==`, `b`). Symbols are never part of a word.
+
+**Word boundaries.**
+
+- The **left boundary** of the cursor: from the cursor, step left over any spaces; then, if not at `0`, \
+step left over the whole run (word or symbol) that ends there. The position reached is the left boundary.
+- The **right boundary** of the cursor: from the cursor, step right over any spaces; then, if not at the \
+end of the text, step right over the whole run (word or symbol) that starts there. The position reached is \
+the right boundary. Spaces **after** that run are not passed.
+
+**Commands**, handled in list order (`N` is a positive integer):
+
+- `type TEXT`: `TEXT` is everything after the first space, exactly as written (non-empty, printable ASCII, \
+never containing `|`). Insert it at the cursor; the cursor moves to just after it.
+- `left N` / `right N`: move the cursor `N` places, stopping at `0` or at the text's length.
+- `home` / `end`: move the cursor to `0` / to the text's length.
+- `wleft` / `wright`: move the cursor to its left / right boundary.
+- `wback`: delete the characters from the left boundary up to the cursor; the cursor moves to the left \
+boundary.
+- `wdel`: delete the characters from the cursor up to the right boundary; the cursor does not move.
+
+When there is nothing to pass, a command changes nothing. Return the final text with a `|` inserted at the \
+cursor position. For example, `["type ab+cd  ef", "wback", "wback", "wback"]` returns `"ab|"`.
+"""

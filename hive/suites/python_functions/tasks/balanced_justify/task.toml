@@ -1,0 +1,34 @@
+id = "balanced_justify"
+split = "heldout"
+difficulty = "medium"
+theme = "text"
+function = "balanced_justify"
+description = """
+`balanced_justify(text: str, width: int) -> list[str]` breaks text into lines as evenly as possible and \
+fully justifies them, like a typesetter rather than a greedy word wrapper.
+
+**Words.** A word is a maximal run of non-whitespace characters. Spaces, tabs and newlines only separate \
+words. Text with no words returns `[]`. `width` is at least 1 and no word is longer than `width`.
+
+**Choosing the line breaks.** A breaking splits the words, in their original order, into lines of one or \
+more consecutive words. A line's *natural length* is the total length of its words plus one for each gap \
+between neighbouring words (the words joined by single spaces). A breaking is allowed only when every \
+line's natural length is at most `width`. A line's *slack* is `width` minus its natural length. The *cost* \
+of a breaking is the sum of the squared slacks of all its lines **except the last line**, whose slack \
+costs nothing. Use the allowed breaking with the **smallest cost**. This is not what greedy filling \
+(put as many words as fit on each line) produces in general. If several allowed breakings share the \
+smallest cost, use the one whose first line has the most words; if that still ties, the one whose second \
+line has the most words, and so on.
+
+**Justifying the lines.** Return one string per line, in order.
+
+- The last line is its words joined by single spaces, with no padding.
+- Every other line is padded to exactly `width` characters. A line with one word is that word followed by \
+spaces. A line with `g` gaps (`g + 1` words) shares the `s` spaces it needs (`width` minus the total length \
+of its words) among its gaps: every gap gets `s // g` spaces, and the **rightmost** `s % g` gaps get one \
+more. So the line `["a", "bb", "c", "dd"]` at width 10 is `"a bb c  dd"`, not `"a  bb c dd"`.
+
+For example, `balanced_justify("aaa bb cc ddddd e", 6)` returns `["aaa   ", "bb  cc", "ddddd ", "e"]`. \
+Greedy filling would give the lines `aaa bb`, `cc`, `ddddd`, `e`, with cost 0 + 16 + 1 = 17; the \
+lines `aaa`, `bb cc`, `ddddd`, `e` cost 9 + 1 + 1 = 11, the smallest possible.
+"""

@@ -1,0 +1,1163 @@
+[
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "rent": {
+     "limit": 120000,
+     "spent": [
+      120000
+     ]
+    }
+   },
+   [
+    [
+     "new",
+     "march"
+    ],
+    [
+     "limit",
+     "march",
+     "food",
+     35000
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "march": {
+     "food": {
+      "limit": 35000,
+      "spent": 0,
+      "left": 35000
+     },
+     "rent": {
+      "limit": 120000,
+      "spent": 120000,
+      "left": 0
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "rent": {
+     "limit": 120000,
+     "spent": [
+      120000
+     ]
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "a"
+    ],
+    [
+     "new",
+     "b"
+    ],
+    [
+     "limit",
+     "a",
+     "food",
+     30000
+    ],
+    [
+     "add",
+     "b",
+     "fun",
+     5000
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "a": {
+     "food": {
+      "limit": 30000,
+      "spent": 0,
+      "left": 30000
+     }
+    },
+    "b": {
+     "food": {
+      "limit": 40000,
+      "spent": 0,
+      "left": 40000
+     },
+     "fun": {
+      "limit": 5000,
+      "spent": 0,
+      "left": 5000
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": [
+      1000
+     ]
+    }
+   },
+   [
+    [
+     "new",
+     "march"
+    ],
+    [
+     "add",
+     "march",
+     "pets",
+     3000
+    ],
+    [
+     "fork",
+     "what_if",
+     "march"
+    ],
+    [
+     "add",
+     "what_if",
+     "gym",
+     2500
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "march": {
+     "food": {
+      "limit": 40000,
+      "spent": 1000,
+      "left": 39000
+     },
+     "pets": {
+      "limit": 3000,
+      "spent": 0,
+      "left": 3000
+     }
+    },
+    "what_if": {
+     "food": {
+      "limit": 40000,
+      "spent": 1000,
+      "left": 39000
+     },
+     "pets": {
+      "limit": 3000,
+      "spent": 0,
+      "left": 3000
+     },
+     "gym": {
+      "limit": 2500,
+      "spent": 0,
+      "left": 2500
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": [
+      1000
+     ]
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fuel": {
+     "limit": 9000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "march"
+    ],
+    [
+     "fork",
+     "lean",
+     "march"
+    ],
+    [
+     "limit",
+     "lean",
+     "food",
+     30000
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "march": {
+     "food": {
+      "limit": 40000,
+      "spent": 0,
+      "left": 40000
+     },
+     "fuel": {
+      "limit": 9000,
+      "spent": 0,
+      "left": 9000
+     }
+    },
+    "lean": {
+     "food": {
+      "limit": 30000,
+      "spent": 0,
+      "left": 30000
+     },
+     "fuel": {
+      "limit": 9000,
+      "spent": 0,
+      "left": 9000
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fuel": {
+     "limit": 9000,
+     "spent": []
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "march"
+    ],
+    [
+     "spend",
+     "march",
+     "food",
+     5250
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "march": {
+     "food": {
+      "limit": 40000,
+      "spent": 5250,
+      "left": 34750
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fun": {
+     "limit": 8000,
+     "spent": [
+      500
+     ]
+    }
+   },
+   [
+    [
+     "new",
+     "april"
+    ],
+    [
+     "new",
+     "may"
+    ],
+    [
+     "spend",
+     "april",
+     "fun",
+     1200
+    ],
+    [
+     "spend",
+     "may",
+     "food",
+     9900
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "april": {
+     "food": {
+      "limit": 40000,
+      "spent": 0,
+      "left": 40000
+     },
+     "fun": {
+      "limit": 8000,
+      "spent": 1700,
+      "left": 6300
+     }
+    },
+    "may": {
+     "food": {
+      "limit": 40000,
+      "spent": 9900,
+      "left": 30100
+     },
+     "fun": {
+      "limit": 8000,
+      "spent": 500,
+      "left": 7500
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fun": {
+     "limit": 8000,
+     "spent": [
+      500
+     ]
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": [
+      2000
+     ]
+    }
+   },
+   [
+    [
+     "new",
+     "march"
+    ],
+    [
+     "fork",
+     "lean",
+     "march"
+    ],
+    [
+     "spend",
+     "lean",
+     "food",
+     3000
+    ],
+    [
+     "spend",
+     "march",
+     "food",
+     700
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "march": {
+     "food": {
+      "limit": 40000,
+      "spent": 2700,
+      "left": 37300
+     }
+    },
+    "lean": {
+     "food": {
+      "limit": 40000,
+      "spent": 5000,
+      "left": 35000
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": [
+      2000
+     ]
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "rent": {
+     "limit": 120000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "march"
+    ],
+    [
+     "spend",
+     "march",
+     "rent",
+     120000
+    ],
+    [
+     "fork",
+     "june",
+     "march"
+    ],
+    [
+     "spend",
+     "march",
+     "food",
+     4500
+    ],
+    [
+     "spend",
+     "june",
+     "food",
+     3800
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "march": {
+     "food": {
+      "limit": 40000,
+      "spent": 4500,
+      "left": 35500
+     },
+     "rent": {
+      "limit": 120000,
+      "spent": 120000,
+      "left": 0
+     }
+    },
+    "june": {
+     "food": {
+      "limit": 40000,
+      "spent": 3800,
+      "left": 36200
+     },
+     "rent": {
+      "limit": 120000,
+      "spent": 120000,
+      "left": 0
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "rent": {
+     "limit": 120000,
+     "spent": []
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "fuel": {
+     "limit": 9000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "base"
+    ],
+    [
+     "fork",
+     "a",
+     "base"
+    ],
+    [
+     "fork",
+     "b",
+     "a"
+    ],
+    [
+     "spend",
+     "b",
+     "fuel",
+     2000
+    ],
+    [
+     "limit",
+     "a",
+     "fuel",
+     7000
+    ],
+    [
+     "spend",
+     "base",
+     "fuel",
+     100
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "base": {
+     "fuel": {
+      "limit": 9000,
+      "spent": 100,
+      "left": 8900
+     }
+    },
+    "a": {
+     "fuel": {
+      "limit": 7000,
+      "spent": 0,
+      "left": 7000
+     }
+    },
+    "b": {
+     "fuel": {
+      "limit": 9000,
+      "spent": 2000,
+      "left": 7000
+     }
+    }
+   },
+   "template": {
+    "fuel": {
+     "limit": 9000,
+     "spent": []
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fun": {
+     "limit": 8000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "march"
+    ],
+    [
+     "add",
+     "march",
+     "gifts",
+     6000
+    ],
+    [
+     "fork",
+     "x",
+     "march"
+    ],
+    [
+     "spend",
+     "x",
+     "gifts",
+     2500
+    ],
+    [
+     "spend",
+     "march",
+     "fun",
+     700
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "march": {
+     "food": {
+      "limit": 40000,
+      "spent": 0,
+      "left": 40000
+     },
+     "fun": {
+      "limit": 8000,
+      "spent": 700,
+      "left": 7300
+     },
+     "gifts": {
+      "limit": 6000,
+      "spent": 0,
+      "left": 6000
+     }
+    },
+    "x": {
+     "food": {
+      "limit": 40000,
+      "spent": 0,
+      "left": 40000
+     },
+     "fun": {
+      "limit": 8000,
+      "spent": 0,
+      "left": 8000
+     },
+     "gifts": {
+      "limit": 6000,
+      "spent": 2500,
+      "left": 3500
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fun": {
+     "limit": 8000,
+     "spent": []
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 30000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "p"
+    ],
+    [
+     "spend",
+     "p",
+     "food",
+     100
+    ],
+    [
+     "new",
+     "q"
+    ],
+    [
+     "spend",
+     "q",
+     "food",
+     200
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "p": {
+     "food": {
+      "limit": 30000,
+      "spent": 100,
+      "left": 29900
+     }
+    },
+    "q": {
+     "food": {
+      "limit": 30000,
+      "spent": 200,
+      "left": 29800
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 30000,
+     "spent": []
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fuel": {
+     "limit": 9000,
+     "spent": [
+      3000
+     ]
+    }
+   },
+   [
+    [
+     "new",
+     "march"
+    ],
+    [
+     "limit",
+     "march",
+     "fuel",
+     12000
+    ],
+    [
+     "fork",
+     "alt",
+     "march"
+    ],
+    [
+     "limit",
+     "alt",
+     "fuel",
+     8000
+    ],
+    [
+     "spend",
+     "alt",
+     "fuel",
+     1500
+    ],
+    [
+     "spend",
+     "march",
+     "food",
+     2200
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "march": {
+     "food": {
+      "limit": 40000,
+      "spent": 2200,
+      "left": 37800
+     },
+     "fuel": {
+      "limit": 12000,
+      "spent": 3000,
+      "left": 9000
+     }
+    },
+    "alt": {
+     "food": {
+      "limit": 40000,
+      "spent": 0,
+      "left": 40000
+     },
+     "fuel": {
+      "limit": 8000,
+      "spent": 4500,
+      "left": 3500
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fuel": {
+     "limit": 9000,
+     "spent": [
+      3000
+     ]
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "rent": {
+     "limit": 100000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "jan"
+    ],
+    [
+     "fork",
+     "feb",
+     "jan"
+    ],
+    [
+     "spend",
+     "feb",
+     "rent",
+     100000
+    ],
+    [
+     "fork",
+     "mar",
+     "feb"
+    ],
+    [
+     "spend",
+     "mar",
+     "rent",
+     5000
+    ],
+    [
+     "spend",
+     "jan",
+     "rent",
+     10
+    ],
+    [
+     "new",
+     "apr"
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "jan": {
+     "rent": {
+      "limit": 100000,
+      "spent": 10,
+      "left": 99990
+     }
+    },
+    "feb": {
+     "rent": {
+      "limit": 100000,
+      "spent": 100000,
+      "left": 0
+     }
+    },
+    "mar": {
+     "rent": {
+      "limit": 100000,
+      "spent": 105000,
+      "left": -5000
+     }
+    },
+    "apr": {
+     "rent": {
+      "limit": 100000,
+      "spent": 0,
+      "left": 100000
+     }
+    }
+   },
+   "template": {
+    "rent": {
+     "limit": 100000,
+     "spent": []
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fun": {
+     "limit": 8000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "a"
+    ],
+    [
+     "fork",
+     "b",
+     "a"
+    ],
+    [
+     "fork",
+     "c",
+     "a"
+    ],
+    [
+     "spend",
+     "b",
+     "fun",
+     900
+    ],
+    [
+     "spend",
+     "c",
+     "fun",
+     400
+    ],
+    [
+     "limit",
+     "c",
+     "food",
+     20000
+    ],
+    [
+     "spend",
+     "a",
+     "food",
+     50
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "a": {
+     "food": {
+      "limit": 40000,
+      "spent": 50,
+      "left": 39950
+     },
+     "fun": {
+      "limit": 8000,
+      "spent": 0,
+      "left": 8000
+     }
+    },
+    "b": {
+     "food": {
+      "limit": 40000,
+      "spent": 0,
+      "left": 40000
+     },
+     "fun": {
+      "limit": 8000,
+      "spent": 900,
+      "left": 7100
+     }
+    },
+    "c": {
+     "food": {
+      "limit": 20000,
+      "spent": 0,
+      "left": 20000
+     },
+     "fun": {
+      "limit": 8000,
+      "spent": 400,
+      "left": 7600
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 40000,
+     "spent": []
+    },
+    "fun": {
+     "limit": 8000,
+     "spent": []
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "food": {
+     "limit": 25000,
+     "spent": [
+      1500,
+      2500
+     ]
+    }
+   },
+   [
+    [
+     "new",
+     "one"
+    ],
+    [
+     "new",
+     "two"
+    ],
+    [
+     "fork",
+     "three",
+     "two"
+    ],
+    [
+     "spend",
+     "three",
+     "food",
+     500
+    ],
+    [
+     "spend",
+     "one",
+     "food",
+     300
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "one": {
+     "food": {
+      "limit": 25000,
+      "spent": 4300,
+      "left": 20700
+     }
+    },
+    "two": {
+     "food": {
+      "limit": 25000,
+      "spent": 4000,
+      "left": 21000
+     }
+    },
+    "three": {
+     "food": {
+      "limit": 25000,
+      "spent": 4500,
+      "left": 20500
+     }
+    }
+   },
+   "template": {
+    "food": {
+     "limit": 25000,
+     "spent": [
+      1500,
+      2500
+     ]
+    }
+   }
+  }
+ },
+ {
+  "args": [
+   {
+    "fuel": {
+     "limit": 9000,
+     "spent": []
+    }
+   },
+   [
+    [
+     "new",
+     "base"
+    ],
+    [
+     "spend",
+     "base",
+     "fuel",
+     1000
+    ],
+    [
+     "fork",
+     "copy",
+     "base"
+    ],
+    [
+     "spend",
+     "copy",
+     "fuel",
+     2000
+    ],
+    [
+     "spend",
+     "base",
+     "fuel",
+     3000
+    ]
+   ]
+  ],
+  "expected": {
+   "plans": {
+    "base": {
+     "fuel": {
+      "limit": 9000,
+      "spent": 4000,
+      "left": 5000
+     }
+    },
+    "copy": {
+     "fuel": {
+      "limit": 9000,
+      "spent": 3000,
+      "left": 6000
+     }
+    }
+   },
+   "template": {
+    "fuel": {
+     "limit": 9000,
+     "spent": []
+    }
+   }
+  }
+ }
+]

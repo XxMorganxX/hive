@@ -1,0 +1,15 @@
+id = "order_email_filters"
+split = "validation"
+difficulty = "medium"
+theme = "output_encoding"
+entry = "render.py"
+function = "render"
+symptom = """
+Some order confirmation emails greet customers with HTML codes. Our templates show the customer's name \
+in capitals at the top of the email, and for a customer who signed up as `Ana & Rui's Bakery` the email's \
+HTML reads `ANA &AMP; RUI&#X27;S BAKERY`, which several mail clients show literally. Customers whose names contain only letters, digits \
+and spaces are greeted correctly, and placeholders with no filters show special characters correctly.
+
+Every placeholder must come out as the docstrings describe, whatever characters the customer typed and \
+whichever filters the template uses.
+"""

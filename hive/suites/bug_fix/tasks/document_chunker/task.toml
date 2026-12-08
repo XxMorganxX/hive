@@ -1,5 +1,5 @@
 id = "document_chunker"
-split = "validation"
+split = "search"
 difficulty = "medium"
 theme = "ordering_boundaries"
 entry = "chunker.py"

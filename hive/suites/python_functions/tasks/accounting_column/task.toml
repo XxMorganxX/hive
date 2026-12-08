@@ -1,0 +1,35 @@
+id = "accounting_column"
+split = "search"
+difficulty = "easy"
+theme = "numbers_money"
+function = "accounting_column"
+description = """
+`accounting_column(amounts: list[str]) -> list[str]` lays out a list of dollar amounts as a column in \
+accounting format, with a rule line and a total underneath, the way a spreadsheet's "Accounting" number \
+format prints them.
+
+Each amount is a string: an optional `-`, one or more digits (leading zeros allowed), and optionally a `.` \
+followed by one or more digits, with at most 20 digits in all. An empty `amounts` returns `[]`.
+
+**Rounding.** First round every amount to whole cents, **half away from zero**: `0.125` becomes `0.13` and \
+`-0.125` becomes `-0.13` (do not use binary floats; `2.675` must become `2.68`). The **total** is the sum of \
+the **rounded** amounts, not the rounded sum of the original amounts.
+
+**Cell text.** Each rounded amount, and the total, gets a cell text:
+
+- a positive amount: the dollars with a `,` between every group of three digits counted from the right, a \
+`.`, the two cent digits, and then **one space** (`1,234.50 `, `0.07 `);
+- a negative amount: the same digits for its absolute value in parentheses, with no space after \
+(`(1,234.50)`);
+- an amount that is zero after rounding, whatever its sign before (`-0.001` included): a dash followed by \
+one space (`- `).
+
+**Lines.** Let `W` be 2 plus the length of the longest cell text in the column (the total's included). \
+Every amount line and the total line is exactly `W` characters long: `$` as the first character, then the \
+cell text right-aligned in the remaining `W - 1` characters (padded on the left with spaces, so there is \
+always at least one space after the `$`). So the `$` signs line up on the left, and the cent digits and the \
+`)` of negative amounts line up on the right.
+
+Return one line per amount, in the input order, then a rule line of exactly `W` `-` characters, then the \
+total line.
+"""

@@ -1,0 +1,162 @@
+[
+ {
+  "args": [
+   "the bat ants",
+   " anc"
+  ],
+  "kwargs": {},
+  "expected": "[-the bat-] an[-ts-]{+c+}"
+ },
+ {
+  "args": [
+   "n  nnb",
+   "tan"
+  ],
+  "kwargs": {},
+  "expected": "{+ta+}n[-  nnb-]"
+ },
+ {
+  "args": [
+   "aab acacn",
+   "nn nbcaab"
+  ],
+  "kwargs": {},
+  "expected": "{+nn nbc+}aab[- acacn-]"
+ },
+ {
+  "args": [
+   "sat tab",
+   "n n c  "
+  ],
+  "kwargs": {},
+  "expected": "[-sat-]{+n n c +} [-tab-]"
+ },
+ {
+  "args": [
+   "sat at the",
+   "   ab cc"
+  ],
+  "kwargs": {},
+  "expected": "[-sat-] {+  +}a[-t-]{+b+} [-the-]{+cc+}"
+ },
+ {
+  "args": [
+   "bat ban ants",
+   " bacaaa"
+  ],
+  "kwargs": {},
+  "expected": "[-bat-] ba[-n -]{+caa+}a[-nts-]"
+ },
+ {
+  "args": [
+   "bnc",
+   "acccb"
+  ],
+  "kwargs": {},
+  "expected": "{+accc+}b[-nc-]"
+ },
+ {
+  "args": [
+   "tab sat at",
+   "bat bat sat"
+  ],
+  "kwargs": {},
+  "expected": "[-t-]{+b+}a{+t +}b[- s-]at {+s+}at"
+ },
+ {
+  "args": [
+   "bacb ncbaa",
+   "c bcca"
+  ],
+  "kwargs": {},
+  "expected": "{+c +}b[-a-]c[-b n-]c[-ba-]a"
+ },
+ {
+  "args": [
+   "ana nac",
+   " anb"
+  ],
+  "kwargs": {},
+  "expected": "{+ +}an[-a nac-]{+b+}"
+ },
+ {
+  "args": [
+   "a ban",
+   "sat"
+  ],
+  "kwargs": {},
+  "expected": "{+s+}a[- ban-]{+t+}"
+ },
+ {
+  "args": [
+   " a a",
+   "abbbn"
+  ],
+  "kwargs": {},
+  "expected": "[- a -]a{+bbbn+}"
+ },
+ {
+  "args": [
+   "cc nc nan",
+   "bn   nbnb"
+  ],
+  "kwargs": {},
+  "expected": "[-cc-]{+bn +} [-nc-] n[-a-]{+b+}n{+b+}"
+ },
+ {
+  "args": [
+   "at stab",
+   "n bbcbb  cb"
+  ],
+  "kwargs": {},
+  "expected": "[-at-]{+n bbcbb +} [-sta-]{+c+}b"
+ },
+ {
+  "args": [
+   "cn   cbcacn",
+   "b cbcn"
+  ],
+  "kwargs": {},
+  "expected": "[-cn  -]{+b+} cb[-ca-]cn"
+ },
+ {
+  "args": [
+   "cba",
+   "an at"
+  ],
+  "kwargs": {},
+  "expected": "[-cb-]a{+n at+}"
+ },
+ {
+  "args": [
+   "acca",
+   "at sat bat"
+  ],
+  "kwargs": {},
+  "expected": "a[-cc-]{+t s+}a{+t bat+}"
+ },
+ {
+  "args": [
+   "bat tab",
+   "cat"
+  ],
+  "kwargs": {},
+  "expected": "[-b-]{+c+}at[- tab-]"
+ },
+ {
+  "args": [
+   "nb cacanan",
+   "a ccncc"
+  ],
+  "kwargs": {},
+  "expected": "[-nb-]{+a+} c[-a-]c[-ana-]n{+cc+}"
+ },
+ {
+  "args": [
+   "bbcna",
+   "the ants bat"
+  ],
+  "kwargs": {},
+  "expected": "{+the ants +}b[-bcn-]a{+t+}"
+ }
+]

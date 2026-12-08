@@ -1,0 +1,14 @@
+id = "travel_expense_claims"
+split = "heldout"
+difficulty = "hard"
+theme = "money_numbers"
+entry = "claims.py"
+function = "claim_summary"
+symptom = """
+Expense claims with receipts in yen or dinars come out wrong. A colleague back from Tokyo claimed a \
+taxi fare of ¥12,500, and her claim summary listed her yen spending as "12,500.00 JPY", with two \
+decimal places that yen doesn't have; receipts in Kuwaiti dinars, which have three, look just as odd. \
+Claims made entirely in euros, dollars, pounds and francs are right.
+
+Make the claim summary handle every currency the tool supports, as the code's docstrings describe.
+"""

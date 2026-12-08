@@ -1,0 +1,220 @@
+[
+ {
+  "args": [
+   "a,,b\n\"\",c,\n"
+  ],
+  "expected": [
+   [
+    "a",
+    null,
+    "b"
+   ],
+   [
+    "",
+    "c",
+    null
+   ]
+  ]
+ },
+ {
+  "args": [
+   " x , \"  y  \" ,\\ z\\ \n,"
+  ],
+  "expected": [
+   [
+    "x",
+    "  y  ",
+    " z "
+   ],
+   [
+    null,
+    null
+   ]
+  ]
+ },
+ {
+  "args": [
+   "name,\"Smith, J\",\n\"multi\nline\", ok"
+  ],
+  "expected": [
+   [
+    "name",
+    "Smith, J",
+    null
+   ],
+   [
+    "multi\nline",
+    "ok"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "\n\na"
+  ],
+  "expected": [
+   [
+    null
+   ],
+   [
+    null
+   ],
+   [
+    "a"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "a\\,b,\"q\\\"x\",\\\\\n,,"
+  ],
+  "expected": [
+   [
+    "a,b",
+    "q\"x",
+    "\\"
+   ],
+   [
+    null,
+    null,
+    null
+   ]
+  ]
+ },
+ {
+  "args": [
+   "  ,\"\",  \"\" ,x"
+  ],
+  "expected": [
+   [
+    null,
+    "",
+    "",
+    "x"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "\"unclosed, all\nof it"
+  ],
+  "expected": [
+   [
+    "unclosed, all\nof it"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "one\\\ntwo,three\n"
+  ],
+  "expected": [
+   [
+    "one\ntwo",
+    "three"
+   ]
+  ]
+ },
+ {
+  "args": [
+   " p\"a b\"q , ,\"\"\"\""
+  ],
+  "expected": [
+   [
+    "pa bq",
+    null,
+    ""
+   ]
+  ]
+ },
+ {
+  "args": [
+   ","
+  ],
+  "expected": [
+   [
+    null,
+    null
+   ]
+  ]
+ },
+ {
+  "args": [
+   "x, y ,z\n\n\"\",\n"
+  ],
+  "expected": [
+   [
+    "x",
+    "y",
+    "z"
+   ],
+   [
+    null
+   ],
+   [
+    "",
+    null
+   ]
+  ]
+ },
+ {
+  "args": [
+   "\"a\"b\"c\",d\\"
+  ],
+  "expected": [
+   [
+    "abc",
+    "d\\"
+   ]
+  ]
+ },
+ {
+  "args": [
+   " \\  ,  \"\t\" , \t"
+  ],
+  "expected": [
+   [
+    " ",
+    "\t",
+    "\t"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "k=v , \"\" , , \"x\"\n\" \",\\\"\n"
+  ],
+  "expected": [
+   [
+    "k=v",
+    "",
+    null,
+    "x"
+   ],
+   [
+    " ",
+    "\""
+   ]
+  ]
+ },
+ {
+  "args": [
+   ""
+  ],
+  "expected": []
+ },
+ {
+  "args": [
+   "a,b\nc"
+  ],
+  "expected": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "c"
+   ]
+  ]
+ }
+]

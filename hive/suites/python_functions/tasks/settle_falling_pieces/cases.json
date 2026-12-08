@@ -1,0 +1,22 @@
+[
+  {"args": [["bbbb", "aa#.", "..ac", "..a.", "...."]], "kwargs": {}, "expected": ["bbbb", "..#.", "....", "..a.", "aaac"]},
+  {"args": [["bb..", "b.bb", ".aa#", "...a", ".aa."]], "kwargs": {}, "expected": ["....", "..bb", "bb.#", "baa.", ".aaa"]},
+  {"args": [["....", "..#y", "xxy.", ".xx.", "yyyy"]], "kwargs": {}, "expected": ["....", "..#.", "xxy.", ".xxy", "yyyy"]},
+  {"args": [["bb..", ".b#.", "..bb", "..bb", "aaaa"]], "kwargs": {}, "expected": ["....", "..#.", "bbbb", ".bbb", "aaaa"]},
+  {"args": [["xyyy", "xyy.", ".x..", ".xx.", "...y", "...."]], "kwargs": {}, "expected": ["....", "....", ".yyy", ".yy.", "xx..", "xxxy"]},
+  {"args": [[".yyy", "x.x.", "xx..", "xx..", "....", "...."]], "kwargs": {}, "expected": ["....", "....", "....", "xyyy", "xx..", "xxx."]},
+  {"args": [["cca.", ".a..", "ccaa", "...b", "#.bb", "#bb."]], "kwargs": {}, "expected": ["....", "cca.", ".aaa", "cc.b", "#.bb", "#bb."]},
+  {"args": [[".bbb", ".bba", "#..b", "..b.", "bbb.", "...."]], "kwargs": {}, "expected": ["....", "....", "#bbb", ".bb.", "..ba", "bbbb"]},
+  {"args": [["aaba", "#aa.", "....", "..b.", "..b.", "...#"]], "kwargs": {}, "expected": ["aab.", "#aa.", "....", "....", "..ba", "..b#"]},
+  {"args": [[".y..", ".y..", "..y#", "..yy", ".xyy", "xxy."]], "kwargs": {}, "expected": ["....", "....", ".yy#", ".yyy", ".xyy", "xxy."]},
+  {"args": [["#....", "...b.", "a.bb.", ".aa..", ".a..a"]], "kwargs": {}, "expected": ["#....", "...b.", "..bb.", ".aa..", "aa..a"]},
+  {"args": [[".bb..", "..#.b", "a..b.", "#a.b.", "...aa"]], "kwargs": {}, "expected": [".bb..", "..#..", "a..b.", "#..bb", ".a.aa"]},
+  {"args": [["bcaa.", "b..c#", "..c..", "bcc..", "....."]], "kwargs": {}, "expected": [".....", "....#", "b.aa.", "bcc..", "bccc."]},
+  {"args": [[".#.#.", ".....", "..yyx", "...x.", "..xx."]], "kwargs": {}, "expected": [".#.#.", ".....", "..yy.", "...x.", "..xxx"]},
+  {"args": [["a...", ".a#b", "....", "#...", "..aa", "...a", "...a"]], "kwargs": {}, "expected": ["....", "..#.", "a...", "#..b", "..aa", "...a", ".a.a"]},
+  {"args": [["ab..", "abbb", ".a#.", ".ba.", "..#.", ".aaa", "...."]], "kwargs": {}, "expected": [".b..", ".bbb", "..#.", "..a.", ".a#.", "ab..", "aaaa"]},
+  {"args": [["....", ".a#.", "aa..", ".a..", "..a.", "..a.", ".aa."]], "kwargs": {}, "expected": ["....", "..#.", "....", ".a..", "aaa.", ".aa.", ".aa."]},
+  {"args": [[".ccc", ".b..", "..b.", "..b.", "bb..", "#...", "...b"]], "kwargs": {}, "expected": ["....", "....", ".ccc", ".b..", "bb..", "#.b.", "..bb"]},
+  {"args": [[".....", "yy..x", "...yx", "..#y.", "..y.x", "#.y.."]], "kwargs": {}, "expected": [".....", ".....", ".....", "..#.x", "yyyyx", "#.yyx"]},
+  {"args": [[".yyyy.", "y#...#", "......", ".yy..y", "..yy.y"]], "kwargs": {}, "expected": [".yyyy.", ".#...#", "......", ".yy..y", "y.yy.y"]}
+]

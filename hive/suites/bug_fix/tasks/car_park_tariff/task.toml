@@ -1,0 +1,16 @@
+id = "car_park_tariff"
+split = "search"
+difficulty = "medium"
+theme = "money_numbers"
+entry = "parking.py"
+function = "parking_charge"
+symptom = """
+The station car park is undercharging anyone who stays overnight or longer. A commuter who drove in \
+at 00:40 on Friday 6 March 2026 and left at 14:05 on Sunday 8 March was charged £15.00, a single \
+day's maximum, for the whole weekend; she should have paid £45.00, the maximum for each of the three \
+days. Overnight stays are capped at one day's maximum in the same way. Stays that begin and end on \
+the same day are charged correctly.
+
+The daily maximum must apply day by day, exactly as the tariff in the docstring of \
+`parking_charge` describes.
+"""

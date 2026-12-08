@@ -1,0 +1,34 @@
+id = "split_quoted_records"
+split = "heldout"
+difficulty = "medium"
+theme = "escapes_patterns"
+function = "split_quoted_records"
+description = """
+`split_quoted_records(text: str) -> list[list[str | None]]` splits text into records and comma-separated \
+fields, with double quotes, backslash escapes, trimmed spaces, and `None` for a field that is empty and \
+unquoted. The rules are those below, not those of the `csv` module.
+
+Read `text` left to right, one character at a time, keeping track of whether you are **inside quotes** \
+(initially not):
+
+- A backslash `\\` makes the next character a literal part of the field, whatever it is (including `"`, \
+`,`, a newline, a space or another backslash), inside or outside quotes; the backslash itself is dropped. \
+A backslash that is the last character of `text` is a literal backslash.
+- An unescaped `"` switches between inside and outside quotes. It can appear anywhere in a field, any \
+number of times; the `"` itself is dropped, and the field is marked **quoted**.
+- Inside quotes, every other character (including `,` and a newline) is a literal part of the field.
+- Outside quotes, an unescaped `,` ends the field, and an unescaped newline `\\n` ends the field and the \
+record. Any other character is part of the field.
+
+If quotes are still open when `text` ends, the field runs to the end of `text`.
+
+**Field values.** When a field ends, drop the space characters (`" "` only, not tabs) at its start and at \
+its end that were **neither** inside quotes **nor** escaped; spaces that came from inside quotes or after a \
+backslash are kept, and so are spaces in the middle. If what remains is empty and the field was not quoted, \
+its value is `None`; otherwise its value is the remaining string (so `""` gives the empty string `""`).
+
+**Records.** Each record is the list of its field values, in order; a record always has at least one \
+field, so an empty line is the record `[None]`. A newline that is the very last character of `text` (and \
+neither escaped nor inside quotes) ends the last record and does not start another one. An empty `text` \
+returns `[]`. For example, `'id, "a ,b" ,\\n7'` returns `[["id", "a ,b", None], ["7"]]`.
+"""

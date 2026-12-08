@@ -1,6 +1,6 @@
 id = "service_anniversary_awards"
 split = "search"
-difficulty = "hard"
+difficulty = "medium"
 theme = "dates_times"
 entry = "service.py"
 function = "service_length"

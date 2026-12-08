@@ -1,0 +1,15 @@
+id = "team_merch_order_quote"
+split = "search"
+difficulty = "hard"
+theme = "money_numbers"
+entry = "quote.py"
+function = "quote_order"
+symptom = """
+Quotes for bigger merchandise orders don't follow our price list. A football club ordered 50 mugs, which the \
+list prices at 9.00 each, 7.00 each from 12 mugs and 5.50 each from 36 mugs. An order that reaches a price \
+break gets that price on every unit, so the mugs should have cost 275.00, but the quote charged the first 11 \
+mugs at 9.00, the next 24 at 7.00 and only the last 15 at 5.50. Many small orders come out right, which is \
+why this went unnoticed.
+
+Every line must be priced by the price-list rules in the code's docstrings.
+"""

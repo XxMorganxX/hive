@@ -1,0 +1,738 @@
+[
+ {
+  "args": [
+   [
+    [
+     "Hotel, 3 nights",
+     "412.80",
+     "EUR"
+    ],
+    [
+     "Team dinner",
+     "1,034.5",
+     "EUR"
+    ],
+    [
+     "Taxi",
+     "23.4",
+     "EUR"
+    ]
+   ],
+   "EUR",
+   {}
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Hotel, 3 nights",
+     "412.80 EUR"
+    ],
+    [
+     "Team dinner",
+     "1,034.50 EUR"
+    ],
+    [
+     "Taxi",
+     "23.40 EUR"
+    ]
+   ],
+   "total": "1,470.70 EUR",
+   "by_currency": {
+    "EUR": "1,470.70 EUR"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Conference fee",
+     "1,250.00",
+     "USD"
+    ],
+    [
+     "Train to Leeds",
+     "86.40",
+     "GBP"
+    ],
+    [
+     "Lunch",
+     "18.20",
+     "EUR"
+    ]
+   ],
+   "EUR",
+   {
+    "USD": "0.9215",
+    "GBP": "1.1742"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Conference fee",
+     "1,151.88 EUR"
+    ],
+    [
+     "Train to Leeds",
+     "101.45 EUR"
+    ],
+    [
+     "Lunch",
+     "18.20 EUR"
+    ]
+   ],
+   "total": "1,271.53 EUR",
+   "by_currency": {
+    "EUR": "18.20 EUR",
+    "GBP": "86.40 GBP",
+    "USD": "1,250.00 USD"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Hotel in Zurich",
+     "289.50",
+     "CHF"
+    ],
+    [
+     "Parking",
+     "12.30",
+     "CHF"
+    ],
+    [
+     "Breakfast",
+     "7",
+     "USD"
+    ]
+   ],
+   "USD",
+   {
+    "CHF": "1.1342"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Hotel in Zurich",
+     "328.35 USD"
+    ],
+    [
+     "Parking",
+     "13.95 USD"
+    ],
+    [
+     "Breakfast",
+     "7.00 USD"
+    ]
+   ],
+   "total": "349.30 USD",
+   "by_currency": {
+    "CHF": "301.80 CHF",
+    "USD": "7.00 USD"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Rail pass",
+     "199.00",
+     "EUR"
+    ],
+    [
+     "Museum tickets",
+     "34.75",
+     "EUR"
+    ]
+   ],
+   "GBP",
+   {
+    "EUR": "0.8517"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Rail pass",
+     "169.49 GBP"
+    ],
+    [
+     "Museum tickets",
+     "29.60 GBP"
+    ]
+   ],
+   "total": "199.09 GBP",
+   "by_currency": {
+    "EUR": "233.75 EUR"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Client gift",
+     "64.99",
+     "USD"
+    ]
+   ],
+   "CHF",
+   {
+    "USD": "0.8811"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Client gift",
+     "57.26 CHF"
+    ]
+   ],
+   "total": "57.26 CHF",
+   "by_currency": {
+    "USD": "64.99 USD"
+   }
+  }
+ },
+ {
+  "args": [
+   [],
+   "EUR",
+   {}
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [],
+   "total": "0.00 EUR",
+   "by_currency": {}
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Ryokan, 2 nights",
+     "68,400",
+     "JPY"
+    ],
+    [
+     "Shinkansen",
+     "14,170",
+     "JPY"
+    ],
+    [
+     "Ramen",
+     "1,280",
+     "JPY"
+    ]
+   ],
+   "JPY",
+   {}
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Ryokan, 2 nights",
+     "68,400 JPY"
+    ],
+    [
+     "Shinkansen",
+     "14,170 JPY"
+    ],
+    [
+     "Ramen",
+     "1,280 JPY"
+    ]
+   ],
+   "total": "83,850 JPY",
+   "by_currency": {
+    "JPY": "83,850 JPY"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Taxi from Narita",
+     "23,800",
+     "JPY"
+    ],
+    [
+     "Hotel deposit",
+     "150.00",
+     "EUR"
+    ],
+    [
+     "Bento",
+     "1,150",
+     "JPY"
+    ]
+   ],
+   "EUR",
+   {
+    "JPY": "0.0062"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Taxi from Narita",
+     "147.56 EUR"
+    ],
+    [
+     "Hotel deposit",
+     "150.00 EUR"
+    ],
+    [
+     "Bento",
+     "7.13 EUR"
+    ]
+   ],
+   "total": "304.69 EUR",
+   "by_currency": {
+    "EUR": "150.00 EUR",
+    "JPY": "24,950 JPY"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Hotel in Kuwait City",
+     "96.250",
+     "KWD"
+    ],
+    [
+     "Airport transfer",
+     "7.5",
+     "KWD"
+    ],
+    [
+     "Visa fee",
+     "45.00",
+     "EUR"
+    ]
+   ],
+   "EUR",
+   {
+    "KWD": "2.9871"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Hotel in Kuwait City",
+     "287.51 EUR"
+    ],
+    [
+     "Airport transfer",
+     "22.40 EUR"
+    ],
+    [
+     "Visa fee",
+     "45.00 EUR"
+    ]
+   ],
+   "total": "354.91 EUR",
+   "by_currency": {
+    "EUR": "45.00 EUR",
+    "KWD": "103.750 KWD"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Seoul hotel",
+     "412,000",
+     "KRW"
+    ],
+    [
+     "KTX ticket",
+     "59,800",
+     "KRW"
+    ],
+    [
+     "Osaka dinner",
+     "8,640",
+     "JPY"
+    ],
+    [
+     "Roaming",
+     "35.00",
+     "USD"
+    ]
+   ],
+   "USD",
+   {
+    "KRW": "0.000731",
+    "JPY": "0.00671"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Seoul hotel",
+     "301.17 USD"
+    ],
+    [
+     "KTX ticket",
+     "43.71 USD"
+    ],
+    [
+     "Osaka dinner",
+     "57.97 USD"
+    ],
+    [
+     "Roaming",
+     "35.00 USD"
+    ]
+   ],
+   "total": "437.85 USD",
+   "by_currency": {
+    "JPY": "8,640 JPY",
+    "KRW": "471,800 KRW",
+    "USD": "35.00 USD"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Flight change fee",
+     "120.00",
+     "EUR"
+    ],
+    [
+     "Hotel in Hawaii",
+     "845.60",
+     "USD"
+    ]
+   ],
+   "JPY",
+   {
+    "EUR": "162.38",
+    "USD": "149.07"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Flight change fee",
+     "19,486 JPY"
+    ],
+    [
+     "Hotel in Hawaii",
+     "126,054 JPY"
+    ]
+   ],
+   "total": "145,540 JPY",
+   "by_currency": {
+    "EUR": "120.00 EUR",
+    "USD": "845.60 USD"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Frankfurt hotel",
+     "318.40",
+     "EUR"
+    ],
+    [
+     "Fair entry",
+     "95",
+     "EUR"
+    ]
+   ],
+   "KWD",
+   {
+    "EUR": "0.3348"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Frankfurt hotel",
+     "106.600 KWD"
+    ],
+    [
+     "Fair entry",
+     "31.806 KWD"
+    ]
+   ],
+   "total": "138.406 KWD",
+   "by_currency": {
+    "EUR": "413.40 EUR"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Hotel in Manama",
+     "58.500",
+     "BHD"
+    ],
+    [
+     "Laptop adapter",
+     "24.99",
+     "USD"
+    ],
+    [
+     "Dinner",
+     "12.75",
+     "BHD"
+    ]
+   ],
+   "BHD",
+   {
+    "USD": "0.376"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Hotel in Manama",
+     "58.500 BHD"
+    ],
+    [
+     "Laptop adapter",
+     "9.396 BHD"
+    ],
+    [
+     "Dinner",
+     "12.750 BHD"
+    ]
+   ],
+   "total": "80.646 BHD",
+   "by_currency": {
+    "BHD": "71.250 BHD",
+    "USD": "24.99 USD"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Hotel in London",
+     "640.00",
+     "GBP"
+    ],
+    [
+     "Paris lunch",
+     "48.50",
+     "EUR"
+    ]
+   ],
+   "ISK",
+   {
+    "GBP": "175.42",
+    "EUR": "149.8"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Hotel in London",
+     "112,269 ISK"
+    ],
+    [
+     "Paris lunch",
+     "7,265 ISK"
+    ]
+   ],
+   "total": "119,534 ISK",
+   "by_currency": {
+    "EUR": "48.50 EUR",
+    "GBP": "640.00 GBP"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Petra tour",
+     "85.000",
+     "JOD"
+    ],
+    [
+     "Amman taxi",
+     "4.250",
+     "JOD"
+    ],
+    [
+     "Reykjavik hotel",
+     "38,900",
+     "ISK"
+    ]
+   ],
+   "GBP",
+   {
+    "JOD": "1.1093",
+    "ISK": "0.00572"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Petra tour",
+     "94.29 GBP"
+    ],
+    [
+     "Amman taxi",
+     "4.71 GBP"
+    ],
+    [
+     "Reykjavik hotel",
+     "222.51 GBP"
+    ]
+   ],
+   "total": "321.51 GBP",
+   "by_currency": {
+    "ISK": "38,900 ISK",
+    "JOD": "89.250 JOD"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Manama hotel",
+     "42.125",
+     "BHD"
+    ],
+    [
+     "Souq dinner",
+     "3.5",
+     "BHD"
+    ]
+   ],
+   "EUR",
+   {
+    "BHD": "2.4444"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Manama hotel",
+     "102.97 EUR"
+    ],
+    [
+     "Souq dinner",
+     "8.56 EUR"
+    ]
+   ],
+   "total": "111.53 EUR",
+   "by_currency": {
+    "BHD": "45.625 BHD"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Seoul conference",
+     "1,850,000",
+     "KRW"
+    ],
+    [
+     "Busan hotel",
+     "286,500",
+     "KRW"
+    ]
+   ],
+   "CHF",
+   {
+    "KRW": "0.000641"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Seoul conference",
+     "1,185.85 CHF"
+    ],
+    [
+     "Busan hotel",
+     "183.65 CHF"
+    ]
+   ],
+   "total": "1,369.50 CHF",
+   "by_currency": {
+    "KRW": "2,136,500 KRW"
+   }
+  }
+ },
+ {
+  "args": [
+   [
+    [
+     "Kuwait workshop venue",
+     "312.750",
+     "KWD"
+    ],
+    [
+     "Tokyo hotel",
+     "52,300",
+     "JPY"
+    ]
+   ],
+   "JPY",
+   {
+    "KWD": "486.21"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    [
+     "Kuwait workshop venue",
+     "152,062 JPY"
+    ],
+    [
+     "Tokyo hotel",
+     "52,300 JPY"
+    ]
+   ],
+   "total": "204,362 JPY",
+   "by_currency": {
+    "JPY": "52,300 JPY",
+    "KWD": "312.750 KWD"
+   }
+  }
+ }
+]

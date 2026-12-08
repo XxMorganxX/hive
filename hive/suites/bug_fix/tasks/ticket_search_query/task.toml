@@ -1,0 +1,16 @@
+id = "ticket_search_query"
+split = "heldout"
+difficulty = "medium"
+theme = "parsing"
+entry = "search.py"
+function = "matching_ticket_ids"
+symptom = """
+Agents say the help desk search box treats OR wrongly. Searching `tag:returns damaged OR broken` should \
+find returns tickets that mention either "damaged" or "broken", the way our search help describes it, but it \
+also returns every ticket that mentions "broken", whatever its tag. Searching for a quoted phrase that \
+contains the word OR, such as "pick up OR deliver", finds nothing even when a ticket contains those exact \
+words. Searches without OR work.
+
+Queries must be read by the grammar in the search module's docstring, in which OR binds more tightly \
+than the space between terms.
+"""

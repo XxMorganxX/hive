@@ -1,0 +1,34 @@
+id = "billing_cycle_slices"
+split = "search"
+difficulty = "easy"
+theme = "dates_intervals"
+function = "billing_cycle_slices"
+description = """
+`billing_cycle_slices(anchor: str, start: str, end: str) -> list[list]` cuts a date window into the pieces \
+that fall in each monthly billing cycle of a subscription, so each piece can be prorated.
+
+All three arguments are valid Gregorian dates written `"YYYY-MM-DD"`, and `start <= end`. The window is \
+the days from `start` to `end`, both included. The window may lie before the anchor, after it, or around it.
+
+**Cycle boundaries.** The anchor defines one boundary date `B(k)` for **every integer** `k`, negative, zero \
+and positive. `B(k)` lies in the month that is `k` months after the anchor's month (`k = -1` is the month \
+before it; December is followed by January of the next year), and its day is chosen like this:
+
+- if the anchor is the **last day of its month** (for example April 30, or February 28 in a year that is \
+not a leap year), `B(k)` is the last day of its month, whatever that month's length;
+- otherwise `B(k)`'s day is the anchor's day, or the last day of the month if the month is shorter than \
+that.
+
+Every `B(k)` is computed from the anchor itself, never from another boundary. So for the anchor \
+`2031-01-30` (not a month end), `B(1)` is `2031-02-28` and `B(2)` is `2031-03-30`; for the anchor \
+`2031-06-30` (a month end), `B(1)` is `2031-07-31`, `B(-4)` is `2031-02-28` and `B(-5)` is `2031-01-31`.
+
+**Cycles.** Cycle `k` runs from `B(k)` through the day before `B(k + 1)`, both included. The cycles cover \
+every day exactly once.
+
+**Result.** For each cycle that shares at least one day with the window, earliest cycle first, return \
+`[first, last, slice_days, cycle_days]`: `first` and `last` are the first and last days of the cycle that \
+lie inside the window (as `"YYYY-MM-DD"` strings), `slice_days` is the number of days from `first` to \
+`last` inclusive, and `cycle_days` is the number of days in the whole cycle (from `B(k)` to the day before \
+`B(k + 1)`, inclusive), even when only part of it is in the window.
+"""

@@ -1,0 +1,16 @@
+id = "vcard_contact_export"
+split = "heldout"
+difficulty = "hard"
+theme = "output_encoding"
+entry = "card.py"
+function = "export_contact"
+symptom = """
+Contacts exported from our address book come out garbled when they are imported into other \
+apps. One contact lives at "Flat 3, Mill House" on Station Road in Leeds; after the round trip \
+the importer showed "Flat 3" and " Mill House" as two street lines and dropped one of them. Others \
+lose parts of their name or have their company split across fields, wherever a name, company or \
+address contains a comma, a semicolon or a backslash. Contacts made only of letters, digits, spaces \
+and full stops import correctly, and so do notes, whatever they contain.
+
+Exported cards must follow vCard 4.0 (RFC 6350) as the code's docstrings describe, for every property.
+"""
