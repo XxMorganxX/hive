@@ -21,16 +21,33 @@ Each attempt runs in a sealed container that can only reach the model, so it can
 
 ### Week 2–3: the baseline (plain Pi)
 
-| Problem set | Plain Pi's score | What it means |
-|---|---|---|
-| Write a function | 94% (all 50) | Too easy to show improvement. Being replaced with harder problems. |
-| Fix a bug | 84% (all 50) | Too easy. Being replaced with harder problems. |
-| Answer from files | 31% (30 practice problems) | In the useful range (30–70%). |
+| Problem set | First version | After rewriting | Status |
+|---|---|---|---|
+| Write a function | 94% | **about 71%** (practice split) | At the top of the useful range |
+| Fix a bug | 84% | **about 67%** | In range |
+| Answer from files | 31% | not rewritten | In range |
 
 - Each attempt costs a tenth of a cent to a third of a cent and takes about 25 seconds.
 - Scoring plain Pi on everything cost about $0.50.
 - The problem authors' own difficulty labels were far too pessimistic: the small model solved almost every problem rated "hard".
 
+**How the problem sets were made harder.**
+- We replaced 49 of 50 function problems' worth of easy material (two rounds: 33, then 16) and 32 bug problems (20, then 12).
+- Each new problem was based on evidence of what actually trips this model.
+- The biggest finding there: **the agent writes its code once and almost never runs it.** It ran its own code in 2 of 150 tries. So a problem is hard only when the natural first draft gets one rule wrong *and* that rule affects most of the hidden checks.
+- Every new problem was solved perfectly by an independent reviewer who saw only its description, so the problems are fair, not tricky.
+- Difficulty labels now come from how often plain Pi actually solves each problem.
+
+### The luck meter (noise floor)
+
+Running the *same* unchanged agent several times gives different scores, just from chance.
+- On "answer from files", five identical runs scored between 24% and 39%. So a change has to gain about 16 points before we can call it real rather than luck.
+- To make the test more sensitive, we give each problem 5 tries instead of 3.
+- A single problem's score from 3 tries is very unreliable. Some problems jumped from 33% to 100% between two identical rounds.
+
 ## Things that went wrong, and what we learned
 
 - The first real run failed because the OpenAI account had no billing. The system recorded it correctly as a "quota" error and didn't score it as a wrong answer. That's the behavior we want.
+- **A problem was missing a file in git.** An ignore rule meant for run outputs also hid one problem's data folder. Every fresh copy of the project had an unanswerable problem, and plain Pi scored 0 on it every time. The test suite missed it because the original laptop folder still had the file. Fixed, and the affected measurements were redone. Lesson: always test from a fresh copy.
+- **A time limit wasn't enforced.** A few tries that hung waiting on OpenAI ran 20–35 minutes despite a 5-minute limit. It's being fixed before the main experiments.
+- **The coach works end to end.** In a first one-round test, it proposed a sensible change and cited evidence from the records, and the change was correctly rejected because there was no room to improve.
