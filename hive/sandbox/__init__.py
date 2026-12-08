@@ -62,7 +62,8 @@ def open_backend(kind: str, gateway: ModelGateway | None, *, run_label: str | No
     """The run's execution backend, for its duration: None for the host, a DockerBackend for docker.
 
     Raises SandboxError before anything runs when Docker is unavailable or the egress image
-    is missing, and removes every container and network the run made when it ends.
+    is missing, and removes every container and network the run made when it ends. On the way
+    in it sweeps what dead runs left behind (DockerBackend.sweep_dead_runs).
     """
     if kind == HOST:
         yield None
@@ -72,6 +73,7 @@ def open_backend(kind: str, gateway: ModelGateway | None, *, run_label: str | No
     port = urlsplit(gateway.base_url).port if gateway is not None else None
     with DockerBackend(gateway_port=port, run_label=run_label) as backend:
         backend.check_available()
+        backend.sweep_dead_runs()
         backend.check_image(EGRESS_IMAGE)
         yield backend
 

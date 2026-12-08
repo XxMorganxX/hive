@@ -8,6 +8,14 @@ timeout); this module runs it and returns the same `ProcessOutcome` the host pat
 current inputs) and records their ids for run_meta.json. Every container and network it makes
 carries the label `hive.sandbox.run=<run label>`, and `close()` removes whatever is left.
 
+**Leftovers of dead runs.** A run that is SIGKILLed, or dies with Docker or the disk, never
+reaches `close()`, and its per-trial networks use up Docker's address pools until `network
+create` fails for every later run. So every resource also carries its owner (host, pid, and
+when the backend started), and `sweep_dead_runs()`, called when a run's backend opens, removes
+the resources of runs whose owner is gone from this host. Several runs share one Docker, so the
+sweep keeps anything it can't prove dead: another host's runs, a live pid, and an unreadable
+or unowned label set unless it is old and nothing in it is running (see `_sweep_reason`).
+
 **Per trial**, `open_trial(endpoint)` returns a `DockerTrial`:
 
 1. `docker network create --internal hive-<trial>`. An internal network has no route out, and
@@ -44,12 +52,16 @@ see the agent's output, the agent never sees the grader).
 from __future__ import annotations
 
 import json
+import logging
 import os
+import re
 import secrets
+import socket
 import subprocess
 import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -78,7 +90,21 @@ EGRESS_IMAGE = PYTHON_IMAGE
 
 LABEL_RUN = "hive.sandbox.run"
 LABEL_TRIAL = "hive.sandbox.trial"
+# The process that owns a run's resources, so a later run can tell a dead run's from a live one's.
+LABEL_OWNER_HOST = "hive.sandbox.owner.host"
+LABEL_OWNER_PID = "hive.sandbox.owner.pid"
+LABEL_OWNER_STARTED = "hive.sandbox.owner.started"  # the backend's start, epoch seconds
 NAME_PREFIX = "hive"
+
+# The start-of-run sweep (DockerBackend.sweep_dead_runs).
+# A resource without owner labels (made before they existed) is removed only when nothing of its
+# run is running and its run's newest resource is at least this old.
+SWEEP_UNOWNED_MIN_AGE_S = 2 * 3600.0
+# A live process with the owner's pid is the owner only if it began by the recorded start plus
+# this much (ps reports elapsed time in whole seconds); one that began later reused the pid.
+SWEEP_PID_START_SLACK_S = 5.0
+
+LOGGER = logging.getLogger("hive.sandbox")
 
 # Added to every container's timeout, so a slow container start isn't charged to the agent or
 # the solution under test.
@@ -326,6 +352,89 @@ def _new_id() -> str:
     return secrets.token_hex(6)
 
 
+def _docker_time(text: object) -> float | None:
+    """A Docker `Created` timestamp (RFC 3339, nanoseconds) as epoch seconds; None if unreadable."""
+    if not isinstance(text, str):
+        return None
+    try:
+        return datetime.fromisoformat(re.sub(r"(\.\d{6})\d+", r"\1", text).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def _process_start(pid: int) -> float | None:
+    """When process `pid` began, in epoch seconds, from `ps -o etime=`; None if ps can't say."""
+    try:
+        completed = subprocess.run(["ps", "-o", "etime=", "-p", str(pid)], capture_output=True, text=True,
+                                   stdin=subprocess.DEVNULL, timeout=DOCKER_COMMAND_TIMEOUT_S)  # fmt: skip
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    match = re.fullmatch(r"(?:(\d+)-)?(?:(\d+):)?(\d+):(\d+)", completed.stdout.strip())
+    if completed.returncode != 0 or match is None:
+        return None
+    days, hours, minutes, seconds = (int(part or 0) for part in match.groups())
+    return time.time() - (((days * 24 + hours) * 60 + minutes) * 60 + seconds)
+
+
+def owner_alive(pid: int, started: float) -> bool:
+    """Whether the process that recorded (pid, started) on this host still runs. Unsure is alive."""
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except OSError:
+        pass  # PermissionError: it exists, as another user
+    began = _process_start(pid)
+    return began is None or began <= started + SWEEP_PID_START_SLACK_S
+
+
+@dataclass(frozen=True)
+class _Leftover:
+    """A labelled container or network found by the sweep."""
+
+    kind: str  # "container" or "network"
+    id: str
+    labels: Mapping[str, str]
+    created: float | None
+    running: bool = False
+
+
+def _sweep_reason(resources: Sequence[_Leftover], *, host: str, now: float) -> str | None:
+    """Why one run's resources are a dead run's leftovers, or None to keep them.
+
+    Owned (every resource made by current code): removed only when the owner was on this host
+    and its process is gone. Another host's pid means nothing here, so its runs are kept.
+
+    Unowned (made before owner labels, or labels unreadable): there is no liveness signal, so
+    use what a live run always has. A trial's network exists only while its egress sidecar
+    runs, and a live run's containers are removed as each run ends; so a run with nothing
+    running and nothing made for SWEEP_UNOWNED_MIN_AGE_S is not making progress anywhere. The
+    age fence covers the seconds between `network create` and the sidecar starting, and a
+    stopped container that a slow `close()` hasn't removed yet.
+    """
+    for resource in resources:
+        labels = resource.labels
+        try:
+            pid, started = int(labels[LABEL_OWNER_PID]), float(labels[LABEL_OWNER_STARTED])
+            owner_host = labels[LABEL_OWNER_HOST]
+        except (KeyError, ValueError):
+            continue
+        if pid <= 0:
+            continue
+        if owner_host != host or owner_alive(pid, started):
+            return None
+        return f"its owner, pid {pid} on {host}, is gone"
+    if any(resource.running for resource in resources):
+        return None
+    created = [resource.created for resource in resources]
+    if not created or None in created:
+        return None
+    age = now - max(created)  # type: ignore[type-var]
+    if age < SWEEP_UNOWNED_MIN_AGE_S:
+        return None
+    return f"it has no owner label, nothing in it runs, and its newest resource is {age / 3600:.1f} h old"
+
+
 class DockerBackend:
     """One run's Docker backend. Use as a context manager, or call close() when done."""
 
@@ -336,6 +445,7 @@ class DockerBackend:
         self.run_label = run_label or _new_id()
         self.docker_bin = docker_bin
         self.user = container_user()
+        self.started = time.time()
         self._images: dict[str, ImageInfo] = {}
         self._server_version: str | None = None
 
@@ -368,7 +478,8 @@ class DockerBackend:
             pass
 
     def labels(self, trial: str | None = None) -> dict[str, str]:
-        labels = {LABEL_RUN: self.run_label}
+        labels = {LABEL_RUN: self.run_label, LABEL_OWNER_HOST: socket.gethostname(),
+                  LABEL_OWNER_PID: str(os.getpid()), LABEL_OWNER_STARTED: f"{self.started:.3f}"}  # fmt: skip
         if trial is not None:
             labels[LABEL_TRIAL] = trial
         return labels
@@ -379,6 +490,67 @@ class DockerBackend:
             completed = self._docker("version", "--format", "{{.Server.Version}}")
             self._server_version = completed.stdout.strip()
         return self._server_version
+
+    # --- leftovers of dead runs ---------------------------------------------------------------
+
+    def _inspect_labelled(self, kind: str) -> list[_Leftover]:
+        """Every container or network carrying a run label. A resource that vanishes between
+        the listing and the inspection is simply missing from the result."""
+        if kind == "container":
+            listed = self._docker("ps", "--all", "--quiet", "--filter", f"label={LABEL_RUN}")
+        else:
+            listed = self._docker("network", "ls", "--quiet", "--filter", f"label={LABEL_RUN}")
+        ids = listed.stdout.split()
+        if not ids:
+            return []
+        try:
+            data = json.loads(self._docker(kind, "inspect", *ids, check=False).stdout or "[]")
+        except ValueError:
+            return []
+        found: list[_Leftover] = []
+        for item in data if isinstance(data, list) else []:
+            if not isinstance(item, dict):
+                continue
+            if kind == "container":
+                labels = (item.get("Config") or {}).get("Labels") or {}
+                running = bool((item.get("State") or {}).get("Running"))
+            else:
+                labels, running = item.get("Labels") or {}, False
+            found.append(_Leftover(kind=kind, id=str(item.get("Id", "")), labels=labels,
+                                   created=_docker_time(item.get("Created")), running=running))  # fmt: skip
+        return found
+
+    def sweep_dead_runs(self) -> None:
+        """Remove the containers and networks of runs that died without closing. Never raises:
+        a failed listing or removal is logged and the run starts anyway."""
+        try:
+            resources = self._inspect_labelled("container") + self._inspect_labelled("network")
+        except SandboxError as error:
+            LOGGER.warning("sandbox: could not list leftovers of earlier runs: %s", error)
+            return
+        runs: dict[str, list[_Leftover]] = {}
+        for resource in resources:
+            run = resource.labels.get(LABEL_RUN)
+            if run and run != self.run_label:
+                runs.setdefault(run, []).append(resource)
+        host, now = socket.gethostname(), time.time()
+        for run, leftovers in sorted(runs.items()):
+            reason = _sweep_reason(leftovers, host=host, now=now)
+            if reason is None:
+                continue
+            containers = [r.id for r in leftovers if r.kind == "container"]
+            networks = [r.id for r in leftovers if r.kind == "network"]
+            LOGGER.info("sandbox: removing %d container(s) and %d network(s) left by run %s: %s",
+                        len(containers), len(networks), run, reason)  # fmt: skip
+            # Containers first: a network with a container attached can't be removed.
+            for args in [("rm", "--force", ident) for ident in containers] + [("network", "rm", ident) for ident in networks]:
+                try:
+                    completed = self._docker(*args, check=False)
+                    problem = None if completed.returncode == 0 else (completed.stderr or completed.stdout).strip()
+                except SandboxError as error:
+                    problem = str(error)
+                if problem is not None:
+                    LOGGER.warning("sandbox: could not remove %s of run %s: %s", args[-1], run, problem or "no output")
 
     # --- images -------------------------------------------------------------------------------
 
