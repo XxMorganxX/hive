@@ -43,7 +43,7 @@ concurrency = 4
 
 [loop]
 generations = 5
-promotion_margin = 0.05
+promotion_margin = 0.076  # the k = 5 noise floor's suggested margin (MDE), experience/pi-python-functions/noise-20261208-073425/noise.json
 max_usd = 8.0
 
 [overseer]
