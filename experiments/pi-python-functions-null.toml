@@ -37,7 +37,8 @@ timeout_s = 300
 name = "python_functions"
 
 [evaluation]
-trials_per_task = 3
+trials_per_task = 5
+max_model_calls_per_trial = 150  # D8 (tasks/pi-team-topologies.md): one k and one call cap for every arm of a suite
 concurrency = 4
 
 [loop]

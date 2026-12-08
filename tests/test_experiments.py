@@ -48,10 +48,17 @@ def test_the_shipped_experiments_exist():
     }
 
 
+@pytest.mark.parametrize("path", [*CLIMB_ARMS, *TEAM_ARMS], ids=lambda path: path.stem)
+def test_every_pi_arm_runs_five_trials_per_task_under_a_150_call_cap(path):
+    # D8 (tasks/pi-team-topologies.md): one k and one call cap for every arm of a suite.
+    config = load_experiment(path)
+    assert (config.trials_per_task, config.max_model_calls_per_trial) == (5, 150)
+
+
 @pytest.mark.parametrize("path", CLIMB_ARMS, ids=lambda path: path.stem)
 def test_climb_arms_use_the_planned_budget(path):
     config = load_experiment(path)
-    assert (config.generations, config.trials_per_task, config.max_usd) == (5, 3, 8.0)
+    assert (config.generations, config.trials_per_task, config.max_usd) == (5, 5, 8.0)
     assert config.scopes == ()
     assert config.execution_backend == "docker"
     assert Candidate.load(config.seed_candidate).agent == "pi"
