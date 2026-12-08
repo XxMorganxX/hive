@@ -42,6 +42,8 @@ Everything under `context/` is read-only evidence. Read what you need:
   Each trial's `trial_dir` in the report is a path relative to `context/evidence/`. Paths that
   led outside this workspace are shown as `<outside the workspace>/<file name>`.
 - `context/history.json`: earlier generations: what was tried, how it scored, and whether it was kept.
+  Each entry's `attempt_dir` is where that child's files are in this workspace, or null when they
+  are not here; such a generation is summarized in the history only, and its files cannot be cited.
 $attempts_context- `context/suite.md`, `context/metric.md`, `context/selection_rule.md`: the sections above, as files.
 $extensions_section
 ## What to do

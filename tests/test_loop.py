@@ -860,6 +860,23 @@ def test_older_generations_drop_out_of_the_brief(tmp_path):
     assert (third["candidate_id"], third["parent_id"]) == (second_row["child_id"], second_row["incumbent_before"])
 
 
+def test_history_marks_which_earlier_attempts_are_in_the_workspace(tmp_path):
+    # Generation 4 sees only generations 2 and 3's attempts; generation 1's rolled out of the window,
+    # so its history entry must say so, or the overseer cites a file that is not there.
+    summary = editing(tmp_path, generations=4, attempt_evidence_generations=2)
+    in_brief = {attempt["name"] for attempt in loop_fixtures.RecordingOverseer.attempts[3]}
+    assert in_brief and "gen-001" not in in_brief
+    context = summary.run_dir / "overseer" / "gen-004" / "workspace" / "context"
+    history = json.loads((context / "history.json").read_text())
+    assert history[0]["generation"] == 1 and history[0]["attempt_dir"] is None
+    for row in history:
+        name = f"gen-{row['generation']:03d}"
+        expected = f"context/attempts/{name}" if name in in_brief else None
+        assert row["attempt_dir"] == expected, row
+        if expected is not None:
+            assert (context.parent / expected / "diff.patch").is_file()
+
+
 def test_each_attempt_carries_the_childs_diff_against_its_parent(tmp_path):
     editing(tmp_path, generations=2)
     [attempt] = loop_fixtures.RecordingOverseer.attempts[1]

@@ -8,3 +8,5 @@
   ones in `context/evidence/`.
   An attempt's files can be cited in `RATIONALE.md` like any other evidence
   (`context/attempts/<name>/evidence/<task>/<n>/...`).
+  Only attempts listed under `context/attempts/` can be cited: older generations' attempts are
+  not copied in (their `attempt_dir` in `context/history.json` is null) and are summarized there only.

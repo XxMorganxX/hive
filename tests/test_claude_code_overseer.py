@@ -140,7 +140,9 @@ def test_context_holds_the_selection_rule(monkeypatch, fake_claude_bin, brief, t
 
 def test_context_holds_the_history_as_json(monkeypatch, fake_claude_bin, brief, tmp_path):
     _, workspace = run(monkeypatch, fake_claude_bin, brief, tmp_path, mode="noop")
-    assert json.loads((workspace / "context" / "history.json").read_text()) == HISTORY
+    assert json.loads((workspace / "context" / "history.json").read_text()) == [
+        {**row, "attempt_dir": None} for row in HISTORY
+    ]
 
 
 def test_context_holds_a_copy_of_the_incumbent_report(monkeypatch, fake_claude_bin, brief, tmp_path):
@@ -685,6 +687,15 @@ def test_prompt_describes_earlier_attempts_when_there_are_some(monkeypatch, fake
     prompt = flag_value(recorded_argv(record_path), "-p")
     assert "context/attempts/" in prompt
     assert "compare" in prompt.lower() and "parent" in prompt.lower()
+
+
+def test_prompt_says_only_attempts_in_the_workspace_can_be_cited(monkeypatch, fake_claude_bin, attempt_brief, tmp_path,
+                                                                record_path):  # fmt: skip
+    brief, _ = attempt_brief
+    run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    prompt = flag_value(recorded_argv(record_path), "-p")
+    assert "attempt_dir" in prompt
+    assert "only attempts" in prompt.lower() and "can be cited" in prompt.lower()
 
 
 def test_prompt_does_not_mention_attempts_when_there_are_none(monkeypatch, fake_claude_bin, brief, tmp_path, record_path):

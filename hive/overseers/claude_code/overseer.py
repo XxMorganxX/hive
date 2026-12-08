@@ -256,7 +256,7 @@ def build_workspace(brief: OverseerBrief, workspace: Path) -> None:
         (context / EXTENSION_GUIDE_FILE).write_text(brief.extension_guide.rstrip() + "\n")
     if remit is not None:
         (context / REMIT_FILE).write_text(remit)
-    history = [dict(row) for row in brief.history]
+    history = _history_with_attempt_dirs(brief)
     (context / "history.json").write_text(json.dumps(history, indent=2, default=str) + "\n")
 
     # Copies, not links: the copies are rewritten below, and the experience store's
@@ -298,6 +298,18 @@ def build_workspace(brief: OverseerBrief, workspace: Path) -> None:
     # repo, and names no run path. Edit rules cover only candidate/, so it stays read-only.
     if brief.reference_dir is not None:
         shutil.copytree(brief.reference_dir, context / REFERENCE_DIR)
+
+
+def _history_with_attempt_dirs(brief: OverseerBrief) -> list[dict[str, Any]]:
+    """The history rows, each with `attempt_dir`: where its child's files are in this workspace, or None.
+
+    Only the last few generations' attempts are copied in, but the history names every generation,
+    so without this the overseer cites an older attempt's files that are not here and the proposal
+    fails the citation check unscored. Additive: the rows' own keys are left as they are.
+    """
+    present = {(attempt.generation, attempt.scope): f"{CONTEXT_DIR}/{ATTEMPTS_DIR}/{attempt.name}"
+               for attempt in brief.attempts}  # fmt: skip
+    return [{**row, "attempt_dir": present.get((row.get("generation"), row.get("scope")))} for row in brief.history]
 
 
 def _copy_attempt(attempt: AttemptEvidence, attempts_root: Path, incumbent_id: str) -> Path:
