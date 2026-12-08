@@ -1361,6 +1361,28 @@ def test_a_call_still_running_at_close_marks_spend_as_a_lower_bound(candidate, t
     assert "in_flight_at_close" in trial.gateway.error_codes
 
 
+def test_a_stuck_provider_call_delays_the_trial_by_at_most_the_close_grace(candidate, tmp_path):
+    # Real runs: trials ran 20-35 min against a 300 s timeout while gateway threads sat on
+    # provider reads. The run has ended (a timeout kill ends it the same way), so the trial
+    # must be recorded after a short bounded grace, not when the provider finally answers.
+    from hive.gateway.gateway import DEFAULT_CLOSE_GRACE_S
+
+    def leave_a_stuck_call(task, workdir, trace_dir, endpoint):
+        model_call(endpoint)
+        threading.Thread(target=model_call, args=(endpoint,), kwargs={"scenario": "hang"}, daemon=True).start()
+        deadline = time.monotonic() + 5
+        while len(stuck.requests) < 2 and time.monotonic() < deadline:
+            time.sleep(0.01)
+        return completed()
+
+    with FakeOpenAIUpstream(hang_s=DEFAULT_CLOSE_GRACE_S * 3) as stuck:
+        started = time.monotonic()
+        trial = only_trial(gateway_eval(candidate, leave_a_stuck_call, tmp_path, upstream=stuck))
+        elapsed = time.monotonic() - started
+    assert elapsed < DEFAULT_CLOSE_GRACE_S + 5
+    assert "in_flight_at_close" in trial.gateway.error_codes
+
+
 def test_the_grant_is_closed_and_billed_when_run_raises(candidate, tmp_path, upstream):
     seen: list[ModelEndpoint] = []
 

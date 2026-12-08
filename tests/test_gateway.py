@@ -775,14 +775,53 @@ def test_provider_errors_pass_through_with_their_code_recorded(gateway, upstream
     assert call.status == status and call.error_code == code and call.usage == Usage()
 
 
-def test_an_upstream_timeout_becomes_a_502(upstream):
+def test_an_upstream_timeout_becomes_a_504_recorded_as_a_timeout(upstream):
     upstream.scenario = "hang"
     with make_gateway(upstream.url, upstream_timeout_s=0.5) as gw:
         key, endpoint = gw.open_trial()
         status, _, raw = send(endpoint, CHAT, chat_body())
-        assert status == 502 and refusal_code(raw) == "upstream_unreachable"
+        assert status == 504 and refusal_code(raw) == "upstream_timeout"
         call = only_call(gw.close_trial(key))
-    assert call.status == 502 and call.error_code == "upstream_unreachable" and call.usage == Usage()
+    assert call.status == 504 and call.error_code == "upstream_timeout" and call.usage == Usage()
+
+
+@pytest.mark.parametrize("path, body", [(CHAT, chat_body(stream=True)), (RESPONSES, responses_body(stream=True))])
+def test_the_upstream_timeout_bounds_the_whole_call_not_each_read(upstream, path, body):
+    # The slow stream sends an event every SLOW_DELAY_S, so no single read ever waits long enough
+    # to trip a per-read timeout; only a deadline on the whole call ends it.
+    upstream.scenario = "slow_stream"
+    deadline = SLOW_DELAY_S * 2.5
+    with make_gateway(upstream.url, upstream_timeout_s=deadline) as gw:
+        key, endpoint = gw.open_trial()
+        started = time.monotonic()
+        send(endpoint, path, body)
+        elapsed = time.monotonic() - started
+        call = only_call(gw.close_trial(key))
+    assert call.error_code == "upstream_timeout"
+    assert elapsed < deadline + 1.0
+
+
+def test_close_trial_aborts_calls_still_running_after_its_wait(upstream):
+    # By close time the trial's sandbox is gone, so nobody can receive the reply. The gateway
+    # must not keep reading from the provider (the real-run hang: threads blocked on TLS reads).
+    upstream.scenario = "hang"
+    upstream.hang_s = 30.0
+    with make_gateway(upstream.url, upstream_timeout_s=60, close_timeout_s=0.2) as gw:
+        key, endpoint = gw.open_trial()
+        thread = threading.Thread(target=lambda: send(endpoint, CHAT, chat_body()), daemon=True)
+        thread.start()
+        while not upstream.requests:
+            time.sleep(0.01)
+        call = only_call(gw.close_trial(key))
+        thread.join(timeout=3)
+        assert not thread.is_alive()
+    assert call.status == 0 and call.error_code == "in_flight_at_close"
+
+
+def test_the_default_close_wait_is_a_short_grace_not_the_upstream_timeout(upstream):
+    with make_gateway(upstream.url) as gw:
+        assert gw.close_timeout_s <= 15
+        assert gw.upstream_timeout_s <= 600
 
 
 def test_an_unreachable_upstream_becomes_a_502():

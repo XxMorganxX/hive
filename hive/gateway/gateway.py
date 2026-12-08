@@ -23,6 +23,7 @@ import http.client
 import json
 import re
 import secrets
+import socket
 import socketserver
 import threading
 import time
@@ -38,7 +39,14 @@ from hive.gateway import policy
 from hive.gateway.usage import StreamObserver, parse_body
 from hive.pricing import Prices
 
-DEFAULT_UPSTREAM_TIMEOUT_S = 600.0  # per socket read: a non-streamed reasoning call can think for minutes
+# Deadline for one whole upstream call (connect, request, every read of the reply), not per read:
+# a stream that trickles a byte now and then would otherwise hold a call open forever. 300 s is
+# the default trial timeout, and one call longer than a whole trial can't help it.
+DEFAULT_UPSTREAM_TIMEOUT_S = 300.0
+# How long close_trial waits for a trial's in-flight calls before aborting them. By then the
+# trial's sandbox is closed, so no reply can reach anyone; the wait only gives a call that is
+# about to finish the chance to be billed. Short, so a stuck provider can't stretch a trial.
+DEFAULT_CLOSE_GRACE_S = 10.0
 DEFAULT_MAX_BODY_BYTES = 32 * 1024 * 1024  # long contexts with inline images still fit
 DEFAULT_CLIENT_TIMEOUT_S = 30.0  # a trial that stops sending or reading is let go after this
 DEFAULT_MAX_IN_FLIGHT_PER_TRIAL = 8  # concurrent requests one trial may hold (subagents run in parallel)
@@ -96,6 +104,8 @@ class _InFlight:
     agent: str | None = None
     model_requested: str = ""
     streamed: bool = False
+    upstream: http.client.HTTPConnection | None = None  # set while the call talks to the provider
+    timed_out: bool = False  # the call's upstream deadline passed and its connection was aborted
     started_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     started_monotonic: float = field(default_factory=time.monotonic)
 
@@ -138,8 +148,9 @@ class ModelGateway:
         """`upstream_url` is the provider's origin (e.g. "https://api.openai.com"), optionally with a
         path prefix; the request path ("/v1/...") is appended to it, so it must not end in /v1.
 
-        `upstream_timeout_s` bounds each read from the provider. `close_timeout_s` bounds how long
-        close_trial waits for a trial's in-flight calls (default: the upstream timeout plus 5 s).
+        `upstream_timeout_s` bounds each whole call to the provider (recorded as
+        "upstream_timeout"). `close_timeout_s` bounds how long close_trial waits for a trial's
+        in-flight calls before aborting them (default DEFAULT_CLOSE_GRACE_S).
         `max_in_flight_per_trial` and `client_timeout_s` bound what one trial can hold: a trial that
         opens connections and never finishes its requests can't pin the gateway's threads.
         """
@@ -164,7 +175,7 @@ class ModelGateway:
         self.prices = prices
         self.max_calls_per_trial = max_calls_per_trial
         self.upstream_timeout_s = upstream_timeout_s
-        self.close_timeout_s = upstream_timeout_s + 5 if close_timeout_s is None else close_timeout_s
+        self.close_timeout_s = DEFAULT_CLOSE_GRACE_S if close_timeout_s is None else close_timeout_s
         self.max_body_bytes = max_body_bytes
         self.max_in_flight_per_trial = max_in_flight_per_trial
         self.client_timeout_s = client_timeout_s
@@ -233,6 +244,8 @@ class ModelGateway:
             while trial.in_flight and (remaining := deadline - time.monotonic()) > 0:
                 self._changed.wait(remaining)
             unfinished = [f.call(0, Usage(), "in_flight_at_close", finished=False) for f in trial.in_flight.values()]
+            for flight in trial.in_flight.values():
+                _abort_upstream(flight)  # its thread stops reading a reply nobody can receive
             return TrialLedger(calls=tuple(trial.calls + unfinished), violations=tuple(trial.violations),
                                limit_reached=trial.limit_reached)  # fmt: skip
 
@@ -436,26 +449,41 @@ class _GatewayHandler(BaseHTTPRequestHandler):
                             gateway._model_violation(flight.path, reported))  # fmt: skip
 
         connection = gateway._open_upstream()
+        flight.upstream = connection
+        deadline = threading.Timer(gateway.upstream_timeout_s, _time_out_upstream, args=(flight,))
+        deadline.daemon = True
+        deadline.start()
+
+        def failed(message: str, error: BaseException | None = None) -> None:
+            # The socket's own timeout and the deadline timer can fire together; either is a timeout.
+            if flight.timed_out or isinstance(error, TimeoutError):
+                record(504, None, None, "upstream_timeout")
+                self._send_json(504, _error_body("upstream_timeout", "the model provider did not answer in time"))
+            else:
+                record(502, None, None, "upstream_unreachable")
+                self._send_json(502, _error_body("upstream_unreachable", message))
+
         try:
             try:
                 connection.request("POST", gateway._upstream_prefix + self.path, body=data,
                                    headers=gateway._upstream_headers(len(data), flight.streamed))  # fmt: skip
                 response = connection.getresponse()
-            except (OSError, http.client.HTTPException):
-                record(502, None, None, "upstream_unreachable")
-                self._send_json(502, _error_body("upstream_unreachable", "the model provider could not be reached"))
+            except (OSError, http.client.HTTPException) as error:
+                failed("the model provider could not be reached", error)
                 return
             content_type = response.getheader("Content-Type") or "application/json"
             relayed = {name: response.getheader(name) for name in _RELAYED_HEADERS if response.getheader(name)}
             request_id = relayed.get("x-request-id")
             if response.status < 300 and content_type.startswith("text/event-stream"):
-                self._relay_stream(gateway, response, content_type, relayed, record)
+                self._relay_stream(gateway, flight, response, content_type, relayed, record)
                 return
             try:
                 raw = response.read()
-            except (OSError, http.client.HTTPException):
-                record(502, None, None, "upstream_unreachable")
-                self._send_json(502, _error_body("upstream_unreachable", "the model provider stopped responding"))
+            except (OSError, http.client.HTTPException) as error:
+                failed("the model provider stopped responding", error)
+                return
+            if flight.timed_out:
+                failed("the model provider did not answer in time")
                 return
             reported, tokens, error_code = parse_body(self.path, raw)
             if response.status >= 400:
@@ -466,10 +494,12 @@ class _GatewayHandler(BaseHTTPRequestHandler):
             except OSError:
                 pass  # the trial is gone; the call is already recorded
         finally:
+            deadline.cancel()
+            flight.upstream = None
             connection.close()
 
-    def _relay_stream(self, gateway: ModelGateway, response: http.client.HTTPResponse, content_type: str,
-                      relayed: dict[str, str], record: Any) -> None:  # fmt: skip
+    def _relay_stream(self, gateway: ModelGateway, flight: _InFlight, response: http.client.HTTPResponse,
+                      content_type: str, relayed: dict[str, str], record: Any) -> None:  # fmt: skip
         """Pass SSE lines through as they arrive, and read to the end even if the trial hangs up."""
         self.close_connection = True  # the stream ends when the connection does
         observer = StreamObserver(self.path)
@@ -489,8 +519,8 @@ class _GatewayHandler(BaseHTTPRequestHandler):
         while True:
             try:
                 line = response.readline()
-            except (OSError, http.client.HTTPException):
-                upstream_error = "upstream_unreachable"
+            except (OSError, http.client.HTTPException) as error:
+                upstream_error = "upstream_timeout" if isinstance(error, TimeoutError) else "upstream_unreachable"
                 break
             if not line:
                 break
@@ -501,6 +531,8 @@ class _GatewayHandler(BaseHTTPRequestHandler):
                     self.wfile.flush()
                 except OSError:
                     client_alive = False  # keep reading: the provider bills the whole response
+        if flight.timed_out:
+            upstream_error = "upstream_timeout"
         observer.finish()
         record(response.status, observer.model, observer.tokens, upstream_error or observer.error_code)
 
@@ -520,6 +552,24 @@ class _GatewayHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
         self.wfile.flush()
+
+
+def _time_out_upstream(flight: _InFlight) -> None:
+    flight.timed_out = True
+    _abort_upstream(flight)
+
+
+def _abort_upstream(flight: _InFlight) -> None:
+    """Unblock a thread reading from the provider. shutdown(), not close(): closing a socket
+    another thread is blocked on doesn't wake it on every platform, shutting it down does."""
+    connection = flight.upstream
+    sock = connection.sock if connection is not None else None
+    if sock is None:
+        return
+    try:
+        socket.socket.shutdown(sock, socket.SHUT_RDWR)  # the raw socket, under any TLS wrapper
+    except OSError:
+        pass  # already closed or never connected
 
 
 def _error_body(code: str, message: str) -> dict[str, Any]:
