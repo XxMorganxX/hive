@@ -644,3 +644,22 @@ def test_scopes_are_read_in_order(tmp_path):
 def test_invalid_scopes_are_problems(tmp_path, value):
     problems = problems_for(write_config(tmp_path, {"overseer": {"scopes": value}}))
     assert any("scopes" in problem for problem in problems)
+
+
+# --- [experiment] arm (pi-team-topologies §5, §7) ------------------------------------------------
+
+
+@pytest.mark.parametrize("arm", ["seed", "overseer", "null", "fixed:manager-worker", "fixed:peer"])
+def test_experiment_arm_is_loaded(tmp_path, arm):
+    config = load_experiment(write_config(tmp_path, {"experiment": {"arm": f'"{arm}"'}}))
+    assert config.arm == arm
+
+
+def test_experiment_arm_defaults_to_none(tmp_path):
+    assert load_experiment(write_config(tmp_path)).arm is None
+
+
+@pytest.mark.parametrize("arm", ["", "fixed:", "fixed:Bad Shape", "team", "fixed"])
+def test_experiment_arm_must_be_a_known_label(tmp_path, arm):
+    problems = problems_for(write_config(tmp_path, {"experiment": {"arm": f'"{arm}"'}}))
+    assert any("arm" in problem for problem in problems), problems

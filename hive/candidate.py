@@ -117,8 +117,13 @@ class Candidate:
         path = self.root / LINEAGE
         return json.loads(path.read_text()) if path.is_file() else None
 
-    def write_lineage(self, parents: Sequence[str], origin: str, rationale: str) -> None:
-        lineage = {"parents": list(parents), "origin": origin, "rationale": rationale}
+    def write_lineage(self, parents: Sequence[str], origin: str, rationale: str,
+                      topology: Mapping[str, Any] | None = None) -> None:  # fmt: skip
+        """`topology` is the adapter's description of the candidate's agents (describe_topology),
+        recorded as-is and only when the adapter gives one."""
+        lineage: dict[str, Any] = {"parents": list(parents), "origin": origin, "rationale": rationale}
+        if topology is not None:
+            lineage["topology"] = dict(topology)
         (self.root / LINEAGE).write_text(json.dumps(lineage, indent=2) + "\n")
 
     def copy_to(self, dest: Path) -> Candidate:

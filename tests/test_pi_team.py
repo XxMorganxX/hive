@@ -609,3 +609,68 @@ def test_the_runtime_imports_only_node_builtins():
     source = TEAM_RUNTIME.read_text(encoding="utf-8")
     specifiers = re.findall(r"""(?:from\s+|import\s*\(\s*|require\s*\(\s*)["']([^"']+)["']""", source)
     assert specifiers and all(specifier.startswith("node:") for specifier in specifiers), specifiers
+
+
+# --- the overseer's view of a team: topology record and scope paths (step 10: §5, §6, D15) -------
+
+
+def test_describe_topology_of_a_team_candidate(tmp_path):
+    candidate = write_candidate(tmp_path / "c", MANAGER_WORKER_FILES)
+    topology = PiAdapter().describe_topology(candidate)
+    assert topology["shape"] == "manager-worker"
+    assert [role["name"] for role in topology["roles"]] == ["checker", "worker"]
+    assert topology["roles"][1]["tools"] == ["read", "bash", "edit", "write"]
+    assert topology["edges"] == [
+        {"from": "main", "to": "worker", "mode": "delegate"},
+        {"from": "main", "to": "checker", "mode": "delegate"},
+    ]
+    assert topology["limits"]["max_fanout"] == 3
+    json.dumps(topology)  # recorded as JSON in lineage.json and generations.jsonl
+
+
+def test_describe_topology_of_a_single_agent_is_single(tmp_path):
+    candidate = write_candidate(tmp_path / "c", {})
+    assert PiAdapter().describe_topology(candidate) == {"shape": "single", "roles": [], "edges": [], "limits": None}
+
+
+def scope_change(tmp_path: Path, scope: str, edit) -> list[str]:
+    from hive.loop import out_of_scope_paths
+
+    parent = write_candidate(tmp_path / "parent", MANAGER_WORKER_FILES)
+    child = parent.copy_to(tmp_path / "child")
+    edit(child.root)
+    return out_of_scope_paths(scope, PiAdapter().scope_paths(), parent.root, child.root)
+
+
+def test_topology_scoped_child_editing_system_md_is_out_of_scope(tmp_path):
+    problems = scope_change(tmp_path, "topology", lambda root: (root / "SYSTEM.md").write_text("You are terse.\n"))
+    assert problems == ["SYSTEM.md (added)"]
+
+
+def test_topology_scope_may_edit_team_toml_and_add_or_remove_role_files(tmp_path):
+    def edit(root: Path) -> None:
+        (root / "team.toml").write_text(MANAGER_WORKER + "\n[limits]\nmax_fanout = 2\n")
+        (root / "agents" / "reviewer.md").write_text("You review.\n")
+        (root / "agents" / "checker.md").unlink()
+
+    assert scope_change(tmp_path, "topology", edit) == []
+
+
+def test_topology_scope_may_not_rewrite_an_existing_role_body(tmp_path):
+    problems = scope_change(tmp_path, "topology", lambda root: (root / "agents" / "worker.md").write_text("Be fast.\n"))
+    assert problems == ["agents/worker.md (modified)"]
+
+
+def test_single_agent_scope_may_edit_existing_role_bodies_but_not_the_team(tmp_path):
+    def edit(root: Path) -> None:
+        (root / "agents" / "worker.md").write_text("Be careful.\n")
+        (root / "APPEND_SYSTEM.md").write_text("Check your work.\n")
+
+    assert scope_change(tmp_path, "single_agent", edit) == []
+    problems = scope_change(tmp_path / "again", "single_agent",
+                            lambda root: (root / "agents" / "reviewer.md").write_text("You review.\n"))  # fmt: skip
+    assert problems == ["agents/reviewer.md (added)"]
+
+
+def test_runtime_files_include_the_team_runtime():
+    assert PiAdapter().runtime_files() == (TEAM_RUNTIME,)

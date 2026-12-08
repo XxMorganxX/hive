@@ -48,7 +48,7 @@ KNOWN_SECTIONS = ("experiment", "model", "agent", "suite", "evaluation", "loop",
 
 # Sections whose keys are all HIVE's own; any other key in them is a typo.
 STRICT_SECTION_KEYS: dict[str, tuple[str, ...]] = {
-    "experiment": ("name", "seed_candidate", "output_dir"),
+    "experiment": ("name", "seed_candidate", "output_dir", "arm"),
     "model": ("provider", "id", "thinking", "prices", "upstream_url"),
     "evaluation": ("trials_per_task", "concurrency", "max_model_calls_per_trial"),
     "loop": ("generations", "promotion_margin", "max_usd"),
@@ -87,6 +87,10 @@ KNOWN_PROVIDERS = tuple(sorted({OFFLINE_PROVIDER, *PROVIDER_KEY_ENV}))
 _SAFE_NAME = re.compile(r"[A-Za-z0-9._-]+")
 # A scope names a remit file and becomes part of directory names (gen-001-<scope>).
 _SAFE_SCOPE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
+# [experiment] arm: which §6.3 arm a run belongs to. "fixed:<shape>" names a pre-registered team seed
+# by its derived shape (tasks/pi-team-topologies.md D4, D14). Recorded, never interpreted (P5).
+ARM_LABELS = ("seed", "overseer", "null")
+_FIXED_ARM = re.compile(r"fixed:[a-z][a-z0-9-]*")
 
 
 class ConfigError(Exception):
@@ -130,6 +134,8 @@ class ExperimentConfig:
     scopes: tuple[str, ...] = ()
     # [execution] backend: "host" (trials are host processes, unisolated) or "docker" (hive/sandbox).
     execution_backend: str = DEFAULT_EXECUTION_BACKEND
+    # [experiment] arm: seed | overseer | null | fixed:<shape>; None when the config names none.
+    arm: str | None = None
 
     @property
     def uses_gateway(self) -> bool:
@@ -329,6 +335,10 @@ def load_experiment(path: Path | str) -> ExperimentConfig:
         )
     seed_candidate = experiment.string("seed_candidate")
     output_dir = experiment.string("output_dir", default=DEFAULT_OUTPUT_DIR)
+    arm = experiment.optional_string("arm")
+    if arm is not None and arm not in ARM_LABELS and not _FIXED_ARM.fullmatch(arm):
+        experiment.problem(f"arm must be one of {list(ARM_LABELS)} or fixed:<shape>, got {arm!r}")
+        arm = None
 
     model = sections["model"]
     provider = model.string("provider")
@@ -410,6 +420,7 @@ def load_experiment(path: Path | str) -> ExperimentConfig:
         require_citations=require_citations,
         scopes=scopes,
         execution_backend=execution_backend,
+        arm=arm,
     )
 
 

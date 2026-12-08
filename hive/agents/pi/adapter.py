@@ -153,6 +153,7 @@ from hive.agents.pi.team import (
     ROLE_NAME,
     TEAM_DEADLINE_RESERVE_S,
     TEAM_FILE,
+    TEAM_RUNTIME,
     TEAM_TOOLS,
     Team,
     TeamPlan,
@@ -760,7 +761,9 @@ PI_LIFECYCLE = (
         'registerTool({ name: "..." }) string literal missing from it. A tool named like a built-in '
         "replaces the built-in. A throw in execute() becomes an error tool result the model sees. A result "
         "with terminate: true ends the run once every result of its batch says so; HIVE then counts the run "
-        "completed with those results' text as the answer.",
+        "completed with those results' text as the answer. Extensions may not build agents: validation "
+        "rejects registering delegate, send_message or read_messages (HIVE's team tools) and any call to "
+        "createAgentSession. A team of agents is declared in team.toml and agents/<role>.md instead.",
     ),
     LifecyclePoint(
         id="compaction",
@@ -1227,6 +1230,36 @@ class PiAdapter:
 
     def extension_spec(self) -> ExtensionSpec:
         return pi_extension_spec()
+
+    def describe_topology(self, candidate: Candidate) -> dict[str, Any] | None:
+        """The team as data for lineage.json and generation rows; the loop never interprets it (P5).
+
+        A candidate without `team.toml` is `single`. None when the layout or the team has problems.
+        """
+        layout = read_layout(candidate.root)
+        if layout.problems:
+            return None
+        team = layout.team
+        if team is None:
+            return {"shape": "single", "roles": [], "edges": [], "limits": None}
+        return {
+            "shape": team.shape,
+            "roles": [{"name": role.name, "description": role.description, "tools": list(role.tools)}
+                      for role in team.roles],  # fmt: skip
+            "edges": [{"from": edge.source, "to": edge.target, "mode": edge.mode} for edge in team.edges],
+            "limits": asdict(team.limits),
+        }
+
+    def scope_paths(self) -> dict[str, tuple[str, ...]]:
+        """What each scope owns (D15). The topology scope owns `team.toml` and the set of role files:
+        adding or removing `agents/<role>.md`. Everything else, and the bodies of existing role
+        files, belongs to the other scopes. See `hive.loop.out_of_scope_paths`."""
+        return {"topology": (TEAM_FILE, f"{AGENTS_DIR}/")}
+
+    def runtime_files(self) -> tuple[Path, ...]:
+        """HIVE-owned code that runs inside a trial and is part of the measuring instrument (P13).
+        run_meta.json records each file's sha256."""
+        return (TEAM_RUNTIME,)
 
 
 @dataclass(frozen=True)

@@ -273,6 +273,16 @@ class AgentAdapter(Protocol):
     `name` is exactly the string candidates put in `agent = "..."`: the built-in short
     name for a built-in adapter, or the import path ("package.module:Class") for any
     other. The registry resolves that string, and the controller checks the two match.
+
+    Optional methods, each looked up with getattr so an adapter without one is unchanged:
+
+    - `describe_topology(candidate) -> dict | None`: the candidate's agents as JSON-safe data
+      (shape, roles, edges, limits). The loop records it in lineage.json and as `topology` in
+      each generation row, and never interprets it (P5).
+    - `scope_paths() -> Mapping[str, Sequence[str]]`: the paths each overseer scope owns. A scoped
+      child that changes anything else is `out_of_scope` (see `hive.loop.out_of_scope_paths`).
+    - `runtime_files() -> Sequence[Path]`: HIVE-owned code the adapter runs inside trials; its
+      sha256 goes into run_meta.json as part of the measuring instrument (P13).
     """
 
     name: str

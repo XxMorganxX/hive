@@ -533,7 +533,8 @@ def test_describe_valves_is_the_valves_document():
 
 def test_describe_valves_names_every_valve_and_file():
     text = PiAdapter().describe_valves()
-    for name in ("tools", "SYSTEM.md", "APPEND_SYSTEM.md", "extensions/", "skills/", "model"):
+    for name in ("tools", "SYSTEM.md", "APPEND_SYSTEM.md", "extensions/", "skills/", "model", "`team.toml`",
+                 "`agents/<role>.md`", "## Topology: who does the work"):
         assert name in text
 
 

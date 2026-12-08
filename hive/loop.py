@@ -17,8 +17,9 @@ One run, in order:
 3. Each generation: stop if the next search evaluation is not expected to fit under the
    cap; brief the overseer with *copies* of the incumbent, its evidence and the recent
    children's diffs and traces (attempts), in temporary directories outside the repository;
-   reject empty, invalid, unchanged, duplicate or unjustified (no evidence cited) proposals
-   without spending on them; skip the child's evaluation if the overseer's own spend left
+   reject empty, invalid, unchanged, out-of-scope (a scoped child changed files its scope does
+   not own, per the adapter's optional `scope_paths()`), duplicate or unjustified (no evidence
+   cited) proposals without spending on them; skip the child's evaluation if the overseer's own spend left
    too little budget; otherwise evaluate the child on search and apply
    `hive.selection.decide` (P9).
 
@@ -86,6 +87,7 @@ from __future__ import annotations
 
 import datetime
 import difflib
+import hashlib
 import json
 import logging
 import math
@@ -97,7 +99,7 @@ import socket
 import stat
 import subprocess
 import tempfile
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -159,6 +161,7 @@ STATUS_UNCHANGED = "unchanged"
 STATUS_DUPLICATE = "duplicate"
 STATUS_UNJUSTIFIED = "unjustified"  # the rationale cites no existing evidence (hive.citations)
 STATUS_OVER_BUDGET = "over_budget"  # a valid child left unevaluated because the budget would not cover it
+STATUS_OUT_OF_SCOPE = "out_of_scope"  # a scoped child changed files its scope does not own (D15)
 
 # The run id becomes a directory name, so it must not be able to climb out of the experiment dir.
 _SAFE_RUN_ID = re.compile(r"[A-Za-z0-9._-]+")
@@ -225,6 +228,8 @@ class ExperimentSummary:
     stopped_reason: str  # STOPPED_COMPLETED | STOPPED_BUDGET
     # Where trials ran: {"backend", "isolated"}, plus denied-egress counts when sandboxed.
     execution: Mapping[str, Any] | None = None
+    # [experiment] arm (seed | overseer | null | fixed:<shape>), or None when the config names none.
+    arm: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -238,6 +243,7 @@ class ExperimentSummary:
             "total_cost_usd": self.total_cost_usd,
             "stopped_reason": self.stopped_reason,
             "execution": dict(self.execution) if self.execution is not None else None,
+            "arm": self.arm,
         }
 
 
@@ -329,6 +335,9 @@ def _run(config: ExperimentConfig, run_id: str, run_dir: Path, suite: Suite, ove
         "run_id": run_id,
         "config": snapshot(config),
         "seed_id": seed.id,
+        "arm": config.arm,
+        # HIVE-owned code that runs inside trials is part of the measuring instrument (P13).
+        "agent_runtime_sha256": _runtime_hashes(adapter),
         "started_at": _utc_now().isoformat(),
         "ended_at": None,
         "stopped_reason": None,
@@ -422,6 +431,7 @@ class _Experiment:
             total_cost_usd=self.spent_usd,
             stopped_reason=stopped_reason,
             execution=self._execution_summary(),
+            arm=config.arm,
         )
         _write_json(self.run_dir / SUMMARY_FILE, summary.to_dict())
         LOGGER.info("done: %s, final %s, spent $%.4f", stopped_reason, incumbent.candidate.id, self.spent_usd)
@@ -432,7 +442,8 @@ class _Experiment:
     def _snapshot_seed(self, seed: Candidate) -> Candidate:
         copy = seed.copy_to(self.run_dir / CANDIDATES_DIR / seed.id)
         if copy.lineage() is None:
-            copy.write_lineage(parents=[], origin=SEED_ORIGIN, rationale=seed.description)
+            copy.write_lineage(parents=[], origin=SEED_ORIGIN, rationale=seed.description,
+                               topology=self._topology(copy))  # fmt: skip
         return copy
 
     def _snapshot_child(self, child: Candidate, parent: Candidate, rationale: str) -> Candidate:
@@ -441,8 +452,14 @@ class _Experiment:
             # Same id, same content: keep the first lineage, which says where it really came from.
             return Candidate.load(destination)
         copy = child.copy_to(destination)
-        copy.write_lineage(parents=[parent.id], origin=self.overseer.name, rationale=rationale)
+        copy.write_lineage(parents=[parent.id], origin=self.overseer.name, rationale=rationale,
+                           topology=self._topology(copy))  # fmt: skip
         return copy
+
+    def _topology(self, candidate: Candidate) -> dict[str, Any] | None:
+        """The adapter's description of the candidate's agents, recorded but never interpreted (P5)."""
+        describe = getattr(self.adapter, "describe_topology", None)
+        return describe(candidate) if describe is not None else None
 
     def _estimate(self, split: Split) -> float:
         """Expected cost of one evaluation on `split`, from the seed's measured cost per trial."""
@@ -607,6 +624,7 @@ class _Experiment:
             "spent_usd": None,
             "citations": [],
             "cited_task_ids": [],
+            "topology": None,  # the child's describe_topology, when the adapter gives one
         }
 
     def _unproposed(self, generation: int, scope: str | None, incumbent: _Evaluated, affordable: int,
@@ -638,7 +656,7 @@ class _Experiment:
 
         row = self._new_row(generation, scope, incumbent)
         row.update(rationale=proposal.rationale, error=proposal.error, overseer_cost_usd=overseer_cost)
-        status, child, reason = self._classify(proposal, archived_candidate, incumbent.candidate, first_by_id)
+        status, child, reason = self._classify(proposal, archived_candidate, incumbent.candidate, first_by_id, scope)
         if status == STATUS_EVALUATED and self.citations_required:
             check = check_citations(proposal.rationale, record_dir / WORKSPACE_DIR, self._task_ids_by_dirname())
             row["citations"], row["cited_task_ids"] = list(check.citations), list(check.task_ids)
@@ -648,6 +666,7 @@ class _Experiment:
         twin = None
         if child is not None:
             row["child_id"] = child.id
+            row["topology"] = self._topology(child)
         if status == STATUS_DUPLICATE and child.id in first_by_id:
             twin = first_by_id[child.id]  # scored below, once, for both
         elif status == STATUS_DUPLICATE:
@@ -800,7 +819,7 @@ class _Experiment:
 
     def _classify(
         self, proposal: Proposal, archived_candidate: Path | None, incumbent: Candidate,
-        first_by_id: Mapping[str, _Proposed],
+        first_by_id: Mapping[str, _Proposed], scope: str | None = None,
     ) -> tuple[str, Candidate | None, str]:
         """(status, loaded child or None, reason). Nothing here spends on evaluation."""
         if proposal.candidate_dir is None:
@@ -821,6 +840,14 @@ class _Experiment:
         # The null control's copies are identical by design; re-measuring them is how it measures noise.
         if self.overseer.proposes_changes and child.id == incumbent.id:
             return STATUS_UNCHANGED, child, "candidate is identical to the incumbent; not evaluated"
+        # A scoped proposal may change only what its scope owns, so a gain is credited to that scope (D15).
+        scope_paths = getattr(self.adapter, "scope_paths", None)
+        if scope is not None and scope_paths is not None:
+            outside = out_of_scope_paths(scope, scope_paths(), incumbent.root, child.root)
+            if outside:
+                return STATUS_OUT_OF_SCOPE, child, (
+                    f"the {scope} proposal changed files outside its scope: {', '.join(outside)}; not evaluated"
+                )
         # Within one generation, identical children are scored once, the null control's included (§2).
         if child.id in first_by_id:
             return STATUS_DUPLICATE, child, (
@@ -947,6 +974,56 @@ def _check_search_evidence(eval_dir: Path, run_dir: Path) -> None:
             f"refusing to brief evidence from {eval_dir} (split {split!r}): brief evidence must be a search "
             f"evaluation under {evals_root}, never held-out (P7)"
         )
+
+
+def changed_content_files(parent: Path, child: Path) -> dict[str, str]:
+    """Each content file that differs between two candidate directories: "added", "removed" or "modified"."""
+    parent_files = {relative.as_posix() for relative in content_files(parent)}
+    child_files = {relative.as_posix() for relative in content_files(child)}
+    changes: dict[str, str] = {}
+    for relative in sorted(parent_files | child_files):
+        if relative not in parent_files:
+            changes[relative] = "added"
+        elif relative not in child_files:
+            changes[relative] = "removed"
+        elif (parent / relative).read_bytes() != (child / relative).read_bytes():
+            changes[relative] = "modified"
+    return changes
+
+
+def out_of_scope_paths(scope: str, scope_paths: Mapping[str, Sequence[str]], parent: Path, child: Path) -> list[str]:
+    """The child's changes its scope does not own, as "<path> (<added|removed|modified>)" (D15).
+
+    `scope_paths` is the adapter's `scope_paths()`: each named scope's paths. A file path is owned
+    whole. A directory path ("agents/") owns the set of files in it: adding or removing one, but
+    not editing an existing file's body, which stays with the scopes that name no paths. A scope
+    the adapter does not name owns everything no named scope owns.
+    """
+
+    def owner(path: str, kind: str) -> str | None:
+        for name, paths in scope_paths.items():
+            for owned in paths:
+                if owned.endswith("/"):
+                    if path.startswith(owned) and kind != "modified":
+                        return name
+                elif path == owned:
+                    return name
+        return None
+
+    expected = scope if scope in scope_paths else None
+    return [f"{path} ({kind})" for path, kind in changed_content_files(parent, child).items()
+            if owner(path, kind) != expected]  # fmt: skip
+
+
+def _runtime_hashes(adapter: AgentAdapter) -> dict[str, str]:
+    """sha256 of each HIVE-owned file the adapter runs inside trials, keyed by repo-relative path."""
+    runtime_files = getattr(adapter, "runtime_files", None)
+    hashes: dict[str, str] = {}
+    for path in runtime_files() if runtime_files is not None else ():
+        resolved = Path(path).resolve()
+        key = resolved.relative_to(_REPO_ROOT).as_posix() if resolved.is_relative_to(_REPO_ROOT) else str(resolved)
+        hashes[key] = hashlib.sha256(resolved.read_bytes()).hexdigest()
+    return hashes
 
 
 def _candidate_diff(parent: Path, child: Path) -> str:

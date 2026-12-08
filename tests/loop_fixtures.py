@@ -510,3 +510,42 @@ class _GatewayAgent:
         (trace_dir / "endpoint.json").write_text(json.dumps({"base_url": endpoint.base_url, "status": status}))
         result = self.inner.run(task, workdir, trace_dir, endpoint=endpoint)
         return dataclasses.replace(result, usage=Usage(cost_usd=0.0))  # the ledger, not this, is billed
+
+
+# --- team runs: topology, scopes, runtime files and team traces (pi-team-topologies step 10) ---
+
+
+class TeamScriptedAdapter(ScriptedAdapter):
+    """The scripted agent, describing a fixed topology and claiming `responses.toml` for the
+    topology scope, as a team adapter would claim `team.toml`. Every trial leaves team traces."""
+
+    name = "loop_fixtures:TeamScriptedAdapter"
+    topology = {"shape": "manager-worker", "roles": [{"name": "worker"}], "edges": [], "limits": {"max_fanout": 3}}
+
+    def describe_topology(self, candidate: Candidate) -> dict[str, Any]:
+        return dict(self.topology)
+
+    def scope_paths(self) -> dict[str, tuple[str, ...]]:
+        return {"topology": ("responses.toml",)}
+
+    def runtime_files(self) -> tuple[Path, ...]:
+        from hive.agents.pi.team import TEAM_RUNTIME
+
+        return (TEAM_RUNTIME,)
+
+    def build(self, candidate: Candidate, model: Any, settings: Mapping[str, Any]) -> _TeamTraceAgent:
+        return _TeamTraceAgent(super().build(candidate, model, settings))
+
+
+class _TeamTraceAgent:
+    def __init__(self, inner: Any) -> None:
+        self.inner = inner
+
+    def run(self, task: Task, workdir: Path, trace_dir: Path) -> AgentResult:
+        result = self.inner.run(task, workdir, trace_dir)
+        (trace_dir / "team").mkdir(parents=True, exist_ok=True)
+        (trace_dir / "team" / "log-main.jsonl").write_text('{"event": "spawn", "id": "worker-0"}\n')
+        (trace_dir / "team_summary.json").write_text('{"shape": "manager-worker"}\n')
+        (trace_dir / "children" / "worker-0").mkdir(parents=True, exist_ok=True)
+        (trace_dir / "children" / "worker-0" / "events.jsonl").write_text("{}\n")
+        return result

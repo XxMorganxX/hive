@@ -387,7 +387,7 @@ def test_generation_rows_have_every_field_and_are_appended_in_order(tmp_path):
     expected_fields = {
         "generation", "scope", "overseer", "status", "child_id", "child_selection_score", "child_measured_mean",
         "incumbent_before", "incumbent_score_before", "promoted", "reason", "rationale", "error",
-        "overseer_cost_usd", "eval_cost_usd", "spent_usd", "citations", "cited_task_ids",
+        "overseer_cost_usd", "eval_cost_usd", "spent_usd", "citations", "cited_task_ids", "topology",
     }  # fmt: skip
     for number, row in enumerate(written, start=1):
         assert set(row) == expected_fields
@@ -1214,3 +1214,79 @@ def test_a_scope_the_overseer_has_no_remit_for_is_refused_before_any_spend(tmp_p
     with pytest.raises(LoopError, match="no-such-scope"):
         run(tmp_path, overseer_kind=fixture("RecordingOverseer"), scopes=("topology", "no-such-scope"))
     assert not (tmp_path / "out").exists()
+
+
+# --- team runs: topology, arms, runtime files, scope enforcement (pi-team-topologies step 10) ---
+
+
+def test_describe_topology_written_to_lineage_and_row(tmp_path):
+    seed_with_agent(tmp_path, fixture("TeamScriptedAdapter"))
+    summary = run(tmp_path, overseer_kind=fixture("ImprovingOverseer"))
+    topology = loop_fixtures.TeamScriptedAdapter.topology
+    seed = Candidate.load(summary.run_dir / "candidates" / summary.seed_id)
+    child = Candidate.load(summary.run_dir / "candidates" / summary.final_id)
+    assert seed.lineage()["topology"] == topology
+    assert child.lineage()["topology"] == topology
+    assert child.lineage()["origin"] == "improving"
+    [row] = rows(summary)
+    assert row["topology"] == topology
+
+
+def test_rows_have_no_topology_for_an_adapter_that_describes_none(tmp_path):
+    summary = run(tmp_path, overseer_kind=fixture("ImprovingOverseer"))
+    [row] = rows(summary)
+    assert row["topology"] is None
+    assert "topology" not in Candidate.load(summary.run_dir / "candidates" / summary.final_id).lineage()
+
+
+def test_arm_recorded_in_run_meta_and_summary(tmp_path):
+    summary = run(tmp_path, arm="fixed:manager-worker")
+    meta = json.loads((summary.run_dir / "run_meta.json").read_text())
+    assert meta["arm"] == "fixed:manager-worker"
+    assert meta["config"]["arm"] == "fixed:manager-worker"
+    assert json.loads((summary.run_dir / "summary.json").read_text())["arm"] == "fixed:manager-worker"
+    assert summary.arm == "fixed:manager-worker"
+
+
+def test_arm_is_null_when_the_config_names_none(tmp_path):
+    summary = run(tmp_path)
+    assert json.loads((summary.run_dir / "run_meta.json").read_text())["arm"] is None
+    assert json.loads((summary.run_dir / "summary.json").read_text())["arm"] is None
+
+
+def test_run_meta_records_team_runtime_hash(tmp_path):
+    import hashlib
+
+    from hive.agents.pi.team import TEAM_RUNTIME
+
+    seed_with_agent(tmp_path, fixture("TeamScriptedAdapter"))
+    summary = run(tmp_path)
+    meta = json.loads((summary.run_dir / "run_meta.json").read_text())
+    expected = hashlib.sha256(TEAM_RUNTIME.read_bytes()).hexdigest()
+    assert meta["agent_runtime_sha256"] == {"hive/agents/pi/team/hive-team.ts": expected}
+
+
+def test_run_meta_has_no_runtime_hashes_for_an_adapter_without_runtime_files(tmp_path):
+    summary = run(tmp_path)
+    assert json.loads((summary.run_dir / "run_meta.json").read_text())["agent_runtime_sha256"] == {}
+
+
+def test_a_scoped_child_editing_outside_its_scope_is_out_of_scope_and_not_evaluated(tmp_path):
+    seed_with_agent(tmp_path, fixture("TeamScriptedAdapter"))
+    # Both proposals edit responses.toml, which this adapter gives to the topology scope alone.
+    summary = scoped(tmp_path, {"topology": "improve", "single_agent": "improve_second"})
+    topology, single_agent = summary.generations
+    assert topology["status"] == "evaluated"
+    assert single_agent["status"] == "out_of_scope"
+    assert "responses.toml (modified)" in single_agent["reason"]
+    assert single_agent["child_id"] is not None
+    assert not (summary.run_dir / "evals" / "gen-001-single_agent").exists()
+
+
+def test_attempt_evidence_carries_team_traces(tmp_path):
+    seed_with_agent(tmp_path, fixture("TeamScriptedAdapter"))
+    editing(tmp_path, generations=2)
+    [attempt] = loop_fixtures.RecordingOverseer.attempts[1]
+    files = attempt["evidence_files"]
+    for suffix in ("trace/team/log-main.jsonl", "trace/team_summary.json", "trace/children/worker-0/events.jsonl"):
+        assert any(path.endswith(suffix) for path in files), suffix

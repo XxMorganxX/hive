@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from hive.agents.pi import PiAdapter
-from hive.agents.pi.surface import PI_SURFACE, SETTINGS_FILE_KEYS
+from hive.agents.pi.surface import PI_SURFACE, SETTINGS_FILE_KEYS, TEAM_SURFACE_NAMES
 from hive.agents.pi.vendor_reference import REFERENCE_DIR, installed_pi_root
 from hive.candidate import Candidate
 
@@ -112,7 +112,7 @@ def test_every_classified_setting_exists_in_pi():
     flags_events_methods_env = {
         entry.name
         for entry in PI_SURFACE.entries
-        if entry.name.startswith(("-", "pi.", "PI_"))
+        if entry.name.startswith(("-", "pi.", "PI_")) or entry.name in TEAM_SURFACE_NAMES
     }
     classified_settings = {entry.name for entry in PI_SURFACE.entries} - flags_events_methods_env
     assert classified_settings - keys == set()
@@ -163,3 +163,36 @@ def test_valves_doc_names_every_exposed_setting():
     valves = PiAdapter().describe_valves()
     for key in SETTINGS_FILE_KEYS:
         assert f"`{key}`" in valves, key
+
+
+# --- the team surface (tasks/pi-team-topologies.md §6) ------------------------------------------
+
+
+def test_valves_md_lists_topology_first():
+    valves = PiAdapter().describe_valves()
+    headings = re.findall(r"^## (.+)$", valves, flags=re.MULTILINE)
+    assert headings[0] == "Topology: who does the work"
+    topology = valves.split("## Topology: who does the work", 1)[1].split("\n## ", 1)[0]
+    for text in ("`team.toml`", "`agents/<role>.md`", "`delegate`", "`send_message`", "`read_messages`",
+                 "`max_depth`", "`max_fanout`", "`max_concurrent`", "`max_agents_total`", "`max_turns_per_child`",
+                 "`child_timeout_s`", "`max_result_chars`", "`read_wait_max_s`", "manager-worker", "hierarchical",
+                 "self-decomposing", "`team_violation`", "`model_mismatch`", "`load_failed`", "harnesses/pi-team-"):
+        assert text in topology, text
+
+
+def test_surface_locks_rendered():
+    team_locks = {entry.name for entry in PI_SURFACE.entries if entry.name in TEAM_SURFACE_NAMES}
+    assert team_locks == set(TEAM_SURFACE_NAMES)
+    assert all(entry.status == "lock" for entry in PI_SURFACE.entries if entry.name in TEAM_SURFACE_NAMES)
+    rendered = PI_SURFACE.render_locks()
+    for name in TEAM_SURFACE_NAMES:
+        assert f"- `{name}`:" in rendered, name
+    assert rendered in PiAdapter().describe_valves()
+
+
+def test_extension_guide_says_extensions_may_not_build_agents():
+    from hive.agents.pi.adapter import pi_extension_spec
+    from hive.extensions import render_extension_guide
+
+    guide = render_extension_guide(pi_extension_spec())
+    assert "createAgentSession" in guide and "team.toml" in guide

@@ -6,3 +6,8 @@ step it skipped, or a format it got wrong.
 Make your one change in that area, using the valves in `context/valves.md`. Leave the
 topology (which agents exist and how they delegate) as it is: another proposal this
 generation covers it.
+
+**For a Pi candidate with a team**, you may rewrite the body of an existing `agents/<role>.md`
+(that helper's prompt). Leave `team.toml` alone, and don't add or remove role files: those
+belong to the topology proposal, and a change to them is rejected as `out_of_scope` and never
+scored.
