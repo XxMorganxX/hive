@@ -81,6 +81,33 @@ Every change to the controller, loop, graders, sandbox, gateway or recorded data
 - 2026-12-08: **Refined team arm (Morgan: yes).** `harnesses/pi-team-manager-worker-strict` is the pre-registered manager-worker team with `bash` taken from the manager, and nothing else changed (pinned by two tests in `tests/test_experiments.py`; 1efbb4f). Its arm is `fixed:manager-worker-strict` on bug_fix. Smoke on the same 8 validation tasks, k = 1: **0.91** (the pre-registered team scored 0.27); it delegated in 8 of 8 trials, with a coordination-token share of 6–17% and 0 SyntaxErrors (`experience/_smoke/pi-bug-fix-team-manager-worker-strict/eval-20261208-061134`). One trial per task, so a hint only; the scored arm runs at k = 5 in phase A.
 - 2026-12-08: **Budget plan (Morgan): no separate noise run per team arm.** Each team arm's spread comes from its own 5 trials per task and the seed's noise record. The queue (`phase-a.sh` in the scratchpad) runs the k = 5 noise for the three suites, then a seed eval on bug_fix search as a latency reference, then the five bug_fix team arms one at a time, so host load is equal across arms for the latency comparison. Each step stops if the summed trial spend would pass $19 or free disk drops under 15 GB. Phase B (the climbs) starts after the margins are set from the noise records.
 
+- 2026-12-08: **k = 5 noise floors and margins (0846dae).** Seed on search, 5 runs × 150 trials each:
+
+  | Suite | Mean | sd | MDE, set as margin | Flipping tasks |
+  |---|---|---|---|---|
+  | workspace_questions | 0.320 | 0.026 | 0.073 | 24/30 |
+  | python_functions | 0.724 | 0.027 | 0.076 | 26/30 |
+  | bug_fix | 0.676 | 0.034 | 0.095 | 29/30 |
+
+  Records: `experience/pi-workspace-questions/noise-20261208-061352`, `pi-python-functions/noise-20261208-073425`, `pi-bug-fix/noise-20261208-073313`. Every arm of a suite carries the same margin. k = 5 cut the workspace_questions margin from 0.158 (k = 3) to 0.073.
+  - The bug_fix noise needed a re-run: its first attempt failed `docker network create` with "all predefined address pools have been fully subnetted". Four dead runs had left 16 networks and 39 containers behind. I removed them, keeping every live run's resources. The fix, 4c1c3c9 (subagent, test-first; my re-run gave 2623 passed, 0 failed), labels each resource with its owner process and sweeps dead runs' leftovers when a Docker backend opens.
+- 2026-12-08: **Team arms on bug_fix, k = 5, search (150 trials each), run one at a time** after a fresh seed eval (`_teamphase`), so host load is equal across arms:
+
+  | Arm | Search | Held-out | $/trial | Wall s, median/p90 | Calls, median | Trials that delegated | Coordination share | SyntaxError |
+  |---|---|---|---|---|---|---|---|---|
+  | seed (single agent) | 0.704 | (the climb measures it) | 0.0014 | 25/41 | 7 | – | – | 3 |
+  | manager-worker | 0.625 | 0.681 | 0.0024 | 41/65 | 14 | 99/150 | 0.08 | 6 |
+  | manager-worker-strict (refined) | 0.685 | 0.785 | 0.0024 | 41/69 | 14 | 145/150 | 0.11 | 7 |
+  | hierarchical | 0.514 | 0.491 | 0.0024 | 39/84 | 11 | 92/150 | 0.11 | 4 |
+  | peer | 0.625 | 0.679 | 0.0048 | 39/100 | 28 | 150/150 | 0.18 | 22 |
+  | self-decomposing | 0.727 | 0.784 | 0.0014 | 25/41 | 7 | **0/150** | 0 | 4 |
+
+  0 `team_violation` trials. 1 errored trial (peer: Node ran out of memory, exit 134). Run dirs: `experience/pi-bug-fix-team-*/20261208-*`. Wall clock is the controller's.
+  - **No team beats the single agent.** Each is within the noise margin (0.095) or below it. Hierarchical is clearly worse (−0.19). Teams cost 1.7–3.4× per trial and take about 1.6× longer at the median. Peer is the worst on cost, tail latency and broken files (22 SyntaxErrors).
+  - **Given the choice, the model never splits work.** The self-decomposing team has optional delegation and used it 0 times in 150 trials, so it behaved exactly like the single agent: same cost, latency and calls, and a score within noise.
+  - **Correction to the smoke finding.** At scale the pre-registered manager worked alone in 51 of 150 trials and scored 0.447 there, against 0.716 when it delegated. So the bash bypass is real and costly, but the loss comes mostly from weak solo work. SyntaxErrors were only 3 of the 51 solo trials; the 3-of-8 rate in the smoke was a small sample. Removing bash raised delegation from 99 to 145 of 150 and the score by +0.06 on search and +0.10 on held-out. Both are near the margin, so it is suggestive, not proven. Delegated trials score about the seed's level (0.70–0.72). Delegation itself adds nothing here.
+- 2026-12-08: **Climbs (Morgan: workspace_questions and bug_fix only, to stay under $20).** The python_functions climb is dropped for budget. The overseer and null arms of a suite run side by side, workspace_questions first (`phase-b.sh`); the guard stops before passing $20. The run worktree is at 0846dae.
+
 ## Data contract additions (for the console), 2026-12-08
 
 All additions; every key listed under "Data contract with the console session" is unchanged. Paths are relative to the run dir `experience/<experiment>/<run-id>/`.
@@ -135,7 +162,8 @@ All additions; every key listed under "Data contract with the console session" i
 | 2026-12-08 | team smoke, manager-worker, bug_fix validation × 1 | $0.021 |
 | 2026-12-08 | noise relaunch that died on the full disk | ~$1.25 |
 | 2026-12-08 | strict team smoke, bug_fix validation × 1 | $0.017 |
-| | **Running total** (sum of every `outcome.json` under `experience/`, 2026-12-08 06:15) | **$5.13 of $20** |
+| 2026-12-08 | k = 5 noise (three suites, one bug_fix retry), seed latency reference, five bug_fix team arms | $6.83 |
+| | **Running total** (sum of every `outcome.json` under `experience/`, before the climbs) | **$11.96 of $20** |
 
 ## Current state and next steps (resume here)
 
