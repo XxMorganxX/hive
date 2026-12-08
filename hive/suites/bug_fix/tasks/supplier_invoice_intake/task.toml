@@ -1,6 +1,6 @@
 id = "supplier_invoice_intake"
 split = "heldout"
-difficulty = "hard"
+difficulty = "medium"
 theme = "shared_state"
 entry = "intake.py"
 function = "check_period"

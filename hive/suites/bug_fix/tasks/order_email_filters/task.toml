@@ -1,6 +1,6 @@
 id = "order_email_filters"
-split = "search"
-difficulty = "hard"
+split = "validation"
+difficulty = "medium"
 theme = "output_encoding"
 entry = "render.py"
 function = "render"

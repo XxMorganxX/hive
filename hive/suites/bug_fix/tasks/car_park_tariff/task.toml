@@ -1,6 +1,6 @@
 id = "car_park_tariff"
 split = "search"
-difficulty = "hard"
+difficulty = "medium"
 theme = "money_numbers"
 entry = "parking.py"
 function = "parking_charge"

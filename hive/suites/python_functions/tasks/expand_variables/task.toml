@@ -1,6 +1,6 @@
 id = "expand_variables"
-split = "search"
-difficulty = "hard"
+split = "validation"
+difficulty = "medium"
 theme = "escapes_patterns"
 function = "expand_variables"
 description = """

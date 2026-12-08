@@ -1,0 +1,49 @@
+id = "first_fit_heap_allocator"
+split = "search"
+difficulty = "medium"
+theme = "rule_simulation"
+function = "first_fit_heap_allocator"
+description = """
+`first_fit_heap_allocator(heap_size: int, operations: list[str]) -> dict` simulates a simple memory \
+allocator that hands out blocks of a heap, and reports where each block went and what is left free.
+
+**Heap.** The heap is the byte addresses `0` to `heap_size - 1`; `heap_size` is a positive multiple of 8. At \
+any moment each byte is either part of exactly one live block or free. The free space is kept as **free \
+blocks**: maximal runs of consecutive free bytes, written `[start, size]`. Two free blocks never touch: \
+whenever bytes become free next to a free block, they join it into one larger free block (on both sides). At \
+the start the whole heap is one free block `[0, heap_size]`.
+
+**Sizes.** Every requested size `N` (an integer, 1 or more) is first rounded **up** to a multiple of 8: a \
+request for 1 to 8 bytes takes 8 bytes, 9 to 16 takes 16, and so on. Below, "size" always means the rounded \
+size.
+
+**Operations.** Each operation is a string of words separated by single spaces. `NAME` is a block name (a \
+string without spaces). They run in list order:
+
+- `alloc NAME N`: `NAME` is never a live block when this runs. Find the free block with the **lowest start** \
+whose size is at least the rounded size (first fit). The new block takes the beginning of that free block, \
+and the rest of it (if any) stays free. The result is the new block's start address. If no free block is \
+large enough, nothing changes and the result is `-1` (and `NAME` is still not live).
+- `free NAME`: if `NAME` is a live block, its bytes become free and it stops being live. If it is not live \
+(never allocated, its allocation failed, or already freed), nothing happens. A `free` has no result.
+- `realloc NAME N`: if `NAME` is not live, this behaves exactly like `alloc NAME N`. Otherwise let `old` be \
+the block's size and `new` the rounded size of `N`, and use the first of these that applies:
+  1. `new <= old`: the block shrinks **in place**: it keeps its start, and its last `old - new` bytes (if \
+any) become free. The result is its start.
+  2. the free block that begins right after the block's end has size at least `new - old`: the block grows \
+**in place** into it; it keeps its start, and the rest of that free block stays free. The result is its \
+start.
+  3. otherwise the block moves: first free its bytes (joining neighbouring free blocks), then place it as \
+`alloc NAME N` would, by first fit over the free blocks as they are now (this can even pick a start at or \
+below the old one). The result is the new start. If no free block is large enough, the realloc fails: \
+everything stays exactly as it was before the realloc (the block keeps its old start and size and stays \
+live) and the result is `-1`.
+
+**Result.** Return a dict with two keys: `"results"`, the list of results of the `alloc` and `realloc` \
+operations in order (one integer each; `free` adds nothing), and `"free"`, the final free blocks as \
+`[start, size]` lists sorted by start (`[]` when the heap is full).
+
+For example, with `heap_size` 64, `["alloc p 10", "alloc q 3", "free p", "realloc q 20"]` returns \
+`{"results": [0, 16, 16], "free": [[0, 16], [40, 24]]}`: `p` takes 16 bytes at 0, `q` takes 8 at 16, freeing \
+`p` leaves `[0, 16]` and `[24, 40]`, and `q` grows in place to 24 bytes.
+"""

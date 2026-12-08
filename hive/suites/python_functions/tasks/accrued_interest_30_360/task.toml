@@ -1,0 +1,31 @@
+id = "accrued_interest_30_360"
+split = "search"
+difficulty = "easy"
+theme = "numbers_money"
+function = "accrued_interest_30_360"
+description = """
+`accrued_interest_30_360(principal_cents: int, rate_bp: int, start: str, end: str) -> list[int]` \
+computes the simple interest a bond accrues between two dates under the **30/360 US** day count convention, \
+and returns `[days, interest_cents]`.
+
+`start` and `end` are valid Gregorian dates written `YYYY-MM-DD`, with `start <= end`. `principal_cents` \
+(at least 0) is the principal in cents and `rate_bp` (at least 0) the annual rate in basis points \
+(1 basis point = 0.01%, so 525 means 5.25% a year). Leap years follow the Gregorian rule (divisible by 4, \
+except centuries not divisible by 400).
+
+**Days.** Let `Y1, M1, D1` be the parts of `start` and `Y2, M2, D2` those of `end`. Decide first, from the \
+**original** dates, whether each date is the last day of February (the 28th, or the 29th in a leap year). \
+Then apply these adjustments, in this order, each one seeing the results of the ones before it:
+
+1. If `start` and `end` are both the last day of February, set `D2 = 30`.
+2. If `start` is the last day of February, set `D1 = 30`.
+3. If `D2 == 31` and `D1 >= 30`, set `D2 = 30`.
+4. If `D1 == 31`, set `D1 = 30`.
+
+Then `days = 360 * (Y2 - Y1) + 30 * (M2 - M1) + (D2 - D1)`. Note that the 28th of February in a leap year is \
+not the last day of February, and that `end` on the last day of February is only adjusted by rule 1.
+
+**Interest.** The exact interest in cents is `principal_cents * rate_bp * days / (10000 * 360)`. Round it \
+to a whole number of cents, with an exact half (x.5 cents) always rounded **up**. Compute it exactly: \
+binary floating point and Python's `round` (which rounds halves to even) both give wrong answers here.
+"""

@@ -1,6 +1,6 @@
 id = "marathon_start_waves"
 split = "search"
-difficulty = "hard"
+difficulty = "medium"
 theme = "ordering_boundaries"
 entry = "waves.py"
 function = "plan_waves"

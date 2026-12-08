@@ -1,0 +1,614 @@
+[
+ {
+  "args": [
+   [
+    {
+     "copies": 1200,
+     "list_price": "14.99"
+    },
+    {
+     "copies": 800,
+     "list_price": "14.99"
+    }
+   ],
+   "1000.00"
+  ],
+  "expected": [
+   {
+    "earned": "1798.80",
+    "payable": "798.80"
+   },
+   {
+    "earned": "1199.20",
+    "payable": "1199.20"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 300,
+     "list_price": "9.99"
+    }
+   ],
+   "500.00"
+  ],
+  "expected": [
+   {
+    "earned": "299.70",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 4900,
+     "list_price": "12.00"
+    },
+    {
+     "copies": -150,
+     "list_price": "12.00"
+    },
+    {
+     "copies": 900,
+     "list_price": "12.00"
+    }
+   ],
+   "2000.00"
+  ],
+  "expected": [
+   {
+    "earned": "5880.00",
+    "payable": "3880.00"
+   },
+   {
+    "earned": "-180.00",
+    "payable": "0.00"
+   },
+   {
+    "earned": "1275.00",
+    "payable": "1095.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 2800,
+     "list_price": "20.00"
+    },
+    {
+     "copies": 3500,
+     "list_price": "20.00"
+    }
+   ],
+   "5000.00"
+  ],
+  "expected": [
+   {
+    "earned": "5600.00",
+    "payable": "600.00"
+   },
+   {
+    "earned": "7650.00",
+    "payable": "7650.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 4800,
+     "list_price": "15.99"
+    },
+    {
+     "copies": 600,
+     "list_price": "15.99"
+    },
+    {
+     "copies": -500,
+     "list_price": "15.99"
+    }
+   ],
+   "6000.00"
+  ],
+  "expected": [
+   {
+    "earned": "7675.20",
+    "payable": "1675.20"
+   },
+   {
+    "earned": "1119.30",
+    "payable": "1119.30"
+   },
+   {
+    "earned": "-959.40",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 6000,
+     "list_price": "18.00"
+    },
+    {
+     "copies": -1200,
+     "list_price": "18.00"
+    }
+   ],
+   "10000.00"
+  ],
+  "expected": [
+   {
+    "earned": "11250.00",
+    "payable": "1250.00"
+   },
+   {
+    "earned": "-2610.00",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 5200,
+     "list_price": "10.00"
+    },
+    {
+     "copies": -400,
+     "list_price": "10.00"
+    },
+    {
+     "copies": 400,
+     "list_price": "10.00"
+    }
+   ],
+   "4000.00"
+  ],
+  "expected": [
+   {
+    "earned": "5250.00",
+    "payable": "1250.00"
+   },
+   {
+    "earned": "-450.00",
+    "payable": "0.00"
+   },
+   {
+    "earned": "450.00",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 4950,
+     "list_price": "22.00"
+    },
+    {
+     "copies": -200,
+     "list_price": "22.00"
+    },
+    {
+     "copies": 800,
+     "list_price": "22.00"
+    }
+   ],
+   "9000.00"
+  ],
+  "expected": [
+   {
+    "earned": "10890.00",
+    "payable": "1890.00"
+   },
+   {
+    "earned": "-440.00",
+    "payable": "0.00"
+   },
+   {
+    "earned": "2062.50",
+    "payable": "1622.50"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 10100,
+     "list_price": "14.00"
+    },
+    {
+     "copies": -50,
+     "list_price": "14.00"
+    },
+    {
+     "copies": -200,
+     "list_price": "14.00"
+    }
+   ],
+   "12000.00"
+  ],
+  "expected": [
+   {
+    "earned": "15960.00",
+    "payable": "3960.00"
+   },
+   {
+    "earned": "-105.00",
+    "payable": "0.00"
+   },
+   {
+    "earned": "-367.50",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 9000,
+     "list_price": "24.99"
+    },
+    {
+     "copies": 2500,
+     "list_price": "24.99"
+    },
+    {
+     "copies": -1800,
+     "list_price": "24.99"
+    }
+   ],
+   "15000.00"
+  ],
+  "expected": [
+   {
+    "earned": "24990.00",
+    "payable": "9990.00"
+   },
+   {
+    "earned": "8746.50",
+    "payable": "8746.50"
+   },
+   {
+    "earned": "-6559.88",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 12000,
+     "list_price": "9.99"
+    },
+    {
+     "copies": -3000,
+     "list_price": "9.99"
+    },
+    {
+     "copies": -2500,
+     "list_price": "9.99"
+    }
+   ],
+   "8000.00"
+  ],
+  "expected": [
+   {
+    "earned": "14235.75",
+    "payable": "6235.75"
+   },
+   {
+    "earned": "-4245.75",
+    "payable": "0.00"
+   },
+   {
+    "earned": "-3121.88",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 4999,
+     "list_price": "13.49"
+    },
+    {
+     "copies": 2,
+     "list_price": "13.49"
+    },
+    {
+     "copies": -2,
+     "list_price": "13.49"
+    }
+   ],
+   "0.00"
+  ],
+  "expected": [
+   {
+    "earned": "6743.65",
+    "payable": "6743.65"
+   },
+   {
+    "earned": "3.04",
+    "payable": "3.04"
+   },
+   {
+    "earned": "-3.04",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 5300,
+     "list_price": "16.00"
+    },
+    {
+     "copies": -500,
+     "list_price": "16.00"
+    },
+    {
+     "copies": 1000,
+     "list_price": "17.50"
+    }
+   ],
+   "12000.00"
+  ],
+  "expected": [
+   {
+    "earned": "8600.00",
+    "payable": "0.00"
+   },
+   {
+    "earned": "-920.00",
+    "payable": "0.00"
+   },
+   {
+    "earned": "2100.00",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 2000,
+     "list_price": "11.95"
+    },
+    {
+     "copies": 2000,
+     "list_price": "11.95"
+    },
+    {
+     "copies": 2000,
+     "list_price": "11.95"
+    },
+    {
+     "copies": -1500,
+     "list_price": "11.95"
+    }
+   ],
+   "3000.00"
+  ],
+  "expected": [
+   {
+    "earned": "2390.00",
+    "payable": "0.00"
+   },
+   {
+    "earned": "2390.00",
+    "payable": "1780.00"
+   },
+   {
+    "earned": "2688.75",
+    "payable": "2688.75"
+   },
+   {
+    "earned": "-2091.25",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 5500,
+     "list_price": "19.99"
+    },
+    {
+     "copies": -700,
+     "list_price": "19.99"
+    }
+   ],
+   "0.00"
+  ],
+  "expected": [
+   {
+    "earned": "11244.38",
+    "payable": "11244.38"
+   },
+   {
+    "earned": "-1649.18",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 10500,
+     "list_price": "21.00"
+    },
+    {
+     "copies": -1000,
+     "list_price": "21.00"
+    },
+    {
+     "copies": 300,
+     "list_price": "21.00"
+    }
+   ],
+   "20000.00"
+  ],
+  "expected": [
+   {
+    "earned": "25200.00",
+    "payable": "5200.00"
+   },
+   {
+    "earned": "-2887.50",
+    "payable": "0.00"
+   },
+   {
+    "earned": "787.50",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 3333,
+     "list_price": "7.77"
+    },
+    {
+     "copies": 3333,
+     "list_price": "7.77"
+    },
+    {
+     "copies": -2000,
+     "list_price": "7.77"
+    },
+    {
+     "copies": 3333,
+     "list_price": "7.77"
+    }
+   ],
+   "2500.00"
+  ],
+  "expected": [
+   {
+    "earned": "2589.74",
+    "payable": "89.74"
+   },
+   {
+    "earned": "2913.36",
+    "payable": "2913.36"
+   },
+   {
+    "earned": "-1877.62",
+    "payable": "0.00"
+   },
+   {
+    "earned": "3172.30",
+    "payable": "1294.68"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 8000,
+     "list_price": "12.50"
+    },
+    {
+     "copies": -3500,
+     "list_price": "12.50"
+    },
+    {
+     "copies": 2000,
+     "list_price": "12.50"
+    }
+   ],
+   "9000.00"
+  ],
+  "expected": [
+   {
+    "earned": "10937.50",
+    "payable": "1937.50"
+   },
+   {
+    "earned": "-5312.50",
+    "payable": "0.00"
+   },
+   {
+    "earned": "2968.75",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 15000,
+     "list_price": "8.99"
+    },
+    {
+     "copies": -6000,
+     "list_price": "8.99"
+    }
+   ],
+   "0.00"
+  ],
+  "expected": [
+   {
+    "earned": "16856.25",
+    "payable": "16856.25"
+   },
+   {
+    "earned": "-7866.25",
+    "payable": "0.00"
+   }
+  ]
+ },
+ {
+  "args": [
+   [
+    {
+     "copies": 1000,
+     "list_price": "25.00"
+    },
+    {
+     "copies": -200,
+     "list_price": "25.00"
+    }
+   ],
+   "1500.00"
+  ],
+  "expected": [
+   {
+    "earned": "2500.00",
+    "payable": "1000.00"
+   },
+   {
+    "earned": "-500.00",
+    "payable": "0.00"
+   }
+  ]
+ }
+]

@@ -1,6 +1,6 @@
 id = "chess_club_pairings"
 split = "search"
-difficulty = "hard"
+difficulty = "easy"
 theme = "ordering_boundaries"
 entry = "pairings.py"
 function = "pair_round"

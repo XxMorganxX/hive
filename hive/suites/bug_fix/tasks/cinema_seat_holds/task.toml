@@ -1,5 +1,5 @@
 id = "cinema_seat_holds"
-split = "heldout"
+split = "validation"
 difficulty = "hard"
 theme = "shared_state"
 entry = "box_office.py"

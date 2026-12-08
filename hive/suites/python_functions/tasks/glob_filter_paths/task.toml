@@ -1,0 +1,44 @@
+id = "glob_filter_paths"
+split = "search"
+difficulty = "medium"
+theme = "escapes_patterns"
+function = "glob_filter_paths"
+description = """
+`glob_filter_paths(pattern: str, paths: list[str]) -> list[str]` returns the paths that a slash-aware glob \
+pattern matches, in the order they appear in `paths` (a path listed twice is returned twice). The rules are \
+those below, not those of `fnmatch` or any shell.
+
+**Paths.** Each path is a non-empty string of **segments** joined by `/`: it never starts or ends with `/` and \
+never has two `/` in a row. A path matches only if the **whole** path matches. Matching is case-sensitive.
+
+**Segments of the pattern.** Split the pattern at every `/` that is not preceded by an escaping backslash \
+(see below). The pattern is non-empty, never starts or ends with `/`, and never has two `/` in a row. A \
+pattern segment that is exactly `**` (two unescaped stars and nothing else) is a **globstar**; every other \
+pattern segment is an ordinary segment. Pattern segments are matched against path segments in order:
+
+- an ordinary segment matches exactly one path segment, as described below;
+- a globstar matches **zero or more** whole path segments in a row, but never a path segment that starts \
+with `.`.
+
+**Inside an ordinary segment**, read the pattern left to right:
+
+- `*` matches any run of characters, including none, inside the one path segment (a `*` never crosses a \
+`/`; `**` inside a longer segment, as in `a**b`, is just two `*`).
+- `?` matches exactly one character.
+- `[...]` is a **class** that matches exactly one character. A `!` right after `[` negates it (it matches \
+one character that is **not** in the class). A `]` right after `[` or `[!` is a member, not the end. \
+`x-y` means every character whose code point is from `x` to `y` inclusive; a `-` that is first or last in \
+the class is an ordinary member. Inside a class, a backslash makes the next character an ordinary member. If \
+the segment has no `]` that closes the class, the `[` is an ordinary character matching only `[`.
+- A backslash makes the next character ordinary: `\\*` matches only `*`, `\\[` only `[`, `\\\\` one \
+backslash. A backslash that is the last character of the pattern matches a backslash.
+- Every other character matches only itself.
+
+**Hidden segments.** A path segment that starts with `.` is matched by an ordinary segment only if that \
+pattern segment **begins with a literal `.`** (written `.` or `\\.`). So `*`, `?` and classes never match \
+the leading `.` of a segment, and a globstar never steps into or over such a segment; a `.` later in a \
+segment has no special rule. For example, `docs/*` matches `docs/guide` but not `docs/.draft`, and \
+`.cfg/**` matches `.cfg/x/y` but not `.cfg/.old/y`.
+
+Return the matching paths as a list of strings; if none match, return `[]`.
+"""

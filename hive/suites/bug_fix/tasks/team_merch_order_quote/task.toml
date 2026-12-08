@@ -1,5 +1,5 @@
 id = "team_merch_order_quote"
-split = "heldout"
+split = "search"
 difficulty = "hard"
 theme = "money_numbers"
 entry = "quote.py"

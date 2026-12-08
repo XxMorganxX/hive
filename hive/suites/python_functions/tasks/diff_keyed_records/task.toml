@@ -1,0 +1,40 @@
+id = "diff_keyed_records"
+split = "search"
+difficulty = "medium"
+theme = "nested_data"
+function = "diff_keyed_records"
+description = """
+`diff_keyed_records(old: list[dict], new: list[dict]) -> list[list]` describes how an ordered list of \
+records changed, matching records by their `"id"`.
+
+Each record is a dict with an `"id"` key holding a string, unique within its list, plus other fields with \
+string keys and `str` or `int` values (never `None`). Each list holds at most 10 records. A record is \
+**common** when its id appears in both lists.
+
+**Moves.** Let `O` be the common ids in their order in `old`, and `N` the same ids in their order in `new`. \
+A set of common ids can **stay** when its members appear in the same relative order in `O` and in `N`. The \
+ids that stay are chosen as follows, and every other common id is **moved**:
+
+1. the set that stays is as large as possible;
+2. among the largest such sets, choose the one whose moved ids have the smallest total **shift**, where an \
+id's shift is the absolute difference between its 0-based position in `O` and its 0-based position in `N`;
+3. if that still ties, choose the one whose moved ids, sorted ascending, form the smallest list (ordinary \
+Python list comparison).
+
+For example, with `O = [p, q, r, s]` and `N = [s, p, r, q]`, no three ids keep their order, and the two-id \
+sets that can stay are `{p, q}` and `{p, r}`. Keeping `{p, q}` moves `r` and `s`, a total shift of \
+0 + 3 = 3; keeping `{p, r}` moves `q` and `s`, a total shift of 2 + 3 = 5. So `r` and `s` are moved, even \
+though `r` sits at the same position in both orders.
+
+**Result.** Return a list of entries in this order:
+
+1. `["removed", id]` for each id only in `old`, in `old` order;
+2. `["added", id, index]` for each id only in `new`, in `new` order, where `index` is the record's 0-based \
+position in the whole `new` list;
+3. `["moved", id]` for each moved id, in `new` order;
+4. `["changed", id, field, old_value, new_value]` for each common id, in `new` order, and for each field \
+other than `"id"` whose value differs between the two records, in ascending field-name order. A field that \
+one of the two records lacks counts as `None` on that side, and differs from any value.
+
+Identical lists return `[]`.
+"""

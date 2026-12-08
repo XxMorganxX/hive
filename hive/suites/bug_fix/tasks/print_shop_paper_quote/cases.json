@@ -1,0 +1,434 @@
+[
+ {
+  "args": [
+   [
+    {
+     "stock": "gloss",
+     "sheets": 100
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    1200
+   ],
+   "setup": 400,
+   "total": 1600
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "bond",
+     "sheets": 600
+    },
+    {
+     "stock": "card",
+     "sheets": 120
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    3600,
+    2880
+   ],
+   "setup": 800,
+   "total": 7280
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "matte",
+     "sheets": 1200
+    },
+    {
+     "stock": "kraft",
+     "sheets": 50
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    8400,
+    1500
+   ],
+   "setup": 800,
+   "total": 10700
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "recycled",
+     "sheets": 499
+    },
+    {
+     "stock": "silk",
+     "sheets": 249
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    3992,
+    2988
+   ],
+   "setup": 800,
+   "total": 7780
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "gloss",
+     "sheets": 200
+    },
+    {
+     "stock": "silk",
+     "sheets": 100
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    1800,
+    900
+   ],
+   "setup": 800,
+   "total": 3500
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "gloss",
+     "sheets": 150
+    },
+    {
+     "stock": "matte",
+     "sheets": 150
+    },
+    {
+     "stock": "bond",
+     "sheets": 300
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    1350,
+    1350,
+    2400
+   ],
+   "setup": 1200,
+   "total": 6300
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "card",
+     "sheets": 60
+    },
+    {
+     "stock": "kraft",
+     "sheets": 60
+    },
+    {
+     "stock": "gloss",
+     "sheets": 40
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    1440,
+    1440,
+    480
+   ],
+   "setup": 1200,
+   "total": 4560
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "silk",
+     "sheets": 600
+    },
+    {
+     "stock": "matte",
+     "sheets": 500
+    },
+    {
+     "stock": "recycled",
+     "sheets": 100
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    4200,
+    3500,
+    800
+   ],
+   "setup": 1200,
+   "total": 9700
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "bond",
+     "sheets": 300
+    },
+    {
+     "stock": "recycled",
+     "sheets": 300
+    },
+    {
+     "stock": "card",
+     "sheets": 90
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    1800,
+    1800,
+    2700
+   ],
+   "setup": 1200,
+   "total": 7500
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "kraft",
+     "sheets": 250
+    },
+    {
+     "stock": "card",
+     "sheets": 200
+    },
+    {
+     "stock": "gloss",
+     "sheets": 10
+    },
+    {
+     "stock": "bond",
+     "sheets": 10
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    4750,
+    3800,
+    120,
+    80
+   ],
+   "setup": 1600,
+   "total": 10350
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "matte",
+     "sheets": 120
+    },
+    {
+     "stock": "matte",
+     "sheets": 80
+    },
+    {
+     "stock": "gloss",
+     "sheets": 60
+    },
+    {
+     "stock": "card",
+     "sheets": 30
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    1080,
+    720,
+    540,
+    900
+   ],
+   "setup": 1200,
+   "total": 4440
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "bond",
+     "sheets": 1000
+    },
+    {
+     "stock": "recycled",
+     "sheets": 900
+    },
+    {
+     "stock": "bond",
+     "sheets": 200
+    },
+    {
+     "stock": "silk",
+     "sheets": 5
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    4000,
+    3600,
+    800,
+    60
+   ],
+   "setup": 1200,
+   "total": 9660
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "gloss",
+     "sheets": 249
+    },
+    {
+     "stock": "silk",
+     "sheets": 1
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    2241,
+    9
+   ],
+   "setup": 800,
+   "total": 3050
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "card",
+     "sheets": 99
+    },
+    {
+     "stock": "kraft",
+     "sheets": 1
+    },
+    {
+     "stock": "matte",
+     "sheets": 30
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    2376,
+    24,
+    360
+   ],
+   "setup": 1200,
+   "total": 3960
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "silk",
+     "sheets": 300
+    },
+    {
+     "stock": "gloss",
+     "sheets": 300
+    },
+    {
+     "stock": "matte",
+     "sheets": 300
+    },
+    {
+     "stock": "bond",
+     "sheets": 700
+    },
+    {
+     "stock": "kraft",
+     "sheets": 350
+    },
+    {
+     "stock": "card",
+     "sheets": 50
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    2700,
+    2700,
+    2700,
+    4200,
+    6650,
+    950
+   ],
+   "setup": 2400,
+   "total": 22300
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "stock": "recycled",
+     "sheets": 250
+    },
+    {
+     "stock": "silk",
+     "sheets": 120
+    },
+    {
+     "stock": "bond",
+     "sheets": 250
+    },
+    {
+     "stock": "gloss",
+     "sheets": 130
+    }
+   ]
+  ],
+  "expected": {
+   "lines": [
+    1500,
+    1080,
+    1500,
+    1170
+   ],
+   "setup": 1600,
+   "total": 6850
+  }
+ }
+]

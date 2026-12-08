@@ -1,0 +1,46 @@
+id = "glob_to_regex"
+split = "search"
+difficulty = "hard"
+theme = "escapes_patterns"
+function = "glob_to_regex"
+description = """
+`glob_to_regex(pattern: str) -> str` translates a path glob pattern into the text of a Python regular \
+expression, following the exact rules below. The output is compared as a string, so it must match these \
+rules character for character; `fnmatch.translate` and `re.escape` do not.
+
+`pattern` holds printable ASCII characters only (codes 32 to 126) and may be empty. The result is `^`, then \
+the translation of the whole pattern, then `$`.
+
+**Literal characters.** Writing a character *literally* means: an ASCII letter, a digit or `_` is written as \
+itself; every other character (including `/`, `.`, `-`, space, `,` and `\\`) is written as a backslash \
+followed by that character. So `/` becomes `\\/` and a space becomes a backslash and a space.
+
+**Translation.** Read the pattern left to right:
+
+1. A backslash followed by any character writes that character literally (so `\\*` gives `\\*` and \
+`\\a` gives `a`). A backslash that is the last character of the pattern writes a backslash literally \
+(two backslashes).
+2. A run of `*` characters: a single `*` becomes `[^/]*`; a run of two or more consecutive `*` becomes `.*`.
+3. `?` becomes `[^/]`.
+4. `[` may start a **class**. After the `[`, an optional `!` or `^` marks the class as negated. The next \
+character is the class's first character, even if it is `]`; the class ends at the first `]` after that \
+first character. If there is no such `]` (or no character at all after the `[` and optional `!`/`^`), the \
+`[` is not a class: it is written literally (`\\[`) and reading continues with the character after it. \
+Inside a class every character is plain (a backslash escapes nothing). Read the class's characters left to \
+right: a character followed by `-` and then another character of the class is a **range**, written as the \
+first character literally, `-`, and the last character literally; any other character is written literally \
+(so a `-` that does not form a range becomes `\\-`). The class is written `[` + its items + `]`, or, when \
+negated, `[^/` + its items + `]` (a negated class never matches `/`). So `[!a-c]` becomes `[^/a-c]` and \
+`[]x-]` becomes `[\\]x\\-]`.
+5. `{` may start an **alternation**. Find its matching `}`: scan on, skipping the character after each \
+backslash, counting each `{` as one level deeper and each `}` as one level shallower; the `}` that returns \
+to the level of the opening `{` matches it. If none does, the `{` is written literally (`\\{`) and reading \
+continues after it. Otherwise split the text between the braces at every `,` that is not escaped by a \
+backslash and not inside a deeper `{...}`; each part (possibly empty) is translated by these same rules on \
+its own, and the result is `(?:` + the translated parts joined by `|` + `)`. A brace pair without a comma is \
+still a group: `{ab}` becomes `(?:ab)`.
+6. Any other character, including a `}` or `,` that is not consumed by rule 5, is written literally.
+
+The inputs never put `{`, `}` or `,` inside a class. For example, `glob_to_regex("lib/*.{c,h}")` is \
+`^lib\\/[^/]*\\.(?:c|h)$`.
+"""

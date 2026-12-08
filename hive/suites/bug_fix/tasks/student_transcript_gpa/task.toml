@@ -1,6 +1,6 @@
 id = "student_transcript_gpa"
-split = "search"
-difficulty = "hard"
+split = "heldout"
+difficulty = "medium"
 theme = "money_numbers"
 entry = "gpa.py"
 function = "transcript_summary"

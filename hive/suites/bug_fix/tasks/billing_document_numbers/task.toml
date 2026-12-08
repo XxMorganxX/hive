@@ -1,6 +1,6 @@
 id = "billing_document_numbers"
-split = "validation"
-difficulty = "hard"
+split = "heldout"
+difficulty = "easy"
 theme = "shared_state"
 entry = "billing.py"
 function = "issue_documents"

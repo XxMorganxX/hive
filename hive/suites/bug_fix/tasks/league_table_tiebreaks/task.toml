@@ -1,6 +1,6 @@
 id = "league_table_tiebreaks"
 split = "search"
-difficulty = "hard"
+difficulty = "medium"
 theme = "ordering_boundaries"
 entry = "standings.py"
 function = "final_table"

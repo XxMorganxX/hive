@@ -1,0 +1,17 @@
+id = "wiki_page_link_extractor"
+split = "heldout"
+difficulty = "hard"
+theme = "parsing"
+entry = "links.py"
+function = "extract_links"
+symptom = """
+The wiki's "links on this page" panel misses links or shows them cut short. A page that cites \
+[the Unix shell](https://example.org/wiki/Shell_(computing)) lists the address as \
+`https://example.org/wiki/Shell_(computing` with the last parenthesis missing, and a footnote-style \
+link whose text has brackets in it, such as [reference [7]](#r7), doesn't appear at all. Plain links like \
+[contact](/contact) are listed correctly.
+
+Links must be found by the Markdown link rules in the extractor's docstring, which follow CommonMark's \
+inline links: brackets in the link text and parentheses in the address may nest as long as they \
+balance, wherever the link sits in the surrounding prose.
+"""

@@ -1,0 +1,236 @@
+[
+ {
+  "args": [
+   "日本語の 文章を 折り返す テスト です",
+   8
+  ],
+  "expected": [
+   "日本語の",
+   "文章を",
+   "折り返す",
+   "テスト",
+   "です"
+  ]
+ },
+ {
+  "args": [
+   "漢字 かな カナ 한국어 텍스트",
+   7
+  ],
+  "expected": [
+   "漢字",
+   "かな",
+   "カナ",
+   "한국어",
+   "텍스트"
+  ]
+ },
+ {
+  "args": [
+   "Ｆｕｌｌ ｗｉｄｔｈ ｌａｔｉｎ",
+   9
+  ],
+  "expected": [
+   "Ｆｕｌｌ",
+   "ｗｉｄｔ",
+   "ｈ",
+   "ｌａｔｉ",
+   "ｎ"
+  ]
+ },
+ {
+  "args": [
+   "café résumé naïve fiancée",
+   10
+  ],
+  "expected": [
+   "café",
+   "résumé",
+   "naïve",
+   "fiancée"
+  ]
+ },
+ {
+  "args": [
+   "東京タワーから見える景色",
+   5
+  ],
+  "expected": [
+   "東京",
+   "タワ",
+   "ーか",
+   "ら見",
+   "える",
+   "景色"
+  ]
+ },
+ {
+  "args": [
+   "ab 東京大阪名古屋 cd",
+   6
+  ],
+  "expected": [
+   "ab",
+   "東京大",
+   "阪名古",
+   "屋 cd"
+  ]
+ },
+ {
+  "args": [
+   "mixed 漢字 and ascii 単語 here",
+   9
+  ],
+  "expected": [
+   "mixed",
+   "漢字 and",
+   "ascii",
+   "単語 here"
+  ]
+ },
+ {
+  "args": [
+   "  leading   and   trailing  ",
+   8
+  ],
+  "expected": [
+   "leading",
+   "and",
+   "trailing"
+  ]
+ },
+ {
+  "args": [
+   "",
+   5
+  ],
+  "expected": []
+ },
+ {
+  "args": [
+   "     ",
+   3
+  ],
+  "expected": []
+ },
+ {
+  "args": [
+   "x̣́ýz̀ẃv́út́ ok",
+   4
+  ],
+  "expected": [
+   "x̣́ýz̀ẃ",
+   "v́út́",
+   "ok"
+  ]
+ },
+ {
+  "args": [
+   "中文　全角空格　是单词的一部分",
+   6
+  ],
+  "expected": [
+   "中文　",
+   "全角空",
+   "格　是",
+   "单词的",
+   "一部分"
+  ]
+ },
+ {
+  "args": [
+   "Ｈｅｌｌｏ 世界 hello world",
+   10
+  ],
+  "expected": [
+   "Ｈｅｌｌｏ",
+   "世界 hello",
+   "world"
+  ]
+ },
+ {
+  "args": [
+   "ア イ ウ エ オ カ キ ク",
+   5
+  ],
+  "expected": [
+   "ア イ",
+   "ウ エ",
+   "オ カ",
+   "キ ク"
+  ]
+ },
+ {
+  "args": [
+   "supercalifragilistic word",
+   7
+  ],
+  "expected": [
+   "superca",
+   "lifragi",
+   "listic",
+   "word"
+  ]
+ },
+ {
+  "args": [
+   "語 ab 語 ab 語 ab",
+   4
+  ],
+  "expected": [
+   "語",
+   "ab",
+   "語",
+   "ab",
+   "語",
+   "ab"
+  ]
+ },
+ {
+  "args": [
+   "한국어를 배우는 것은 재미있다",
+   9
+  ],
+  "expected": [
+   "한국어를",
+   "배우는",
+   "것은",
+   "재미있다"
+  ]
+ },
+ {
+  "args": [
+   "ééééé ab",
+   3
+  ],
+  "expected": [
+   "ééé",
+   "éé",
+   "ab"
+  ]
+ },
+ {
+  "args": [
+   "aa 漢字漢字漢 bb",
+   5
+  ],
+  "expected": [
+   "aa",
+   "漢字",
+   "漢字",
+   "漢 bb"
+  ]
+ },
+ {
+  "args": [
+   "価格は１２３円 です",
+   6
+  ],
+  "expected": [
+   "価格は",
+   "１２３",
+   "円",
+   "です"
+  ]
+ }
+]

@@ -1,6 +1,6 @@
 id = "preemptive_priority_schedule"
 split = "search"
-difficulty = "hard"
+difficulty = "easy"
 theme = "rule_simulation"
 function = "preemptive_priority_schedule"
 description = """

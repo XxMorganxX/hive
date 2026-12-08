@@ -1,0 +1,198 @@
+[
+ {
+  "args": [
+   {
+    "uid": "e1@club",
+    "summary": "Board games night"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e1@club\r\nSUMMARY:Board games night\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e2@club",
+    "summary": "Picnic, weather permitting",
+    "location": "Riverside Park; north lawn"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e2@club\r\nSUMMARY:Picnic\\, weather permitting\r\nLOCATION:Riverside Park\\; north lawn\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e3@club",
+    "summary": "Line\nbreak\\test"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e3@club\r\nSUMMARY:Line\\nbreak\\\\test\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e4@club",
+    "summary": "Python workshop",
+    "description": "Bring a laptop with Python installed; we will build a small web scraper, step by step, and deploy it."
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e4@club\r\nSUMMARY:Python workshop\r\nDESCRIPTION:Bring a laptop with Python installed\\; we will build a small we\r\n b scraper\\, step by step\\, and deploy it.\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e5@club",
+    "summary": "Python workshop",
+    "description": "Bring a laptop with Python installed; we will build a small web scraper, step by step, and deploy it.Bring a laptop with Python installed; we will build a small web scraper, step by step, and deploy it.Bring a laptop with Python installed; we will build a small web scraper, step by step, and deploy it."
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e5@club\r\nSUMMARY:Python workshop\r\nDESCRIPTION:Bring a laptop with Python installed\\; we will build a small we\r\n b scraper\\, step by step\\, and deploy it.Bring a laptop with Python instal\r\n led\\; we will build a small web scraper\\, step by step\\, and deploy it.Bri\r\n ng a laptop with Python installed\\; we will build a small web scraper\\, st\r\n ep by step\\, and deploy it.\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e6@club",
+    "summary": "Atelier de cuisine",
+    "description": "Préparez une crème brûlée et des éclairs ; matériel fourni, café et thé offerts à la pause."
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e6@club\r\nSUMMARY:Atelier de cuisine\r\nDESCRIPTION:Préparez une crème brûlée et des éclairs \\; matériel four\r\n ni\\, café et thé offerts à la pause.\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e7@club",
+    "summary": "Ομάδα ανάγνωσης",
+    "description": "Συζήτηση για το βιβλίο του μήνα και επιλογή του επόμενου."
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e7@club\r\nSUMMARY:Ομάδα ανάγνωσης\r\nDESCRIPTION:Συζήτηση για το βιβλίο του μήνα κα\r\n ι επιλογή του επόμενου.\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e8@club",
+    "summary": "勉強会",
+    "description": "新しいプロジェクトの説明会です。資料は事前に共有します。質問があればご連絡ください。"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e8@club\r\nSUMMARY:勉強会\r\nDESCRIPTION:新しいプロジェクトの説明会です。資料は事前\r\n に共有します。質問があればご連絡ください。\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e9@club",
+    "summary": "Team ride 🚲",
+    "description": "Meet at the bike shop 🚲🚲 at 8am, coffee ☕ afterwards; helmets required, lights recommended 🔦."
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e9@club\r\nSUMMARY:Team ride 🚲\r\nDESCRIPTION:Meet at the bike shop 🚲🚲 at 8am\\, coffee ☕ afterwards\\;\r\n  helmets required\\, lights recommended 🔦.\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e10@club",
+    "summary": "Quarterly planning",
+    "location": "Room 4, second floor",
+    "description": "Agenda:\n1. Budget review, Q3 numbers\n2. Hiring plan; open roles\n3. Office move\nPlease read the attached notes before the meeting, and bring questions."
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e10@club\r\nSUMMARY:Quarterly planning\r\nLOCATION:Room 4\\, second floor\r\nDESCRIPTION:Agenda:\\n1. Budget review\\, Q3 numbers\\n2. Hiring plan\\; open r\r\n oles\\n3. Office move\\nPlease read the attached notes before the meeting\\, \r\n and bring questions.\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e11@club",
+    "summary": "Mañana: reunión de vecinos sobre la renovación del patio y el ascensor, en el salón"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e11@club\r\nSUMMARY:Mañana: reunión de vecinos sobre la renovación del patio y el as\r\n censor\\, en el salón\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e12@club",
+    "summary": "Annual general meeting"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e12@club\r\nSUMMARY:Annual general meeting\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "event-2026-12-07-weekly-sync-with-the-platform-and-infrastructure-teams@example.org",
+    "summary": "Weekly sync"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:event-2026-12-07-weekly-sync-with-the-platform-and-infrastructure-teams\r\n @example.org\r\nSUMMARY:Weekly sync\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e15@club",
+    "summary": "Café",
+    "description": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e15@club\r\nSUMMARY:Café\r\nDESCRIPTION:ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééééééééééééééééééééé\r\n éééééééééééé\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e16@club",
+    "summary": "Fête",
+    "location": "Salle polyvalente, 12 rue de l’Église, Saint-Étienne-de-Montluc, Loire-Atlantique"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e16@club\r\nSUMMARY:Fête\r\nLOCATION:Salle polyvalente\\, 12 rue de l’Église\\, Saint-Étienne-de-Mont\r\n luc\\, Loire-Atlantique\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e17@club",
+    "summary": "Kickoff",
+    "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa日本語のテキストbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e17@club\r\nSUMMARY:Kickoff\r\nDESCRIPTION:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n aaaaaaaaaa日本語のテキストbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\r\n bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e18@club",
+    "summary": "Emoji 🎉",
+    "description": "🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e18@club\r\nSUMMARY:Emoji 🎉\r\nDESCRIPTION:🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉\r\n 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉\r\n 🎉🎉🎉🎉🎉🎉🎉\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e19@club",
+    "summary": "Séminaire d’été",
+    "description": "Programme détaillé : accueil à 9 h, présentations, déjeuner, ateliers l’après-midi et clôture vers 17 h 30. Inscription obligatoire."
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e19@club\r\nSUMMARY:Séminaire d’été\r\nDESCRIPTION:Programme détaillé : accueil à 9 h\\, présentations\\, déjeu\r\n ner\\, ateliers l’après-midi et clôture vers 17 h 30. Inscription oblig\r\n atoire.\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e20@club",
+    "summary": "Coffee ☕ and code",
+    "location": "Café Müller, Königstraße 12, Stuttgart",
+    "description": "Pair programming over coffee ☕, then a short retro; everyone welcome, beginners especially."
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e20@club\r\nSUMMARY:Coffee ☕ and code\r\nLOCATION:Café Müller\\, Königstraße 12\\, Stuttgart\r\nDESCRIPTION:Pair programming over coffee ☕\\, then a short retro\\; everyon\r\n e welcome\\, beginners especially.\r\nEND:VEVENT\r\n"
+ },
+ {
+  "args": [
+   {
+    "uid": "e21@club",
+    "summary": "Встреча клуба любителей шахмат: турнир по быстрым шахматам и разбор партий"
+   }
+  ],
+  "expected": "BEGIN:VEVENT\r\nUID:e21@club\r\nSUMMARY:Встреча клуба любителей шахмат: турн\r\n ир по быстрым шахматам и разбор партий\r\nEND:VEVENT\r\n"
+ }
+]

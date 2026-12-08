@@ -1,6 +1,6 @@
 id = "text_message_parts"
 split = "search"
-difficulty = "hard"
+difficulty = "easy"
 theme = "output_encoding"
 entry = "message_parts.py"
 function = "split_message"

@@ -1,0 +1,42 @@
+id = "canonical_json"
+split = "search"
+difficulty = "hard"
+theme = "nested_data"
+function = "canonical_json"
+description = """
+`canonical_json(value) -> str` writes nested data as one canonical JSON text, so two equal values always \
+give byte-for-byte the same text (for hashing or signing).
+
+`value` is built from `None`, `bool`, `int`, `float` (always finite), `str`, lists, and dicts with string \
+keys, nested to any depth. Strings never contain lone surrogates. The output has **no whitespace** outside \
+strings.
+
+**Literals.** `None` is `null`, `True` is `true`, `False` is `false`. An `int` is written in plain decimal \
+with a leading `-` if negative.
+
+**Floats.** A float is written the way JavaScript's `String(number)` writes it:
+
+- `0.0` and `-0.0` are both `0`. For a negative float write `-` and then the rules below for its absolute \
+value.
+- Otherwise take the shortest decimal digit string that reads back as the same float (the digits Python's \
+`repr` shows), with leading and trailing zeros removed: digits `s` (`k` of them, `s` an integer) and an \
+integer `n` such that the value is `s × 10^(n - k)`. For example `1.5e-07` has `s = 15`, `k = 2`, \
+`n = -6`; `100.0` has `s = 1`, `k = 1`, `n = 3`.
+- If `k <= n <= 21`: the `k` digits followed by `n - k` zeros, with no decimal point (`100.0` is `100`).
+- If `0 < n <= 21`: the first `n` digits, a `.`, then the remaining `k - n` digits (`12.5`).
+- If `-6 < n <= 0`: `0.`, then `-n` zeros, then the `k` digits (`0.000025`).
+- Otherwise, with `e = n - 1`: the first digit, then (only if `k > 1`) a `.` and the remaining digits, then \
+`e`, then `+` if `e` is positive or `-` if negative, then `abs(e)` with no leading zeros (`1e+21`, `2.5e-7`).
+
+**Strings** (values and dict keys alike) are written between double quotes. `"` is written `\\"` and \
+`\\` is written `\\\\`. The control characters U+0008, U+0009, U+000A, U+000C and U+000D are written \
+`\\b`, `\\t`, `\\n`, `\\f` and `\\r`; every other character from U+0000 to U+001F is written `\\u` \
+followed by its code as four **lowercase** hex digits (`\\u001f`). Every other character, including `/`, \
+U+007F and all non-ASCII characters, is written as itself, never escaped.
+
+**Lists** are `[` + the items' texts joined by `,` + `]`. **Dicts** are `{` + the members joined by `,` + \
+`}`, where a member is the key's string text, `:`, and the value's text. Members are sorted by key, \
+comparing keys as sequences of **UTF-16 code units** (a character above U+FFFF counts as its two \
+surrogate code units, U+D800 to U+DFFF), so a key starting with an emoji sorts before one starting with \
+U+FF01. Empty lists and dicts are `[]` and `{}`.
+"""

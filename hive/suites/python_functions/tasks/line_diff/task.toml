@@ -1,6 +1,6 @@
 id = "line_diff"
-split = "validation"
-difficulty = "hard"
+split = "search"
+difficulty = "medium"
 theme = "text"
 function = "line_diff"
 description = """

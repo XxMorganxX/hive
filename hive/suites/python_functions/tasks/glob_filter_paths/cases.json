@@ -1,0 +1,365 @@
+[
+ {
+  "args": [
+   "src/*.py",
+   [
+    "src/main.py",
+    "src/.env.py",
+    ".github/ci.yml",
+    "src/util/io.py",
+    "src/.cache/x.py",
+    "docs/a.md",
+    "main.py",
+    "a/b/c/d.py",
+    ".hidden",
+    "src/util/.keep",
+    "test/test_io.py"
+   ]
+  ],
+  "expected": [
+   "src/main.py"
+  ]
+ },
+ {
+  "args": [
+   "**/*.py",
+   [
+    "src/main.py",
+    "src/.env.py",
+    ".github/ci.yml",
+    "src/util/io.py",
+    "src/.cache/x.py",
+    "docs/a.md",
+    "main.py",
+    "a/b/c/d.py",
+    ".hidden",
+    "src/util/.keep",
+    "test/test_io.py"
+   ]
+  ],
+  "expected": [
+   "src/main.py",
+   "src/util/io.py",
+   "main.py",
+   "a/b/c/d.py",
+   "test/test_io.py"
+  ]
+ },
+ {
+  "args": [
+   "src/**/*.py",
+   [
+    "src/main.py",
+    "src/.env.py",
+    ".github/ci.yml",
+    "src/util/io.py",
+    "src/.cache/x.py",
+    "docs/a.md",
+    "main.py",
+    "a/b/c/d.py",
+    ".hidden",
+    "src/util/.keep",
+    "test/test_io.py"
+   ]
+  ],
+  "expected": [
+   "src/main.py",
+   "src/util/io.py"
+  ]
+ },
+ {
+  "args": [
+   "*",
+   [
+    "main.py",
+    ".hidden",
+    "src/main.py",
+    "README",
+    ".env"
+   ]
+  ],
+  "expected": [
+   "main.py",
+   "README"
+  ]
+ },
+ {
+  "args": [
+   "**",
+   [
+    "a",
+    "a/b",
+    ".git/config",
+    "a/.b/c",
+    "src/x.py"
+   ]
+  ],
+  "expected": [
+   "a",
+   "a/b",
+   "src/x.py"
+  ]
+ },
+ {
+  "args": [
+   "a/**/d.py",
+   [
+    "a/d.py",
+    "a/b/d.py",
+    "a/b/c/d.py",
+    "a/.b/d.py",
+    "ab/d.py",
+    "a/b/c/e.py"
+   ]
+  ],
+  "expected": [
+   "a/d.py",
+   "a/b/d.py",
+   "a/b/c/d.py"
+  ]
+ },
+ {
+  "args": [
+   "**/test_*.py",
+   [
+    "test_a.py",
+    "test/test_io.py",
+    "t/test_/x.py",
+    "x/y/test_z.py",
+    "test/.test_a.py",
+    "x/test_q.pyc"
+   ]
+  ],
+  "expected": [
+   "test_a.py",
+   "test/test_io.py",
+   "x/y/test_z.py"
+  ]
+ },
+ {
+  "args": [
+   "?ain.py",
+   [
+    "main.py",
+    "rain.py",
+    ".ain.py",
+    "src/main.py",
+    "mmain.py"
+   ]
+  ],
+  "expected": [
+   "main.py",
+   "rain.py"
+  ]
+ },
+ {
+  "args": [
+   "[!a-m]*.txt",
+   [
+    "notes.txt",
+    "apple.txt",
+    "zeta.txt",
+    ".zeta.txt",
+    "Moon.txt",
+    "n/o.txt"
+   ]
+  ],
+  "expected": [
+   "notes.txt",
+   "zeta.txt",
+   "Moon.txt"
+  ]
+ },
+ {
+  "args": [
+   "[]a]*",
+   [
+    "]x",
+    "ab",
+    "b]",
+    ".a",
+    "a/b",
+    "]"
+   ]
+  ],
+  "expected": [
+   "]x",
+   "ab",
+   "]"
+  ]
+ },
+ {
+  "args": [
+   "src/[a-c-]?.py",
+   [
+    "src/a1.py",
+    "src/-x.py",
+    "src/d1.py",
+    "src/.1.py",
+    "src/b/1.py",
+    "src/c.py"
+   ]
+  ],
+  "expected": [
+   "src/a1.py",
+   "src/-x.py"
+  ]
+ },
+ {
+  "args": [
+   ".*",
+   [
+    ".env",
+    ".git",
+    "env",
+    ".git/config",
+    "a/.env",
+    "."
+   ]
+  ],
+  "expected": [
+   ".env",
+   ".git",
+   "."
+  ]
+ },
+ {
+  "args": [
+   "**/.*",
+   [
+    ".env",
+    "a/.env",
+    "a/b/.git",
+    "a/.b/.c",
+    "a/b",
+    ".x/.y"
+   ]
+  ],
+  "expected": [
+   ".env",
+   "a/.env",
+   "a/b/.git"
+  ]
+ },
+ {
+  "args": [
+   "logs/*/\\*.log",
+   [
+    "logs/a/*.log",
+    "logs/a/x.log",
+    "logs/a/b/*.log",
+    "logs/.a/*.log",
+    "logs/*/*.log"
+   ]
+  ],
+  "expected": [
+   "logs/a/*.log",
+   "logs/*/*.log"
+  ]
+ },
+ {
+  "args": [
+   "\\[draft\\]*",
+   [
+    "[draft]v1",
+    "draft",
+    "[draft]",
+    "d",
+    "[draft]/x",
+    "[draft].md"
+   ]
+  ],
+  "expected": [
+   "[draft]v1",
+   "[draft]",
+   "[draft].md"
+  ]
+ },
+ {
+  "args": [
+   "**/build/**",
+   [
+    "build",
+    "build/x",
+    "a/build/y/z",
+    "a/.build/x",
+    "a/b/build/.o",
+    "builds/x"
+   ]
+  ],
+  "expected": [
+   "build",
+   "build/x",
+   "a/build/y/z"
+  ]
+ },
+ {
+  "args": [
+   "*/*",
+   [
+    "a/b",
+    "a/b/c",
+    ".a/b",
+    "a/.b",
+    "ab",
+    "x/y.z"
+   ]
+  ],
+  "expected": [
+   "a/b",
+   "x/y.z"
+  ]
+ },
+ {
+  "args": [
+   "[*",
+   [
+    "[a",
+    "[",
+    "a",
+    "[/x",
+    ".[",
+    "[b]"
+   ]
+  ],
+  "expected": [
+   "[a",
+   "[",
+   "[b]"
+  ]
+ },
+ {
+  "args": [
+   "data/**/**/*.csv",
+   [
+    "data/x.csv",
+    "data/a/x.csv",
+    "data/a/b/x.csv",
+    "data/.a/x.csv",
+    "data/a/.x.csv"
+   ]
+  ],
+  "expected": [
+   "data/x.csv",
+   "data/a/x.csv",
+   "data/a/b/x.csv"
+  ]
+ },
+ {
+  "args": [
+   "*.[ch]",
+   [
+    "a.c",
+    "a.h",
+    "a.o",
+    "dir/a.c",
+    ".a.c",
+    "a.ch"
+   ]
+  ],
+  "expected": [
+   "a.c",
+   "a.h"
+  ]
+ }
+]

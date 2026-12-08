@@ -1,0 +1,1927 @@
+[
+ {
+  "args": [
+   "",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "args": [
+   "refund",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   3,
+   6
+  ]
+ },
+ {
+  "args": [
+   "status:open -tag:spam",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   2,
+   5
+  ]
+ },
+ {
+  "args": [
+   "tag:shipping late OR lost",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   2,
+   7
+  ]
+ },
+ {
+  "args": [
+   "billing refund OR chargeback",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": []
+ },
+ {
+  "args": [
+   "tag:billing refund OR chargeback",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   3,
+   4,
+   6
+  ]
+ },
+ {
+  "args": [
+   "\"cash OR card\"",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   4
+  ]
+ },
+ {
+  "args": [
+   "-\"cash OR card\" tag:billing",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   3,
+   6
+  ]
+ },
+ {
+  "args": [
+   "status:open OR status:pending tag:shipping",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   2,
+   7
+  ]
+ },
+ {
+  "args": [
+   "tag:shipping status:open OR status:pending",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   2,
+   7
+  ]
+ },
+ {
+  "args": [
+   "-tag:spam refund OR lost OR late",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   2,
+   3,
+   7
+  ]
+ },
+ {
+  "args": [
+   "assignee:ana OR assignee:cho -status:closed",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   3,
+   6,
+   7
+  ]
+ },
+ {
+  "args": [
+   "tag:billing OR tag:account -refund OR chargeback",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   4,
+   5
+  ]
+ },
+ {
+  "args": [
+   "late OR OR lost tag:shipping",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   2,
+   7
+  ]
+ },
+ {
+  "args": [
+   "login or password",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": []
+ },
+ {
+  "args": [
+   "password OR login status:open",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   5
+  ]
+ },
+ {
+  "args": [
+   "tag:urgent OR \"says late\" OR refund -tag:spam",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   2,
+   3,
+   7
+  ]
+ },
+ {
+  "args": [
+   "status:closed OR -tag:billing assignee:ana OR assignee:ben",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   2,
+   5,
+   8
+  ]
+ },
+ {
+  "args": [
+   "\"cash OR card\" OR lost",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "args": [
+   "tag:billing \"cash OR card\" OR refund",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   3,
+   4,
+   6
+  ]
+ },
+ {
+  "args": [
+   "late OR lost status:open OR status:pending -assignee:cho",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "args": [
+   "tag:shipping OR tag:billing lost OR chargeback",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "args": [
+   "-tag:spam tag:billing OR tag:urgent refund OR lost OR chargeback",
+   [
+    {
+     "id": 1,
+     "status": "open",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Ana",
+     "text": "Parcel is late, tracking stuck"
+    },
+    {
+     "id": 2,
+     "status": "open",
+     "tags": [
+      "shipping",
+      "urgent"
+     ],
+     "assignee": "Ben",
+     "text": "Box lost in transit"
+    },
+    {
+     "id": 3,
+     "status": "pending",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Ana",
+     "text": "Refund for a lost order"
+    },
+    {
+     "id": 4,
+     "status": "closed",
+     "tags": [
+      "billing"
+     ],
+     "assignee": "Cho",
+     "text": "Chargeback filed: paid by cash OR card?"
+    },
+    {
+     "id": 5,
+     "status": "open",
+     "tags": [
+      "account"
+     ],
+     "assignee": "Ben",
+     "text": "Cannot log in or reset password"
+    },
+    {
+     "id": 6,
+     "status": "open",
+     "tags": [
+      "billing",
+      "spam"
+     ],
+     "assignee": "Cho",
+     "text": "Win a refund now"
+    },
+    {
+     "id": 7,
+     "status": "pending",
+     "tags": [
+      "shipping"
+     ],
+     "assignee": "Cho",
+     "text": "Courier says delivered, customer says late"
+    },
+    {
+     "id": 8,
+     "status": "closed",
+     "tags": [],
+     "assignee": "Ana",
+     "text": "Thanks, all sorted"
+    }
+   ]
+  ],
+  "expected": [
+   2,
+   3,
+   4
+  ]
+ }
+]

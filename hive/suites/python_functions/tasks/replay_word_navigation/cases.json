@@ -1,0 +1,241 @@
+[
+ {
+  "args": [
+   [
+    "type foo.bar(baz)",
+    "wleft",
+    "wleft",
+    "type X"
+   ]
+  ],
+  "expected": "foo.bar(X|baz)"
+ },
+ {
+  "args": [
+   [
+    "type hello, world!",
+    "wback",
+    "wback",
+    "type ?"
+   ]
+  ],
+  "expected": "hello, ?|"
+ },
+ {
+  "args": [
+   [
+    "type a.b  c",
+    "home",
+    "wright",
+    "wright",
+    "type Z"
+   ]
+  ],
+  "expected": "a.Z|b  c"
+ },
+ {
+  "args": [
+   [
+    "type x = y+z;",
+    "home",
+    "wdel",
+    "wdel",
+    "type Q"
+   ]
+  ],
+  "expected": "Q| y+z;"
+ },
+ {
+  "args": [
+   [
+    "type print(len(s))",
+    "wleft",
+    "wleft",
+    "wleft",
+    "wback",
+    "type _"
+   ]
+  ],
+  "expected": "print(_|(s))"
+ },
+ {
+  "args": [
+   [
+    "type one  two...three",
+    "home",
+    "wright",
+    "wright",
+    "wright",
+    "type #"
+   ]
+  ],
+  "expected": "one  two...#|three"
+ },
+ {
+  "args": [
+   [
+    "type a_b-c_d",
+    "wback",
+    "type !",
+    "home",
+    "wdel"
+   ]
+  ],
+  "expected": "|-!"
+ },
+ {
+  "args": [
+   [
+    "type   lead",
+    "home",
+    "wright",
+    "type +",
+    "wleft",
+    "wleft",
+    "type -"
+   ]
+  ],
+  "expected": "  -|lead+"
+ },
+ {
+  "args": [
+   [
+    "type foo -- bar",
+    "left 4",
+    "wback",
+    "type =",
+    "end",
+    "wleft",
+    "wdel"
+   ]
+  ],
+  "expected": "foo = |"
+ },
+ {
+  "args": [
+   [
+    "type x;; y",
+    "home",
+    "wdel",
+    "wdel",
+    "wdel"
+   ]
+  ],
+  "expected": "|"
+ },
+ {
+  "args": [
+   [
+    "type path/to/file.txt",
+    "wback",
+    "wback",
+    "wback",
+    "type doc"
+   ]
+  ],
+  "expected": "path/to/doc|"
+ },
+ {
+  "args": [
+   [
+    "type if (a && b) {",
+    "home",
+    "right 3",
+    "wright",
+    "wright",
+    "type !",
+    "wright",
+    "type ?"
+   ]
+  ],
+  "expected": "if (a! &&?| b) {"
+ },
+ {
+  "args": [
+   [
+    "type alpha beta",
+    "home",
+    "wright",
+    "wdel",
+    "type , gamma",
+    "wleft",
+    "wleft",
+    "wleft",
+    "type ^"
+   ]
+  ],
+  "expected": "^|alpha, gamma"
+ },
+ {
+  "args": [
+   [
+    "type ...",
+    "home",
+    "wright",
+    "type a",
+    "wback",
+    "wback"
+   ]
+  ],
+  "expected": "|"
+ },
+ {
+  "args": [
+   [
+    "type k=v&k2=v2",
+    "wleft",
+    "wleft",
+    "wleft",
+    "wdel",
+    "end",
+    "wback",
+    "type 9"
+   ]
+  ],
+  "expected": "k=v&=9|"
+ },
+ {
+  "args": [
+   [
+    "type x ++ y",
+    "left 3",
+    "wdel",
+    "home",
+    "wright",
+    "wright",
+    "type @"
+   ]
+  ],
+  "expected": "x +@| y"
+ },
+ {
+  "args": [
+   [
+    "type end. ",
+    "wback",
+    "type !",
+    "home",
+    "wright",
+    "wright",
+    "wright",
+    "type <"
+   ]
+  ],
+  "expected": "end!<|"
+ },
+ {
+  "args": [
+   [
+    "type a-b c",
+    "right 2",
+    "home",
+    "wright",
+    "wright",
+    "wright",
+    "wright",
+    "type >"
+   ]
+  ],
+  "expected": "a-b c>|"
+ }
+]

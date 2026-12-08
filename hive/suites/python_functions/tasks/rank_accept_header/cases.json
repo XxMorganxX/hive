@@ -1,0 +1,311 @@
+[
+ {
+  "args": [
+   "text/html;level=\"1,2\";q=0.8, text/*;q=0.8, application/json"
+  ],
+  "expected": [
+   [
+    "application/json",
+    1000
+   ],
+   [
+    "text/html;level=1,2",
+    800
+   ],
+   [
+    "text/*",
+    800
+   ]
+  ]
+ },
+ {
+  "args": [
+   "application/xml; q=0.9; foo=\"a;b\", text/plain;format=\"x,y\";q=0.9, */*;q=0.1"
+  ],
+  "expected": [
+   [
+    "text/plain;format=x,y",
+    900
+   ],
+   [
+    "application/xml",
+    900
+   ],
+   [
+    "*/*",
+    100
+   ]
+  ]
+ },
+ {
+  "args": [
+   "TEXT/HTML; Charset=\"UTF-8\", text/html, Text/*;q=1.0"
+  ],
+  "expected": [
+   [
+    "text/html;charset=UTF-8",
+    1000
+   ],
+   [
+    "text/html",
+    1000
+   ],
+   [
+    "text/*",
+    1000
+   ]
+  ]
+ },
+ {
+  "args": [
+   "image/png;q=0.5;ext=1, image/*;Q=0.5, image/webp;name=\"q=0,x\";q=0.5"
+  ],
+  "expected": [
+   [
+    "image/webp;name=q=0,x",
+    500
+   ],
+   [
+    "image/png",
+    500
+   ],
+   [
+    "image/*",
+    500
+   ]
+  ]
+ },
+ {
+  "args": [
+   "application/json;profile=\"https://ex.org/a,b\";q=0.75, application/json;q=0.75, */*"
+  ],
+  "expected": [
+   [
+    "*/*",
+    1000
+   ],
+   [
+    "application/json;profile=https://ex.org/a,b",
+    750
+   ],
+   [
+    "application/json",
+    750
+   ]
+  ]
+ },
+ {
+  "args": [
+   "text/plain;q=0, text/html;q=0.000, application/xhtml+xml;q=0.001"
+  ],
+  "expected": [
+   [
+    "application/xhtml+xml",
+    1
+   ]
+  ]
+ },
+ {
+  "args": [
+   " , text/csv ;  header = present  ;  q = 0.3 , , text/tab-separated-values;q=0.30 "
+  ],
+  "expected": [
+   [
+    "text/csv;header=present",
+    300
+   ],
+   [
+    "text/tab-separated-values",
+    300
+   ]
+  ]
+ },
+ {
+  "args": [
+   "a/b;x=\"he said \\\"hi, there\\\"\";q=0.6, a/c;q=0.6"
+  ],
+  "expected": [
+   [
+    "a/b;x=he said \"hi, there\"",
+    600
+   ],
+   [
+    "a/c",
+    600
+   ]
+  ]
+ },
+ {
+  "args": [
+   "a/b;path=\"C:\\\\dir;sub\";q=0.4, a/*;q=0.9, */*;q=0.4"
+  ],
+  "expected": [
+   [
+    "a/*",
+    900
+   ],
+   [
+    "a/b;path=C:\\dir;sub",
+    400
+   ],
+   [
+    "*/*",
+    400
+   ]
+  ]
+ },
+ {
+  "args": [
+   "*/*, text/*, text/html, text/html;level=1"
+  ],
+  "expected": [
+   [
+    "text/html;level=1",
+    1000
+   ],
+   [
+    "text/html",
+    1000
+   ],
+   [
+    "text/*",
+    1000
+   ],
+   [
+    "*/*",
+    1000
+   ]
+  ]
+ },
+ {
+  "args": [
+   ""
+  ],
+  "expected": []
+ },
+ {
+  "args": [
+   "audio/*;q=0.2, audio/basic;rate=\"8000,16000\""
+  ],
+  "expected": [
+   [
+    "audio/basic;rate=8000,16000",
+    1000
+   ],
+   [
+    "audio/*",
+    200
+   ]
+  ]
+ },
+ {
+  "args": [
+   "x/y;q=0.25;z=\"1,2\", x/z;k=\"q=1\";q=0.25, x/w;q=0.250"
+  ],
+  "expected": [
+   [
+    "x/z;k=q=1",
+    250
+   ],
+   [
+    "x/y",
+    250
+   ],
+   [
+    "x/w",
+    250
+   ]
+  ]
+ },
+ {
+  "args": [
+   "application/vnd.api+json;version=\"2;beta\";q=1, application/vnd.api+json;q=1.000"
+  ],
+  "expected": [
+   [
+    "application/vnd.api+json;version=2;beta",
+    1000
+   ],
+   [
+    "application/vnd.api+json",
+    1000
+   ]
+  ]
+ },
+ {
+  "args": [
+   "text/plain;q=0.9;a=b;c=d, text/plain;e=\"f,g\";q=0.95"
+  ],
+  "expected": [
+   [
+    "text/plain;e=f,g",
+    950
+   ],
+   [
+    "text/plain",
+    900
+   ]
+  ]
+ },
+ {
+  "args": [
+   "video/mp4;codecs=\"avc1.42E01E, mp4a.40.2\", video/*;q=0.8, */*;q=0.05"
+  ],
+  "expected": [
+   [
+    "video/mp4;codecs=avc1.42E01E, mp4a.40.2",
+    1000
+   ],
+   [
+    "video/*",
+    800
+   ],
+   [
+    "*/*",
+    50
+   ]
+  ]
+ },
+ {
+  "args": [
+   "m/n;A=\"B\";q=0.7, m/n;q=0.7, m/*;q=0.7, */*;q=0.7"
+  ],
+  "expected": [
+   [
+    "m/n;a=B",
+    700
+   ],
+   [
+    "m/n",
+    700
+   ],
+   [
+    "m/*",
+    700
+   ],
+   [
+    "*/*",
+    700
+   ]
+  ]
+ },
+ {
+  "args": [
+   "a/a;q=0.1, b/b;q=0.2, c/c;s=\"x,\\\\\";q=0.3"
+  ],
+  "expected": [
+   [
+    "c/c;s=x,\\",
+    300
+   ],
+   [
+    "b/b",
+    200
+   ],
+   [
+    "a/a",
+    100
+   ]
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+id = "parse_nested_query"
+split = "heldout"
+difficulty = "hard"
+theme = "parsing"
+function = "parse_nested_query"
+description = """
+`parse_nested_query(query: str) -> dict` parses a URL query string whose keys use brackets, as in \
+`user[name]=Kim&tags[]=a&lines[][id]=4`, into nested dicts and lists of strings.
+
+**Pieces.**
+
+1. If the query starts with `?`, drop that one character.
+2. Split the rest on `&`. Skip empty pieces (from `&&`, a leading or trailing `&`, or an empty query).
+3. Split each piece at its first `=` into a raw key and a raw value. A piece with no `=` has the empty \
+string as its value. Later `=` characters belong to the value.
+4. Decode the raw key and the raw value separately: first replace every `+` with a space, then replace each \
+percent escape `%XY` (two hex digits, either case) by the byte it encodes, decoding the bytes as UTF-8. A \
+`%` that is not followed by two hex digits is kept as it is. Every input decodes to valid UTF-8.
+
+**Key paths.** Brackets are read from the **decoded** key, so `a%5Bb%5D` means the same as `a[b]`. A decoded \
+key is a non-empty name followed by zero or more segments. The name is everything before the first `[`. A \
+segment is either `[field]`, where `field` is one or more characters other than `[` and `]`, or `[]`. Fields \
+and names are case-sensitive and may contain spaces and punctuation.
+
+**Building the result.** Start from an empty dict and apply the pieces in order. `[field]` steps into a \
+dict (created when missing) under that field, and `[]` steps into a list (created when missing). Then:
+
+- `name=v` (no segments) sets the name to the string `v`. A later piece with the same key **replaces** the \
+earlier value; values are never collected into a list.
+- `name[f1]...[fn]=v` sets the string at the end of that chain of dicts, creating the dicts as needed; again \
+a later piece with the same key replaces the earlier value, and other fields of the same dicts are kept.
+- `...[]=v` (`[]` as the last segment) appends the string `v` to the list.
+- `...[][field]=v` (`[]` followed by exactly one `[field]` as the last two segments) makes a **list of \
+dicts**. If the list is empty, or its last dict **already has** `field`, append a new dict `{field: v}`; \
+otherwise set `field` to `v` in the last dict. So `p[][a]=1&p[][b]=2&p[][a]=3` gives \
+`{"p": [{"a": "1", "b": "2"}, {"a": "3"}]}`.
+
+Any number of `[field]` segments may come before the `[]`, as in `order[lines][][id]=7`. A `[]` is never \
+followed by more than one segment, and the inputs never use the same path both for a string and for a \
+container, nor one list both for strings and for dicts. Return the dict; an empty query returns `{}`. Key \
+order does not matter, but list order does.
+"""

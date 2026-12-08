@@ -1,6 +1,6 @@
 id = "expression_evaluator"
 split = "search"
-difficulty = "hard"
+difficulty = "medium"
 theme = "parsing"
 entry = "calc.py"
 function = "evaluate"

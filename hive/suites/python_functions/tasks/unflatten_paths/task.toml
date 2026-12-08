@@ -1,0 +1,33 @@
+id = "unflatten_paths"
+split = "heldout"
+difficulty = "medium"
+theme = "nested_data"
+function = "unflatten_paths"
+description = """
+`unflatten_paths(flat: dict) -> dict` rebuilds nested dicts and lists from a flat dict whose keys are paths.
+
+Each key of `flat` is a **path** and its value is the value to place there. A path is a sequence of steps, \
+read left to right:
+
+- a **key step** names a dict key. The path starts with one, and every later key step is introduced by a \
+`.`, as in `server.port`. A key step is never empty.
+- an **index step** is `[n]`, with `n` a non-negative decimal integer. It names a list position and follows \
+a key step or another index step directly, with no `.`, as in `hosts[0]` or `grid[1][2]`.
+
+Inside a key step a backslash escapes the next character: `\\.` stands for a literal `.`, `\\[` for `[`, \
+`\\]` for `]` and `\\\\` for a single backslash. An unescaped `.`, `[` or `]` is always path syntax. So the \
+path `a\\.b.c` (in Python source, `"a\\\\.b.c"`) has the two key steps `a.b` and `c`, and `x\\\\.y` has the key \
+steps `x\\` and `y`. A key step made only of digits is still a dict key (the string), never a list index.
+
+Build the result as follows. The result is a dict. Walking a path, each step goes one level down; a dict or \
+list that the walk needs and that does not exist yet is created, as a list when the next step is an index \
+step and as a dict when it is a key step. The value is placed at the last step. Lists are exactly as long as \
+needed: one more than the largest index any path uses in that list. A list position that no path fills is \
+`None`. Paths are applied in any order and may list indexes in any order: `hosts[2]` may come before \
+`hosts[0]`, and both end up at their own positions.
+
+Values are copied as they are; a dict or list value is not looked inside, even if its keys look like \
+paths. The input is always consistent: no path is a prefix of another (by steps), and no dict or list is \
+reached once by a key step and once by an index step. An empty `flat` returns `{}`. Key order in the \
+result's dicts does not matter.
+"""

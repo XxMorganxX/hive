@@ -1,0 +1,14 @@
+id = "print_shop_paper_quote"
+split = "validation"
+difficulty = "easy"
+theme = "money_numbers"
+entry = "quote.py"
+function = "quote_order"
+symptom = """
+Customers who split an order over several lines are overcharged. A school ordered 200 sheets of \
+gloss for flyers and another 200 sheets of gloss for posters, and the quote priced all 400 sheets at \
+the small-order rate, 12 cents a sheet, although together they reach the 250-sheet volume price of \
+9 cents. Orders with one line per kind of paper are quoted correctly, and so are the setup charges.
+
+Volume pricing must work the way the catalogue's documentation describes, for every order.
+"""

@@ -1,0 +1,32 @@
+id = "month_week_labels"
+split = "search"
+difficulty = "hard"
+theme = "dates_intervals"
+function = "month_week_labels"
+description = """
+`month_week_labels(dates: list[str], week_start: int) -> list[str]` labels each date with "week n of \
+month m", where weeks are whole 7-day weeks and a week that straddles two months belongs to only one of them.
+
+`dates` is a list of valid Gregorian dates written `"YYYY-MM-DD"`, in any order, possibly with repeats. \
+`week_start` is the weekday every week starts on: `0` is Monday, `1` Tuesday, and so on up to `6` Sunday.
+
+**Weeks.** A week is 7 consecutive days starting on the `week_start` weekday. Every date lies in exactly one \
+week.
+
+**Which month a week belongs to.** A week belongs to the month that contains **at least 4 of its 7 days**. \
+(A week spans at most two months, so exactly one month qualifies.) The month a week belongs to can \
+therefore differ from the month, and even the year, of some of its dates: days at the start of a month can \
+belong to the previous month's last week, and days at the end of a month can belong to the next month's \
+first week.
+
+**Numbering.** The weeks that belong to a month are numbered 1, 2, 3, ... in calendar order. Week 1 of a \
+month is the first week that belongs to it, which is not always the week containing the 1st.
+
+**Label.** A date's label is `"YYYY-MM-Wn"` for the week the date lies in: `YYYY-MM` is the year and \
+month that week belongs to (four-digit year, two-digit month) and `n` is that week's number in that month, \
+written without padding. For example, with `week_start = 6` (Sunday), Friday `2033-07-01` lies in the week \
+Sunday June 26 to Saturday July 2, which has five June days, so its label is `"2033-06-W5"`; with \
+`week_start = 0` (Monday), Sunday `2033-05-01` gets `"2033-04-W4"`.
+
+Return the labels in the same order as `dates`, one per date. An empty `dates` returns `[]`.
+"""

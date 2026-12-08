@@ -1,0 +1,284 @@
+[
+ {
+  "args": [
+   "See [home](/index) and [help](/help)."
+  ],
+  "expected": [
+   [
+    "home",
+    "/index"
+   ],
+   [
+    "help",
+    "/help"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "No links here, just [brackets] and (parens)."
+  ],
+  "expected": []
+ },
+ {
+  "args": [
+   "(For details see [Bash](https://example.org/wiki/Bash_(Unix_shell)).)"
+  ],
+  "expected": [
+   [
+    "Bash",
+    "https://example.org/wiki/Bash_(Unix_shell)"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Write [the [[double bracket]] form](/help/wiki-links) to link pages."
+  ],
+  "expected": [
+   [
+    "the [[double bracket]] form",
+    "/help/wiki-links"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Cited as [note [3]](#n3), [note [4]](#n4) and [figure [2a]](#f2a)."
+  ],
+  "expected": [
+   [
+    "note [3]",
+    "#n3"
+   ],
+   [
+    "note [4]",
+    "#n4"
+   ],
+   [
+    "figure [2a]",
+    "#f2a"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Search [cats (siamese)](/search?q=(cats(siamese))) or [dogs](/search?q=(dogs))."
+  ],
+  "expected": [
+   [
+    "cats (siamese)",
+    "/search?q=(cats(siamese))"
+   ],
+   [
+    "dogs",
+    "/search?q=(dogs)"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Broken [link](https://example.org/a(b and [ok](/ok)"
+  ],
+  "expected": [
+   [
+    "ok",
+    "/ok"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "[a](b(c)) [d](e) ([f](g_(h)))"
+  ],
+  "expected": [
+   [
+    "a",
+    "b(c)"
+   ],
+   [
+    "d",
+    "e"
+   ],
+   [
+    "f",
+    "g_(h)"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Nested ((see [Lisp](https://example.org/wiki/Lisp_(programming_language)))) twice."
+  ],
+  "expected": [
+   [
+    "Lisp",
+    "https://example.org/wiki/Lisp_(programming_language)"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Spaced [link] (/not-a-link) and [real](/real)"
+  ],
+  "expected": [
+   [
+    "real",
+    "/real"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Matrix [A[i][j]](/arrays) and [list [[1, 2], [3]]](/nested-lists)"
+  ],
+  "expected": [
+   [
+    "A[i][j]",
+    "/arrays"
+   ],
+   [
+    "list [[1, 2], [3]]",
+    "/nested-lists"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "[see [a](b) and [c](d_(e))"
+  ],
+  "expected": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "c",
+    "d_(e)"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Use [[Main Page]] or [[[Main Page]]](/wiki/Main_Page_(portal)) for the portal."
+  ],
+  "expected": [
+   [
+    "[[Main Page]]",
+    "/wiki/Main_Page_(portal)"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Order: [first](/1), [second (alt)](/2_(alt)), [third [3]](/3)."
+  ],
+  "expected": [
+   [
+    "first",
+    "/1"
+   ],
+   [
+    "second (alt)",
+    "/2_(alt)"
+   ],
+   [
+    "third [3]",
+    "/3"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "(Compare [Fourier](https://example.org/wiki/Transform_(f(t))).)"
+  ],
+  "expected": [
+   [
+    "Fourier",
+    "https://example.org/wiki/Transform_(f(t))"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Type [[Sandbox]] to make [a [[Sandbox]] link](/help/linking) (see [syntax](/help_(syntax)))."
+  ],
+  "expected": [
+   [
+    "a [[Sandbox]] link",
+    "/help/linking"
+   ],
+   [
+    "syntax",
+    "/help_(syntax)"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Formula pages: [f(g(x))](/math/f_(g_(x))), [h](/math/h)."
+  ],
+  "expected": [
+   [
+    "f(g(x))",
+    "/math/f_(g_(x))"
+   ],
+   [
+    "h",
+    "/math/h"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Footnote ([[[x]]](/triple)) here."
+  ],
+  "expected": [
+   [
+    "[[x]]",
+    "/triple"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Templates ([the [[Cite [web]]] template](/t/Cite_(web)))."
+  ],
+  "expected": [
+   [
+    "the [[Cite [web]]] template",
+    "/t/Cite_(web)"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "(See [Bessel](https://example.org/wiki/J_(n(x))) and [Airy](https://example.org/wiki/Ai_(x)).)"
+  ],
+  "expected": [
+   [
+    "Bessel",
+    "https://example.org/wiki/J_(n(x))"
+   ],
+   [
+    "Airy",
+    "https://example.org/wiki/Ai_(x)"
+   ]
+  ]
+ },
+ {
+  "args": [
+   "Index: [[[A]]](/a), [[[B]]](/b)."
+  ],
+  "expected": [
+   [
+    "[[A]]",
+    "/a"
+   ],
+   [
+    "[[B]]",
+    "/b"
+   ]
+  ]
+ }
+]

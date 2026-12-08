@@ -1,0 +1,402 @@
+[
+{
+"args": [
+"items[][sku]=A1&items[][qty]=2&items[][sku]=B7&items[][qty]=5"
+],
+"kwargs": {},
+"expected": {
+"items": [
+{
+"sku": "A1",
+"qty": "2"
+},
+{
+"sku": "B7",
+"qty": "5"
+}
+]
+}
+},
+{
+"args": [
+"?items[][sku]=A1&items[][sku]=B7&items[][qty]=3"
+],
+"kwargs": {},
+"expected": {
+"items": [
+{
+"sku": "A1"
+},
+{
+"sku": "B7",
+"qty": "3"
+}
+]
+}
+},
+{
+"args": [
+"user[name]=Ann&user[tags][]=x&user[addr][][city]=Rome&user[addr][][zip]=00100&user[addr][][city]=Oslo&user[name]=Bea"
+],
+"kwargs": {},
+"expected": {
+"user": {
+"name": "Bea",
+"tags": [
+"x"
+],
+"addr": [
+{
+"city": "Rome",
+"zip": "00100"
+},
+{
+"city": "Oslo"
+}
+]
+}
+}
+},
+{
+"args": [
+"rows[][a]=1&rows[][b]=2&rows[][b]=3&rows[][a]=4&rows[][a]=5"
+],
+"kwargs": {},
+"expected": {
+"rows": [
+{
+"a": "1",
+"b": "2"
+},
+{
+"b": "3",
+"a": "4"
+},
+{
+"a": "5"
+}
+]
+}
+},
+{
+"args": [
+"order[lines][][id]=7&order[lines][][n]=1&order[lines][][id]=8&order[id]=99&order[lines][][n]=2"
+],
+"kwargs": {},
+"expected": {
+"order": {
+"lines": [
+{
+"id": "7",
+"n": "1"
+},
+{
+"id": "8",
+"n": "2"
+}
+],
+"id": "99"
+}
+}
+},
+{
+"args": [
+"page=1&f[][k]=a&page=2&f[][j]=b&f[][j]=c&page=3"
+],
+"kwargs": {},
+"expected": {
+"page": "3",
+"f": [
+{
+"k": "a",
+"j": "b"
+},
+{
+"j": "c"
+}
+]
+}
+},
+{
+"args": [
+"f%5Bx%5D=1&f[y]=2&f%5By%5D=3&e%5B%5D%5Bk%5D=1&e[][k]=2"
+],
+"kwargs": {},
+"expected": {
+"f": {
+"x": "1",
+"y": "3"
+},
+"e": [
+{
+"k": "1"
+},
+{
+"k": "2"
+}
+]
+}
+},
+{
+"args": [
+"people[][first]=Jo+Ann&people[][last]=O%27Neil&people[][first]=Li&people[][first]=Mo"
+],
+"kwargs": {},
+"expected": {
+"people": [
+{
+"first": "Jo Ann",
+"last": "O'Neil"
+},
+{
+"first": "Li"
+},
+{
+"first": "Mo"
+}
+]
+}
+},
+{
+"args": [
+"a[b][c]=1&a[l][][x]=1&a[l][][y]=2&a[b][c]=4&a[l][][y]=3"
+],
+"kwargs": {},
+"expected": {
+"a": {
+"b": {
+"c": "4"
+},
+"l": [
+{
+"x": "1",
+"y": "2"
+},
+{
+"y": "3"
+}
+]
+}
+}
+},
+{
+"args": [
+"list[]=&list[]=x&flag&r[][v]=&r[][v]=&r[][w]"
+],
+"kwargs": {},
+"expected": {
+"list": [
+"",
+"x"
+],
+"flag": "",
+"r": [
+{
+"v": ""
+},
+{
+"v": "",
+"w": ""
+}
+]
+}
+},
+{
+"args": [
+"q=caf%C3%A9&r%5B%5D%5Bn%5D=no&r%5B%5D%5Bn%5D=si&tags[]=a%26b&tags[]=100%"
+],
+"kwargs": {},
+"expected": {
+"q": "café",
+"r": [
+{
+"n": "no"
+},
+{
+"n": "si"
+}
+],
+"tags": [
+"a&b",
+"100%"
+]
+}
+},
+{
+"args": [
+"x[][k]=1&y[][k]=2&x[][k]=3&y[][j]=4"
+],
+"kwargs": {},
+"expected": {
+"x": [
+{
+"k": "1"
+},
+{
+"k": "3"
+}
+],
+"y": [
+{
+"k": "2",
+"j": "4"
+}
+]
+}
+},
+{
+"args": [
+"cfg[db][hosts][]=h1&cfg[db][port]=5432&cfg[db][replicas][][host]=r1&cfg[db][replicas][][host]=r2&cfg[db][replicas][][port]=1&cfg[db][port]=6432"
+],
+"kwargs": {},
+"expected": {
+"cfg": {
+"db": {
+"hosts": [
+"h1"
+],
+"port": "6432",
+"replicas": [
+{
+"host": "r1"
+},
+{
+"host": "r2",
+"port": "1"
+}
+]
+}
+}
+}
+},
+{
+"args": [
+"&&evt[][t]=start&&evt[][t]=stop&evt[][at]=9&evt[][at]=10&"
+],
+"kwargs": {},
+"expected": {
+"evt": [
+{
+"t": "start"
+},
+{
+"t": "stop",
+"at": "9"
+},
+{
+"at": "10"
+}
+]
+}
+},
+{
+"args": [
+"m[][a]=1&m[][b]=2&m[][c]=3&m[][a]=4&m[][c]=5&m[][b]=6"
+],
+"kwargs": {},
+"expected": {
+"m": [
+{
+"a": "1",
+"b": "2",
+"c": "3"
+},
+{
+"a": "4",
+"c": "5",
+"b": "6"
+}
+]
+}
+},
+{
+"args": [
+"s[][v]=1&s[][v]=1&s[][v]=1&t=%3D%3D&t=x=y"
+],
+"kwargs": {},
+"expected": {
+"s": [
+{
+"v": "1"
+},
+{
+"v": "1"
+},
+{
+"v": "1"
+}
+],
+"t": "x=y"
+}
+},
+{
+"args": [
+"obj[k]=1&obj[k]=2&arr[][n]=1&arr[][m]=2&arr[][n]=3&obj[j]=3"
+],
+"kwargs": {},
+"expected": {
+"obj": {
+"k": "2",
+"j": "3"
+},
+"arr": [
+{
+"n": "1",
+"m": "2"
+},
+{
+"n": "3"
+}
+]
+}
+},
+{
+"args": [
+"g[a%2Fb]=1&g[a+b]=2&h[][%2B]=+&h[][+]=%2B&h[][%2B]=x"
+],
+"kwargs": {},
+"expected": {
+"g": {
+"a/b": "1",
+"a b": "2"
+},
+"h": [
+{
+"+": " ",
+" ": "+"
+},
+{
+"+": "x"
+}
+]
+}
+},
+{
+"args": [
+"w[][id]=1&w[][tags]=a&w[][id]=2&w[][id]=3&w[][tags]=b"
+],
+"kwargs": {},
+"expected": {
+"w": [
+{
+"id": "1",
+"tags": "a"
+},
+{
+"id": "2"
+},
+{
+"id": "3",
+"tags": "b"
+}
+]
+}
+},
+{
+"args": [
+""
+],
+"kwargs": {},
+"expected": {}
+}
+]

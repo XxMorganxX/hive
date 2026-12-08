@@ -1,0 +1,22 @@
+[
+  {"args": ["f(x) + g(y)) # '\\' + ')'"], "kwargs": {}, "expected": [3]},
+  {"args": ["'\\' (a) b) '('"], "kwargs": {}, "expected": [6]},
+  {"args": ["'\\' + arr[i] + arr[j]] + 'x' \"]\""], "kwargs": {}, "expected": [11]},
+  {"args": ["{k: v}, {k2: v2}} '\\' '{'"], "kwargs": {}, "expected": [5]},
+  {"args": ["(\"(\") (x)) \"(\""], "kwargs": {}, "expected": [4]},
+  {"args": ["(a)(b)) [c]] '\\' + '[' \"[\""], "kwargs": {}, "expected": [2, 10]},
+  {"args": ["'C:\\' + f(p)) + (q) + 'z' \"(\""], "kwargs": {}, "expected": [11]},
+  {"args": ["x = \"\\\")\" + (y))"], "kwargs": {}, "expected": [14]},
+  {"args": ["{[a](b)}} \\( {c}"], "kwargs": {}, "expected": [7]},
+  {"args": ["((1, 2), (3, 4))) '\\' ')'"], "kwargs": {}, "expected": [6]},
+  {"args": ["echo 'a\\' (z)) 'b' \\)"], "kwargs": {}, "expected": [12]},
+  {"args": ["[a] \\[b] [c]] (d)"], "kwargs": {}, "expected": [2, 7]},
+  {"args": ["\\)(1)(2)) '\\' '('"], "kwargs": {}, "expected": [4]},
+  {"args": ["'(' {x}} \"}\" y}"], "kwargs": {}, "expected": [6, 7]},
+  {"args": ["g(h(i)) j) 'k\\' ) \"(((\""], "kwargs": {}, "expected": [5, 6]},
+  {"args": ["([x]) [y]] \"]\""], "kwargs": {}, "expected": [8]},
+  {"args": ["s = '\\\\' ) + t(u)) \"]\""], "kwargs": {}, "expected": [9, 16]},
+  {"args": ["{(a)}{(b)})} '}'"], "kwargs": {}, "expected": [3, 4]},
+  {"args": ["\"((\" (p)) (q))"], "kwargs": {}, "expected": [7, 8]},
+  {"args": ["(a)) \"unterminated ( [ {"], "kwargs": {}, "expected": [2]}
+]
