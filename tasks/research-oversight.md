@@ -73,6 +73,9 @@ Every change to the controller, loop, graders, sandbox, gateway or recorded data
 
 - 2026-12-07: Billing fixed. The smoke eval re-ran: Pi seed 5/6 on `exact_answer` search (k = 1), $0.0012, docker isolated (`eval-20261207-222719`). Calibration started on all three climb suites' search splits (k = 3, concurrency 4 each, run in parallel).
 
+- 2026-12-08: **Resumed after Docker Desktop stopped.** The k = 5 noise runs started before the compaction died in their first repeat (partial dirs `pi-workspace-questions/noise-20261208-033418` and `pi-bug-fix/noise-20261208-033417`, which are not to be used). Docker restarted, `hive-runs` moved onto `integration` 06b7855, and the noise runs relaunched (workspace_questions and bug_fix in parallel, then python_functions) under `caffeinate`.
+- 2026-12-08: **Team smoke (Docker), and the first team failure mode.** `hive eval pi-bug-fix-team-manager-worker --split validation --trials 1` gave 8 trials, 0 errored, $0.021, score 0.27 (`experience/_smoke/pi-bug-fix-team-manager-worker/eval-20261208-041318`). The plumbing works: per-agent gateway labels (`main`, `worker-0`, `checker-1`), `team_summary.json`, blocked time and coordination-token share are all recorded, with 0 unattributed calls. **Finding: removing edit and write does not make the manager delegate.** The pre-registered manager has `bash`, and in 3 of 8 trials it spawned no worker and rewrote files itself through shell heredocs, `applypatch`, perl and python one-liners. gpt-5-nano mangles those (an unterminated triple-quoted string, literal `\n` written into the source), so the file no longer loads: 3 of 8 trials ended in a SyntaxError, scoring 0. The seed scored up to 1.0 on those tasks and had no SyntaxError in any calibration trial. When the manager did delegate (5 of 8), the coordination-token share was 3–14%. Per D14 the arm is not changed; this is reported as a failure mode, and a refined arm (no `bash` for the coordinating role) is the week 6–7 refinement candidate.
+
 ## Data contract additions (for the console), 2026-12-08
 
 All additions; every key listed under "Data contract with the console session" is unchanged. Paths are relative to the run dir `experience/<experiment>/<run-id>/`.
@@ -123,7 +126,9 @@ All additions; every key listed under "Data contract with the console session" i
 | 2026-12-07 | calibration round 1 (rewritten code suites, all splits, k = 3) | $0.443 |
 | 2026-12-07 | `hive noise` workspace_questions re-run (fixed fixture) | $0.933 |
 | 2026-12-07 | calibration round 2 (`_calibration3`) | ~$0.43 |
-| | **Running total** | **≈ $3.22 of $20** |
+| 2026-12-08 | partial noise k=5 (died with Docker; 234 trials) | $0.415 |
+| 2026-12-08 | team smoke, manager-worker, bug_fix validation × 1 | $0.021 |
+| | **Running total** | **≈ $3.66 of $20** |
 
 ## Current state and next steps (resume here)
 
