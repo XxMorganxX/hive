@@ -42,7 +42,7 @@ max_model_calls_per_trial = 150  # D8 (tasks/pi-team-topologies.md): one k and o
 concurrency = 4
 
 [loop]
-generations = 5
+generations = 3  # Morgan, 2026-12-09: shortened from 5 to fit the $20 OpenAI cap after the wq climb
 promotion_margin = 0.095  # the k = 5 noise floor's suggested margin (MDE), experience/pi-bug-fix/noise-20261208-073313/noise.json
 max_usd = 8.0
 

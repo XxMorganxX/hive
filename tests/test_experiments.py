@@ -58,7 +58,9 @@ def test_every_pi_arm_runs_five_trials_per_task_under_a_150_call_cap(path):
 @pytest.mark.parametrize("path", CLIMB_ARMS, ids=lambda path: path.stem)
 def test_climb_arms_use_the_planned_budget(path):
     config = load_experiment(path)
-    assert (config.generations, config.trials_per_task, config.max_usd) == (5, 5, 8.0)
+    # bug_fix was cut to 3 generations to fit the $20 OpenAI cap after the workspace_questions climb (2026-12-09).
+    generations = 3 if path.stem.startswith("pi-bug-fix") else 5
+    assert (config.generations, config.trials_per_task, config.max_usd) == (generations, 5, 8.0)
     assert config.scopes == ()
     assert config.execution_backend == "docker"
     assert Candidate.load(config.seed_candidate).agent == "pi"
