@@ -2,7 +2,7 @@
 
 A plain-language record of the experiments, written for the final report. It is updated as results come in. Detailed logs: [tasks/research-oversight.md](../tasks/research-oversight.md) (the runs, decisions and spend), [tasks/pi-team-topologies.md](../tasks/pi-team-topologies.md) (the team design) and [tasks/eval-sets-and-first-climb.md](../tasks/eval-sets-and-first-climb.md) (the problem sets). Raw results are under `experience/` (not in git).
 
-*Status: in progress (started 2026-12-07).*
+*Status: experiments complete for weeks 2–3 and 6–8 (2026-12-10). Total OpenAI spend $18.37 of the $20 budget.*
 
 ## The question
 
@@ -66,10 +66,64 @@ What this says:
 - Coordination is cheap in tokens: 8–18% of a team's tokens go to managing. The extra cost comes from more agents doing overlapping work.
 - The four original designs are reported as frozen. The refined one is a separate, clearly labelled design.
 
+### Weeks 6–7: the coach climbs
+
+The coach got two problem sets. Each run had a **control arm** next to it: the same loop, except the "coach" hands back the unchanged setup every round. So the control shows what score jumps luck alone produces.
+- "Answer from files" got 5 rounds.
+- "Fix a bug" got 3 rounds; it was cut short to stay under the $20 budget.
+
+| Round | Answer from files: coach's change | Control (no change) | Fix a bug: coach's change | Control (no change) |
+|---|---|---|---|---|
+| Start (plain Pi) | 33% | 32% | 70% | 70% |
+| 1 | **39%** (a written checklist: read every note, compute with scripts) | 29% | 73% (an automatic check that each edited file still runs) | 67% |
+| 2 | 37% (checklist + "verify your answer") | 33% | 72% (a bug-fixing checklist) | 70% |
+| 3 | 35% (a forced "double-check" turn before finishing) | 27% | 71% (a forced "check the edge cases" turn) | 72% |
+| 4 | not scored (see below) | 32% | – | – |
+| 5 | 35% (a shorter checklist) | 30% | – | – |
+
+**The coach's ideas were sensible and grounded in evidence.** Each proposal quoted the records it relied on, such as "the agent added up a 200-line file in its head and got it wrong". Two of its changes were small programs added to the agent, not just extra instructions.
+
+**Nothing was kept, and the rule was right to keep nothing.** No change cleared the luck bar, so both runs ended with plain Pi.
+
+**There's a hint of a small gain on "answer from files", but it isn't proven.**
+- Every change the coach made there scored above every control score.
+- We re-scored its best change once. It dropped from 39% to 36%, part of its first score was luck.
+- Averaged over both measurements it is 38%, against plain Pi's 31% averaged over 7 measurements. That 7-point gain sits right at the luck bar.
+- More rounds or more tries per problem would settle it.
+
+**On "fix a bug" there is no sign of a gain.** The coach's scores sat inside the control's range.
+
+### Week 8: one agent vs. fixed teams vs. the coached setup
+
+"Fix a bug" problems, 5 tries per problem. "Varies" is how much a problem's result changes between tries; lower is more consistent.
+
+| Setup | Practice score | Final exam | Cost per try | Typical / slow (90th percentile) time | Varies |
+|---|---|---|---|---|---|
+| One agent (plain Pi) | 70% | 75% | $0.0014 | 25 s / 41 s | 0.18–0.20 |
+| Coached setup | = plain Pi (nothing was kept) | | | | |
+| Coach's best change (not kept) | 71% (2 runs) | not taken | $0.0014 | 28 s / 44 s | 0.11, 0.16 |
+| Self-splitting team | 73% | 78% | $0.0014 | 25 s / 41 s | 0.17 |
+| Manager-worker, refined | 69% | 79% | $0.0024 | 41 s / 69 s | 0.22 |
+| Manager-worker | 63% | 68% | $0.0024 | 41 s / 65 s | 0.26 |
+| Peer-to-peer | 63% | 68% | $0.0048 | 39 s / 100 s | 0.25 |
+| Hierarchical | 51% | 49% | $0.0024 | 39 s / 84 s | 0.20 |
+
+Plain Pi's final-exam score averages two measurements, 78% and 72%. A single run's exam score moves by several points, so treat the 75–79% values as equal.
+
+What this says:
+- **On score, nothing beat one plain agent** by more than luck: not the teams, and not the coach. The setups that tie it either behave just like it (the self-splitting team never split) or cost more (the refined manager-worker team costs 1.7× and takes 1.6× as long).
+- **On cost and speed, one agent wins.** Every real team costs 1.7–3.4× more per try. Each is 1.6× slower typically and up to 2.4× slower in its slow cases.
+- **On consistency, the coach's change may help a little.** Its automatic "does the file still run" check had the lowest spread between tries (0.11 the first time, 0.16 on the re-run, against 0.18–0.20 over five runs of plain Pi). The first measurement overstated it. The effect is small, and we noticed it after the fact.
+- **Why nothing wins, in one line:** this small model's main weakness is that it doesn't check its own work. Teams add more agents that also don't check. The coach's checklists and self-review turns push in the right direction, but by less than the luck margin of a 30-problem, 5-try test.
+
+We did not test whether a coached setup specializes to its own problem set (scoring it on the other set's final exam): both runs ended with plain Pi, so there was nothing to test.
+
 ## Things that went wrong, and what we learned
 
 - The first real run failed because the OpenAI account had no billing. The system recorded it correctly as a "quota" error and didn't score it as a wrong answer. That's the behavior we want.
 - **A problem was missing a file in git.** An ignore rule meant for run outputs also hid one problem's data folder. Every fresh copy of the project had an unanswerable problem, and plain Pi scored 0 on it every time. The test suite missed it because the original laptop folder still had the file. Fixed, and the affected measurements were redone. Lesson: always test from a fresh copy.
 - **A time limit wasn't enforced.** A few tries that hung waiting on OpenAI ran 20–35 minutes despite a 5-minute limit. Fixed: every call to OpenAI now has a hard deadline.
 - **The coach works end to end.** In a first one-round test, it proposed a sensible change and cited evidence from the records, and the change was correctly rejected because there was no room to improve.
+- **The coach cited a file it no longer had.** It sees full records from only the last two rounds, but summaries of all of them. In round 4 it cited a round-1 file. The rule that every claim must point to real evidence threw the proposal out unscored, wasting the run's most expensive proposal. Fixed: the summaries now say which records are still present.
+- **Our spending counter counted some work twice**, because the coach's evidence folders hold copies of earlier attempts. It overstated spending by $1.57, which led us to shorten the bug-fixing climb from 5 to 3 rounds when 5 would have fit. Lesson: check a metric against a second source before acting on it.
 - **The disk filled up.** The agent's activity logs repeated the whole message on every word it streamed, so the files grew with the square of the answer length. One log was 39 MB for a conversation that is 44 KB on its own, and the logs totalled 58 GB. The runs stopped. The logs no longer save that repetition, and the old ones were compressed without losing anything (58 GB became 6 GB). Lesson: check how fast output grows before running at scale.

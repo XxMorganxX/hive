@@ -44,6 +44,8 @@ Every change to the controller, loop, graders, sandbox, gateway or recorded data
 | 2026-12-08 | `events.jsonl` in the run dir: one line per step (`run_start`, `generation_start`, `proposal_done`, `eval_start`, `eval_done`, `decision`, `heldout_done`, `run_end`, `error`) | A cheap live feed for the console and a timeline for the write-up | 87e3833 |
 | 2026-12-08 | `hive eval CONFIG --candidate DIR --suite NAME [--split heldout] --into RUN_DIR` writes `RUN_DIR/crosssuite/NAME/` (report.json, execution.json, trials/) | Morgan's cross-suite decision (2026-12-07): the specialization evidence stays in the run's own directory | 87e3833 |
 | 2026-12-08 | Docker backend: every container and network also carries `hive.sandbox.owner.{host,pid,started}`; `open_backend` calls `DockerBackend.sweep_dead_runs()` after `check_available`, removing the resources of runs whose owner pid is gone from this host (pid-reuse guarded by the process's start time). Unowned leftovers (older code) go only when nothing of their run is running and its newest resource is ≥ 2 h old (`SWEEP_UNOWNED_MIN_AGE_S`). Another host's runs, live pids and the run's own label are kept; failed removals are logged, never raised | Four SIGKILLed or crashed runs never reached `close()` and left 16 per-trial networks; a later `docker network create` failed with "all predefined address pools have been fully subnetted" and killed a noise measurement. Parallel runs share one Docker, so the sweep must never touch a live run's resources | 4c1c3c9 |
+| 2026-12-09 | Claude Code overseer: each `context/history.json` entry gains `attempt_dir` (`context/attempts/<name>` when that child's files are in the brief, else null); the prompt says only attempts under `context/attempts/` can be cited. Workspace copy only: `generations.jsonl` unchanged | In the wq climb, generation 4's overseer cited `context/attempts/gen-001/diff.patch`, which had rolled out of the 2-generation attempt window. It learned of gen-001 from history. The proposal was marked unjustified and never scored, so the run's most expensive proposal ($0.32) was wasted | ad13418 |
+| 2026-12-09 | bug_fix climb arms: `generations = 3` (was 5) | Morgan: shorter climb to stay under the $20 OpenAI cap after the wq climb cost $5.37 | 4d6267b |
 | 2026-12-07 | Baseline before this work: commit 8f2ba84 (three 50-task suites, shared graders, `hive noise`) | Starting point | 8f2ba84 |
 
 ## Findings (plain words, for the report)
@@ -108,6 +110,44 @@ Every change to the controller, loop, graders, sandbox, gateway or recorded data
   - **Correction to the smoke finding.** At scale the pre-registered manager worked alone in 51 of 150 trials and scored 0.447 there, against 0.716 when it delegated. So the bash bypass is real and costly, but the loss comes mostly from weak solo work. SyntaxErrors were only 3 of the 51 solo trials; the 3-of-8 rate in the smoke was a small sample. Removing bash raised delegation from 99 to 145 of 150 and the score by +0.06 on search and +0.10 on held-out. Both are near the margin, so it is suggestive, not proven. Delegated trials score about the seed's level (0.70–0.72). Delegation itself adds nothing here.
 - 2026-12-08: **Climbs (Morgan: workspace_questions and bug_fix only, to stay under $20).** The python_functions climb is dropped for budget. The overseer and null arms of a suite run side by side, workspace_questions first (`phase-b.sh`); the guard stops before passing $20. The run worktree is at 0846dae.
 
+- 2026-12-09: **workspace_questions climb (overseer vs null, 5 generations, k = 5, margin 0.073)**: `experience/pi-workspace-questions{,-null}/20261208-193324`. **No promotion in either arm**, so the final harness is the seed.
+
+  | Generation | Overseer child (search) | What it changed | Null re-measure |
+  |---|---|---|---|
+  | 0 (seed) | 0.327 | – | 0.320 |
+  | 1 | 0.393 | `APPEND_SYSTEM.md` workspace protocol (inventory, read every note, compute with scripts) | 0.293 |
+  | 2 | 0.367 | same protocol plus an explicit verify step | 0.333 |
+  | 3 | 0.353 | extension `verify_once.ts`: one forced self-audit turn before stopping | 0.267 |
+  | 4 | unjustified (cited a path outside its attempt window; not scored) | extension `script_not_eyeball.ts` | 0.320 |
+  | 5 | 0.347 | shorter protocol | 0.300 |
+
+  - Held-out, seed only: 0.483 (overseer arm's measurement) and 0.450 (null arm's).
+  - Each child is below the bar (0.400), so the controller was right to reject each one alone. Taken together, though, all four scored children (0.347–0.393) sit above all six null re-measures (0.267–0.333). That's a hint of a small real gain (~+0.05) that one 5-trial evaluation can't resolve. It is not a claim: the children are different harnesses, and this was chosen after the fact.
+  - The best child came first. Later proposals iterated on the same idea and scored lower, which is consistent with gen 1 having been partly lucky.
+  - The null arm's spread across 6 measurements of one harness is 0.267–0.333 (range 0.067), within the k = 5 MDE of 0.073, so the margin is calibrated about right.
+  - Loop defect found and fixed (ad13418): see the change log.
+  - Spend: $3.79 OpenAI for both arms (estimate was $4.2); overseer ≈ $0.86 subscription estimate.
+
+- 2026-12-09: **bug_fix climb (overseer vs null, 3 generations, k = 5, margin 0.095)**: `experience/pi-bug-fix{,-null}/20261209-090051`, run worktree at 4d6267b (includes ad13418). **No promotion in either arm.**
+
+  | Generation | Overseer child (search) | What it changed | Null re-measure |
+  |---|---|---|---|
+  | 0 (seed) | 0.698 | – | 0.702 |
+  | 1 | 0.725 | extension `pycheck.ts`: after each `.py` edit, compile + import + rough undefined-name check, errors fed back to the model | 0.670 |
+  | 2 | 0.722 | `APPEND_SYSTEM.md` bug-fix protocol | 0.698 |
+  | 3 | 0.707 | extension `review_once.ts`: one forced boundary-check turn | 0.722 |
+
+  - Seed held-out: 0.775 (overseer arm) and 0.724 (null arm).
+  - The overseer's children (0.707–0.725) sit inside the null arm's spread (0.670–0.722). Unlike wq, there is no hint of a gain.
+  - **Consistency, a possible effect.** The pycheck child's mean spread across a task's 5 trials was 0.112. The seed's was 0.180–0.199 over 5 separate evaluations. It also had the fewest tasks that vary between trials (21, against 23–28). This was noticed after the fact, so I re-measured it once (phase D, below).
+  - No citation failures this time (only 3 generations, so the attempt window never dropped one).
+
+- 2026-12-10: **Re-measures of each climb's best rejected child** (search, k = 5, `experience/_replication/`, $0.48):
+  - bug_fix gen 1 (pycheck): 0.701, per-task sd 0.157, 24 tasks vary (first run: 0.725, 0.112, 21). The sd is below the seed's 5-run range (0.180–0.199) both times, but the first run overstated the drop. A small consistency effect, post hoc, not established.
+  - wq gen 1 (protocol): 0.360 (first run 0.393). Two-run mean 0.377 against the seed's 7-measurement mean 0.309 (max 0.333). That's +0.07, right at the MDE (0.073). The first score carried winner's-curse luck. A small gain is plausible but not shown.
+  - Week 8 table and write-up: `docs/findings.md`. No cross-suite held-out: both climbs ended on the seed, so there is nothing to test for specialization.
+- 2026-12-10: **Plan status.** Weeks 2–3 (baseline, team designs) and weeks 6–8 (experiments, failure modes, refinement, comparison) are done within the $20 cap. To strengthen the climb claims, the next experiment would be more generations or k = 10 on wq. That needs more budget.
+
 ## Data contract additions (for the console), 2026-12-08
 
 All additions; every key listed under "Data contract with the console session" is unchanged. Paths are relative to the run dir `experience/<experiment>/<run-id>/`.
@@ -164,6 +204,13 @@ All additions; every key listed under "Data contract with the console session" i
 | 2026-12-08 | strict team smoke, bug_fix validation × 1 | $0.017 |
 | 2026-12-08 | k = 5 noise (three suites, one bug_fix retry), seed latency reference, five bug_fix team arms | $6.83 |
 | | **Running total** (sum of every `outcome.json` under `experience/`, before the climbs) | **$11.96 of $20** |
+| 2026-12-08 | workspace_questions climb, overseer + null, 5 generations | $3.79 |
+| 2026-12-09 | bug_fix climb, overseer + null, 3 generations | $2.13 |
+| | **Running total after both climbs** | **$17.89 of $20** |
+| 2026-12-10 | re-measure of each climb's best child (phase D) | $0.48 |
+| | **Running total** | **$18.37 of $20** |
+
+**Counting error, found 2026-12-09.** `spend.py` summed every `outcome.json` under `experience/`, including the copies of the incumbent's trials that each overseer brief carries (`overseer/gen-NNN/workspace/context/evidence/`). It reported the wq climb as $5.37 and the total as $17.32, when they were $3.79 and $15.75. It now skips `overseer/` paths. On that wrong figure Morgan cut the bug_fix climb to 3 generations. When the corrected number reached Morgan, they chose to restart it with 5, but the 3-generation climb had already finished, and a fresh 5-generation run (~$3–3.5) no longer fit under the cap. Earlier ledger rows are unaffected (no overseer briefs existed before the climbs).
 
 ## Current state and next steps (resume here)
 
