@@ -8,7 +8,6 @@ The four Harness² items have shipped ([tasks/harness2-adoptions.md](tasks/harne
 
 | Item | Area | Log |
 |---|---|---|
-| Calibrate the three 50-task suites against the Pi seed (target 30–70%), then `hive noise`, then the climb; needs `OPENAI_API_KEY` and `scripts/build-images.sh`. This is also the first real containerized trial. Re-deal splits after any relabel, before any held-out score | suites, sandbox, gateway | [eval-sets-and-first-climb.md](tasks/eval-sets-and-first-climb.md) |
 | `_run_attached` reads a container's whole stdout into memory before the verifier's 1 MB cap applies | sandbox, suite grading (P2) | [eval-sets-and-first-climb.md](tasks/eval-sets-and-first-climb.md) |
 | `python_functions` solution can forge its own result line inside the verifier container | suite grading (P2) | [container-isolation.md](tasks/container-isolation.md) |
 | Raw-socket egress is blocked but not logged; Linux engines need `host-gateway` and a different gateway bind | sandbox | [container-isolation.md](tasks/container-isolation.md) |
