@@ -1,0 +1,67 @@
+# pi-python-functions-team-peer: the fixed peer Pi team (harnesses/pi-team-peer) scored on the python_functions suite.
+# A pre-registered arm (tasks/pi-team-topologies.md §4, §7, D14): no climb (generations = 0), so the
+# run scores the team on search and then on held-out once. Identical to pi-python-functions.toml but for the
+# name, seed, arm and generations (D8; tests/test_experiments.py enforces it). The overseer settings
+# are kept equal and never run.
+# Every tunable for this experiment lives here; relative paths resolve against this file.
+#
+# [experiment]  name of the run directory, the seed harness, the §6.3 arm label, and where run outputs go
+# [model]       the frozen model under test, its reasoning effort and its price table (never part of a
+#               candidate, P3); every model call goes through HIVE's gateway, which computes cost from
+#               the prices (P12) and reads the key from OPENAI_API_KEY
+# [agent]       settings for the agent adapter the seed names (here Pi): pinned version, per-trial timeout
+# [suite]       which evaluation suite to score on
+# [evaluation]  trials per task (k) and how many trials run at once
+# [loop]        generations to search, the promotion margin, and the hard dollar cap for the whole run (P12)
+# [overseer]    the improvement strategy and its settings, including its own per-proposal dollar cap,
+#               plus the controller's brief, citation and scope settings
+# [execution]   where trials run: "docker" puts each trial in its own container whose only network
+#               path is the model gateway (build the images first: scripts/build-images.sh)
+
+[experiment]
+name = "pi-python-functions-team-peer"
+seed_candidate = "../harnesses/pi-team-peer"
+arm = "fixed:peer"  # §6.3 arm label, recorded in run_meta.json and summary.json
+output_dir = "../experience"
+
+[model]
+provider = "openai"
+id = "gpt-5-nano"
+thinking = "low"
+prices = { input = 0.05, output = 0.40, cache_read = 0.005 }  # USD per million tokens for gpt-5-nano
+
+[agent]
+pi_version = "0.75.3"
+timeout_s = 300
+
+[suite]
+name = "python_functions"
+
+[evaluation]
+trials_per_task = 5
+max_model_calls_per_trial = 150  # D8 (tasks/pi-team-topologies.md): one k and one call cap for every arm of a suite
+concurrency = 4
+
+[loop]
+generations = 0  # fixed arm: score the seed, never propose
+promotion_margin = 0.076  # the k = 5 noise floor's suggested margin (MDE), experience/pi-python-functions/noise-20261208-073425/noise.json
+max_usd = 8.0
+
+[overseer]
+kind = "claude_code"
+model = "sonnet"
+max_usd_per_proposal = 1.0
+timeout_s = 900
+
+# The controller's own [overseer] keys (the plug-in never sees them): the children of the last
+# N generations go into the brief with their diffs and traces, capped in bytes; a changed child
+# whose RATIONALE.md cites no existing evidence is rejected unscored; and scopes = [] keeps one
+# unscoped proposal per generation (list scopes, e.g. ["topology", "single_agent"], for one
+# proposal each; the null control must then run with the same list).
+attempt_evidence_generations = 2
+attempt_evidence_max_bytes = 50_000_000
+require_citations = true
+scopes = []
+
+[execution]
+backend = "docker"

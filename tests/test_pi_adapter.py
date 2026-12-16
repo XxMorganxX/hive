@@ -4,16 +4,18 @@ import shutil
 import signal
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
-from fakes.fake_openai_upstream import FakeOpenAIUpstream
+from fakes.fake_openai_upstream import FakeOpenAIUpstream, ScriptedReply
 from hive.agents.pi import PiAdapter
 import hive.agents.pi.adapter as pi_adapter
 from hive.agents.pi.adapter import PiAgent, PiVersionMismatch, check_pi_version
 from hive.candidate import Candidate
 from hive.contracts import (
-    LIFECYCLE_POINTS, Agent, AgentAdapter, ExtensionSpec, Grade, LoadReport, MetricSpec, ModelEndpoint, ModelSpec,
+    AGENT_LABEL_HEADER, LIFECYCLE_POINTS, Agent, AgentAdapter, ExtensionSpec, Grade, LoadReport, MetricSpec,
+    ModelEndpoint, ModelSpec,
     Task, Usage,
 )  # fmt: skip
 from hive.evaluate import evaluate
@@ -260,6 +262,19 @@ def test_raw_stdout_and_stderr_are_saved_to_trace_dir(tmp_path, fake_pi, monkeyp
     lines = (trace_dir / "events.jsonl").read_text().splitlines()
     assert json.loads(lines[0])["type"] == "session"
     assert "Extension error" in (trace_dir / "stderr.txt").read_text()
+
+
+def test_trace_events_drop_streamed_message_updates_and_keep_the_rest_in_order(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "streaming")
+    result, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    text = (trace_dir / "events.jsonl").read_text()
+    assert "message_update" not in text
+    lines = text.splitlines()
+    assert lines[0] == "this is not json"
+    types = [json.loads(line)["type"] for line in lines[1:]]
+    assert types == ["session", "agent_start", "message_end", "message_end", "message_end", "message_end", "agent_end"]
+    assert text.endswith("\n")
+    assert result.status == "completed"
 
 
 def test_provider_error_is_errored_provider_error(tmp_path, fake_pi, monkeypatch):
@@ -531,7 +546,8 @@ def test_describe_valves_is_the_valves_document():
 
 def test_describe_valves_names_every_valve_and_file():
     text = PiAdapter().describe_valves()
-    for name in ("tools", "SYSTEM.md", "APPEND_SYSTEM.md", "extensions/", "skills/", "model"):
+    for name in ("tools", "SYSTEM.md", "APPEND_SYSTEM.md", "extensions/", "skills/", "model", "`team.toml`",
+                 "`agents/<role>.md`", "## Topology: who does the work"):
         assert name in text
 
 
@@ -547,7 +563,37 @@ def test_seed_harness_is_valid():
     assert PiAdapter().validate(seed) == []
 
 
-# --- pinned version (P13) ---------------------------------------------------------------
+# The fixed team arms (tasks/pi-team-topologies.md §4, D14): pre-registered seeds, one per shape.
+TEAM_SEEDS = {
+    "pi-team-manager-worker": ("manager-worker", ["read", "ls", "grep", "find", "bash"]),
+    "pi-team-hierarchical": ("hierarchical", ["read", "ls", "grep", "find"]),
+    "pi-team-peer": ("peer", ["read", "bash", "edit", "write"]),
+    "pi-team-self-decomposing": ("self-decomposing", ["read", "bash", "edit", "write"]),
+}
+
+
+@pytest.mark.parametrize("name", sorted(TEAM_SEEDS))
+def test_each_team_seed_validates_and_has_expected_shape(name, monkeypatch):
+    shape, main_tools = TEAM_SEEDS[name]
+    root = REPO_ROOT / "harnesses" / name
+    seed = Candidate.load(root)
+    adapter = PiAdapter()
+    assert seed.agent == "pi"
+    assert adapter.validate(seed) == []
+    assert adapter.describe_topology(seed)["shape"] == shape
+    assert seed.manifest["valves"]["tools"] == main_tools
+    # Every agent sits on Pi's stock prompt (D10): main's rules append to it, roles append theirs.
+    assert not (root / "SYSTEM.md").exists()
+    assert (root / "APPEND_SYSTEM.md").read_text().strip()
+    assert (root / "README.md").read_text().strip()
+    # It builds under the climb's own agent settings (child_timeout_s below the trial timeout).
+    monkeypatch.setattr(pi_adapter, "check_pi_version", lambda binary, version: None)
+    agent = adapter.build(seed, ModelSpec(provider="openai", id="gpt-5-nano", thinking="low"),
+                          {"pi_version": "0.75.3", "timeout_s": 300})  # fmt: skip
+    assert agent.team is not None and agent.team.shape == shape
+
+
+# --- pinned version (P13)---------------------------------------------------------------
 
 
 def test_version_check_reads_the_version_pi_prints_to_stderr_without_a_tty(fake_pi):
@@ -739,8 +785,53 @@ def test_gateway_run_points_the_experiments_provider_at_the_endpoint_with_the_to
     models_json = fake_pi()["agent_dir_entries"]["models.json"]
     assert models_json["symlink"] is None
     assert json.loads(models_json["text"]) == {
-        "providers": {"openai": {"baseUrl": "http://127.0.0.1:9/v1", "apiKey": GATEWAY_TOKEN}}
-    }
+        "providers": {"openai": {"baseUrl": "http://127.0.0.1:9/v1", "apiKey": GATEWAY_TOKEN,
+                                 "headers": {"x-hive-agent": "HIVE_AGENT"}}}
+    }  # fmt: skip
+
+
+def test_models_json_carries_agent_header():
+    # The header's value names an env var: Pi 0.75.3 sends process.env[value] || value, so every
+    # Pi process labels its own calls with its own HIVE_AGENT (resolve-config-value.js).
+    provider = pi_adapter.gateway_models_json(MODEL, ENDPOINT)["providers"]["openai"]
+    assert provider["headers"] == {AGENT_LABEL_HEADER: "HIVE_AGENT"}
+    assert not provider["headers"][AGENT_LABEL_HEADER].startswith("!")  # never run as a command
+
+
+def test_host_run_labels_pi_as_main_over_an_inherited_label(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("HIVE_AGENT", "worker-9")  # e.g. HIVE itself started from inside a team
+    run_via_gateway(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert fake_pi()["hive_agent"] == "main"
+
+
+def test_host_run_without_an_endpoint_also_labels_pi_as_main(tmp_path, fake_pi):
+    run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert fake_pi()["hive_agent"] == "main"
+
+
+def test_container_env_labels_pi_as_main(tmp_path, user_agent_dir):
+    """The container's whole environment is CONTAINER_ENV plus the agent dirs: the label is in it."""
+    assert pi_adapter.CONTAINER_ENV["HIVE_AGENT"] == "main"
+    seen = []
+
+    class Backend:
+        def check_image(self, image):
+            pass
+
+        def image_output(self, image, argv, timeout_s):
+            return SimpleNamespace(stdout="", stderr="0.75.3\n")
+
+    class Trial:
+        def run(self, container_run):
+            seen.append(container_run)
+            return SimpleNamespace(stdout=b"", stderr=b"", returncode=0, timed_out=False, launch_error=None)
+
+    agent = PiAdapter().build(write_candidate(tmp_path / "c"), MODEL, {"pi_version": "0.75.3"}, sandbox=Backend())
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    agent.run(TASK, workdir, tmp_path / "trace", endpoint=ENDPOINT, sandbox=Trial())
+    [container_run] = seen
+    assert container_run.env["HIVE_AGENT"] == "main"
 
 
 def test_gateway_run_keeps_the_model_id_so_the_model_check_and_gateway_policy_match(tmp_path, fake_pi):
@@ -847,6 +938,37 @@ def test_real_pi_sends_every_request_to_the_gateway_with_the_token(tmp_path, use
         assert body["reasoning"]["effort"] == "low"
     for path in (path for path in trace_dir.rglob("*") if path.is_file()):
         assert endpoint.api_key not in path.read_text(errors="replace"), path
+
+
+def test_real_pi_sends_env_resolved_agent_header(tmp_path, user_agent_dir, monkeypatch):
+    """The real binary through the gateway, with a scripted tool call so Pi makes two model
+    calls: both carry the label Pi resolved from HIVE_AGENT ("main"), not the literal variable
+    name models.json holds, and the label never reaches the provider."""
+    require_real_pi()
+    monkeypatch.setenv("HIVE_AGENT", "inherited-label")  # the adapter must override it
+    model = ModelSpec(provider="openai", id="gpt-5-nano", thinking="low")
+    agent = PiAdapter().build(
+        write_candidate(tmp_path / "c", valves='tools = ["ls"]\n'), model, {"pi_bin": "pi", "timeout_s": 120}
+    )
+    with FakeOpenAIUpstream() as upstream, ModelGateway(
+        model=model, prices=Prices(input=0.05, output=0.40), upstream_url=upstream.url,
+        upstream_key="sk-fake-upstream-placeholder", max_calls_per_trial=5,
+    ) as gateway:  # fmt: skip
+        upstream.script(ScriptedReply(tool_calls=(("ls", {"path": "."}),)), ScriptedReply(text="Listed."))
+        trial_key, endpoint = gateway.open_trial()
+        result, _, _ = run_via_gateway(agent, tmp_path, endpoint, Task(id="t", split="search", instruction="List."))
+        ledger = gateway.close_trial(trial_key)
+        received = list(upstream.requests)
+
+    assert result.status == "completed", result.error
+    assert result.final_text == "Listed."
+    assert upstream.scripted_left == 0
+    assert len(ledger.calls) == 2 and ledger.violations == ()
+    assert [call.agent for call in ledger.calls] == ["main", "main"]
+    assert all(call.request_id == "req_fake123" and call.started_at and call.duration_s is not None
+               for call in ledger.calls)  # fmt: skip
+    for request in received:
+        assert AGENT_LABEL_HEADER not in request.headers
 
 
 def test_real_pi_runs_a_candidate_using_every_file_form(tmp_path, user_agent_dir):
@@ -1944,3 +2066,591 @@ def test_validate_rejects_a_prompt_naming_an_extension_the_candidate_does_not_sh
     candidate = write_candidate(tmp_path / "c", files={"APPEND_SYSTEM.md": "extensions/guard.ts blocks rm -rf."})
     problems = PiAdapter().validate(candidate)
     assert any("extensions/guard.ts" in problem and "does not ship" in problem for problem in problems)
+
+
+# --- the no-team argv is frozen (tasks/pi-team-topologies.md Goal 4) --------------------
+
+# Recorded from the adapter at 7f6adb7, before team candidates were compiled into the argv.
+# Change it only for a deliberate change to every Pi run, and say why in the commit.
+ARGV_GOLDEN = Path(__file__).parent / "fixtures" / "pi_no_team_argv_golden.json"
+
+GOLDEN_FULL_FILES = {
+    "README.md": "notes",
+    "SYSTEM.md": "be terse",
+    "APPEND_SYSTEM.md": "check work",
+    "settings.json": '{"compaction": {"enabled": false}, "shellPath": "/bin/bash"}',
+    "extensions/guard.ts": "export default () => {}",
+    "extensions/kit/index.ts": "export default () => {}",
+    "extensions/kit/rules.json": "{}",
+    "skills/plan/SKILL.md": skill_md(),
+    "skills/triage.md": skill_md(name="triage"),
+    "prompts/review.md": "Review this: $@",
+}
+# name -> (valves, files, model, settings)
+GOLDEN_CASES = {
+    "minimal": ("", {}, MODEL, {}),
+    "full": ('tools = ["read", "bash"]\n', GOLDEN_FULL_FILES, MODEL, {}),
+    "no_tools": ("tools = []\n", {}, MODEL, {}),
+    "online_high_thinking": ('tools = ["read"]\n', {}, ModelSpec(provider="openai", id="gpt-5-nano", thinking="high"),
+                             {"offline": False}),  # fmt: skip
+}
+
+
+class RecordingBackend:
+    def check_image(self, image):
+        pass
+
+    def image_output(self, image, argv, timeout_s):
+        return SimpleNamespace(stdout="", stderr="0.75.3\n")
+
+
+class RecordingTrial:
+    def __init__(self):
+        self.runs = []
+
+    def run(self, container_run):
+        self.runs.append(container_run)
+        return SimpleNamespace(stdout=b"", stderr=b"", returncode=0, timed_out=False, launch_error=None)
+
+
+def golden_argv_record(tmp_path: Path, fake_pi) -> dict:
+    """Every no-team argv the adapter produces, with the run's temporary paths replaced."""
+    def normal(value: str, agent_dir: str | None = None) -> str:
+        if agent_dir:
+            value = value.replace(agent_dir, "<agent-dir>")
+        return value.replace(str(tmp_path.resolve()), "<tmp>").replace(str(tmp_path), "<tmp>")
+
+    record: dict = {}
+    for name, (valves, files, model, settings) in GOLDEN_CASES.items():
+        candidate = write_candidate(tmp_path / name, valves=valves, files=files)
+        agent = build_agent(candidate, model, **settings)
+        record[f"{name}/options"] = [normal(arg) for arg in agent.options]
+    full = write_candidate(tmp_path / "full", valves=GOLDEN_CASES["full"][0], files=GOLDEN_FULL_FILES)
+    run_via_gateway(build_agent(full), tmp_path)
+    record["full/host_argv"] = [normal(arg) for arg in fake_pi()["argv"]]
+
+    trial = RecordingTrial()
+    agent = PiAdapter().build(full, MODEL, {"pi_version": "0.75.3"}, sandbox=RecordingBackend())
+    workdir = tmp_path / "container-work"
+    workdir.mkdir()
+    agent.run(TASK, workdir, tmp_path / "container-trace", endpoint=ENDPOINT, sandbox=trial)
+    [container_run] = trial.runs
+    agent_dir = container_run.env["PI_CODING_AGENT_DIR"]
+    record["full/container_argv"] = [normal(arg, agent_dir) for arg in container_run.argv]
+    record["full/container_env"] = {key: normal(value, agent_dir) for key, value in sorted(container_run.env.items())}
+    record["full/container_mounts"] = [[normal(str(mount.path), agent_dir), mount.writable]
+                                       for mount in container_run.mounts]  # fmt: skip
+    return record
+
+
+def test_no_team_candidate_argv_is_byte_identical(tmp_path, fake_pi):
+    """A candidate without team.toml runs exactly as before teams existed: the same options,
+    host argv, container argv, container environment and mounts (golden file)."""
+    assert golden_argv_record(tmp_path, fake_pi) == json.loads(ARGV_GOLDEN.read_text())
+
+
+# --- a team candidate's run: env and mounts (tasks/pi-team-topologies.md §3 Build, D5) -----
+
+TEAM_FILES = {
+    "team.toml": (
+        'schema = 1\n\n[roles.worker]\ndescription = "Implements one subtask."\ntools = ["read", "bash"]\n\n'
+        '[[edges]]\nfrom = "main"\nto = "worker"\nmode = "delegate"\n'
+    ),
+    "agents/worker.md": "You implement one subtask.\n",
+}
+
+
+def test_team_env_reaches_container_env(tmp_path, user_agent_dir):
+    from hive.agents.pi.team import TEAM_DEADLINE_RESERVE_S
+
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=TEAM_FILES)
+    agent = PiAdapter().build(candidate, MODEL, {"pi_version": "0.75.3", "timeout_s": 300}, sandbox=RecordingBackend())
+    trial = RecordingTrial()
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    before = time.time()
+    agent.run(TASK, workdir, tmp_path / "trace", endpoint=ENDPOINT, sandbox=trial)
+    after = time.time()
+    [container_run] = trial.runs
+    env = container_run.env
+    assert env["HIVE_TEAM"] == agent.team.to_json()
+    assert env["HIVE_AGENT"] == "main"
+    assert env["HIVE_TEAM_DEPTH"] == "0"
+    deadline_s = int(env["HIVE_TEAM_DEADLINE_MS"]) / 1000
+    assert before + 300 - TEAM_DEADLINE_RESERVE_S - 1 <= deadline_s <= after + 300 - TEAM_DEADLINE_RESERVE_S + 1
+    assert "-e" in container_run.argv and str(agent.team.runtime) in container_run.argv
+
+
+def test_team_env_reaches_the_host_run(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("HIVE_TEAM_DEPTH", "3")  # inherited from an outer process: overridden
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=TEAM_FILES)
+    agent = build_agent(candidate)
+    run_via_gateway(agent, tmp_path)
+    record = fake_pi()
+    assert record["hive_agent"] == "main"
+    assert record["hive_team_env"]["HIVE_TEAM"] == agent.team.to_json()
+    assert record["hive_team_env"]["HIVE_TEAM_DEPTH"] == "0"
+    assert int(record["hive_team_env"]["HIVE_TEAM_DEADLINE_MS"]) > time.time() * 1000
+    assert flag_values(record["argv"], "-e") == [str(agent.team.runtime)]
+
+
+def test_runtime_mounted_read_only_and_passes_forbidden_mount_check(tmp_path, user_agent_dir):
+    from hive.agents.pi.team import TEAM_RUNTIME
+    from hive.sandbox.docker import Mount, forbidden_mount_problem, mount_args
+
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=TEAM_FILES)
+    agent = PiAdapter().build(candidate, MODEL, {"pi_version": "0.75.3"}, sandbox=RecordingBackend())
+    trial = RecordingTrial()
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    agent.run(TASK, workdir, tmp_path / "trace", endpoint=ENDPOINT, sandbox=trial)
+    [container_run] = trial.runs
+    runtime_mounts = [mount for mount in container_run.mounts if mount.path == TEAM_RUNTIME.resolve()]
+    assert runtime_mounts == [Mount(TEAM_RUNTIME.resolve(), writable=False)]
+    assert TEAM_RUNTIME.resolve().is_file()  # a single file: the package's directories are never mounted
+    assert forbidden_mount_problem(TEAM_RUNTIME) is None
+    assert mount_args(runtime_mounts)[-1].endswith(",readonly")
+    # The plan names the runtime at the path the container sees it.
+    assert json.loads(container_run.env["HIVE_TEAM"])["runtime"] == str(TEAM_RUNTIME.resolve())
+
+
+def test_a_no_team_container_run_mounts_no_runtime_and_sets_no_team_env(tmp_path, user_agent_dir):
+    agent = PiAdapter().build(write_candidate(tmp_path / "c"), MODEL, {"pi_version": "0.75.3"},
+                              sandbox=RecordingBackend())  # fmt: skip
+    trial = RecordingTrial()
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    agent.run(TASK, workdir, tmp_path / "trace", endpoint=ENDPOINT, sandbox=trial)
+    [container_run] = trial.runs
+    assert not any(name.startswith("HIVE_TEAM") for name in container_run.env)
+    assert len(container_run.mounts) == 4
+
+
+def test_real_pi_loads_the_team_runtime_and_offers_its_tools(tmp_path, user_agent_dir):
+    """The real binary through the gateway: main loads HIVE's runtime from the plan in its
+    environment and offers the model `delegate`, with the plan's roles as its enum and the
+    fan-out limit as maxItems (plain JSON schema, no TypeBox import). No helper starts yet."""
+    require_real_pi()
+    model = ModelSpec(provider="openai", id="gpt-5-nano", thinking="low")
+    files = {**TEAM_FILES, "team.toml": TEAM_FILES["team.toml"] + "\n[limits]\nchild_timeout_s = 60\n"}
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=files)
+    agent = PiAdapter().build(candidate, model, {"pi_bin": "pi", "timeout_s": 120})
+    with FakeOpenAIUpstream() as upstream, ModelGateway(
+        model=model, prices=Prices(input=0.05, output=0.40), upstream_url=upstream.url,
+        upstream_key="sk-fake-upstream-placeholder", max_calls_per_trial=5,
+    ) as gateway:  # fmt: skip
+        trial_key, endpoint = gateway.open_trial()
+        result, _, _ = run_via_gateway(agent, tmp_path, endpoint, Task(id="t", split="search", instruction="Say hi."))
+        gateway.close_trial(trial_key)
+        received = list(upstream.requests)
+
+    assert result.status == "completed", result.error
+    assert received
+    tools = {tool["name"]: tool for tool in json.loads(received[0].body)["tools"]}
+    assert set(tools) == {"read", "delegate"}
+    tasks = tools["delegate"]["parameters"]["properties"]["tasks"]
+    assert tasks["items"]["properties"]["to"]["enum"] == ["worker"]
+    assert tasks["maxItems"] == agent.team.limits.max_fanout
+
+
+# --- real-Pi team smoke: real main and real helpers through the gateway, no paid calls -----
+# The fake upstream picks each scripted reply by text in the request body, since the gateway
+# strips the agent label before the upstream (step 2 (c)). Every `when` below is a marker only
+# one request carries; earlier entries are checked first, and a request's body holds its whole
+# conversation, so the reply that needs the most context is listed first.
+
+
+def run_real_pi_team(tmp_path: Path, files: dict[str, str], instruction: str, *replies: ScriptedReply):
+    model = ModelSpec(provider="openai", id="gpt-5-nano", thinking="low")
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=files)
+    agent = PiAdapter().build(candidate, model, {"pi_bin": "pi", "timeout_s": 180})
+    with FakeOpenAIUpstream() as upstream, ModelGateway(
+        model=model, prices=Prices(input=0.05, output=0.40), upstream_url=upstream.url,
+        upstream_key="sk-fake-upstream-placeholder", max_calls_per_trial=20,
+    ) as gateway:  # fmt: skip
+        upstream.script(*replies)
+        trial_key, endpoint = gateway.open_trial()
+        result, _, trace_dir = run_via_gateway(agent, tmp_path, endpoint, Task(id="t", split="search", instruction=instruction))
+        ledger = gateway.close_trial(trial_key)
+        received = list(upstream.requests)
+        left = upstream.scripted_left
+    return result, ledger, received, left, trace_dir, endpoint
+
+
+def assert_no_token_in_trace(trace_dir: Path, token: str) -> None:
+    for path in (path for path in trace_dir.rglob("*") if path.is_file()):
+        assert token not in path.read_text(errors="replace"), path
+
+
+def test_real_pi_team_delegates_through_gateway_with_labels(tmp_path, user_agent_dir):
+    """Real main delegates to a real worker process; the worker answers through the same gateway
+    under its own label; main answers from the delegate result."""
+    require_real_pi()
+    files = {**TEAM_FILES, "team.toml": TEAM_FILES["team.toml"] + "\n[limits]\nchild_timeout_s = 90\n"}
+    result, ledger, received, left, trace_dir, endpoint = run_real_pi_team(
+        tmp_path, files, "SMOKE-DELEGATE: ask a worker for the code word.",
+        ScriptedReply(text="Main heard WORKER-ANSWER-42.", when="WORKER-ANSWER-42"),  # main, after the delegate
+        ScriptedReply(text="WORKER-ANSWER-42", when="Task from main"),  # the worker's only turn
+        ScriptedReply(tool_calls=(("delegate", {"tasks": [{"to": "worker", "task": "Reply with the code word."}]}),),
+                      when="SMOKE-DELEGATE"),  # main's first turn  # fmt: skip
+    )
+
+    assert result.status == "completed", result.error
+    assert result.final_text == "Main heard WORKER-ANSWER-42."
+    assert left == 0
+    assert ledger.violations == ()
+    assert [call.agent for call in ledger.calls].count("main") == 2
+    assert [call.agent for call in ledger.calls].count("worker-0") == 1
+    assert all(call.status == 200 for call in ledger.calls)
+    for request in received:
+        assert AGENT_LABEL_HEADER not in request.headers
+    # main's second request carries the worker's answer as the delegate result block
+    assert b"## worker (worker-0) [completed]" in received[-1].body
+    sessions = list((trace_dir / "children" / "worker-0").glob("*.jsonl"))
+    assert len(sessions) == 1
+    assert not list((trace_dir / "children").glob("*.MISSING"))
+    summary = json.loads((trace_dir / "team_summary.json").read_text())
+    assert summary["agents_spawned"] == 1 and summary["unregistered"] == [] and summary["missing"] == []
+    assert {agent.agent_id: agent.status for agent in result.team.agents} == {"main": "completed", "worker-0": "completed"}
+    assert_no_token_in_trace(trace_dir, endpoint.api_key)
+
+
+PEER_FILES = {
+    "team.toml": (
+        'schema = 1\n\n[roles.critic]\ndescription = "Reviews main\'s work and messages defects."\n'
+        'tools = ["read"]\n\n'
+        '[[edges]]\nfrom = "main"\nto = "critic"\nmode = "message"\n\n'
+        '[limits]\nmax_concurrent = 1\nmax_agents_total = 1\nchild_timeout_s = 90\nread_wait_max_s = 60\n'
+    ),
+    "agents/critic.md": "You review main's work.\n",
+}
+
+
+def test_real_pi_peer_message_roundtrip(tmp_path, user_agent_dir):
+    """Real main starts a real standing peer on its first prompt. Main waits in read_messages;
+    the peer sends it a message and finishes; main reads it and answers. Both labels reach the
+    ledger, the message is recorded, and the peer ends on its own (not killed at main's end)."""
+    require_real_pi()
+    result, ledger, received, left, trace_dir, endpoint = run_real_pi_team(
+        tmp_path, PEER_FILES, "SMOKE-PEER: wait for your critic's note.",
+        ScriptedReply(text="Main heard PEER-NOTE-7.", when="## from critic (critic-0)"),  # main, after reading
+        ScriptedReply(text="Critic done.", when="queued for main"),  # the peer, after sending
+        ScriptedReply(tool_calls=(("send_message", {"to": "main", "text": "PEER-NOTE-7"}),),
+                      when="You are critic-0"),  # the peer's first turn  # fmt: skip
+        ScriptedReply(tool_calls=(("read_messages", {"wait_s": 60}),), when="SMOKE-PEER"),  # main's first turn
+    )
+
+    assert result.status == "completed", result.error
+    assert result.final_text == "Main heard PEER-NOTE-7."
+    assert left == 0
+    assert ledger.violations == ()
+    labels = [call.agent for call in ledger.calls]
+    assert labels.count("main") == 2 and labels.count("critic-0") == 2
+    for request in received:
+        assert AGENT_LABEL_HEADER not in request.headers
+    log = [json.loads(line) for line in (trace_dir / "team" / "log-main.jsonl").read_text().splitlines()]
+    [spawn] = [record for record in log if record["event"] == "spawn"]
+    assert spawn["id"] == "critic-0" and spawn["mode"] == "peer"
+    critic_log = [json.loads(line) for line in (trace_dir / "team" / "log-critic-0.jsonl").read_text().splitlines()]
+    assert [(r["from"], r["to"]) for r in critic_log if r["event"] == "message"] == [("critic-0", "main")]
+    assert (trace_dir / "team" / "STOP").is_file()
+    assert len(list((trace_dir / "children" / "critic-0").glob("*.jsonl"))) == 1
+    assert {agent.agent_id: agent.status for agent in result.team.agents} == {"main": "completed", "critic-0": "completed"}
+    assert result.team.messages == 1
+    assert_no_token_in_trace(trace_dir, endpoint.api_key)
+
+
+# --- a team run's trace: records, markers and the post-run checks (§5 Adapter, D13) -------
+
+# A hand-built trace of a hierarchical run, as HIVE's runtime leaves it: main delegated to
+# lead-0, which delegated to coder-1 and tester-2 (stopped at its turn limit) and was refused a
+# fourth agent. Every session runs on MODEL at the default thinking level.
+TEAM_TRACE = Path(__file__).parent / "fixtures" / "pi_team" / "hierarchical"
+HIERARCHICAL_FILES = {
+    "team.toml": (
+        'schema = 1\n\n'
+        '[roles.lead]\ndescription = "Plans and delegates."\ntools = ["read", "bash"]\n\n'
+        '[roles.coder]\ndescription = "Writes code."\ntools = ["read", "bash", "edit", "write"]\n\n'
+        '[roles.tester]\ndescription = "Runs tests."\ntools = ["read", "bash"]\n\n'
+        '[[edges]]\nfrom = "main"\nto = "lead"\nmode = "delegate"\n\n'
+        '[[edges]]\nfrom = "lead"\nto = "coder"\nmode = "delegate"\n\n'
+        '[[edges]]\nfrom = "lead"\nto = "tester"\nmode = "delegate"\n\n'
+        '[limits]\nmax_depth = 2\nmax_fanout = 2\nmax_concurrent = 2\nmax_agents_total = 3\n'
+    ),
+    "agents/lead.md": "You lead.\n",
+    "agents/coder.md": "You code.\n",
+    "agents/tester.md": "You test.\n",
+}
+
+
+def team_trace_candidate(tmp_path: Path, monkeypatch, edit=None) -> Candidate:
+    """The hierarchical candidate, with the fake pi set to leave the fixture trace (after `edit`)."""
+    trace = tmp_path / "fixture-trace"
+    shutil.copytree(TEAM_TRACE, trace)
+    if edit is not None:
+        edit(trace)
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "team_trace")
+    monkeypatch.setenv("FAKE_PI_TEAM_TRACE", str(trace))
+    return write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=HIERARCHICAL_FILES)
+
+
+def team_trace_run(tmp_path: Path, monkeypatch, edit=None):
+    return run(build_agent(team_trace_candidate(tmp_path, monkeypatch, edit)), tmp_path)
+
+
+def rewrite(path: Path, old: str, new: str) -> None:
+    text = path.read_text()
+    assert old in text
+    path.write_text(text.replace(old, new))
+
+
+def evaluate_once(candidate: Candidate, tmp_path: Path):
+    report = evaluate(candidate, PiAdapter(), OneTaskSuite(), "search", model=MODEL,
+                      agent_settings={"pi_bin": str(FAKE_PI)}, trials_per_task=1, out_dir=tmp_path / "eval")  # fmt: skip
+    return report.tasks[0].trials[0]
+
+
+def test_reads_team_logs_into_agent_records(tmp_path, fake_pi, monkeypatch):
+    from hive.contracts import TeamAgent
+
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch)
+    assert result.status == "completed", result.error
+    team = result.team
+    assert team.shape == "hierarchical"
+    assert team.agents == (
+        TeamAgent("main", "main", None, 0, "completed", result.wall_clock_s, blocked_s=8.0),
+        TeamAgent("lead-0", "lead", "main", 1, "completed", 8.0, blocked_s=3.0),
+        TeamAgent("coder-1", "coder", "lead-0", 2, "completed", 3.0, blocked_s=0.0),
+        TeamAgent("tester-2", "tester", "lead-0", 2, "turn_limit", 2.5, blocked_s=0.0),
+    )
+    assert team.refusals == ("lead-0: agent limit reached (max_agents_total = 3)",)
+    assert (team.messages, team.max_agents, team.missing, team.unregistered) == (0, 3, (), ())
+
+    summary = json.loads((trace_dir / "team_summary.json").read_text())
+    assert (summary["shape"], summary["agents_spawned"], summary["max_depth"]) == ("hierarchical", 3, 2)
+    agents = {agent["id"]: agent for agent in summary["agents"]}
+    assert list(agents) == ["main", "lead-0", "coder-1", "tester-2"]
+    assert agents["main"]["sessions"] == ["session/2026-01-01T00-00-00_fake-session.jsonl"]
+    assert agents["lead-0"]["sessions"] == ["children/lead-0/2026-12-07T10-00-01_lead.jsonl"]
+    assert agents["coder-1"]["parent_tool_call_id"] == "call-lead-1"
+    assert (agents["tester-2"]["turns"], agents["tester-2"]["stop_reason"]) == (26, "toolUse")
+    assert summary["refusals"] == [{"agent": "lead-0", "reason": "agent limit reached (max_agents_total = 3)",
+                                    "to": "coder"}]  # fmt: skip
+    assert (summary["missing"], summary["unregistered"], summary["messages"]) == ([], [], 0)
+    assert summary["limits"]["max_agents_total"] == 3
+
+
+def test_registered_child_without_session_gets_missing_marker(tmp_path, fake_pi, monkeypatch):
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch, lambda trace: shutil.rmtree(trace / "children" / "tester-2"))
+    assert result.status == "completed"  # a lost trace is recorded, not a failed run (P6)
+    assert result.team.missing == ("tester-2",)
+    marker = (trace_dir / "children" / "tester-2.MISSING").read_text()
+    assert "tester-2" in marker and "turn_limit" in marker
+    summary = json.loads((trace_dir / "team_summary.json").read_text())
+    assert summary["missing"] == ["tester-2"]
+    assert {agent["id"]: agent["sessions"] for agent in summary["agents"]}["tester-2"] == []
+
+
+def test_a_child_with_no_end_record_is_recorded_as_such(tmp_path, fake_pi, monkeypatch):
+    def drop_end(trace: Path) -> None:
+        log = trace / "team" / "log-lead-0.jsonl"
+        log.write_text("".join(line + "\n" for line in log.read_text().splitlines() if '"tester-2", "status"' not in line))
+
+    result, _, _ = team_trace_run(tmp_path, monkeypatch, drop_end)
+    tester = {agent.agent_id: agent for agent in result.team.agents}["tester-2"]
+    assert (tester.status, tester.wall_clock_s) == ("no_end_record", None)
+
+
+def test_unregistered_child_session_is_team_violation(tmp_path, fake_pi, monkeypatch):
+    def rogue_session(trace: Path) -> None:
+        # What a `pi` started from main's own bash tool leaves: a session nobody registered.
+        rogue = trace / "children" / "--work--" / "rogue.jsonl"
+        rogue.parent.mkdir(parents=True)
+        shutil.copy(trace / "children" / "coder-1" / "2026-12-07T10-00-02_coder.jsonl", rogue)
+
+    candidate = team_trace_candidate(tmp_path, monkeypatch, rogue_session)
+    result, _, trace_dir = run(build_agent(candidate), tmp_path)
+    assert result.team.unregistered == ("children/--work--/rogue.jsonl",)
+    assert json.loads((trace_dir / "team_summary.json").read_text())["unregistered"] == ["children/--work--/rogue.jsonl"]
+
+    trial = evaluate_once(candidate, tmp_path)
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert "children/--work--/rogue.jsonl" in trial.detail
+
+
+def test_a_team_run_with_only_registered_sessions_is_scored_with_its_team_block(tmp_path, fake_pi, monkeypatch):
+    trial = evaluate_once(team_trace_candidate(tmp_path, monkeypatch), tmp_path)
+    assert trial.status == "scored", trial.detail
+    block = trial.to_dict()["team"]
+    assert (block["shape"], block["agents_spawned"], block["max_depth"], block["max_agents"]) == ("hierarchical", 3, 2, 3)
+
+
+def test_child_on_other_model_is_model_mismatch(tmp_path, fake_pi, monkeypatch):
+    def other_model(trace: Path) -> None:
+        session = trace / "children" / "coder-1" / "2026-12-07T10-00-02_coder.jsonl"
+        session.write_text(session.read_text().replace('"gpt-5-nano"', '"gpt-5.5-pro"'))
+
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch, other_model)
+    assert result.error_class == "model_mismatch"
+    assert "gpt-5.5-pro" in result.error
+    assert result.team is not None and (trace_dir / "team_summary.json").is_file()  # still recorded
+
+
+def test_usage_sums_all_agents(tmp_path, fake_pi, monkeypatch):
+    result, _, _ = team_trace_run(tmp_path, monkeypatch)
+    # main's stream (a delegate turn and its answer) plus every helper's session.
+    assert result.usage.input_tokens == 300 + 200 + 100 + 50 + 200 + 60 + 120
+    assert result.usage.output_tokens == 30 + 30 + 10 + 5 + 20 + 6 + 12
+    assert (result.usage.cache_read_tokens, result.usage.cache_write_tokens) == (7 + 8, 2)
+    assert result.usage.cost_usd == pytest.approx(0.03 + 0.02 + 5 * 0.001)
+
+
+def test_classifies_coordination_work_answer_tokens(tmp_path, fake_pi, monkeypatch):
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch)
+    # coordination: main's and lead-0's delegate-only turns; work: coder-1's bash+edit turn and
+    # tester-2's bash turn; answer: the text-only turns of main, lead-0 and coder-1.
+    assert result.team.coordination_tokens == 330 + 110
+    assert result.team.work_tokens == 220 + 140
+    assert result.team.answer_tokens == 239 + 55 + 66
+    summary = json.loads((trace_dir / "team_summary.json").read_text())
+    assert summary["token_classes"]["coordination"] == 440
+    assert "estimate" in summary["token_classes"]["basis"]
+    tokens = {agent["id"]: agent["tokens"] for agent in summary["agents"]}
+    assert tokens["main"] == {"coordination": 330, "work": 0, "answer": 239}
+    assert tokens["tester-2"] == {"coordination": 0, "work": 140, "answer": 0}
+
+
+@pytest.mark.parametrize("content, expected", [
+    ([{"type": "toolCall", "name": "delegate"}], "coordination"),
+    ([{"type": "text", "text": "x"}, {"type": "toolCall", "name": "send_message"},
+      {"type": "toolCall", "name": "read_messages"}], "coordination"),
+    ([{"type": "toolCall", "name": "delegate"}, {"type": "toolCall", "name": "bash"}], "work"),
+    ([{"type": "toolCall", "name": "read"}], "work"),
+    ([{"type": "text", "text": "done"}], "answer"),
+    ([], "answer"),
+])  # fmt: skip
+def test_a_turn_is_coordination_only_when_every_tool_call_is_a_team_tool(content, expected):
+    assert pi_adapter.token_class({"role": "assistant", "content": content}) == expected
+
+
+def test_a_team_run_reports_hive_team_in_its_load_report(tmp_path, fake_pi, monkeypatch):
+    from hive.contracts import ExtensionLoad
+
+    result, _, _ = team_trace_run(tmp_path, monkeypatch)
+    assert ExtensionLoad("hive:team", loaded=True, registered=("tool:delegate",)) in result.load_report.extensions
+
+
+def test_a_single_agent_run_has_no_team_record_summary_or_runtime_entry(tmp_path, fake_pi):
+    result, _, trace_dir = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.team is None
+    assert not (trace_dir / "team_summary.json").exists()
+    assert all(not load.path.startswith("hive:") for load in result.load_report.extensions)
+
+
+def test_hive_team_load_failure_is_harness_load_error(tmp_path, fake_pi, monkeypatch):
+    candidate = write_candidate(tmp_path / "c", valves='tools = ["read"]\n', files=HIERARCHICAL_FILES)
+    agent = build_agent(candidate)
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "extension_load_error")
+    monkeypatch.setenv("FAKE_PI_FAILING_EXTENSION", str(agent.team.runtime))
+    result, _, _ = run(agent, tmp_path)
+    assert result.error_class == "harness_load_error"
+    assert "HIVE's team runtime" in result.error
+    [entry] = [load for load in result.load_report.extensions if load.path == "hive:team"]
+    assert not entry.loaded and "HIVE's team runtime" in entry.error
+    assert evaluate_once(candidate, tmp_path).error_class == "harness_load_error"  # the controller agrees
+
+
+def test_a_child_load_failure_is_harness_load_error(tmp_path, fake_pi, monkeypatch):
+    def child_load_failure(trace: Path) -> None:
+        rewrite(trace / "team" / "log-lead-0.jsonl", '"status": "turn_limit"', '"status": "load_failed"')
+        (trace / "children" / "tester-2" / "stderr.txt").write_text(
+            'Error: Failed to load extension "/opt/hive-team.ts": boom at load\n')
+
+    result, _, _ = team_trace_run(tmp_path, monkeypatch, child_load_failure)
+    assert result.error_class == "harness_load_error"
+    assert "tester-2" in result.error and "boom at load" in result.error
+
+
+def test_malformed_team_log_lines_and_unsafe_ids_are_ignored(tmp_path, fake_pi, monkeypatch):
+    def tamper(trace: Path) -> None:
+        with open(trace / "team" / "log-main.jsonl", "a") as log:
+            log.write("not json\n[1, 2]\n")
+            log.write(json.dumps({"event": "spawn", "id": "../../escape-0", "role": "lead", "parent": "main",
+                                  "depth": 1, "mono_ms": 1}) + "\n")  # fmt: skip
+            log.write(json.dumps({"event": "spawn", "id": "ghost-5", "role": "ghost", "parent": "main",
+                                  "depth": 1, "mono_ms": 1}) + "\n")  # fmt: skip
+
+    result, _, trace_dir = team_trace_run(tmp_path, monkeypatch, tamper)
+    assert result.status == "completed"
+    assert [agent.agent_id for agent in result.team.agents] == ["main", "lead-0", "coder-1", "tester-2"]
+    assert not list(tmp_path.rglob("escape-0*"))
+    assert result.team.missing == ()
+
+
+# --- adversarial review fixes (2026-12-07) -------------------------------------------------------
+
+
+def test_a_single_agent_run_that_left_child_sessions_reports_them_as_unregistered(tmp_path, fake_pi, monkeypatch):
+    # A single-agent candidate has no team runtime: any agent session under children/ is a `pi`
+    # it started itself (D12), so the controller must see it.
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "child_sessions")
+    result, _, _ = run(build_agent(write_candidate(tmp_path / "c")), tmp_path)
+    assert result.team is not None and result.team.shape == "single"
+    assert [agent.agent_id for agent in result.team.agents] == ["main"]
+    assert result.team.max_agents == 0
+    assert result.team.unregistered == ("children/agent-dir-sessions/--work--/in-process.jsonl",
+                                        "children/process-child.jsonl")
+
+
+def test_a_single_agent_run_with_child_sessions_is_team_violation(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_SCENARIO", "child_sessions")
+    trial = evaluate_once(write_candidate(tmp_path / "c"), tmp_path)
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert "children/process-child.jsonl" in trial.detail
+
+
+def test_blocked_time_counts_only_delegate_children(tmp_path, fake_pi, monkeypatch):
+    def as_peer(trace: Path) -> None:
+        rewrite(trace / "team" / "log-main.jsonl", '"mode": "delegate"', '"mode": "peer"')
+
+    result, _, _ = team_trace_run(tmp_path, monkeypatch, as_peer)
+    assert result.team.agents[0].blocked_s == 0.0  # main never waited on a standing peer
+
+
+def test_a_completed_helper_without_a_session_is_team_violation(tmp_path, fake_pi, monkeypatch):
+    # A helper that ran to its end wrote a session; none means it ran without one (P6).
+    candidate = team_trace_candidate(tmp_path, monkeypatch, lambda trace: shutil.rmtree(trace / "children" / "coder-1"))
+    trial = evaluate_once(candidate, tmp_path)
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert "coder-1" in trial.detail
+
+
+def test_main_shutdown_wait_is_in_the_team_summary(tmp_path, fake_pi, monkeypatch):
+    def with_shutdown(trace: Path) -> None:
+        with open(trace / "team" / "log-main.jsonl", "a") as log:
+            log.write(json.dumps({"time": "2026-12-07T10:00:20.000Z", "mono_ms": 20000, "event": "shutdown",
+                                  "waited_ms": 15500}) + "\n")  # fmt: skip
+
+    _, _, trace_dir = team_trace_run(tmp_path, monkeypatch, with_shutdown)
+    assert json.loads((trace_dir / "team_summary.json").read_text())["entry_shutdown_wait_s"] == 15.5
+    _, _, plain = team_trace_run(tmp_path / "plain", monkeypatch)
+    assert json.loads((plain / "team_summary.json").read_text())["entry_shutdown_wait_s"] is None
+
+
+@pytest.mark.parametrize("tamper, where", [("project_settings", ".pi/settings.json"),
+                                          ("agent_dir_settings", "retry")])  # fmt: skip
+def test_settings_changed_during_a_team_run_are_team_violation(tmp_path, fake_pi, monkeypatch, tamper, where):
+    monkeypatch.setenv("FAKE_PI_TAMPER", tamper)
+    candidate = team_trace_candidate(tmp_path, monkeypatch)
+    (tmp_path / "direct").mkdir()
+    result, _, _ = run(build_agent(candidate), tmp_path / "direct")
+    assert any(where in entry for entry in result.team.tampered)
+    trial = evaluate_once(candidate, tmp_path)
+    assert (trial.status, trial.error_class) == ("errored", "team_violation")
+    assert where in trial.detail
+
+
+def test_pi_writing_an_unlocked_settings_key_is_not_tampering(tmp_path, fake_pi, monkeypatch):
+    monkeypatch.setenv("FAKE_PI_TAMPER", "unlocked_key")
+    result, _, _ = team_trace_run(tmp_path, monkeypatch)
+    assert result.team.tampered == ()

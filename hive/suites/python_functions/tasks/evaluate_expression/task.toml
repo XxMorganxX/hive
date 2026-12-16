@@ -1,5 +1,5 @@
 id = "evaluate_expression"
-split = "heldout"
+split = "search"
 difficulty = "hard"
 theme = "parsing"
 function = "evaluate_expression"

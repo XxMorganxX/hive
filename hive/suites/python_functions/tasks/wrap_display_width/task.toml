@@ -1,0 +1,34 @@
+id = "wrap_display_width"
+split = "heldout"
+difficulty = "easy"
+theme = "text"
+function = "wrap_display_width"
+description = """
+`wrap_display_width(text: str, width: int) -> list[str]` wraps text into lines for a terminal, where \
+the limit is the number of **display columns**, not the number of characters.
+
+**Display width.** Group the text into clusters: a cluster is one character plus every combining character \
+directly after it (a combining character is one with `unicodedata.combining(ch) != 0`). A cluster is 2 \
+columns wide if `unicodedata.east_asian_width` of its first character is `"W"` or `"F"` (CJK ideographs, \
+kana, hangul, fullwidth Latin such as `Ａ`), and 1 column otherwise. Combining characters add nothing, so \
+`"e\\u0301"` (e plus a combining acute accent) is 1 column wide. A line's width is the sum of its clusters' \
+widths; the space between two words is 1 column. No word starts with a combining character.
+
+**Words.** Split the text on ASCII spaces (`" "`) and drop the empty pieces, so runs of spaces and leading or \
+trailing spaces vanish. Only ASCII spaces separate words; every other character, including punctuation and \
+the ideographic space `U+3000`, belongs to a word. The text contains no tabs or newlines.
+
+**Greedy filling.** Go through the words in order, keeping a current line:
+
+- A word that fits within `width` columns on its own joins the current line with one space when the \
+current line's width + 1 + the word's width is at most `width`; otherwise the current line (if not empty) \
+is finished and the word starts a new current line.
+- A word wider than `width` is broken. First finish the current line if it is not empty. Then lay the \
+word's clusters out one by one into chunks: a cluster that would push the chunk past `width` columns \
+starts a new chunk instead (so a 2-column cluster never straddles a break, and a chunk may end up 1 column \
+short of `width`). A cluster is never split from its combining characters. Every chunk but the last is a \
+finished line; the last chunk becomes the current line, and later words may join it under the rule above.
+
+At the end, the current line (if not empty) is the last line. Return the lines in order, with no leading or \
+trailing spaces; text with no words returns `[]`. `width` is at least 2.
+"""

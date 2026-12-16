@@ -219,4 +219,36 @@ def _methods() -> tuple[SurfaceEntry, ...]:
     )
 
 
-PI_SURFACE = Surface(_settings() + _flags() + _environment() + _events() + _methods())
+# How HIVE runs a team's helpers (tasks/pi-team-topologies.md §3, §6). These are not Pi option
+# names but the locked shape of the argv and models.json HIVE writes for every agent of a team.
+_HELPER = "helper "
+TEAM_SURFACE_NAMES = (
+    f"{_HELPER}--no-extensions --no-skills --no-prompt-templates --no-themes --no-context-files",
+    f"{_HELPER}--offline",
+    f"{_HELPER}--thinking",
+    f'{_HELPER}--system-prompt ""',
+    f"{_HELPER}--no-session",
+    "--mode rpc",
+    "models.json headers",
+)
+
+
+def _team() -> tuple[SurfaceEntry, ...]:
+    reasons = (
+        "isolation: every helper gets main's discovery locks; it loads only HIVE's team runtime, and only "
+        "when its role has out-edges (candidate extensions and skills apply to main only)",
+        "run: no startup network calls, for every helper as for main",
+        "P3: every helper runs at the experiment's reasoning effort and never gets --model; it inherits the "
+        "locked defaultModel, and a helper on another model makes the trial model_mismatch",
+        "isolation: every helper sits on Pi's stock prompt; its words are agents/<role>.md, passed as the "
+        "append prompt, so arms differ only in role text",
+        "run: never passed; every helper writes its session under the trace's children/ (P6), and HIVE "
+        "checks it like main's",
+        "run: peers are concurrent print-mode processes that talk through mailboxes; no agent runs in RPC mode",
+        "P12: an x-hive-agent header labels every model call with the agent that made it, so the gateway "
+        "attributes cost per agent",
+    )
+    return tuple(SurfaceEntry(name, "lock", reason) for name, reason in zip(TEAM_SURFACE_NAMES, reasons, strict=True))
+
+
+PI_SURFACE = Surface(_settings() + _flags() + _environment() + _events() + _methods() + _team())

@@ -1,0 +1,16 @@
+id = "parental_leave_return"
+split = "search"
+difficulty = "easy"
+theme = "dates_times"
+entry = "leave.py"
+function = "return_date"
+symptom = """
+HR's leave planner gives the wrong return-to-work date when public holidays fall inside a leave. One \
+employee took two weeks of leave starting on a Monday, and the second Wednesday of the leave was a public \
+holiday. The planner told her to come back on the Monday two weeks later, but a holiday must not use up a \
+day of leave, so she was owed one more day and should have returned on the Tuesday. Leaves with no \
+holidays in them come out right.
+
+Every return date must follow the leave rules in the code's docstrings, including how holidays that fall \
+on a weekend are observed.
+"""

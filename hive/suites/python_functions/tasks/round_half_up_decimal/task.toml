@@ -1,6 +1,6 @@
 id = "round_half_up_decimal"
-split = "search"
-difficulty = "medium"
+split = "validation"
+difficulty = "easy"
 theme = "numbers_money"
 function = "round_half_up_decimal"
 description = """

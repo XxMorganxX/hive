@@ -250,6 +250,16 @@ def test_the_record_holds_the_settings_that_change_scores(tmp_path):
     }
 
 
+def test_the_record_names_the_experiment_arm(tmp_path):
+    record = json.loads(write_record(dryrun_config(tmp_path, arm="fixed:peer"), "20261129-000000").read_text())
+    assert record["arm"] == "fixed:peer"
+
+
+def test_the_record_of_a_config_without_an_arm_says_none(tmp_path):
+    record = json.loads(write_record(dryrun_config(tmp_path, arm=None), "20261129-000000").read_text())
+    assert "arm" in record and record["arm"] is None
+
+
 def test_a_record_cut_short_by_the_budget_says_so(tmp_path):
     config = dryrun_config(tmp_path)
     record = json.loads(write_record(config, "20261129-000000", runs_requested=5, stopped_reason=STOPPED_BUDGET)

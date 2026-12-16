@@ -1,0 +1,15 @@
+id = "student_transcript_gpa"
+split = "heldout"
+difficulty = "medium"
+theme = "money_numbers"
+entry = "gpa.py"
+function = "transcript_summary"
+symptom = """
+Students who retook a course say their transcript summary is wrong. One student failed an introductory \
+statistics course in her first spring, retook it the following spring and passed with a B, but her summary \
+still counts the F in her GPA and counts the course's credits twice towards her attempted GPA credits. \
+Students who never took a course twice get the right figures.
+
+The registrar's rules for repeated courses and withdrawals are the ones in the code's docstrings; every \
+summary must follow them.
+"""

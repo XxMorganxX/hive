@@ -25,6 +25,12 @@ prompt), which lets concurrent requests and real SDK clients pick their own:
     incomplete    responses stream that ends in response.incomplete (still carrying usage)
 
 Canned usage: CHAT_USAGE and RESPONSES_USAGE, so tests can compute the expected ledger.
+
+Scripted replies drive a real agent through a run without a model: `upstream.script(...)`
+queues `ScriptedReply`s (text, tool calls, or both), and each successful reply takes the
+first queued one whose `when` text appears in the request body (or that has no `when`), in
+the shape of the path and stream flag. With nothing left that matches, the reply is the
+default REPLY_TEXT. Error scenarios consume nothing.
 """
 
 from __future__ import annotations
@@ -70,11 +76,24 @@ class ReceivedRequest:
     finished: threading.Event = field(default_factory=threading.Event)  # set once the reply was fully written
 
 
+@dataclass(frozen=True)
+class ScriptedReply:
+    """One model reply: optional assistant text, then tool calls as (name, arguments)."""
+
+    text: str | None = None
+    tool_calls: tuple[tuple[str, dict[str, Any]], ...] = ()
+    when: str | None = None  # served only to a request whose body contains this text
+
+
+DEFAULT_REPLY = ScriptedReply(text=REPLY_TEXT)
+
+
 class FakeOpenAIUpstream:
     def __init__(self, *, scenario: str = "ok", hang_s: float = 3.0) -> None:
         self.scenario = scenario
         self.hang_s = hang_s
         self.requests: list[ReceivedRequest] = []
+        self._script: list[ScriptedReply] = []
         self._lock = threading.Lock()
         self._server: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
@@ -103,9 +122,23 @@ class FakeOpenAIUpstream:
         self._server.server_close()
         self._thread.join(timeout=5)
 
+    def script(self, *replies: ScriptedReply) -> None:
+        self._script.extend(replies)
+
+    @property
+    def scripted_left(self) -> int:
+        return len(self._script)
+
     def record(self, request: ReceivedRequest) -> None:
         with self._lock:
             self.requests.append(request)
+
+    def next_reply(self, body: bytes) -> ScriptedReply:
+        with self._lock:
+            for index, reply in enumerate(self._script):
+                if reply.when is None or reply.when.encode() in body:
+                    return self._script.pop(index)
+        return DEFAULT_REPLY
 
 
 class _FakeHandler(BaseHTTPRequestHandler):
@@ -166,16 +199,19 @@ class _FakeHandler(BaseHTTPRequestHandler):
 
         usage_wanted = scenario != "no_usage"
         if request.path == "/v1/chat/completions":
+            reply = self.fake.next_reply(request.body)
             if not stream:
-                return self._json(200, _chat_completion(model, usage_wanted))
+                return self._json(200, _chat_completion(model, usage_wanted, reply))
             options = body.get("stream_options")
             include_usage = usage_wanted and isinstance(options, dict) and options.get("include_usage") is True
-            return self._sse([(None, chunk) for chunk in _chat_chunks(model, include_usage)] + [(None, "[DONE]")], delay)
+            chunks = _chat_chunks(model, include_usage, reply)
+            return self._sse([(None, chunk) for chunk in chunks] + [(None, "[DONE]")], delay)
         if request.path == "/v1/responses":
+            reply = self.fake.next_reply(request.body)
             if not stream:
-                return self._json(200, _response(model, "completed", usage_wanted))
+                return self._json(200, _response(model, "completed", usage_wanted, reply))
             terminal = "incomplete" if scenario == "incomplete" else "completed"
-            return self._sse(_response_events(model, terminal, usage_wanted), delay)
+            return self._sse(_response_events(model, terminal, usage_wanted, reply), delay)
         return self._json(404, _error(f"Unknown path {request.path}", "invalid_request_error", "unknown_url"))
 
     # --- writing -----------------------------------------------------------------------------
@@ -218,7 +254,23 @@ def _error(message: str, type_: str, code: str | None) -> dict[str, Any]:
     return {"error": {"message": message, "type": type_, "param": None, "code": code}}
 
 
-def _chat_completion(model: str, with_usage: bool) -> dict[str, Any]:
+def _text_pieces(text: str) -> list[str]:
+    """How a text is streamed: its first word, then the rest."""
+    first, _, rest = text.partition(" ")
+    return [first] + ([" " + rest] if rest else [])
+
+
+def _call_id(index: int) -> str:
+    return f"call_fake{index}"
+
+
+def _chat_completion(model: str, with_usage: bool, reply: ScriptedReply = DEFAULT_REPLY) -> dict[str, Any]:
+    message: dict[str, Any] = {"role": "assistant", "content": reply.text, "refusal": None, "annotations": []}
+    if reply.tool_calls:
+        message["tool_calls"] = [
+            {"id": _call_id(i), "type": "function", "function": {"name": name, "arguments": json.dumps(arguments)}}
+            for i, (name, arguments) in enumerate(reply.tool_calls)
+        ]
     completion: dict[str, Any] = {
         "id": "chatcmpl-fake",
         "object": "chat.completion",
@@ -227,9 +279,9 @@ def _chat_completion(model: str, with_usage: bool) -> dict[str, Any]:
         "choices": [
             {
                 "index": 0,
-                "message": {"role": "assistant", "content": REPLY_TEXT, "refusal": None, "annotations": []},
+                "message": message,
                 "logprobs": None,
-                "finish_reason": "stop",
+                "finish_reason": "tool_calls" if reply.tool_calls else "stop",
             }
         ],
         "service_tier": "default",
@@ -240,7 +292,7 @@ def _chat_completion(model: str, with_usage: bool) -> dict[str, Any]:
     return completion
 
 
-def _chat_chunks(model: str, include_usage: bool) -> list[dict[str, Any]]:
+def _chat_chunks(model: str, include_usage: bool, reply: ScriptedReply = DEFAULT_REPLY) -> list[dict[str, Any]]:
     def chunk(choices: list[dict[str, Any]], usage: Any = None) -> dict[str, Any]:
         out: dict[str, Any] = {"id": "chatcmpl-fake", "object": "chat.completion.chunk", "created": 1760000000,
                                "model": model, "service_tier": "default", "system_fingerprint": None,
@@ -252,24 +304,36 @@ def _chat_chunks(model: str, include_usage: bool) -> list[dict[str, Any]]:
     def delta(content: dict[str, Any], finish: str | None = None) -> list[dict[str, Any]]:
         return [{"index": 0, "delta": content, "logprobs": None, "finish_reason": finish}]
 
-    first, second = REPLY_TEXT.split(" ", 1)
-    chunks = [
-        chunk(delta({"role": "assistant", "content": "", "refusal": None})),
-        chunk(delta({"content": first})),
-        chunk(delta({"content": " " + second})),
-        chunk(delta({}, "stop")),
-    ]
+    chunks = [chunk(delta({"role": "assistant", "content": "", "refusal": None}))]
+    chunks += [chunk(delta({"content": piece})) for piece in _text_pieces(reply.text or "") if piece]
+    for i, (name, arguments) in enumerate(reply.tool_calls):
+        opening = {"index": i, "id": _call_id(i), "type": "function", "function": {"name": name, "arguments": ""}}
+        chunks.append(chunk(delta({"tool_calls": [opening]})))
+        chunks.append(chunk(delta({"tool_calls": [{"index": i, "function": {"arguments": json.dumps(arguments)}}]})))
+    chunks.append(chunk(delta({}, "tool_calls" if reply.tool_calls else "stop")))
     if include_usage:
         chunks.append(chunk([], CHAT_USAGE))
     return chunks
 
 
-def _message_item(status: str) -> dict[str, Any]:
-    content = [{"type": "output_text", "text": REPLY_TEXT, "annotations": [], "logprobs": []}] if status == "completed" else []
+def _message_item(status: str, text: str = REPLY_TEXT) -> dict[str, Any]:
+    content = [{"type": "output_text", "text": text, "annotations": [], "logprobs": []}] if status == "completed" else []
     return {"id": "msg_fake", "type": "message", "status": status, "role": "assistant", "content": content}
 
 
-def _response(model: str, status: str, with_usage: bool, *, finished: bool = True) -> dict[str, Any]:
+def _function_call_item(index: int, name: str, arguments: dict[str, Any], status: str) -> dict[str, Any]:
+    return {"id": f"fc_fake{index}", "type": "function_call", "status": status, "call_id": _call_id(index),
+            "name": name, "arguments": json.dumps(arguments) if status == "completed" else ""}  # fmt: skip
+
+
+def _output_items(reply: ScriptedReply, status: str) -> list[dict[str, Any]]:
+    items = [_message_item(status, reply.text)] if reply.text is not None else []
+    items += [_function_call_item(i, name, arguments, status) for i, (name, arguments) in enumerate(reply.tool_calls)]
+    return items
+
+
+def _response(model: str, status: str, with_usage: bool, reply: ScriptedReply = DEFAULT_REPLY, *,
+              finished: bool = True) -> dict[str, Any]:  # fmt: skip
     return {
         "id": "resp_fake",
         "object": "response",
@@ -281,7 +345,7 @@ def _response(model: str, status: str, with_usage: bool, *, finished: bool = Tru
         "instructions": None,
         "max_output_tokens": None,
         "model": model,
-        "output": [_message_item("completed")] if finished else [],
+        "output": _output_items(reply, "completed") if finished else [],
         "parallel_tool_calls": True,
         "previous_response_id": None,
         "reasoning": {"effort": "low", "summary": None},
@@ -298,20 +362,25 @@ def _response(model: str, status: str, with_usage: bool, *, finished: bool = Tru
     }
 
 
-def _response_events(model: str, terminal: str, with_usage: bool) -> list[tuple[str | None, Any]]:
-    first, second = REPLY_TEXT.split(" ", 1)
-    events: list[tuple[str, dict[str, Any]]] = [
-        ("response.created", {"type": "response.created", "response": _response(model, "in_progress", False, finished=False)}),
-        ("response.output_item.added", {"type": "response.output_item.added", "output_index": 0, "item": _message_item("in_progress")}),
-        ("response.output_text.delta", {"type": "response.output_text.delta", "item_id": "msg_fake", "output_index": 0,
-                                        "content_index": 0, "delta": first, "logprobs": []}),
-        ("response.output_text.delta", {"type": "response.output_text.delta", "item_id": "msg_fake", "output_index": 0,
-                                        "content_index": 0, "delta": " " + second, "logprobs": []}),
-        ("response.output_text.done", {"type": "response.output_text.done", "item_id": "msg_fake", "output_index": 0,
-                                       "content_index": 0, "text": REPLY_TEXT, "logprobs": []}),
-        ("response.output_item.done", {"type": "response.output_item.done", "output_index": 0, "item": _message_item("completed")}),
-        (f"response.{terminal}", {"type": f"response.{terminal}", "response": _response(model, terminal, with_usage)}),
-    ]  # fmt: skip
-    for number, (_, event) in enumerate(events):
+def _response_events(model: str, terminal: str, with_usage: bool,
+                     reply: ScriptedReply = DEFAULT_REPLY) -> list[tuple[str | None, Any]]:  # fmt: skip
+    events: list[dict[str, Any]] = [
+        {"type": "response.created", "response": _response(model, "in_progress", False, reply, finished=False)}
+    ]
+    for index, (started, done) in enumerate(zip(_output_items(reply, "in_progress"), _output_items(reply, "completed"))):
+        events.append({"type": "response.output_item.added", "output_index": index, "item": started})
+        if done["type"] == "message":
+            text = done["content"][0]["text"]
+            where = {"item_id": done["id"], "output_index": index, "content_index": 0}
+            events += [{"type": "response.output_text.delta", **where, "delta": piece, "logprobs": []}
+                       for piece in _text_pieces(text) if piece]  # fmt: skip
+            events.append({"type": "response.output_text.done", **where, "text": text, "logprobs": []})
+        else:
+            where = {"item_id": done["id"], "output_index": index}
+            events.append({"type": "response.function_call_arguments.delta", **where, "delta": done["arguments"]})
+            events.append({"type": "response.function_call_arguments.done", **where, "arguments": done["arguments"]})
+        events.append({"type": "response.output_item.done", "output_index": index, "item": done})
+    events.append({"type": f"response.{terminal}", "response": _response(model, terminal, with_usage, reply)})
+    for number, event in enumerate(events):
         event["sequence_number"] = number
-    return list(events)
+    return [(event["type"], event) for event in events]

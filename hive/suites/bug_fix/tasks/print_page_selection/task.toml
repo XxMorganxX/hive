@@ -1,6 +1,6 @@
 id = "print_page_selection"
-split = "heldout"
-difficulty = "hard"
+split = "search"
+difficulty = "easy"
 theme = "parsing"
 entry = "print_job.py"
 function = "pages_to_print"

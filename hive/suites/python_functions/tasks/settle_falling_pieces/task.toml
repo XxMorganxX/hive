@@ -1,0 +1,26 @@
+id = "settle_falling_pieces"
+split = "heldout"
+difficulty = "easy"
+theme = "graphs_grids"
+function = "settle_falling_pieces"
+description = """
+`settle_falling_pieces(grid: list[str]) -> list[str]` lets the pieces on a grid fall under gravity, each as a \
+rigid body, and returns the grid once nothing can move.
+
+**Grid.** `grid` is a list of rows, top row first, all of the same length (at least one row and one column). \
+Each character is `.` (empty), `#` (a fixed wall, which never moves) or a lowercase letter (part of a piece).
+
+**Pieces.** A piece is a maximal group of cells holding the same letter that are joined through shared edges \
+(not corners). So two groups of the same letter that do not touch along an edge are two different pieces. \
+Pieces are identified once, in the starting grid, and keep their identity for the whole run: a piece never \
+splits, and two pieces never merge, even when pieces of the same letter come to touch while falling.
+
+**Falling.** The fall proceeds in steps. In each step, a piece **can fall** when every one of its cells has, \
+directly below it, either an empty cell or a cell of the same piece; a cell in the bottom row, or above a wall \
+or above a cell of another piece, stops the whole piece. All pieces that can fall move down exactly one row at \
+the same time, keeping their shape. Steps repeat until no piece can fall.
+
+Return the final grid as a list of strings in the same format: walls where they were, each piece's letter at \
+its final cells, and `.` everywhere else. For example, `["pp..", "..q.", "....", ".p.."]` settles to \
+`["....", "....", "pp..", ".pq."]`: the upper `p` piece comes to rest on the lower one and stays a separate piece.
+"""

@@ -1,0 +1,6 @@
+schema_version = 1
+agent = "pi"
+description = "Fixed peer-to-peer team: main, a critic and a tester start on the task at once and coordinate only by messages. Main edits and answers."
+
+[valves]
+tools = ["read", "bash", "edit", "write"]

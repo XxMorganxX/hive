@@ -1,0 +1,6 @@
+schema_version = 1
+agent = "pi"
+description = "Fixed manager-worker team: a manager with no edit tools splits the task among up to three parallel workers, then has a checker run the tests."
+
+[valves]
+tools = ["read", "ls", "grep", "find", "bash"]

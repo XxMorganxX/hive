@@ -1,0 +1,747 @@
+[
+ {
+  "args": [
+   [
+    {
+     "sku": "SHAM",
+     "price": "3.80",
+     "qty": 3
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "11.40",
+   "discount": "3.80",
+   "total": "7.60"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "BREAD",
+     "price": "1.45",
+     "qty": 2
+    },
+    {
+     "sku": "MILK",
+     "price": "0.95",
+     "qty": 4
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "6.70",
+   "discount": "0.00",
+   "total": "6.70"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "CRSP",
+     "price": "1.25",
+     "qty": 6
+    },
+    {
+     "sku": "MILK",
+     "price": "0.95",
+     "qty": 1
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "8.45",
+   "discount": "2.50",
+   "total": "5.95"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "SHAM",
+     "price": "5.00",
+     "qty": 2
+    },
+    {
+     "sku": "COND",
+     "price": "2.75",
+     "qty": 1
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "12.75",
+   "discount": "2.75",
+   "total": "10.00"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "SHAM",
+     "price": "6.50",
+     "qty": 3
+    },
+    {
+     "sku": "COND",
+     "price": "2.20",
+     "qty": 2
+    },
+    {
+     "sku": "MASK",
+     "price": "4.00",
+     "qty": 2
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "31.90",
+   "discount": "8.70",
+   "total": "23.20"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "SHAM",
+     "price": "4.99",
+     "qty": 2
+    },
+    {
+     "sku": "COND",
+     "price": "1.99",
+     "qty": 4
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "17.94",
+   "discount": "3.98",
+   "total": "13.96"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "MASK",
+     "price": "7.00",
+     "qty": 2
+    },
+    {
+     "sku": "COND",
+     "price": "3.00",
+     "qty": 3
+    },
+    {
+     "sku": "SHAM",
+     "price": "5.00",
+     "qty": 2
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "33.00",
+   "discount": "8.00",
+   "total": "25.00"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "CRSP",
+     "price": "1.50",
+     "qty": 3
+    },
+    {
+     "sku": "NUTS",
+     "price": "3.25",
+     "qty": 2
+    },
+    {
+     "sku": "POPC",
+     "price": "0.99",
+     "qty": 2
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "12.98",
+   "discount": "2.49",
+   "total": "10.49"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "NUTS",
+     "price": "4.00",
+     "qty": 1
+    },
+    {
+     "sku": "CRSP",
+     "price": "1.10",
+     "qty": 5
+    },
+    {
+     "sku": "PRTZ",
+     "price": "2.60",
+     "qty": 2
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "14.70",
+   "discount": "3.70",
+   "total": "11.00"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "SHAM",
+     "price": "4.40",
+     "qty": 3
+    },
+    {
+     "sku": "CRSP",
+     "price": "1.80",
+     "qty": 2
+    },
+    {
+     "sku": "NUTS",
+     "price": "2.70",
+     "qty": 4
+    },
+    {
+     "sku": "COND",
+     "price": "2.10",
+     "qty": 2
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "31.80",
+   "discount": "8.90",
+   "total": "22.90"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "POPC",
+     "price": "2.00",
+     "qty": 2
+    },
+    {
+     "sku": "PRTZ",
+     "price": "2.40",
+     "qty": 2
+    },
+    {
+     "sku": "CRSP",
+     "price": "1.00",
+     "qty": 4
+    },
+    {
+     "sku": "NUTS",
+     "price": "3.00",
+     "qty": 2
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "18.80",
+   "discount": "5.40",
+   "total": "13.40"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "SHAM",
+     "price": "8.00",
+     "qty": 2
+    },
+    {
+     "sku": "COND",
+     "price": "1.50",
+     "qty": 8
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "28.00",
+   "discount": "4.50",
+   "total": "23.50"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "COND",
+     "price": "3.30",
+     "qty": 4
+    },
+    {
+     "sku": "MASK",
+     "price": "9.90",
+     "qty": 2
+    },
+    {
+     "sku": "BREAD",
+     "price": "2.00",
+     "qty": 3
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "39.00",
+   "discount": "6.60",
+   "total": "32.40"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "CRSP",
+     "price": "0.85",
+     "qty": 8
+    },
+    {
+     "sku": "NUTS",
+     "price": "3.40",
+     "qty": 4
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "20.40",
+   "discount": "5.95",
+   "total": "14.45"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "SHAM",
+     "price": "5.25",
+     "qty": 2
+    },
+    {
+     "sku": "COND",
+     "price": "4.75",
+     "qty": 2
+    },
+    {
+     "sku": "MASK",
+     "price": "2.00",
+     "qty": 1
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "22.00",
+   "discount": "4.75",
+   "total": "17.25"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "PRTZ",
+     "price": "1.75",
+     "qty": 4
+    },
+    {
+     "sku": "POPC",
+     "price": "1.20",
+     "qty": 2
+    },
+    {
+     "sku": "NUTS",
+     "price": "3.10",
+     "qty": 4
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "21.80",
+   "discount": "6.05",
+   "total": "15.75"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "MILK",
+     "price": "0.95",
+     "qty": 3
+    },
+    {
+     "sku": "BREAD",
+     "price": "1.45",
+     "qty": 3
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "7.20",
+   "discount": "0.00",
+   "total": "7.20"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "NUTS",
+     "price": "2.50",
+     "qty": 7
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "17.50",
+   "discount": "5.00",
+   "total": "12.50"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "SHAM",
+     "price": "4.00",
+     "qty": 5
+    },
+    {
+     "sku": "COND",
+     "price": "2.50",
+     "qty": 5
+    },
+    {
+     "sku": "MASK",
+     "price": "6.00",
+     "qty": 1
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "38.50",
+   "discount": "10.50",
+   "total": "28.00"
+  }
+ },
+ {
+  "args": [
+   [
+    {
+     "sku": "MASK",
+     "price": "6.25",
+     "qty": 1
+    },
+    {
+     "sku": "SHAM",
+     "price": "4.10",
+     "qty": 1
+    },
+    {
+     "sku": "COND",
+     "price": "3.90",
+     "qty": 2
+    },
+    {
+     "sku": "CRSP",
+     "price": "1.30",
+     "qty": 2
+    },
+    {
+     "sku": "NUTS",
+     "price": "2.20",
+     "qty": 3
+    }
+   ],
+   {
+    "hair": [
+     "SHAM",
+     "COND",
+     "MASK"
+    ],
+    "snacks": [
+     "CRSP",
+     "NUTS",
+     "POPC",
+     "PRTZ"
+    ]
+   }
+  ],
+  "expected": {
+   "subtotal": "27.35",
+   "discount": "6.10",
+   "total": "21.25"
+  }
+ }
+]

@@ -116,6 +116,8 @@ Expected cost per suite: about $5 for the overseer arm plus cents of evaluation.
 - 2026-12-05: **Phase 2 step 1 done.** Disk freed up (55 GB), so `scripts/build-images.sh python pi` ran: `hive-pi:0.75.3` built (805 MB), pinned Python base pulled. Observed: `uv run pytest -m docker -q` 17 passed, 2 skipped (the Deep Agents and Strands images, not built because this plan is Pi only); `uv run pytest -q` 2380 passed. Pi 0.75.3 and Claude Code are on `PATH`.
 - 2026-12-05: **Decision: the overseer runs on the Claude subscription login, the trials stay on `openai/gpt-5-nano` with an API key.** Subscription credentials may not be routed through the gateway or Pi (Anthropic's legal and compliance page, as reported by a docs check), and the suites are sized for `gpt-5-nano`. Under subscription sign-in the overseer's `total_cost_usd` is a client-side estimate, so `[loop] max_usd` counts API-equivalent dollars for that half.
 
+- 2026-12-10: **Done: calibration, noise and the first climbs** (open follow-up removed from CLAUDE.md). Suites calibrated against the Pi seed (wq ~0.32, pf ~0.72, bf ~0.68); k = 5 noise per suite sets the margins (0.073 / 0.076 / 0.095); containerized trials ran throughout. Climbs: wq 5 generations and bug_fix 3, each with a null arm; no promotion. Details and numbers in [research-oversight.md](research-oversight.md) and [docs/findings.md](../docs/findings.md).
+
 ## Left open by this work
 
 - Phases 2 (from step 2), 4 and 5 need `OPENAI_API_KEY`, which is still unset. The images are built as of 2026-12-05.

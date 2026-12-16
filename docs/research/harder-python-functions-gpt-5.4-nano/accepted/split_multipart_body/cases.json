@@ -1,0 +1,15 @@
+[
+  {"args": ["preamble text\r\n--xyz\r\nContent-Type: text/plain\r\n\r\nhello\r\n\r\n--xyz\r\nContent-Type: text/html\r\n\r\n<p>hi</p>\r\n--xyz--\r\nepilogue", "xyz"], "kwargs": {}, "expected": [[{"content-type": "text/plain"}, "hello\r\n"], [{"content-type": "text/html"}, "<p>hi</p>"]]},
+  {"args": ["--b1  \r\nX-A: 1\r\nx-a: 2\r\n\r\n  indented line  \r\n--b1\t\r\n\r\nno headers\r\n--b1--\t \r\n", "b1"], "kwargs": {}, "expected": [[{"x-a": "1, 2"}, "  indented line  "], [{}, "no headers"]]},
+  {"args": ["--sep\r\nSubject: a long\r\n  folded\r\n\tvalue \r\n\r\nbody\r\n--sepx\r\nstill body\r\n--sep--", "sep"], "kwargs": {}, "expected": [[{"subject": "a long  folded\tvalue"}, "body\r\n--sepx\r\nstill body"]]},
+  {"args": ["intro --frontier mid-line\r\n--frontier\r\nA: b\r\n\r\n\r\n\r\n--frontier--", "frontier"], "kwargs": {}, "expected": [[{"a": "b"}, "\r\n"]]},
+  {"args": ["--=_q.1\r\nName: v\r\n\r\n--=_q.1 not a delimiter\r\nend\r\n--=_q.1--", "=_q.1"], "kwargs": {}, "expected": [[{"name": "v"}, "--=_q.1 not a delimiter\r\nend"]]},
+  {"args": ["--b\r\n\r\n\r\n--b\r\n\r\nx\r\n--b--\r\n--b\r\n\r\nafter close\r\n", "b"], "kwargs": {}, "expected": [[{}, ""], [{}, "x"]]},
+  {"args": ["--zz\r\nK:v\r\nEmpty:\r\n\r\ncontent with trailing spaces   \r\nline2\r\n\r\n--zz--", "zz"], "kwargs": {}, "expected": [[{"k": "v", "empty": ""}, "content with trailing spaces   \r\nline2\r\n"]]},
+  {"args": ["--a+b\r\nContent-Disposition: form-data; name=\"f\"\r\n\r\n--a+b content\r\n--a+b--", "a+b"], "kwargs": {}, "expected": [[{"content-disposition": "form-data; name=\"f\""}, "--a+b content"]]},
+  {"args": ["--p\r\nA: 1\r\n\r\nfirst\r\n--p\r\nA: 2\r\n\r\nsecond\r\n\r\n--p\r\nA: 3\r\n\r\n\r\nthird\r\n--p--", "p"], "kwargs": {}, "expected": [[{"a": "1"}, "first"], [{"a": "2"}, "second\r\n"], [{"a": "3"}, "\r\nthird"]]},
+  {"args": ["--k\r\nH: one\r\n two\r\n\r\nbody\r\n--k--", "k"], "kwargs": {}, "expected": [[{"h": "one two"}, "body"]]},
+  {"args": ["\r\n--m\r\n\r\nα β γ\r\n--m--   \r\nignored", "m"], "kwargs": {}, "expected": [[{}, "α β γ"]]},
+  {"args": ["--(x)\r\n\r\na\r\n--(x)\r\n\r\n\r\n--(x)--", "(x)"], "kwargs": {}, "expected": [[{}, "a"], [{}, ""]]},
+  {"args": ["--q\r\nA: x\r\n\r\nline\r\n--q-- trailing words\r\nmore\r\n--q--", "q"], "kwargs": {}, "expected": [[{"a": "x"}, "line\r\n--q-- trailing words\r\nmore"]]}
+]

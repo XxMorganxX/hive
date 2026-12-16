@@ -1,0 +1,31 @@
+id = "compress_date_list"
+split = "search"
+difficulty = "medium"
+theme = "dates_intervals"
+function = "summarize_dates"
+description = """
+`summarize_dates(dates: list[str]) -> str` writes a set of calendar dates in the compact form a human would \
+use on a leave request or a booking summary, such as `"2025: Dec 30, 31; 2026: Jan 1-3, 30-Feb 1, 5, 6, \
+Mar 1"`.
+
+`dates` is a list of valid Gregorian dates written `"YYYY-MM-DD"`, in any order, possibly with duplicates, \
+possibly empty. Duplicates count once. Build the text in these steps:
+
+1. **Runs.** Sort the distinct dates and group them into runs of consecutive calendar days. A run continues \
+across the end of a month (Jan 31 then Feb 1, or Feb 28 then Feb 29 in a leap year), but it **never \
+continues across the end of a year**: Dec 31 and the following Jan 1 always belong to different runs.
+2. **Items.** A run of one day is one item. A run of three or more days is one item, a range from its first \
+to its last day. A run of exactly two days is **two** single-day items, never a range.
+3. **Year parts.** Group the items by year, in ascending order. Each year becomes one part: the four-digit \
+year, `": "`, and that year's items in date order joined by `", "`. Parts are joined by `"; "`.
+4. **Writing an item.** Months are written with these three-letter names: `Jan Feb Mar Apr May Jun Jul Aug \
+Sep Oct Nov Dec`. Days are written without leading zeros. An item's first day is written as month name, a \
+space and day number (`"Mar 5"`), except that the month name is **left out** (just `"5"`) when the item \
+before it, in the same year part, **ended** in the same month. The first item of each year part always \
+names its month. A range then adds `"-"` and its last day: only the day number if the range ends in the \
+month it started in (`"Mar 5-9"`), or month name, space and day number if it ends in a later month \
+(`"Mar 30-Apr 2"`). There are no spaces around `"-"`.
+
+In the example above, `30-Feb 1` leaves out `Jan` because the item before it (`Jan 1-3`) ended in January, \
+and `5` leaves out `Feb` because the item before it ended on Feb 1. An empty list gives `""`.
+"""

@@ -387,7 +387,8 @@ def test_generation_rows_have_every_field_and_are_appended_in_order(tmp_path):
     expected_fields = {
         "generation", "scope", "overseer", "status", "child_id", "child_selection_score", "child_measured_mean",
         "incumbent_before", "incumbent_score_before", "promoted", "reason", "rationale", "error",
-        "overseer_cost_usd", "eval_cost_usd", "spent_usd", "citations", "cited_task_ids",
+        "overseer_cost_usd", "eval_cost_usd", "spent_usd", "citations", "cited_task_ids", "topology",
+        "generation_started_at", "generation_ended_at",
     }  # fmt: skip
     for number, row in enumerate(written, start=1):
         assert set(row) == expected_fields
@@ -605,6 +606,15 @@ def test_run_meta_records_whether_the_checkout_had_uncommitted_changes(tmp_path)
     summary = run(tmp_path)
     meta = json.loads((summary.run_dir / "run_meta.json").read_text())
     assert meta["git_dirty"] in (True, False, None)  # None only when git is unavailable
+
+
+def test_run_meta_records_the_process_so_a_killed_run_can_be_told_from_a_live_one(tmp_path):
+    import os
+    import socket
+
+    summary = run(tmp_path)
+    meta = json.loads((summary.run_dir / "run_meta.json").read_text())
+    assert meta["process"] == {"pid": os.getpid(), "hostname": socket.gethostname()}
 
 
 # --- aborted evaluations ---------------------------------------------------------------------
@@ -848,6 +858,23 @@ def test_older_generations_drop_out_of_the_brief(tmp_path):
     [third] = loop_fixtures.RecordingOverseer.attempts[2]
     second_row = summary.generations[1]
     assert (third["candidate_id"], third["parent_id"]) == (second_row["child_id"], second_row["incumbent_before"])
+
+
+def test_history_marks_which_earlier_attempts_are_in_the_workspace(tmp_path):
+    # Generation 4 sees only generations 2 and 3's attempts; generation 1's rolled out of the window,
+    # so its history entry must say so, or the overseer cites a file that is not there.
+    summary = editing(tmp_path, generations=4, attempt_evidence_generations=2)
+    in_brief = {attempt["name"] for attempt in loop_fixtures.RecordingOverseer.attempts[3]}
+    assert in_brief and "gen-001" not in in_brief
+    context = summary.run_dir / "overseer" / "gen-004" / "workspace" / "context"
+    history = json.loads((context / "history.json").read_text())
+    assert history[0]["generation"] == 1 and history[0]["attempt_dir"] is None
+    for row in history:
+        name = f"gen-{row['generation']:03d}"
+        expected = f"context/attempts/{name}" if name in in_brief else None
+        assert row["attempt_dir"] == expected, row
+        if expected is not None:
+            assert (context.parent / expected / "diff.patch").is_file()
 
 
 def test_each_attempt_carries_the_childs_diff_against_its_parent(tmp_path):
@@ -1205,3 +1232,162 @@ def test_a_scope_the_overseer_has_no_remit_for_is_refused_before_any_spend(tmp_p
     with pytest.raises(LoopError, match="no-such-scope"):
         run(tmp_path, overseer_kind=fixture("RecordingOverseer"), scopes=("topology", "no-such-scope"))
     assert not (tmp_path / "out").exists()
+
+
+# --- team runs: topology, arms, runtime files, scope enforcement (pi-team-topologies step 10) ---
+
+
+def test_describe_topology_written_to_lineage_and_row(tmp_path):
+    seed_with_agent(tmp_path, fixture("TeamScriptedAdapter"))
+    summary = run(tmp_path, overseer_kind=fixture("ImprovingOverseer"))
+    topology = loop_fixtures.TeamScriptedAdapter.topology
+    seed = Candidate.load(summary.run_dir / "candidates" / summary.seed_id)
+    child = Candidate.load(summary.run_dir / "candidates" / summary.final_id)
+    assert seed.lineage()["topology"] == topology
+    assert child.lineage()["topology"] == topology
+    assert child.lineage()["origin"] == "improving"
+    [row] = rows(summary)
+    assert row["topology"] == topology
+
+
+def test_rows_have_no_topology_for_an_adapter_that_describes_none(tmp_path):
+    summary = run(tmp_path, overseer_kind=fixture("ImprovingOverseer"))
+    [row] = rows(summary)
+    assert row["topology"] is None
+    assert "topology" not in Candidate.load(summary.run_dir / "candidates" / summary.final_id).lineage()
+
+
+def test_arm_recorded_in_run_meta_and_summary(tmp_path):
+    summary = run(tmp_path, arm="fixed:manager-worker")
+    meta = json.loads((summary.run_dir / "run_meta.json").read_text())
+    assert meta["arm"] == "fixed:manager-worker"
+    assert meta["config"]["arm"] == "fixed:manager-worker"
+    assert json.loads((summary.run_dir / "summary.json").read_text())["arm"] == "fixed:manager-worker"
+    assert summary.arm == "fixed:manager-worker"
+
+
+def test_arm_is_null_when_the_config_names_none(tmp_path):
+    summary = run(tmp_path)
+    assert json.loads((summary.run_dir / "run_meta.json").read_text())["arm"] is None
+    assert json.loads((summary.run_dir / "summary.json").read_text())["arm"] is None
+
+
+def test_run_meta_records_team_runtime_hash(tmp_path):
+    import hashlib
+
+    from hive.agents.pi.team import TEAM_RUNTIME
+
+    seed_with_agent(tmp_path, fixture("TeamScriptedAdapter"))
+    summary = run(tmp_path)
+    meta = json.loads((summary.run_dir / "run_meta.json").read_text())
+    expected = hashlib.sha256(TEAM_RUNTIME.read_bytes()).hexdigest()
+    assert meta["agent_runtime_sha256"] == {"hive/agents/pi/team/hive-team.ts": expected}
+
+
+def test_run_meta_has_no_runtime_hashes_for_an_adapter_without_runtime_files(tmp_path):
+    summary = run(tmp_path)
+    assert json.loads((summary.run_dir / "run_meta.json").read_text())["agent_runtime_sha256"] == {}
+
+
+def test_a_scoped_child_editing_outside_its_scope_is_out_of_scope_and_not_evaluated(tmp_path):
+    seed_with_agent(tmp_path, fixture("TeamScriptedAdapter"))
+    # Both proposals edit responses.toml, which this adapter gives to the topology scope alone.
+    summary = scoped(tmp_path, {"topology": "improve", "single_agent": "improve_second"})
+    topology, single_agent = summary.generations
+    assert topology["status"] == "evaluated"
+    assert single_agent["status"] == "out_of_scope"
+    assert "responses.toml (modified)" in single_agent["reason"]
+    assert single_agent["child_id"] is not None
+    assert not (summary.run_dir / "evals" / "gen-001-single_agent").exists()
+
+
+def test_attempt_evidence_carries_team_traces(tmp_path):
+    seed_with_agent(tmp_path, fixture("TeamScriptedAdapter"))
+    editing(tmp_path, generations=2)
+    [attempt] = loop_fixtures.RecordingOverseer.attempts[1]
+    files = attempt["evidence_files"]
+    for suffix in ("trace/team/log-main.jsonl", "trace/team_summary.json", "trace/children/worker-0/events.jsonl"):
+        assert any(path.endswith(suffix) for path in files), suffix
+
+
+# --- records for the console (tasks/research-oversight.md, 2026-12-08) -----------------------
+
+
+def test_proposal_json_records_the_overseer_session_and_keeps_its_stable_keys(tmp_path):
+    transcripts = tmp_path / "transcripts"
+    summary = run(tmp_path, overseer_kind=fixture("SessionOverseer"), overseer_settings={"transcript_dir": str(transcripts)})
+    record = summary.run_dir / "overseer" / "gen-001"
+    proposal = json.loads((record / "proposal.json").read_text())
+    assert {"rationale", "cost_usd", "error"} <= proposal.keys()
+    assert proposal["session_id"] == "session-1"
+    assert proposal["duration_s"] == 12.5
+    assert proposal["num_turns"] == 4
+    assert proposal["usage"]["output_tokens"] == 20
+    assert proposal["transcript"] == "transcript.jsonl"
+    assert (record / "transcript.jsonl").read_text() == (transcripts / "session-1.jsonl").read_text()
+    assert not (record / "transcript.MISSING").exists()
+
+
+def test_a_missing_overseer_transcript_leaves_a_note_and_the_run_goes_on(tmp_path):
+    summary = run(tmp_path, overseer_kind=fixture("SessionOverseer"))
+    record = summary.run_dir / "overseer" / "gen-001"
+    assert summary.stopped_reason == "completed"
+    assert not (record / "transcript.jsonl").exists()
+    assert "no transcript in this fixture" in (record / "transcript.MISSING").read_text()
+    assert json.loads((record / "proposal.json").read_text())["transcript"] is None
+
+
+def test_an_overseer_without_a_session_gets_null_session_keys_and_a_missing_note(tmp_path):
+    summary = run(tmp_path, overseer_kind="null")
+    record = summary.run_dir / "overseer" / "gen-001"
+    proposal = json.loads((record / "proposal.json").read_text())
+    assert proposal["session_id"] is None and proposal["usage"] is None and proposal["duration_s"] is None
+    assert "null" in (record / "transcript.MISSING").read_text()
+
+
+def test_each_child_snapshot_holds_its_diff_against_its_parent_and_the_seed_none(tmp_path):
+    summary = run(tmp_path, overseer_kind=fixture("ImprovingOverseer"))
+    child = summary.run_dir / "candidates" / summary.final_id
+    assert summary.final_id != summary.seed_id
+    patch = (child / "diff_vs_parent.patch").read_text()
+    assert "--- a/responses.toml" in patch and "+++ b/responses.toml" in patch
+    assert not (summary.run_dir / "candidates" / summary.seed_id / "diff_vs_parent.patch").exists()
+    assert Candidate.load(child).id == summary.final_id  # the patch is not part of the candidate
+
+
+def test_events_jsonl_logs_the_run_as_it_happens(tmp_path):
+    summary = run(tmp_path, overseer_kind=fixture("ImprovingOverseer"))
+    events = [json.loads(line) for line in (summary.run_dir / "events.jsonl").read_text().splitlines()]
+    kinds = [event["kind"] for event in events]
+    assert kinds == ["run_start", "eval_start", "eval_done", "generation_start", "proposal_done", "eval_start",
+                     "eval_done", "decision", "eval_start", "eval_done", "heldout_done",
+                     "eval_start", "eval_done", "heldout_done", "run_end"]  # fmt: skip
+    assert all("ts" in event and "generation" in event for event in events)
+    decision = next(event for event in events if event["kind"] == "decision")
+    assert decision["generation"] == 1 and decision["promoted"] is True and decision["child_id"] == summary.final_id
+    assert events[-1]["stopped_reason"] == "completed"
+
+
+def test_a_failed_run_logs_an_error_event(tmp_path):
+    with pytest.raises(RuntimeError):
+        run(tmp_path, overseer_kind=fixture("CrashingOverseer"))
+    run_dir = tmp_path / "out" / "loop-test" / "r1"
+    events = [json.loads(line) for line in (run_dir / "events.jsonl").read_text().splitlines()]
+    assert events[-1]["kind"] == "error"
+    assert "overseer exploded" in events[-1]["error"]
+
+
+def test_run_meta_spend_and_generation_times_are_live(tmp_path):
+    loop_fixtures.MetaReadingOverseer.seen = []
+    summary = run(tmp_path, overseer_kind=fixture("MetaReadingOverseer"), overseer_settings={"cost": 0.25},
+                  generations=2)  # fmt: skip
+    first, second = loop_fixtures.MetaReadingOverseer.seen
+    assert first["spent_usd"] == 0.0 and second["spent_usd"] == pytest.approx(0.25)
+    assert [entry["generation"] for entry in first["generation_times"]] == [1]
+    assert first["generation_times"][0]["ended_at"] is None
+    assert second["generation_times"][0]["ended_at"] is not None
+    meta = json.loads((summary.run_dir / "run_meta.json").read_text())
+    assert [entry["generation"] for entry in meta["generation_times"]] == [1, 2]
+    rows = [json.loads(line) for line in (summary.run_dir / "generations.jsonl").read_text().splitlines()]
+    assert rows[0]["generation_started_at"] == meta["generation_times"][0]["started_at"]
+    assert rows[0]["generation_ended_at"] == meta["generation_times"][0]["ended_at"]

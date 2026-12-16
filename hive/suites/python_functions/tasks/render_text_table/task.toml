@@ -1,5 +1,5 @@
 id = "render_text_table"
-split = "search"
+split = "validation"
 difficulty = "medium"
 theme = "text"
 function = "render_text_table"

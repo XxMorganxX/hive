@@ -1,0 +1,32 @@
+id = "nearest_depot_map"
+split = "search"
+difficulty = "hard"
+theme = "graphs_grids"
+function = "nearest_depot_map"
+description = """
+`nearest_depot_map(grid: list[str]) -> list[str]` marks every open cell of a grid map with the depot that \
+is nearest to it by walking distance.
+
+`grid` is a non-empty list of rows, all strings of the same non-zero length. Each character is a cell:
+
+- `"#"` is a wall;
+- `"."` is open floor;
+- an uppercase letter `"A"` to `"Z"` is a depot of that letter. Depot cells are open floor too, and walking \
+through any depot cell is allowed. Several depot cells may share a letter; together they form one depot \
+company, and the letter, not the individual cell, is what matters below.
+
+A walk moves one step at a time up, down, left or right, never diagonally, never off the grid and never into a \
+wall. The distance from a cell to a letter is the fewest steps of any walk from that cell to any depot cell of \
+that letter (so a cell's distance to the letter of the depot standing on it is 0).
+
+Return a list of strings with the same shape as `grid`, where each character is:
+
+- `"#"` for a wall, and the depot's own uppercase letter for a depot cell (unchanged);
+- for an open `"."` cell: the **lowercase** form of the letter at the smallest distance, if exactly one \
+letter attains that smallest distance;
+- `"*"` if two or more different letters tie at the smallest distance. Two depot cells of the **same** letter \
+at equal distance are not a tie: that letter simply wins. A `"*"` cell is still ordinary floor: walks pass \
+through it freely, so it never blocks or changes any other cell's distances;
+- `"-"` if no depot can be reached from the cell at all (this includes every open cell of a grid with no \
+depots).
+"""

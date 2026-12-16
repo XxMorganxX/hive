@@ -32,6 +32,7 @@ from hive.contracts import (
     LifecyclePoint,
     MetricSpec,
     OverseerBrief,
+    OverseerSession,
     Proposal,
     Task,
     Usage,
@@ -510,3 +511,80 @@ class _GatewayAgent:
         (trace_dir / "endpoint.json").write_text(json.dumps({"base_url": endpoint.base_url, "status": status}))
         result = self.inner.run(task, workdir, trace_dir, endpoint=endpoint)
         return dataclasses.replace(result, usage=Usage(cost_usd=0.0))  # the ledger, not this, is billed
+
+
+# --- team runs: topology, scopes, runtime files and team traces (pi-team-topologies step 10) ---
+
+
+class TeamScriptedAdapter(ScriptedAdapter):
+    """The scripted agent, describing a fixed topology and claiming `responses.toml` for the
+    topology scope, as a team adapter would claim `team.toml`. Every trial leaves team traces."""
+
+    name = "loop_fixtures:TeamScriptedAdapter"
+    topology = {"shape": "manager-worker", "roles": [{"name": "worker"}], "edges": [], "limits": {"max_fanout": 3}}
+
+    def describe_topology(self, candidate: Candidate) -> dict[str, Any]:
+        return dict(self.topology)
+
+    def scope_paths(self) -> dict[str, tuple[str, ...]]:
+        return {"topology": ("responses.toml",)}
+
+    def runtime_files(self) -> tuple[Path, ...]:
+        from hive.agents.pi.team import TEAM_RUNTIME
+
+        return (TEAM_RUNTIME,)
+
+    def build(self, candidate: Candidate, model: Any, settings: Mapping[str, Any]) -> _TeamTraceAgent:
+        return _TeamTraceAgent(super().build(candidate, model, settings))
+
+
+class _TeamTraceAgent:
+    def __init__(self, inner: Any) -> None:
+        self.inner = inner
+
+    def run(self, task: Task, workdir: Path, trace_dir: Path) -> AgentResult:
+        result = self.inner.run(task, workdir, trace_dir)
+        (trace_dir / "team").mkdir(parents=True, exist_ok=True)
+        (trace_dir / "team" / "log-main.jsonl").write_text('{"event": "spawn", "id": "worker-0"}\n')
+        (trace_dir / "team_summary.json").write_text('{"shape": "manager-worker"}\n')
+        (trace_dir / "children" / "worker-0").mkdir(parents=True, exist_ok=True)
+        (trace_dir / "children" / "worker-0" / "events.jsonl").write_text("{}\n")
+        return result
+
+
+class SessionOverseer(ImprovingOverseer):
+    """ImprovingOverseer that reports a session, with its transcript in settings["transcript_dir"]."""
+
+    name = "session"
+
+    def propose(self, brief: OverseerBrief, workspace: Path) -> Proposal:
+        proposal = super().propose(brief, workspace)
+        transcript = None
+        missing = "no transcript in this fixture"
+        if "transcript_dir" in self.settings:
+            transcript = Path(self.settings["transcript_dir"]) / f"session-{brief.generation}.jsonl"
+            transcript.parent.mkdir(parents=True, exist_ok=True)
+            transcript.write_text('{"type": "user"}\n{"type": "assistant"}\n')
+            missing = None
+        session = OverseerSession(
+            session_id=f"session-{brief.generation}", duration_s=12.5, num_turns=4,
+            usage={"input_tokens": 10, "output_tokens": 20, "cache_creation_input_tokens": 30,
+                   "cache_read_input_tokens": 40, "num_turns": 4, "duration_ms": 12500,
+                   "duration_api_ms": 9000, "total_cost_usd": 0.0},
+            transcript=transcript, transcript_missing_reason=missing,
+        )  # fmt: skip
+        return dataclasses.replace(proposal, session=session)
+
+
+class MetaReadingOverseer(_BaseOverseer):
+    """A null-style copy costing settings["cost"], recording run_meta.json as it stands when asked."""
+
+    name = "meta_reading"
+    proposes_changes = False
+    seen: list[dict[str, Any]] = []
+
+    def propose(self, brief: OverseerBrief, workspace: Path) -> Proposal:
+        run_dir = Path(brief.evidence_origin).parents[2]
+        MetaReadingOverseer.seen.append(json.loads((run_dir / "run_meta.json").read_text()))
+        child = self._copy(brief, workspace)
+        return Proposal(candidate_dir=child.root, rationale="copy", cost_usd=float(self.settings.get("cost", 0.25)))

@@ -2,7 +2,7 @@
 # Its null-control arm is pi-workspace-questions-null.toml, identical but for the name and [overseer] kind.
 # Every tunable for this experiment lives here; relative paths resolve against this file.
 #
-# [experiment]  name of the run directory, the seed harness, and where run outputs go
+# [experiment]  name of the run directory, the seed harness, the §6.3 arm label, and where run outputs go
 # [model]       the frozen model under test, its reasoning effort and its price table (never part of a
 #               candidate, P3); every model call goes through HIVE's gateway, which computes cost from
 #               the prices (P12) and reads the key from OPENAI_API_KEY
@@ -18,6 +18,7 @@
 [experiment]
 name = "pi-workspace-questions"
 seed_candidate = "../harnesses/pi-baseline"
+arm = "overseer"  # §6.3 arm label, recorded in run_meta.json and summary.json
 output_dir = "../experience"
 
 [model]
@@ -34,12 +35,13 @@ timeout_s = 300
 name = "workspace_questions"
 
 [evaluation]
-trials_per_task = 3
+trials_per_task = 5
+max_model_calls_per_trial = 150  # D8 (tasks/pi-team-topologies.md): one k and one call cap for every arm of a suite
 concurrency = 4
 
 [loop]
 generations = 5
-promotion_margin = 0.05
+promotion_margin = 0.073  # the k = 5 noise floor's suggested margin (MDE), experience/pi-workspace-questions/noise-20261208-061352/noise.json
 max_usd = 8.0
 
 [overseer]

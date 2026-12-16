@@ -1,6 +1,6 @@
 id = "release_tag_picker"
-split = "validation"
-difficulty = "hard"
+split = "heldout"
+difficulty = "easy"
 theme = "ordering_boundaries"
 entry = "releases.py"
 function = "release_overview"

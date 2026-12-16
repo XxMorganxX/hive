@@ -1,0 +1,51 @@
+id = "parse_ini_config"
+split = "heldout"
+difficulty = "hard"
+theme = "parsing"
+function = "parse_ini_config"
+description = """
+`parse_ini_config(text: str) -> dict` parses an INI-style configuration file into a dictionary of sections, \
+converting each value to a string, `bool` or `int`. Follow these rules, not `configparser`'s defaults, which \
+differ from them.
+
+Split `text` into lines on `\\n`. "Whitespace" below means spaces and tabs only, and "stripped" means with \
+leading and trailing whitespace removed. Read the lines in order and classify each one by the first rule that \
+applies:
+
+1. **Blank or comment line.** The stripped line is empty or starts with `;` or `#`. Ignore it.
+2. **Continuation line.** The line starts with whitespace and the line just before it was a key line or a \
+continuation line (a blank or comment line in between breaks the chain). It adds a piece to the value of \
+that key (see below), whatever it contains.
+3. **Section header.** The stripped line starts with `[` and ends with `]`. The section name is the text \
+between them, stripped and lowercased. Keys that follow belong to this section. A section that appears again \
+(in any letter case) continues the same section. A header creates its section even if no key follows it.
+4. **Key line.** The stripped line contains `=` or `:`. Split it at the first character that is either \
+of them. The key is the left part, stripped and lowercased; the right part is the first piece of the value. \
+Keys that come before any header belong to the section named `""` (the empty string), which exists only if \
+such a key does. If a key appears twice in a section, the later value replaces the earlier.
+5. Any other line is ignored.
+
+**Pieces.** A piece is the text after the separator (for a key line) or the whole line (for a continuation \
+line). First remove its inline comment: a `;` or `#` that comes directly after a space or tab in the piece, \
+and is not inside a double-quoted span, starts a comment that runs to the end of the line. A double-quoted \
+span starts at a `"` and ends at the next `"` that is not escaped (or at the end of the piece if there is none); inside a span, a backslash escapes the \
+character after it. A `;` or `#` with no space or tab right before it (as in `a;b` or `x#1`) is ordinary text. \
+Then strip the piece.
+
+**Value.** Join the key's non-empty pieces, in order, with single spaces (no pieces left gives `""`). Then \
+convert the joined text:
+
+- If it is at least 2 characters long and both starts and ends with `"`, the value is the `str` between those \
+two outer quotes, with each `\\"` replaced by `"` and each `\\\\` replaced by `\\` (scan left to right); any \
+other backslash stays as it is. No further conversion applies to it.
+- Otherwise, if it equals `true`, `yes` or `on`, ignoring letter case, the value is `True`; if it equals \
+`false`, `no` or `off`, ignoring case, the value is `False`.
+- Otherwise, if it is an optional `+` or `-` followed by one or more ASCII digits and nothing else, the value \
+is that `int` (leading zeros allowed, so `"007"` gives `7`).
+- Otherwise, the value is the joined text itself, with its letter case unchanged.
+
+Return a `dict` that maps each section name to a `dict` of its keys and values.
+
+For example, the lines `[Net]`, `Speed = 10 ; mbit`, `Name = "eth ; 0"` and `Up: YES` give \
+`{"net": {"speed": 10, "name": "eth ; 0", "up": True}}`.
+"""

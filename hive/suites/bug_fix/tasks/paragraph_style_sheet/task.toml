@@ -1,0 +1,15 @@
+id = "paragraph_style_sheet"
+split = "search"
+difficulty = "easy"
+theme = "shared_state"
+entry = "stylesheet.py"
+function = "apply_commands"
+symptom = """
+Changing one paragraph style in the document editor changes other styles too. We made a "Quote" style \
+based on "Normal" and set its font to italic, and from then on "Normal" was italic as well, along with \
+every other style based on "Normal". Clearing a setting on a style also goes wrong: it should make the \
+style follow its base style again for that setting, but it doesn't.
+
+Styles must behave as the style sheet's documentation describes, including how a style follows later \
+changes to the style it is based on.
+"""

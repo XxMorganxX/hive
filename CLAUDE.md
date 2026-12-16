@@ -8,7 +8,7 @@ The four Harness² items have shipped ([tasks/harness2-adoptions.md](tasks/harne
 
 | Item | Area | Log |
 |---|---|---|
-| Calibrate the three 50-task suites against the Pi seed (target 30–70%), then `hive noise`, then the climb; needs `OPENAI_API_KEY` and `scripts/build-images.sh`. This is also the first real containerized trial. Re-deal splits after any relabel, before any held-out score | suites, sandbox, gateway | [eval-sets-and-first-climb.md](tasks/eval-sets-and-first-climb.md) |
+| `gpt-5-nano` is retired (404): no Pi experiment runs as configured. Its successor `gpt-5.4-nano` (low) scores 0.80–0.95 on all three suites, so a re-run needs suites rebuilt for the new model, or a "no reasoning" level in config, gateway and adapters. Draft hard tasks are in `docs/research/harder-python-functions-gpt-5.4-nano/` | model, suites | [rerun-gpt-5-4-nano.md](tasks/rerun-gpt-5-4-nano.md) |
 | `_run_attached` reads a container's whole stdout into memory before the verifier's 1 MB cap applies | sandbox, suite grading (P2) | [eval-sets-and-first-climb.md](tasks/eval-sets-and-first-climb.md) |
 | `python_functions` solution can forge its own result line inside the verifier container | suite grading (P2) | [container-isolation.md](tasks/container-isolation.md) |
 | Raw-socket egress is blocked but not logged; Linux engines need `host-gateway` and a different gateway bind | sandbox | [container-isolation.md](tasks/container-isolation.md) |

@@ -1,0 +1,6 @@
+schema_version = 1
+agent = "pi"
+description = "Fixed hierarchical team: a read-only director hands the job to a lead, who sends steps to a coder and verification to a tester. Two levels."
+
+[valves]
+tools = ["read", "ls", "grep", "find"]

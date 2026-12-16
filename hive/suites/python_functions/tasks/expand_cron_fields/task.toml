@@ -1,0 +1,47 @@
+id = "expand_cron_fields"
+split = "search"
+difficulty = "hard"
+theme = "parsing"
+function = "expand_cron_fields"
+description = """
+`expand_cron_fields(expression: str) -> list[list[int]]` expands a five-field cron expression into the \
+values each field names.
+
+`expression` holds five fields separated by one or more spaces; spaces before the first field and after the \
+last are ignored. The fields, in order, with their **low** and **high** values:
+
+| field | low | high | names |
+|---|---|---|---|
+| minute | 0 | 59 | none |
+| hour | 0 | 23 | none |
+| day of month | 1 | 31 | none |
+| month | 1 | 12 | `JAN`=1, `FEB`=2, ..., `DEC`=12 |
+| day of week | 0 | 7 | `SUN`=0, `MON`=1, ..., `SAT`=6 |
+
+Return a list of five lists, one per field in that order, each holding the distinct values the field names, \
+sorted ascending.
+
+A field is a comma-separated list of items, with no spaces inside it. A value is a decimal number (leading \
+zeros allowed) or, in the month and day-of-week fields only, a three-letter name from the table, matched \
+case-insensitively (`jan`, `Jan` and `JAN` are all 1). Each item names a **sequence** of values:
+
+- `*` is the sequence low, low+1, ..., high.
+- `V` is the single value `V`.
+- `A-B` with `A <= B` is A, A+1, ..., B.
+- `A-B` with `A > B` **wraps around**: A, A+1, ..., high, then low, low+1, ..., B. For example, in the hour \
+field `21-1` is 21, 22, 23, 0, 1.
+- Any of the forms above followed by `/S` (S is a number, at least 1) keeps only every S-th element of that \
+sequence, counted by position: the 1st, the (1+S)-th, the (1+2S)-th and so on. Steps count positions in the \
+sequence, not values, so a wrapped sequence keeps its own spacing across the wrap: in the minute field \
+`55-10/4` is 55, 59, 3, 7.
+- `V/S` (a single value with a step) means `V-high/S`: from V up to the field's high, without wrapping. In the \
+hour field `8/5` is 8, 13, 18, 23.
+
+The field's value set is the union of its items' kept elements. In the day-of-week field everything above is \
+computed with high = 7, exactly as written, and only then is every 7 replaced by 0, since 0 and 7 both mean \
+Sunday. So in the day-of-week field `*` is 0..6, `1/2` is 1, 3, 5, 0 (from 1, 3, 5, 7), and `fri-sun/2` gives \
+5 and 7, which is the result `[0, 5]`.
+
+The expression is always valid: exactly five fields, every value within its field's low and high, and every \
+`/S` with S at least 1.
+"""

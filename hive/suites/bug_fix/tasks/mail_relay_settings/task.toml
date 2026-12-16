@@ -1,6 +1,6 @@
 id = "mail_relay_settings"
 split = "search"
-difficulty = "hard"
+difficulty = "medium"
 theme = "parsing"
 entry = "settings.py"
 function = "parse_settings"

@@ -1,0 +1,35 @@
+id = "duration_expression_to_ms"
+split = "search"
+difficulty = "medium"
+theme = "parsing"
+function = "duration_expression_to_ms"
+description = """
+`duration_expression_to_ms(text: str) -> int` evaluates a sum and difference of durations and returns the \
+total in milliseconds.
+
+**Expression.** `text` is one or more **terms** joined by the operators `+` and `-`. Spaces may appear \
+around any operator and at either end of `text`, but never inside a term. The first term may be preceded by \
+a `-` (with or without spaces after it), which negates that term. The operators apply left to right, each \
+to the single term that follows it, so `a - b + c` is `(a - b) + c`. Each term is written in one of two \
+forms, and one expression may mix both.
+
+**Clock form.** Two or three groups of digits separated by `:`.
+
+- Three groups `H:MM:SS` are hours, minutes and seconds.
+- Two groups `M:SS` are **minutes and seconds**, never hours and minutes: `2:15` is 135 seconds.
+- The first group has one or more digits (leading zeros allowed) and no upper limit, so `100:00` is 100 \
+minutes. Every later group has exactly two digits, from `00` to `59`.
+- The last group may carry a fraction of a second: a `.` and then 1 to 3 digits, so `0:01.5` is 1500 ms and \
+`1:00:00.25` is 3600250 ms.
+
+**Unit form.** One or more components written together with no separators, as in `1h30m` or `2s500ms`. A \
+component is a number immediately followed by a unit. The number is one or more digits, optionally followed \
+by `.` and one or more digits (`1.5`, `0.25`, `007`). The units are lowercase: `d` (day, 86400000 ms), `h` \
+(hour, 3600000 ms), `m` (minute, 60000 ms), `s` (second, 1000 ms) and `ms` (millisecond, 1 ms). So `5ms` is \
+five milliseconds, while `5m5s` is five minutes and five seconds. A unit may appear more than once in a term \
+and in any order; the amounts add up.
+
+Every component and every clock term is a whole number of milliseconds, and the result must be exact (for \
+example `2.002s` is exactly 2002 ms). Return the total as an `int`; it may be zero or negative. The input is \
+always well formed.
+"""

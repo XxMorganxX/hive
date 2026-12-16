@@ -1,0 +1,16 @@
+id = "warehouse_pick_route"
+split = "heldout"
+difficulty = "medium"
+theme = "ordering_boundaries"
+entry = "route.py"
+function = "pick_order"
+symptom = """
+Pickers complain that the printed pick lists make them walk much further than they need to. \
+The route is supposed to snake through the warehouse, up one aisle and back down the next, but \
+the list has them walk every aisle from the walkway end, so they go back to the front each time. \
+For one order with items in aisles 1, 2 and 3, the list went A01 bays 2 then 6, A02 bays 3 then 9, \
+A03 bays 1 then 4; it should have gone A01 bays 2 then 6, A02 bays 9 then 3, A03 bays 1 then 4. \
+Lists whose items all sit in one aisle come out right.
+
+Make `pick_order` produce the walking order its docstring describes for every pick list.
+"""

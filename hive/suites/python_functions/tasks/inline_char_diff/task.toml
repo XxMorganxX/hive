@@ -1,0 +1,37 @@
+id = "inline_char_diff"
+split = "search"
+difficulty = "medium"
+theme = "text"
+function = "inline_char_diff"
+description = """
+`inline_char_diff(a: str, b: str) -> str` shows, character by character, how to turn string `a` into string \
+`b`, written inline with `[-deleted-]` and `{+inserted+}` markers.
+
+Both strings hold only lowercase ASCII letters and spaces, and each is at most 12 characters long (either may \
+be empty).
+
+**Edit scripts.** An edit script reads `a` and `b` from left to right with three kinds of step: **keep** \
+one character that is next in both `a` and `b` (they must be equal), **delete** the next character of `a`, \
+or **insert** the next character of `b`. There is no substitution: changing a character is a delete plus \
+an insert. A script must use up all of `a` and all of `b`. Its number of **edits** is its number of deletes \
+plus inserts.
+
+**Markup.** A script is written as one string, step by step: a kept character is written as itself; each \
+maximal run of consecutive deletes is written `[-` + the deleted characters in order + `-]`; each maximal \
+run of consecutive inserts is written `{+` + the inserted characters in order + `+}`. Each `[-...-]` or \
+`{+...+}` block is one **group**. A run of deletes directly followed by a run of inserts is two groups \
+(and so is the other order).
+
+**Choice.** Of all edit scripts, use the one whose markup ranks first by these rules, in order:
+
+1. the fewest edits;
+2. then the fewest groups;
+3. then the smallest markup string by ordinary Python string comparison (`<` on `str`, by code point, \
+so `" " < "[" < "a" < "z" < "{"`).
+
+Return that markup string; equal strings return their text unchanged (no groups). For example, \
+`inline_char_diff("abab", "ab")` is `"[-ab-]ab"`: three scripts tie with two edits in one group \
+(`"ab[-ab-]"`, `"a[-ba-]b"` and `"[-ab-]ab"`), and `"["` sorts before `"a"`. These rules are about the \
+markup, not about the steps a standard longest-common-subsequence backtrack happens to take, which often \
+picks a different script with the same number of edits.
+"""

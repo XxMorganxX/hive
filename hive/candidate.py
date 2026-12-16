@@ -19,11 +19,13 @@ from typing import Any
 
 MANIFEST = "candidate.toml"
 LINEAGE = "lineage.json"
+# Written by the loop into each child snapshot: the unified diff against its parent (§6.1).
+DIFF_VS_PARENT = "diff_vs_parent.patch"
 SUPPORTED_SCHEMA_VERSIONS = (1,)
 
-# Never part of a candidate's identity: lineage is metadata about the candidate,
-# and the rest is OS or tool debris that must not create spurious "new" candidates.
-_IGNORED_NAMES = {LINEAGE, "__pycache__", "node_modules"}
+# Never part of a candidate's identity: lineage and the diff against the parent are metadata
+# about the candidate, and the rest is OS or tool debris that must not create spurious "new" candidates.
+_IGNORED_NAMES = {LINEAGE, DIFF_VS_PARENT, "__pycache__", "node_modules"}
 
 
 class CandidateError(Exception):
@@ -117,8 +119,13 @@ class Candidate:
         path = self.root / LINEAGE
         return json.loads(path.read_text()) if path.is_file() else None
 
-    def write_lineage(self, parents: Sequence[str], origin: str, rationale: str) -> None:
-        lineage = {"parents": list(parents), "origin": origin, "rationale": rationale}
+    def write_lineage(self, parents: Sequence[str], origin: str, rationale: str,
+                      topology: Mapping[str, Any] | None = None) -> None:  # fmt: skip
+        """`topology` is the adapter's description of the candidate's agents (describe_topology),
+        recorded as-is and only when the adapter gives one."""
+        lineage: dict[str, Any] = {"parents": list(parents), "origin": origin, "rationale": rationale}
+        if topology is not None:
+            lineage["topology"] = dict(topology)
         (self.root / LINEAGE).write_text(json.dumps(lineage, indent=2) + "\n")
 
     def copy_to(self, dest: Path) -> Candidate:

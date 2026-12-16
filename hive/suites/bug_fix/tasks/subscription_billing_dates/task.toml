@@ -1,6 +1,6 @@
 id = "subscription_billing_dates"
-split = "validation"
-difficulty = "medium"
+split = "heldout"
+difficulty = "easy"
 theme = "dates_times"
 entry = "billing.py"
 function = "billing_schedule"

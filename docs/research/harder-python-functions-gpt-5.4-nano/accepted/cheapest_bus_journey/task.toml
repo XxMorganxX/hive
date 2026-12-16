@@ -1,0 +1,26 @@
+id = "cheapest_bus_journey"
+split = "search"
+difficulty = "hard"
+theme = "numbers_money"
+function = "cheapest_bus_journey"
+description = """
+`cheapest_bus_journey(trips: list[list], origin: str, destination: str, start: int, fare: int, window: int) \
+-> list[int]` plans the cheapest bus journey under a fare rule with free transfers.
+
+**Trips.** Each trip is `[from_stop, to_stop, depart, arrive]`: stop names (non-empty strings, different from \
+each other) and integer minutes with `depart < arrive`. A trip runs once. The list may be empty.
+
+**Travelling.** You are at `origin` at minute `start`. When you are at stop `s` at minute `t`, you may board \
+any trip with `from_stop == s` and `depart >= t` (waiting is free and unlimited); you then are at `to_stop` at \
+minute `arrive`. Changing buses takes no time, so arriving at minute `t` lets you board a trip departing at \
+minute `t`. A journey is any sequence of trips boarded this way, possibly zero trips.
+
+**Fares.** `fare` and `window` are positive integers. When you board a trip, you pay `fare` unless you hold \
+a valid ticket. Paying buys a new ticket stamped with that trip's `depart` minute. A ticket stamped `p` is \
+valid for boarding a trip whose `depart` is less than `p + window` (strictly). Boarding with a valid ticket \
+is free and does not change the stamp. At `start` you hold no ticket.
+
+**Result.** Among all journeys that end at `destination`, choose the one with the smallest total paid and, \
+among those, the earliest arrival at `destination` (for a journey of zero trips, the arrival is `start`). \
+Return `[total_paid, arrival]`, or `[]` if no journey ends at `destination`.
+"""

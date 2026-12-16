@@ -1,0 +1,16 @@
+id = "coupon_return_refunds"
+split = "search"
+difficulty = "easy"
+theme = "money_numbers"
+entry = "refunds.py"
+function = "return_refund"
+symptom = """
+Refunds on orders that used a coupon are a cent out, and the per-line figures on the return slip don't add \
+up. An order of three lines at 10.00 each used a 10.00-off coupon. The slip showed each line as 6.67 after \
+the coupon, which totals 20.01, though the customer paid 20.00, and returning all three lines refunded \
+20.01. The coupon must be spread so that the lines add up to what was paid, and orders whose coupon \
+divides evenly are fine.
+
+The coupon must be shared out across lines exactly as the code's docstrings describe, including which \
+lines get the odd cents.
+"""

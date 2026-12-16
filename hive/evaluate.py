@@ -76,6 +76,23 @@ each trial. With one:
 
 Without a backend nothing here changes: no sandbox is passed, and outcomes and reports carry no
 egress fields.
+
+What the week-8 arm comparison reads (§6.3, §7), recorded for every run:
+
+- `controller_wall_clock_s`: the controller's own clock around the run (D16), the same for every
+  arm and framework; the agent's self-reported `wall_clock_s` is kept beside it.
+- `gateway.by_agent` and `gateway.unattributed_calls`: the ledger's calls, tokens, cost and call
+  time grouped by the label each agent's calls carried. Attribution only; the trial's usage is
+  the whole ledger's either way.
+- Per task `sd` and `flips` across its k trials, and the report's `flip_rate` (the `hive noise`
+  definition, errored as 0), so consistency is known for every run, not only noise runs; and
+  `limit_reached_rate` for gateway runs (D8: every arm shares one call cap).
+- A multi-agent run's framework-neutral `TeamRecord` becomes the outcome's `team` block, joined
+  with the ledger per agent, and the report's `coordination` roll-up. Single-agent runs write
+  neither key.
+- A team run is recounted after it ends (tasks/pi-team-topologies.md D13): more distinct agent
+  labels in the ledger than the team's `max_agents` plus main, or an agent trace no started agent
+  accounts for, makes the trial `team_violation` (scored 0). Only model_mismatch outranks it.
 """
 
 from __future__ import annotations
@@ -105,6 +122,8 @@ from hive.contracts import (
     Split,
     Suite,
     Task,
+    TeamAgent,
+    TeamRecord,
     Usage,
 )
 from hive.agents.runner_protocol import model_matches
@@ -115,7 +134,9 @@ if TYPE_CHECKING:
     from hive.gateway import ModelGateway, TrialLedger
     from hive.sandbox import DockerBackend
 
-TRIAL_ERROR_CLASSES = AGENT_ERROR_CLASSES + ("grader_error", "workspace_error")
+# team_violation is the controller's own verdict (D13): a team run that started more agents than its
+# team allows, or left a trace no team agent accounts for. No adapter reports it.
+TRIAL_ERROR_CLASSES = AGENT_ERROR_CLASSES + ("grader_error", "workspace_error", "team_violation")
 
 TrialStatus = Literal["scored", "errored"]
 
@@ -140,6 +161,22 @@ class EvaluationError(Exception):
 
 
 @dataclass(frozen=True)
+class AgentCallSummary:
+    """One agent's model use in one trial, from the gateway ledger (the calls carrying its label)."""
+
+    calls: int = 0  # every ledger entry with its label, refusals included
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cache_read_tokens: int = 0
+    cache_write_tokens: int = 0
+    cost_usd: float = 0.0
+    duration_s: float = 0.0  # summed over its calls; a call still running at close adds nothing
+    # Calls the model answered (status < 300): not cap or policy refusals, gateway or upstream
+    # errors, or calls still running at close. The divisor of tokens per agent call.
+    answered_calls: int = 0
+
+
+@dataclass(frozen=True)
 class GatewaySummary:
     """What the model gateway saw of one trial, in brief; the full ledger is in gateway.json."""
 
@@ -149,6 +186,10 @@ class GatewaySummary:
     violations: tuple[str, ...]
     limit_reached: bool
     spend_lower_bound: bool  # some call's usage is unknown, so the trial's cost undercounts
+    # Model use per agent label (AGENT_LABEL_HEADER), sorted by label. Attribution only: the trial's
+    # usage is the whole ledger's either way. A single-agent run has one label, or none.
+    by_agent: Mapping[str, AgentCallSummary] = dataclasses.field(default_factory=dict)
+    unattributed_calls: int = 0  # calls that carried no usable label
 
     @classmethod
     def of(cls, ledger: TrialLedger) -> GatewaySummary:
@@ -159,15 +200,41 @@ class GatewaySummary:
             violations=tuple(ledger.violations),
             limit_reached=ledger.limit_reached,
             spend_lower_bound=any(call.error_code in UNBILLED_ERROR_CODES for call in ledger.calls),
+            by_agent=_calls_by_agent(ledger),
+            unattributed_calls=sum(1 for call in ledger.calls if call.agent is None),
         )
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any] | None) -> GatewaySummary | None:
         if data is None:
             return None
+        # Summaries written before per-agent attribution have neither key.
+        # Summaries written before answered_calls counted every call as answered.
+        by_agent = {label: AgentCallSummary(**{"answered_calls": calls["calls"], **calls})
+                    for label, calls in data.get("by_agent", {}).items()}  # fmt: skip
         return cls(calls=data["calls"], models_reported=tuple(data["models_reported"]),
                    error_codes=tuple(data["error_codes"]), violations=tuple(data["violations"]),
-                   limit_reached=data["limit_reached"], spend_lower_bound=data["spend_lower_bound"])  # fmt: skip
+                   limit_reached=data["limit_reached"], spend_lower_bound=data["spend_lower_bound"],
+                   by_agent=by_agent, unattributed_calls=data.get("unattributed_calls", 0))  # fmt: skip
+
+
+def _calls_by_agent(ledger: TrialLedger) -> dict[str, AgentCallSummary]:
+    totals: dict[str, AgentCallSummary] = {}
+    for call in ledger.calls:
+        if call.agent is None:
+            continue
+        seen = totals.get(call.agent, AgentCallSummary())
+        totals[call.agent] = AgentCallSummary(
+            calls=seen.calls + 1,
+            input_tokens=seen.input_tokens + call.usage.input_tokens,
+            output_tokens=seen.output_tokens + call.usage.output_tokens,
+            cache_read_tokens=seen.cache_read_tokens + call.usage.cache_read_tokens,
+            cache_write_tokens=seen.cache_write_tokens + call.usage.cache_write_tokens,
+            cost_usd=seen.cost_usd + call.usage.cost_usd,
+            duration_s=seen.duration_s + (call.duration_s or 0.0),
+            answered_calls=seen.answered_calls + (1 if 0 < call.status < 300 else 0),
+        )
+    return dict(sorted(totals.items()))
 
 
 @dataclass(frozen=True)
@@ -206,11 +273,22 @@ class TrialOutcome:
     gateway: GatewaySummary | None = None
     # Denied egress from the trial's sandbox; None on the host backend, where nothing is watched.
     egress: EgressSummary | None = None
+    # The run's duration as the controller measured it, from opening the trial's grant and sandbox
+    # to closing them, grading excluded (D16). The same clock for every arm and framework, unlike
+    # the agent's own `wall_clock_s`. None when the run never started (workspace_error) or for
+    # outcomes written before it existed.
+    controller_wall_clock_s: float | None = None
+    # What a multi-agent run reported of its team; None for single-agent runs.
+    team: TeamRecord | None = None
 
     def to_dict(self) -> dict[str, Any]:
         data = {**asdict(self), "usage": asdict(self.usage)}
         if self.egress is None:
             del data["egress"]  # host runs write exactly what they wrote before sandboxes existed
+        if self.team is None:
+            del data["team"]  # single-agent runs write no team block
+        else:
+            data["team"] = _team_block(self.team, self.gateway, self.controller_wall_clock_s)
         return data
 
     @classmethod
@@ -219,7 +297,96 @@ class TrialOutcome:
         report = data.get("load_report")
         return cls(**{**data, "usage": Usage(**data["usage"]), "load_report": _load_report_from_dict(report),
                       "gateway": GatewaySummary.from_dict(data.get("gateway")),
-                      "egress": EgressSummary.from_dict(data.get("egress"))})  # fmt: skip
+                      "egress": EgressSummary.from_dict(data.get("egress")),
+                      "team": _team_from_block(data.get("team"))})  # fmt: skip
+
+
+COORDINATION_SHARE_BASIS = (
+    "estimate: tokens classified from the agents' own sessions (coordination = turns that only used team "
+    "tools), not from the gateway ledger"
+)
+UNREGISTERED_ROLE = "unregistered"  # a label in the ledger that no agent of the team record carries
+
+
+def _team_block(team: TeamRecord, gateway: GatewaySummary | None, wall_s: float | None) -> dict[str, Any]:
+    """The team block written to outcome.json: the record as reported, plus derived numbers for
+    readers (from_dict ignores those). Per-agent model use is the gateway ledger's, joined on the
+    label; None throughout when the trial had no gateway."""
+    agents = []
+    for agent in team.agents:
+        calls = None if gateway is None else gateway.by_agent.get(agent.agent_id, AgentCallSummary())
+        agents.append({**asdict(agent),
+                       "calls": None if calls is None else calls.calls,
+                       "answered_calls": None if calls is None else calls.answered_calls,
+                       "input_tokens": None if calls is None else calls.input_tokens,
+                       "output_tokens": None if calls is None else calls.output_tokens,
+                       "cost_usd": None if calls is None else calls.cost_usd})  # fmt: skip
+    return {
+        "shape": team.shape,
+        "agents_spawned": _agents_spawned(team),
+        "max_depth": _max_depth(team),
+        "agents": agents,
+        "coordination_tokens": team.coordination_tokens,
+        "work_tokens": team.work_tokens,
+        "answer_tokens": team.answer_tokens,
+        "coordination_token_share": _coordination_share([team]),
+        "coordination_token_share_basis": COORDINATION_SHARE_BASIS,
+        "messages": team.messages,
+        "refusals": list(team.refusals),
+        "unattributed_calls": None if gateway is None else gateway.unattributed_calls,
+        "parallelism": _parallelism(team, wall_s),
+        "max_agents": team.max_agents,
+        "missing": list(team.missing),
+        "unregistered": list(team.unregistered),
+        "tampered": list(team.tampered),
+    }
+
+
+def _team_from_block(data: Mapping[str, Any] | None) -> TeamRecord | None:
+    if data is None:
+        return None
+    fields = [field.name for field in dataclasses.fields(TeamAgent)]
+    return TeamRecord(
+        shape=data["shape"],
+        # Agents written before blocked_s have none: it stays None.
+        agents=tuple(TeamAgent(**{name: agent[name] for name in fields if name in agent}) for agent in data["agents"]),
+        coordination_tokens=data["coordination_tokens"],
+        work_tokens=data["work_tokens"],
+        answer_tokens=data["answer_tokens"],
+        messages=data["messages"],
+        refusals=tuple(data["refusals"]),
+        # Blocks written before the D13 check have none of these.
+        max_agents=data.get("max_agents"),
+        missing=tuple(data.get("missing", ())),
+        unregistered=tuple(data.get("unregistered", ())),
+        tampered=tuple(data.get("tampered", ())),
+    )
+
+
+def _agents_spawned(team: TeamRecord) -> int:
+    """Helpers started: every agent but the entry one."""
+    return sum(1 for agent in team.agents if agent.parent is not None)
+
+
+def _max_depth(team: TeamRecord) -> int:
+    return max((agent.depth for agent in team.agents), default=0)
+
+
+def _coordination_share(teams: Sequence[TeamRecord]) -> float | None:
+    coordination = sum(team.coordination_tokens for team in teams)
+    classified = sum(team.coordination_tokens + team.work_tokens + team.answer_tokens for team in teams)
+    return coordination / classified if classified else None
+
+
+def _parallelism(team: TeamRecord, wall_s: float | None) -> float | None:
+    """Agents working at once, on average: each agent's running time less the time it sat waiting
+    on its own delegated helpers (blocked_s), summed, over the trial's wall clock. About 1 when one
+    agent works at a time (a chain of delegates included), 3 when three work at once. Main's time
+    includes its start-up, as the trial's does. An agent with no blocked_s counts all its time."""
+    if not wall_s or not team.agents or any(agent.wall_clock_s is None for agent in team.agents):
+        return None
+    working = sum(max(0.0, agent.wall_clock_s - (agent.blocked_s or 0.0)) for agent in team.agents)
+    return working / wall_s
 
 
 def _load_report_from_dict(data: Mapping[str, Any] | None) -> LoadReport | None:
@@ -262,6 +429,20 @@ class TaskOutcome:
         total = sum(trial.reward for trial in self.trials if trial.status == "scored")
         return total / len(self.trials)
 
+    def _selection_rewards(self) -> list[float]:
+        return [trial.reward if trial.status == "scored" else 0.0 for trial in self.trials]
+
+    @property
+    def sd(self) -> float | None:
+        """Sample standard deviation of the trial rewards (errored as 0, P8); None below two trials."""
+        rewards = self._selection_rewards()
+        return statistics.stdev(rewards) if len(rewards) >= 2 else None
+
+    @property
+    def flips(self) -> bool:
+        """Whether the task's trials disagree, as `hive noise` defines a flip (errored counts as 0)."""
+        return len(set(self._selection_rewards())) > 1
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "task_id": self.task_id,
@@ -269,6 +450,8 @@ class TaskOutcome:
             "n_errored": self.n_errored,
             "measured_mean": self.measured_mean,
             "selection_reward": self.selection_reward,
+            "sd": self.sd,
+            "flips": self.flips,
             "trials": [trial.to_dict() for trial in self.trials],
         }
 
@@ -340,11 +523,64 @@ class EvalReport:
     def egress_denied_attempts(self) -> int:
         return sum(trial.egress.denied for trial in self._trials() if trial.egress is not None)
 
+    @property
+    def n_flipping_tasks(self) -> int:
+        return sum(1 for task in self.tasks if task.flips)
+
+    @property
+    def flip_rate(self) -> float:
+        """Share of tasks whose trials disagree: consistency across k for every run, not only noise runs."""
+        return self.n_flipping_tasks / len(self.tasks) if self.tasks else 0.0
+
+    @property
+    def limit_reached_rate(self) -> float | None:
+        """Share of gateway trials that hit the model call cap (D8: one cap for every arm); None without one."""
+        gated = [trial for trial in self._trials() if trial.gateway is not None]
+        return sum(1 for trial in gated if trial.gateway.limit_reached) / len(gated) if gated else None
+
+    @property
+    def coordination(self) -> dict[str, Any] | None:
+        """The §7 coordination roll-up over the trials that reported a team; None when none did."""
+        teamed = [trial for trial in self._trials() if trial.team is not None]
+        if not teamed:
+            return None
+        by_role: dict[str, dict[str, Any]] = {}
+        for trial in teamed:
+            if trial.gateway is None:
+                continue
+            roles = {agent.agent_id: agent.role for agent in trial.team.agents}
+            for label, calls in trial.gateway.by_agent.items():
+                role = by_role.setdefault(roles.get(label, UNREGISTERED_ROLE), {
+                    "calls": 0, "answered_calls": 0, "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0,
+                    "cache_write_tokens": 0, "cost_usd": 0.0})  # fmt: skip
+                for key in role:
+                    role[key] += getattr(calls, key)
+        calls = sum(role["answered_calls"] for role in by_role.values())  # refusals and errors are not agent calls
+        tokens = sum(role["input_tokens"] + role["output_tokens"] + role["cache_read_tokens"]
+                     + role["cache_write_tokens"] for role in by_role.values())  # fmt: skip
+        parallelism = [value for trial in teamed
+                       if (value := _parallelism(trial.team, trial.controller_wall_clock_s)) is not None]  # fmt: skip
+        return {
+            "n_team_trials": len(teamed),
+            "mean_agents_spawned": statistics.fmean(_agents_spawned(trial.team) for trial in teamed),
+            "mean_max_depth": statistics.fmean(_max_depth(trial.team) for trial in teamed),
+            "tokens_per_agent_call": tokens / calls if calls else None,
+            "coordination_token_share": _coordination_share([trial.team for trial in teamed]),
+            "coordination_token_share_basis": COORDINATION_SHARE_BASIS,
+            "cost_by_role": dict(sorted(by_role.items())),
+            "unattributed_calls": sum(trial.gateway.unattributed_calls for trial in teamed if trial.gateway),
+            "mean_parallelism": statistics.fmean(parallelism) if parallelism else None,
+        }
+
     def to_dict(self) -> dict[str, Any]:
         data = self._to_dict()
         if any(trial.egress is not None for trial in self._trials()):  # sandboxed runs only
             data["n_trials_with_denied_egress"] = self.n_trials_with_denied_egress
             data["egress_denied_attempts"] = self.egress_denied_attempts
+        if self.limit_reached_rate is not None:  # gateway runs only
+            data["limit_reached_rate"] = self.limit_reached_rate
+        if self.coordination is not None:  # team runs only
+            data["coordination"] = self.coordination
         return data
 
     def _to_dict(self) -> dict[str, Any]:
@@ -362,6 +598,8 @@ class EvalReport:
             "n_errored": self.n_errored,
             "usage": asdict(self.usage),
             "cost_usd": self.cost_usd,
+            "n_flipping_tasks": self.n_flipping_tasks,
+            "flip_rate": self.flip_rate,
             "tasks": [task.to_dict() for task in self.tasks],
         }
 
@@ -577,7 +815,7 @@ def _run_trial(context: _TrialContext, task: Task, trial: int, trials_root: Path
 
     def outcome(
         status: TrialStatus, reward, error_class, detail, usage=Usage(), wall_clock_s=0.0, load_report=None,
-        gateway=None, egress=None,
+        gateway=None, egress=None, controller_wall_clock_s=None, team=None,
     ) -> TrialOutcome:
         return TrialOutcome(
             task_id=task.id,
@@ -592,6 +830,8 @@ def _run_trial(context: _TrialContext, task: Task, trial: int, trials_root: Path
             load_report=load_report,
             gateway=gateway,
             egress=egress,
+            controller_wall_clock_s=controller_wall_clock_s,
+            team=team,
         )
 
     workspace_problem = _materialize_workspace(task.workspace_files, workdir)
@@ -614,6 +854,7 @@ class _Account:
     load_report: LoadReport | None = None
     result: AgentResult | None = None  # set only when the result was well formed
     check_loads: bool = False  # whether the controller's extension check applies
+    team: TeamRecord | None = None
 
 
 def _run_and_grade(context: _TrialContext, task: Task, trial_dir: Path, workdir: Path, trace_dir: Path,
@@ -638,7 +879,9 @@ def _run_and_grade(context: _TrialContext, task: Task, trial_dir: Path, workdir:
             if not run_returned:
                 context.interrupted_costs.append(ledger.usage.cost_usd)
 
-    account = _account_for(returned, time.monotonic() - started)
+    # Measured here, after the grant and sandbox are closed and before grading (D16).
+    controller_wall_clock_s = time.monotonic() - started
+    account = _account_for(returned, controller_wall_clock_s)
     note = ""
     if ledger is not None:
         account = _apply_ledger(account, ledger, context.model, context.gateway.max_calls_per_trial)
@@ -648,6 +891,7 @@ def _run_and_grade(context: _TrialContext, task: Task, trial_dir: Path, workdir:
         error_class, detail = _apply_load_check(account.error_class, account.detail, context.expected_extensions,
                                                 account.load_report)  # fmt: skip
         account = dataclasses.replace(account, error_class=error_class, detail=detail)
+    account = _apply_team_check(account, ledger)
     summary = GatewaySummary.of(ledger) if ledger is not None else None
     egress_summary = EgressSummary.of(egress) if egress is not None else None
     if egress_summary is not None and egress_summary.denied:
@@ -657,7 +901,7 @@ def _run_and_grade(context: _TrialContext, task: Task, trial_dir: Path, workdir:
     def finish(status: TrialStatus, reward, error_class, detail) -> TrialOutcome:
         detail = f"{detail}; {note}" if detail and note else (detail or note)
         return outcome(status, reward, error_class, detail, account.usage, account.wall_clock_s,
-                       account.load_report, summary, egress_summary)  # fmt: skip
+                       account.load_report, summary, egress_summary, controller_wall_clock_s, account.team)  # fmt: skip
 
     if account.error_class is not None:
         return finish("errored", None, account.error_class, account.detail)
@@ -725,7 +969,8 @@ def _account_for(returned: object, elapsed_s: float) -> _Account:
     result = returned
     usage, usage_problem = _checked_usage(result.usage)
     load_report, report_problem = _checked_load_report(result.load_report)
-    field_problems = [problem for problem in (_result_field_problem(result), report_problem) if problem]
+    team, team_problem = _checked_team(getattr(result, "team", None))
+    field_problems = [problem for problem in (_result_field_problem(result), report_problem, team_problem) if problem]
     field_problem = "; ".join(field_problems) or None
     if field_problem is not None:
         # Every field ends up in outcome.json and in the overseer's evidence, so a value that
@@ -736,15 +981,16 @@ def _account_for(returned: object, elapsed_s: float) -> _Account:
         # Spend feeds the budget cap (P12): a negative cost would offset real spend and a NaN
         # would make every cap comparison False, so an unusable report can't be trusted at all.
         return _Account("agent_error", f"agent reported invalid usage: {usage_problem}", usage, result.wall_clock_s,
-                        load_report)  # fmt: skip
+                        load_report, team=team)  # fmt: skip
     if result.status not in ("completed", "errored"):
         return _Account("agent_error", f"unknown agent status {result.status!r}", usage, result.wall_clock_s,
-                        load_report)  # fmt: skip
+                        load_report, team=team)  # fmt: skip
     if result.status == "errored":
         error_class, detail = _agent_error(result)
     else:
         error_class, detail = None, ""
-    return _Account(error_class, detail, usage, result.wall_clock_s, load_report, result, check_loads=True)
+    return _Account(error_class, detail, usage, result.wall_clock_s, load_report, result, check_loads=True,
+                    team=team)  # fmt: skip
 
 
 def _apply_ledger(account: _Account, ledger: TrialLedger, model: ModelSpec, max_calls: int) -> _Account:
@@ -777,6 +1023,57 @@ def _apply_ledger(account: _Account, ledger: TrialLedger, model: ModelSpec, max_
     if quota_codes and account.error_class != "quota":
         return errored("quota", f"the model provider refused calls ({', '.join(quota_codes)})")
     return account
+
+
+def _apply_team_check(account: _Account, ledger: TrialLedger | None) -> _Account:
+    """The account after the controller recounts a team run's agents (D13).
+
+    The runtime's own limit counters live where the agent can rewrite them, so they are advisory.
+    Counted here instead: the distinct labels on the gateway's calls (calls with no usable label
+    count as one more agent), against the team's cap plus its entry agent; and any agent trace the
+    adapter found that no started agent accounts for. Either makes the trial team_violation, which
+    outranks every class but model_mismatch (P3): tampering with the team's limits can't pay."""
+    team = account.team
+    if account.error_class == "model_mismatch":
+        return account
+    problems = []
+    if team is None:
+        # A single-agent run declares main only: a second label is an agent it started outside
+        # any team (a `pi` from bash, say). Unlabelled calls are other frameworks', not counted.
+        # Only on a run that is otherwise fine: one already errored (a malformed team record, say)
+        # keeps its own, more specific class.
+        labels = sorted({call.agent for call in ledger.calls if call.agent is not None}) if ledger else []
+        if account.error_class is not None:
+            labels = []
+        if len(labels) > 1:
+            problems.append(f"the gateway saw calls from {len(labels)} agents ({', '.join(labels)}); "
+                            "a single-agent candidate declares only main")  # fmt: skip
+    if team is not None and team.max_agents is not None and ledger is not None:
+        labels = sorted({call.agent for call in ledger.calls if call.agent is not None})
+        unlabelled = any(call.agent is None for call in ledger.calls)
+        count = len(labels) + (1 if unlabelled else 0)
+        if count > team.max_agents + 1:
+            shown = ", ".join(labels) + (", and unlabelled calls" if unlabelled else "")
+            problems.append(f"the gateway saw calls from {count} agents ({shown}); the team allows main plus "
+                            f"max_agents_total = {team.max_agents}")  # fmt: skip
+    if team is not None and team.unregistered:
+        problems.append("agent traces the team runtime never started: " + ", ".join(team.unregistered))
+    if team is not None:
+        # A helper that ran to its end wrote a session; none means it ran without one (P6). One
+        # stopped early may have had nothing to write, so that is only recorded.
+        status = {agent.agent_id: agent.status for agent in team.agents}
+        traceless = [agent for agent in team.missing if status.get(agent) == "completed"]
+        if traceless:
+            problems.append("helpers that completed but left no session: " + ", ".join(traceless))
+        if team.tampered:
+            problems.append("locked files changed during the run, so later agents started on other "
+                            "settings: " + ", ".join(team.tampered))  # fmt: skip
+    if not problems:
+        return account
+    detail = "team limits broken: " + "; ".join(problems)
+    if account.error_class is not None and account.detail:
+        detail = f"{detail} (the agent reported {account.error_class}: {account.detail})"
+    return dataclasses.replace(account, error_class="team_violation", detail=detail)
 
 
 def _lower_bound_note(ledger: TrialLedger) -> str:
@@ -887,6 +1184,55 @@ def _checked_load_report(report: object) -> tuple[LoadReport | None, str | None]
     if problems:
         return None, "; ".join(problems)
     return LoadReport(extensions=tuple(loads), runtime_errors=runtime_errors), None
+
+
+def _checked_team(team: object) -> tuple[TeamRecord | None, str | None]:
+    """(the team record with its lists as tuples, None) or (None, the problem). It is written to
+    outcome.json and rolled up in report.json, so a value that can't be serialized or summed would
+    abort the whole evaluation."""
+    if team is None:
+        return None, None
+    if not isinstance(team, TeamRecord):
+        return None, f"team is {type(team).__name__}, not TeamRecord"
+    agents = _as_tuple(team.agents)
+    refusals = _as_tuple(team.refusals)
+    problems = []
+    if not isinstance(team.shape, str) or not team.shape:
+        problems.append(f"team shape {team.shape!r} is not a non-empty string")
+    if agents is None or not all(isinstance(agent, TeamAgent) for agent in agents):
+        problems.append("team agents is not a sequence of TeamAgent")
+        agents = ()
+    for agent in agents:
+        if not all(isinstance(value, str) for value in (agent.agent_id, agent.role, agent.status)):
+            problems.append(f"team agent {agent.agent_id!r} has a non-string id, role or status")
+        if agent.parent is not None and not isinstance(agent.parent, str):
+            problems.append(f"team agent {agent.agent_id!r} parent {agent.parent!r} is not a string or None")
+        if not _is_count(agent.depth):
+            problems.append(f"team agent {agent.agent_id!r} depth {agent.depth!r} is not an int >= 0")
+        for name in ("wall_clock_s", "blocked_s"):
+            wall = getattr(agent, name)
+            if wall is not None and (isinstance(wall, bool) or not isinstance(wall, (int, float))
+                                     or not math.isfinite(wall) or wall < 0):  # fmt: skip
+                problems.append(f"team agent {agent.agent_id!r} {name} {wall!r} is not a finite number >= 0")
+    for name in ("coordination_tokens", "work_tokens", "answer_tokens", "messages"):
+        if not _is_count(getattr(team, name)):
+            problems.append(f"team {name} {getattr(team, name)!r} is not an int >= 0")
+    if refusals is None or not all(isinstance(refusal, str) for refusal in refusals):
+        problems.append("team refusals is not a sequence of strings")
+    if team.max_agents is not None and not _is_count(team.max_agents):
+        problems.append(f"team max_agents {team.max_agents!r} is not an int >= 0 or None")
+    missing, unregistered, tampered = _as_tuple(team.missing), _as_tuple(team.unregistered), _as_tuple(team.tampered)
+    for name, values in (("missing", missing), ("unregistered", unregistered), ("tampered", tampered)):
+        if values is None or not all(isinstance(value, str) for value in values):
+            problems.append(f"team {name} is not a sequence of strings")
+    if problems:
+        return None, "; ".join(problems)
+    return dataclasses.replace(team, agents=agents, refusals=refusals, missing=missing, unregistered=unregistered,
+                               tampered=tampered), None  # fmt: skip
+
+
+def _is_count(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
 
 
 def _as_tuple(value: object) -> tuple[Any, ...] | None:

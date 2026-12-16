@@ -14,6 +14,10 @@ from collections.abc import Sequence
 from hive.candidate import Candidate, content_files
 from hive.contracts import EXTENSIONS_DIR, LIFECYCLE_POINTS, ExtensionSpec, LoadReport
 
+# Load-report entries for code HIVE itself adds to a run (e.g. "hive:team", Pi's team runtime)
+# are named with this prefix. No candidate file is named so, and no expected list names them.
+HIVE_EXTENSION_PREFIX = "hive:"
+
 
 def expected_extension_files(candidate: Candidate, spec: ExtensionSpec | None) -> list[str]:
     """Candidate-relative paths of every extension that must load, sorted.
@@ -48,6 +52,9 @@ def load_problem(
     evidence against the candidate only where it affirmatively says a file failed: marked not
     loaded with a reason. Without one, a missing report or entry is explained by the run's
     own error. Runtime errors count either way: the code ran and threw.
+
+    An entry for HIVE's own code (HIVE_EXTENSION_PREFIX) is held to the same rule though nothing
+    expects it: the run needed it, so one marked not loaded means the run did not run as built.
     """
     if expected and report is None and not run_errored:
         return "harness_load_error", f"the adapter returned no load report for {len(expected)} extension file(s)"
@@ -62,6 +69,10 @@ def load_problem(
             failures.append(f"{path}: not loaded (absent from the load report)")
         elif not load.loaded:
             failures.append(f"{path}: failed to load: {load.error or 'no reason given'}")
+            affirmative = affirmative or load.error is not None
+    for load in report.extensions:
+        if load.path.startswith(HIVE_EXTENSION_PREFIX) and load.path not in expected and not load.loaded:
+            failures.append(f"{load.path}: failed to load: {load.error or 'no reason given'}")
             affirmative = affirmative or load.error is not None
     if failures and (affirmative or not run_errored):
         return "harness_load_error", "; ".join(failures)

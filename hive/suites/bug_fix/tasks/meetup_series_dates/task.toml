@@ -1,0 +1,16 @@
+id = "meetup_series_dates"
+split = "search"
+difficulty = "hard"
+theme = "dates_times"
+entry = "series.py"
+function = "meetup_dates"
+symptom = """
+The meetup club's calendar export lists wrong dates for its "fifth weekday" socials. We set up a \
+series for the fifth Wednesday of each month, and among the dates it listed was one in the first \
+week of the following month, which isn't a fifth Wednesday of anything; members turned up to an \
+empty room. Series on the first to fourth weekday, or on the last weekday of the month, come out \
+right.
+
+The series must follow the iCalendar recurrence rules as the module documentation describes them, \
+for every ordinal and every spacing of months.
+"""

@@ -1,0 +1,35 @@
+id = "total_mixed_currency_prices"
+split = "heldout"
+difficulty = "medium"
+theme = "numbers_money"
+function = "total_mixed_prices"
+description = """
+`total_mixed_prices(prices: list[str], eur_rate: int) -> str` adds up a list of prices written in three \
+different notations, converting euros to US dollars, and returns the total as a dollar string.
+
+Every entry of `prices` has exactly one of these three forms (there are no spaces except the one before `€`):
+
+1. **Dollars**: `"$"` followed by a whole-dollar part and optionally `"."` plus exactly two cent digits. The \
+whole-dollar part is either plain digits (`"1234"`) or digits grouped in threes by commas (`"1,234"`). \
+Examples: `"$7"`, `"$0.99"`, `"$1,234.50"`, `"$1234.50"`.
+2. **Euros**: a whole-euro part, optionally followed by `","` plus exactly two euro-cent digits, then a space \
+and `"€"`. Here the roles are swapped: the comma is the decimal separator, and the whole-euro part is either \
+plain digits or digits grouped in threes by **dots**. So `"1.234 €"` is one thousand two hundred thirty-four \
+euros, never 1.234 euros. Examples: `"4 €"`, `"0,35 €"`, `"12.500,05 €"`, `"12500,05 €"`.
+3. **Cents**: plain digits followed by `"¢"`, a number of US cents. Example: `"85¢"` is $0.85.
+
+Any entry of any form may be wrapped in parentheses, which makes it negative: `"($3.10)"`, `"(2,40 €)"`, \
+`"(15¢)"`. The list may be empty.
+
+`eur_rate` is a positive integer giving the value of one euro in ten-thousandths of a dollar: `11025` means \
+1 euro = 1.1025 dollars. Convert **each euro entry separately**, before adding anything: its value in US \
+cents is `euro_cents * eur_rate / 10000` (where `euro_cents` is the entry's signed amount in euro cents), \
+rounded to a whole cent. Round to the nearest cent; a value exactly halfway between two cents rounds away \
+from zero (`12.5` becomes `13`, `-12.5` becomes `-13`). Compute this exactly: never round the sum of \
+several euro entries as a whole, and do not let floating-point error move a halfway value.
+
+The total is the sum, in US cents, of every dollar entry, every cent entry and every converted euro entry. \
+Return it as `"$"` followed by the whole dollars with commas between groups of three digits, a `"."`, and \
+exactly two cent digits, such as `"$1,234,567.08"` or `"$0.40"`. A negative total puts a minus sign before \
+the dollar sign: `"-$12.00"`. A total of zero, including the total of an empty list, is `"$0.00"`.
+"""

@@ -231,7 +231,7 @@ Each principle has a rule and the reason for it. The reasons come from the Meta-
 4. It runs headless (`--mode json`, `--mode rpc`) and records per-message tokens and cost in its session files.
 
 **Pi's costs, and how we handle them:**
-- **Multi-agent is DIY.** That's acceptable, because topology is the research variable and we want to own it. We start from the reference subagent extension and make it keep child traces.
+- **Multi-agent is DIY.** That's acceptable, because topology is the research variable and we want to own it. HIVE ships its own team runtime (`hive/agents/pi/team/hive-team.ts`, read-only to candidates) instead of the reference subagent extension: it starts each helper as a separate `pi` process on the parent's binary and the locked model, keeps every child's session, and enforces the `team.toml` limits (§5.5).
 - **Churn:** pin one exact version for the semester.
 - **Untyped extension edits:** run `tsc --noEmit` and a real load check before every scored run.
 
@@ -422,22 +422,56 @@ The **null overseer** returns an unchanged copy, so the loop measures pure noise
 <candidate>/
   candidate.toml    # schema_version, agent (adapter name), description, [valves] (adapter-defined knobs)
   ...               # adapter-owned files. Pi: SYSTEM.md, APPEND_SYSTEM.md, extensions/*.ts, skills/<name>/SKILL.md
+  team.toml         # optional: the team (roles, edges, limits); absent = one agent
+  agents/<role>.md  # one prompt per team role; present iff team.toml is
   lineage.json      # parents, origin, rationale: excluded from the content hash
 ```
 
 - **The candidate id is a content hash** of every file except `lineage.json`, so identical edits deduplicate (P4).
 - **The model is not in the candidate (P3),** and neither is its thinking level.
-- **Planned: `topology.yaml`,** compiled by each adapter into its framework's multi-agent primitives. Schema v0:
+- **Topology is candidate data: `team.toml` plus `agents/<role>.md`** (Pi first; being built in [tasks/pi-team-topologies.md](../tasks/pi-team-topologies.md)). It replaces the v0 `topology.yaml` sketch. TOML, because the standard library parses it, `candidate.toml` is already TOML and the project has no dependencies; the field names follow v0, so the change is in format only.
+  - **No `team.toml` means one agent,** exactly as before. `agents/` without `team.toml`, or the reverse, is invalid.
+  - **The entry agent is always `main`.** It is the single agent the candidate already describes (for Pi: `SYSTEM.md`, `APPEND_SYSTEM.md`, `[valves].tools`, extensions, skills). There is no `agents/main.md`. Deep Agents and Strands reserve the same name.
+  - **Structure lives in `team.toml`; words live in `agents/<role>.md`.** Each role's whole prompt is its Markdown file. The split matches the two overseer scopes: `topology` owns `team.toml` and the set of role files, `single_agent` may edit existing role bodies.
+  - **The shape is derived from the edges, never declared,** so it can't go stale when the overseer edits an edge. The adapter computes and records it: `single` (no edges), `manager-worker` (delegate edges only, all from `main`, depth 1), `hierarchical` (delegate edges only, depth ≥ 2), `peer` (message edges only), `self-decomposing` (one role with a delegate self-edge, reached from `main`), otherwise `mixed`.
+  - **Every agent shares the trial's model, timeout and call cap** (P3, P12). Helpers never choose a model, and every helper's trace is kept (P6).
+  - Schema v1:
 
-```yaml
-kind: manager-worker        # single | hierarchical | manager-worker | peer
-entry: manager
-edges:
-  - { from: manager, to: coder,    mode: delegate }   # call and await result
-  - { from: coder,   to: reviewer, mode: message }    # peer channel
-limits: { max_depth: 2, max_fanout: 3, max_agents_total: 8 }
-coordination: { handoff: summary, parallel_children: true, termination: entry_decides }
+```toml
+# team.toml
+schema = 1
+
+[roles.worker]                 # prompt: agents/worker.md
+description = "Implements one well-scoped subtask in the files it is given."
+tools = ["read", "bash", "edit", "write"]   # built-ins only; team tools are added by HIVE
+
+[roles.checker]
+description = "Runs the tests and reports failures verbatim. Never edits."
+tools = ["read", "bash", "grep"]
+
+[[edges]]
+from = "main"
+to = "worker"
+mode = "delegate"              # delegate: fresh child per call, its final text is the result
+                               # message: standing peer with a mailbox, both directions
+
+[[edges]]
+from = "main"
+to = "checker"
+mode = "delegate"
+
+[limits]
+max_depth = 1                  # longest delegate chain below main
+max_fanout = 3                 # tasks in one delegate call
+max_concurrent = 3             # helpers running at once
+max_agents_total = 8           # helpers started per trial
+max_turns_per_child = 30
+child_timeout_s = 240          # below the trial timeout, so main can still answer
+max_result_chars = 20000
+read_wait_max_s = 120
 ```
+
+  - **Coordination rules are prompts, not keys.** v0's `coordination` block (handoff, parallelism, termination) is expressed in the role files and in `main`'s prompt, where the overseer can edit it as text. In v1 termination is always `main`'s: its answer is the one scored.
 
 ### 5.6 Results
 
@@ -488,13 +522,19 @@ Modeled on the Meta-Harness paper's proposer filesystem: every candidate's files
 
 ```
 experience/<experiment>/<run-id>/
-  run_meta.json                        # config snapshot, git commit + dirty flag, stop reason, spend (written in finally)
-  candidates/<id>/                     # snapshot of every evaluated candidate, with lineage.json
+  run_meta.json                        # config snapshot, git commit + dirty flag, process, stop reason, spend;
+                                       # rewritten live (spent_usd, updated_at, generation_times) and in finally
+  events.jsonl                         # append-only {ts, kind, generation, ...} per step, for live viewers
+  candidates/<id>/                     # snapshot of every evaluated candidate, with lineage.json and, for a
+                                       # child, diff_vs_parent.patch (neither is part of the id)
   evals/gen-000/report.json            # the seed on search (EvalReport)
   evals/gen-<NNN>/trials/<task>/<n>/   # workdir/ + trace/ for each trial of generation NNN's child
                                        # (gen-<NNN>-<scope>/ per scope with [overseer] scopes)
   heldout/seed/, heldout/final/        # scored once at the end; NEVER copied into an overseer workspace
-  overseer/gen-<NNN>/                  # archived overseer workspace + proposal.json (gen-<NNN>-<scope>/ likewise)
+  overseer/gen-<NNN>/                  # archived overseer workspace + proposal.json (with the session's id,
+                                       # duration, turns and token usage) + transcript.jsonl or transcript.MISSING
+                                       # (gen-<NNN>-<scope>/ likewise)
+  crosssuite/<suite>/                  # `hive eval --suite <suite> --into <run>`: another suite's report
   generations.jsonl                    # one row per proposal: one per generation without scopes
   summary.json
 ```
@@ -516,13 +556,18 @@ It is never given the held-out split, the reference answers, the hidden tests or
 
 ### 6.3 Arms every experiment runs
 
-| Arm | What it is | Why |
-|---|---|---|
-| **Single-agent seed** | Stock Pi plus our adapter | The baseline the proposal names |
-| **Fixed topologies** | Hand-written hierarchical, peer-to-peer and manager-worker specs | The "human managers" MGH predicts the overseer should beat |
-| **Self-decomposing** | One agent that can spawn sub-agents at runtime with no fixed roles | MGH's "let the model manage itself" contrast |
-| **HIVE overseer** | The loop above, starting from the seed | The thing under test |
-| **Null overseer** | The same loop, but proposals are unchanged copies | Shows how much "improvement" pure noise produces (P9) |
+| Arm | Label | What it is | Why |
+|---|---|---|---|
+| **Single-agent seed** | `seed` | Stock Pi plus our adapter | The baseline the proposal names |
+| **Fixed topologies** | `fixed:hierarchical`, `fixed:peer`, `fixed:manager-worker` | Hand-written teams (`team.toml`, §5.5), each run as a seed with no generations | The "human managers" MGH predicts the overseer should beat |
+| **Self-decomposing** | `fixed:self-decomposing` | One agent that can spawn copies of itself at runtime with no fixed roles (a delegate self-edge) | MGH's "let the model manage itself" contrast |
+| **HIVE overseer** | `overseer` | The loop above, starting from the seed | The thing under test |
+| **Null overseer** | `null` | The same loop, but proposals are unchanged copies | Shows how much "improvement" pure noise produces (P9) |
+
+- **Every run records its arm** as `[experiment] arm`, copied into `run_meta.json` and `summary.json`, so results group by arm without parsing experiment names. The `fixed:` suffix is the team's derived shape (§5.5).
+- **Fixed teams are pre-registered.** They are committed before their first scored run. A later change is a new seed directory with a logged reason, never an edit, so they can't be tuned on search results.
+- **Every arm of a suite shares the model, timeout, suite, k, call cap and execution backend.** Only the name, seed, arm, generation count and scopes may differ. A cap that binds only on teams would starve them, and per-arm caps would hide cost (P12).
+- A climb seeded from a fixed team is an optional extra arm, labelled separately from the `overseer` arm.
 
 Other optimizers worth comparing against at the same evaluation budget, if time allows: scores-only (no traces), GEPA, and the `better-harness` or Strands `harness-optimizer` approaches.
 
@@ -582,7 +627,7 @@ Each item is documented behavior of the tools or a standard failure mode of eval
 
 - [ ] Exit codes don't mean success. **Count completed trials.** Pi `--mode json` doesn't signal failure through its exit code, so **parse `stopReason`**.
 - [ ] Pi silently skips project `.pi/` resources in headless mode. **Install into `PI_CODING_AGENT_DIR` and check `load_report.json`.**
-- [ ] Pi's reference subagent extension runs children with `--no-session`. **Turn on child sessions and link them in ATIF.**
+- [ ] Pi's reference subagent extension runs children with `--no-session`. **HIVE's team runtime never passes it: each child's session goes to `<trace>/children/<id>/`, linked to its parent by `team/log-*.jsonl` and a `hive_team` session entry; ATIF linking is still to come.**
 - [ ] Pi's global `settings.json` and `models.json`, and its runtime catalog refresh, can change behavior and cost numbers. **The adapter runs Pi against a per-run agent dir with locked settings and a gateway-only `models.json`, plus `--offline`.**
 - [ ] Extension TypeScript isn't typechecked when it loads. **Run `tsc --noEmit` and a real load check in `validate`.**
 - [ ] Harbor forces an old Pi (0.85.1) when MCP servers are configured. **Avoid MCP in harness specs, or override the pin.**

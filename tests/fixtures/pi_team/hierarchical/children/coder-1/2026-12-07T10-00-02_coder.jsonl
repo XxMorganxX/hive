@@ -1,0 +1,5 @@
+{"type": "session", "version": 3, "id": "coder", "cwd": "/work"}
+{"type": "model_change", "id": "e1", "provider": "openai", "modelId": "gpt-5-nano"}
+{"type": "thinking_level_change", "id": "e2", "thinkingLevel": "low"}
+{"type": "message", "id": "e3", "parentId": "e2", "message": {"role": "assistant", "content": [{"type": "toolCall", "id": "c1", "name": "bash", "arguments": {}}, {"type": "toolCall", "id": "c2", "name": "edit", "arguments": {}}], "api": "openai-responses", "provider": "openai", "model": "gpt-5-nano", "stopReason": "toolUse", "usage": {"input": 200, "output": 20, "cacheRead": 0, "cacheWrite": 0, "totalTokens": 220, "cost": {"input": 0.0005, "output": 0.0005, "cacheRead": 0, "cacheWrite": 0, "total": 0.001}}}}
+{"type": "message", "id": "e4", "parentId": "e3", "message": {"role": "assistant", "content": [{"type": "text", "text": "Fixed parse()."}], "api": "openai-responses", "provider": "openai", "model": "gpt-5-nano", "stopReason": "stop", "usage": {"input": 60, "output": 6, "cacheRead": 0, "cacheWrite": 0, "totalTokens": 66, "cost": {"input": 0.0005, "output": 0.0005, "cacheRead": 0, "cacheWrite": 0, "total": 0.001}}}}

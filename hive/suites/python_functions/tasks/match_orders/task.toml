@@ -1,6 +1,6 @@
 id = "match_orders"
 split = "search"
-difficulty = "hard"
+difficulty = "medium"
 theme = "rule_simulation"
 function = "match_orders"
 description = """

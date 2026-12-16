@@ -134,3 +134,16 @@ def test_unsupported_schema_version_is_an_error(tmp_path):
     (root / "candidate.toml").write_text('schema_version = 99\nagent = "pi"\n')
     with pytest.raises(CandidateError, match="schema_version"):
         Candidate.load(root)
+
+
+def test_a_snapshots_diff_against_its_parent_is_not_part_of_its_identity(tmp_path):
+    import shutil
+
+    from hive.candidate import DIFF_VS_PARENT, content_hash
+
+    root = tmp_path / "c"
+    shutil.copytree(Path(__file__).resolve().parents[1] / "harnesses" / "scripted-exact-answer", root)
+    before = content_hash(root)
+    (root / DIFF_VS_PARENT).write_text("--- a/x\n+++ b/x\n")
+    assert DIFF_VS_PARENT == "diff_vs_parent.patch"
+    assert content_hash(root) == before

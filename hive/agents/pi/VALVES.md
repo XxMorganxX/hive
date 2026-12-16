@@ -16,6 +16,107 @@ The rule: anything harness-shaped is yours to change. What you can't change is l
 Every file in the directory is part of the candidate's identity, so anything not listed below is
 rejected. Make one isolated change per proposal.
 
+## Topology: who does the work
+
+By default a Pi candidate is one agent, `main`: everything else in this document describes it.
+A candidate becomes a **team** by adding two things together: a `team.toml` file (the structure)
+and an `agents/` directory with one `agents/<role>.md` per role (the words). Either one without
+the other is invalid. Delete both to go back to a single agent.
+
+`main` is always the entry agent. It is today's single agent: `SYSTEM.md`, `APPEND_SYSTEM.md`,
+`[valves].tools`, your extensions and skills. There is no `agents/main.md`, and only `main`'s
+answer is scored.
+
+```toml
+# team.toml
+schema = 1                 # required; must be 1
+
+[roles.worker]             # role names: lowercase letter, then [a-z0-9_], at most 32 characters
+description = "Implements one well-scoped subtask in the files it is given."   # 1..1000 chars; shown to callers
+tools = ["read", "bash", "edit", "write"]   # Pi built-ins only; HIVE adds the team tools
+
+[[edges]]
+from = "main"
+to = "worker"
+mode = "delegate"          # or "message"
+
+[limits]                   # every key optional; defaults shown
+max_depth = 1
+max_fanout = 3
+max_concurrent = 3
+max_agents_total = 8
+max_turns_per_child = 30
+child_timeout_s = 240
+max_result_chars = 20000
+read_wait_max_s = 120
+```
+
+**Role files.** `agents/<role>.md` is the whole role prompt, plain Markdown with no frontmatter.
+Every helper runs on Pi's stock system prompt with its role file appended (as `APPEND_SYSTEM.md`
+is for `main`). Each role needs its file and each file needs a role; `agents/` holds only `.md`
+files. A prompt that names a file under `agents/` must ship it. Reserved names: `main`, `all`,
+the team tool names and Pi's built-in tool names.
+
+**Edges.** `delegate`: the caller hands a task to a fresh helper, which runs to the end; its final
+text is the tool result. `message`: two standing peers that run at the same time and talk through
+mailboxes, in both directions. Every role must be reachable from `main`, and `main` needs at least
+one edge. No delegate edge into `main`; no duplicate edges; a role can't be both a delegate target
+and a message peer. Delegate cycles are rejected, except a role delegating to itself (a
+self-decomposing team), which `max_depth` bounds.
+
+**Limits.** Each is checked against its range when the candidate is validated:
+
+| Key | Range | What it bounds, and why |
+|---|---|---|
+| `max_depth` | 1..3 | The longest delegate chain below `main`. A helper at the limit gets no team tools. |
+| `max_fanout` | 1..8 | Tasks in one `delegate` call; they run at the same time. |
+| `max_concurrent` | 1..7 | Helpers running at once in the whole trial. The gateway allows 8 calls in flight and `main` keeps one. Must be at least the number of peers. |
+| `max_agents_total` | 1..16 | Helpers started per trial. Must be at least the number of peers. |
+| `max_turns_per_child` | 1..200 | A helper past this many turns is stopped (status `turn_limit`). |
+| `child_timeout_s` | 1.. (below the task timeout minus 20 s) | Seconds a helper may run (status `timeout`). The 20 s reserve lets `main` still answer after its helpers die. |
+| `max_result_chars` | 1..1000000 | A helper's answer is cut here, with a marker, before its caller sees it. |
+| `read_wait_max_s` | 1..300 | The ceiling on `read_messages`' `wait_s`. |
+
+**Shapes.** HIVE derives the team's shape from its edges and records it; you never declare it.
+`single`: no team. `manager-worker`: delegate edges only, all from `main`. `hierarchical`:
+delegate edges only, two or more levels deep. `peer`: message edges only. `self-decomposing`:
+one role with a delegate edge to itself. Anything else: `mixed`.
+
+**Team tools.** HIVE adds them to an agent's tools from its edges: `delegate` if it has a delegate
+edge out, `send_message` and `read_messages` if it has a message edge. Don't list them in
+`[valves].tools` or a role's `tools` (validation rejects it, so a stale list can't switch them off).
+
+- `delegate({tasks: [{to, task}]})`: 1..`max_fanout` tasks, `to` one of the caller's delegate
+  targets. Returns one block per task, `## <to> (<agent id>) [status]`, then that helper's final
+  text. A status other than `completed` (`error`, `crashed`, `timeout`, `turn_limit`, `aborted`,
+  or `refused` with a reason such as "agent limit reached") comes back as a result the caller can react to; it does not end
+  the trial.
+- `send_message({to, text})`: `to` is a peer or `"all"`. Returns at once.
+- `read_messages({wait_s})`: the caller's queued messages; waits inside the tool (not in the model)
+  up to `wait_s` seconds, then returns `none`. After `main` ends it returns `terminate: true`.
+
+**Peers.** Standing peers start when `main` starts, with the task text and the names of their
+peers. When `main` ends, peers are told to stop; any still running 15 s later are killed and
+recorded `terminated_by_entry_end`. Peers are equal in role, but `main` decides when the team is
+done.
+
+**What every agent shares.** The model and reasoning effort (helpers never choose a model), the
+per-task timeout, and **one call cap for the whole team**: every helper's calls count against the
+same per-task limit, and the gateway labels each call with the agent that made it, so the report
+shows cost, tokens and time per agent and how much went to coordination. Helpers get Pi built-in
+tools only, plus their team tools; your extensions and skills apply to `main` only. All agents
+work in the **same working directory**: parallel helpers can overwrite each other's files, so
+give each one its own files.
+
+**What ends a trial.** A helper on another model (`model_mismatch`), a helper or HIVE's team
+runtime failing to load (`load_failed`, reported as `harness_load_error`), and a `team_violation`:
+after the run HIVE counts agents from the gateway's labels and the session files, and more agents
+than `max_agents_total + 1`, or a helper session HIVE's runtime never started, scores the trial 0.
+
+**Every extra agent costs tokens.** A team change must beat the noise on score, and the report
+puts cost next to it. The fixed team presets in HIVE's repository (`harnesses/pi-team-<shape>/`:
+manager-worker, hierarchical, peer, self-decomposing) are worked examples of this format.
+
 ## Valves in `candidate.toml` (`[valves]` table)
 
 | Valve | Type | Default | What it does in Pi |
@@ -57,6 +158,8 @@ Example: `{"compaction": {"enabled": false}, "shellCommandPrefix": "set -o pipef
 | `skills/<name>.md` | A single-file skill, passed with `--skill`: the same as a skill directory with only a `SKILL.md`. | Its frontmatter needs both `description:` and `name:` (Pi would otherwise name every file skill `skills`, after its directory). |
 | `prompts/<name>.md` | A Pi prompt template, passed with `--prompt-template`. It runs only when the task prompt, after your extensions' `input` handlers, starts with `/<name>`: Pi then replaces the prompt with the template's text, filling `$1`, `$2`, `$@` / `$ARGUMENTS` and `${@:N}` from the words after the name. So a template is useful with an `input` handler that rewrites the task prompt to `/<name> ...`. Messages an extension sends with `pi.sendUserMessage` are never expanded. | Optional. Files directly in `prompts/`. The name may hold only letters, digits, `.`, `_` and `-`. Not empty. Pi's guide: `context/reference/docs/prompt-templates.md`. |
 | `settings.json` | See above. | Optional. |
+| `team.toml` | The team's structure: roles, edges and limits. See Topology above. | Optional; only together with `agents/`. |
+| `agents/<role>.md` | One role's prompt, appended to Pi's stock prompt for that helper. See Topology above. | One per role in `team.toml`; `.md` files only; not empty. |
 | `README.md` | Notes for humans. Ignored by Pi. | Optional. |
 
 Skill names must be unique across skill directories and skill files: Pi keeps only the first
@@ -87,7 +190,12 @@ terminate is `agent_error`, counted as 0.
 Child agents count too. A `pi` process an extension starts writes its session into the trial's
 trace, and so does an in-process child session (`createAgentSession`); both are checked like the
 main run, and a child on another model or reasoning effort makes the trial `model_mismatch`. A
-child started with `--no-session` leaves no trace.
+child started with `--no-session` leaves no trace. Candidate extensions may not start agents
+(`createAgentSession` and the team tool names are rejected); declare a team instead (Topology
+above). In a team run every helper's session is in the trace under `children/<agent id>/`, the
+team's logs under `team/`, and a summary in `team_summary.json`; a helper whose session is missing
+gets a `.MISSING` marker, and a session HIVE's runtime never started makes the trial
+`team_violation`.
 
 ## Not editable
 
@@ -106,7 +214,7 @@ child started with `--no-session` leaves no trace.
 - Anything outside this directory: the suite, its grader and the controller.
 
 Every one of Pi's own options that is locked, and why (settings.json keys, CLI flags, environment
-variables and extension API methods):
+variables and extension API methods, then how a team's helpers are run):
 
 - `defaultProvider`: P3: the experiment's provider; HIVE writes it
 - `defaultModel`: P3: the experiment's model; HIVE writes it, so a child agent that names no model gets it too
@@ -161,3 +269,10 @@ variables and extension API methods):
 - `pi.setThinkingLevel`: P3: switches the reasoning effort
 - `pi.registerProvider`: P3: reroutes or replaces the provider (base URL, models, stream function)
 - `pi.unregisterProvider`: P3: removes the provider the experiment runs on
+- `helper --no-extensions --no-skills --no-prompt-templates --no-themes --no-context-files`: isolation: every helper gets main's discovery locks; it loads only HIVE's team runtime, and only when its role has out-edges (candidate extensions and skills apply to main only)
+- `helper --offline`: run: no startup network calls, for every helper as for main
+- `helper --thinking`: P3: every helper runs at the experiment's reasoning effort and never gets --model; it inherits the locked defaultModel, and a helper on another model makes the trial model_mismatch
+- `helper --system-prompt ""`: isolation: every helper sits on Pi's stock prompt; its words are agents/<role>.md, passed as the append prompt, so arms differ only in role text
+- `helper --no-session`: run: never passed; every helper writes its session under the trace's children/ (P6), and HIVE checks it like main's
+- `--mode rpc`: run: peers are concurrent print-mode processes that talk through mailboxes; no agent runs in RPC mode
+- `models.json headers`: P12: an x-hive-agent header labels every model call with the agent that made it, so the gateway attributes cost per agent

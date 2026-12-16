@@ -1,0 +1,57 @@
+id = "parse_yaml_subset"
+split = "search"
+difficulty = "hard"
+theme = "parsing"
+function = "parse_yaml_subset"
+description = """
+`parse_yaml_subset(text: str) -> object` parses a document written in a small, indentation-based subset \
+of YAML into nested `dict`s, `list`s and scalars. Follow exactly the rules below (do not use a YAML \
+library, which is not available).
+
+**Lines.** Split `text` on `\\n`. Ignore every line that is empty or only spaces, and every line whose \
+first non-space character is `#` (a `#` anywhere else is ordinary text). For each remaining line, its \
+**indent** is its number of leading spaces (there are no tabs) and its **content** is the rest of the line \
+with trailing spaces removed. The first remaining line has indent 0. If no line remains, return `None`.
+
+**Kinds of content.**
+
+- A **sequence entry** is the content `-` alone, or `-` followed by a space and more text.
+- Otherwise, a **key entry** is content whose first `:` is either its last character or followed by a \
+space. The key is the text before that `:`, stripped; the inline value is the text after it, stripped \
+(possibly empty). A key never contains `:`.
+- Every line is one of these two kinds.
+
+**Blocks.** A block is a run of entries at the same indent `n`, together with the deeper lines that belong \
+to them; it ends at the first line with an indent smaller than `n` (or the end of the text). The whole \
+document is the block at indent 0. A block whose first entry is a sequence entry is a **list**, and all its \
+entries at indent `n` are sequence entries; otherwise it is a **dict**, and all its entries at indent `n` \
+are key entries.
+
+**Dict entries.** `key: value` with a non-empty inline value maps `key` to that scalar. `key:` with an \
+empty inline value maps `key` to:
+
+1. the block that starts on the next line, if the next line has an indent greater than `n`;
+2. otherwise, **a list block at the same indent `n`**, if the next line has indent `n` and is a sequence \
+entry (YAML lets a list sit at its key's own indent);
+3. otherwise `None`.
+
+If a key appears twice in one dict, the later value replaces the earlier.
+
+**List items.** For a sequence entry at indent `n`:
+
+- `-` alone: the item is the block that starts on the next line, which always has an indent greater than \
+`n`.
+- `- rest`, where `rest` is itself a sequence entry or a key entry: the item is the block you get by \
+treating `rest` as if it stood on its own line, indented to the column where the `rest` text begins \
+(`n + 1` plus the number of spaces between the `-` and `rest`), followed by the next lines. So the lines `- name: a` and `  size: 3` make one item, the dict \
+`{"name": "a", "size": 3}`, and `- - x` makes the item `["x"]`.
+- `- rest` otherwise: the item is the scalar `rest`.
+
+**Scalars.** A scalar text (already stripped) converts as follows: if it is at least 2 characters long and \
+starts and ends with the same quote character (`'` or `"`), it is the string between them, as written; \
+otherwise `null` and `~` give `None`, `true` and `false` (lowercase only) give `True` and `False`, an \
+optional `-` followed by one or more digits gives that `int`, and anything else is the text as a `str`. \
+Keys are never converted: they are always `str`.
+
+The input always follows these rules. Return the value of the whole document.
+"""

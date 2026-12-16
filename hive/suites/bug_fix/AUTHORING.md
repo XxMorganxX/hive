@@ -90,7 +90,7 @@ Rate a task by how often you expect the seed (Pi on `gpt-5-nano` with low reason
 | `medium` | about half (40-60%) | the cause sits in a helper, or the fix must also cover cases the symptom only implies |
 | `hard` | few (10-30%) | the fix needs restructuring (a parser's precedence, a state machine), or several interacting places, and naive patches break other cases |
 
-The suite holds 15 easy, 20 medium and 15 hard tasks, so the seed should land near the middle (P14). A replacement task keeps that mix: replace an easy task with an easy one, and so on. Judge a label against the tasks already in the suite as well as against the table: a one-line fix in the function the symptom names is easy even when it takes some thought.
+Every label in the suite is now measured, not guessed: it is the seed's mean reward on the task over the seed calibration of 2026-12-07 (two rounds, 3 to 9 trials per task, a trial that errored counting 0), mapped as mean reward >= 0.85 `easy`, 0.5 to < 0.85 `medium`, < 0.5 `hard`. That gives 14 easy, 23 medium and 13 hard of 50. The table above is the rubric for a new task until a calibration run measures it; a task with no measurement is labelled `hard`. Relabel from the next calibration the same way, then re-deal the splits (below) before any held-out score. The target stays a seed that lands near the middle of the band (P14), not at either end. Judge a new task's label against the tasks already in the suite as well as against the table: a one-line fix in the function the symptom names is easy even when it takes some thought.
 
 ## Splits
 

@@ -123,9 +123,14 @@ shrink the context with `context` instead.
 
 `ctx.cwd` is the task's working directory. `ctx.sessionManager` reads the session (don't write
 to it). `ctx.model` and `ctx.modelRegistry` reach the experiment's model and its key, so an
-extension can make side calls or run child agents (`createAgentSession`, or a child `pi`
-process): on a real run they go through the gateway and are billed to the trial, and their
-sessions land in the trace (HIVE checks their model too). `ctx.getContextUsage()` gives tokens
+extension can make side calls: on a real run they go through the gateway and are billed to the
+trial. **Extensions may not build agents.** Validation rejects a candidate extension that calls
+`createAgentSession` or registers `delegate`, `send_message` or `read_messages` (HIVE's team
+tools). To run more than one agent, declare a team in `team.toml` and `agents/<role>.md` (see
+"Topology: who does the work" in the valves document); HIVE's own runtime starts the helpers,
+enforces the team's limits and keeps every helper's trace. A child `pi` process started from
+an extension or `bash` can't be caught before the run: in a team run, a session file HIVE's
+runtime never registered makes the trial `team_violation` (scored 0). `ctx.getContextUsage()` gives tokens
 and the window; `ctx.getSystemPrompt()` the current prompt; `ctx.isIdle()`, `ctx.signal` and
 `ctx.hasPendingMessages()` work. `ctx.abort()` ends the run `aborted` (reported as
 `provider_error`). `ctx.shutdown()` does nothing in print mode (from source). `ctx.compact()`

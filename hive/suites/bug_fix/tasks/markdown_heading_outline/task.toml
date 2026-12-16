@@ -1,0 +1,17 @@
+id = "markdown_heading_outline"
+split = "search"
+difficulty = "hard"
+theme = "parsing"
+entry = "outline.py"
+function = "table_of_contents"
+symptom = """
+The "On this page" outline beside our documentation pages lists sections that don't exist. On the \
+deployment page, a shell comment inside a code sample written between `~~~` fences shows up in the \
+outline as if it were a section heading, and clicking it goes nowhere. On our "Writing pages" guide, \
+which shows authors how to put code samples in a page, the outline is a mess: real sections are missing \
+and lines from the examples are listed instead. Pages whose code samples are plain three-backtick \
+blocks are outlined correctly.
+
+The outline must list exactly the page's headings, with code blocks recognised the way CommonMark \
+defines fenced code blocks, as the code's documentation describes.
+"""

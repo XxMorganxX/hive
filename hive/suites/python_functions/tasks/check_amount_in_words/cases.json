@@ -1,0 +1,152 @@
+[
+ {
+  "args": [
+   123456
+  ],
+  "expected": "Twelve hundred thirty-four and 56/100 dollars"
+ },
+ {
+  "args": [
+   110000
+  ],
+  "expected": "Eleven hundred and 00/100 dollars"
+ },
+ {
+  "args": [
+   999999
+  ],
+  "expected": "Ninety-nine hundred ninety-nine and 99/100 dollars"
+ },
+ {
+  "args": [
+   190001
+  ],
+  "expected": "Nineteen hundred and 01/100 dollars"
+ },
+ {
+  "args": [
+   205075
+  ],
+  "expected": "Two thousand fifty and 75/100 dollars"
+ },
+ {
+  "args": [
+   440404
+  ],
+  "expected": "Forty-four hundred four and 04/100 dollars"
+ },
+ {
+  "args": [
+   212020
+  ],
+  "expected": "Twenty-one hundred twenty and 20/100 dollars"
+ },
+ {
+  "args": [
+   721040
+  ],
+  "expected": "Seventy-two hundred ten and 40/100 dollars"
+ },
+ {
+  "args": [
+   100
+  ],
+  "expected": "One and 00/100 dollar"
+ },
+ {
+  "args": [
+   107
+  ],
+  "expected": "One and 07/100 dollar"
+ },
+ {
+  "args": [
+   690000
+  ],
+  "expected": "Sixty-nine hundred and 00/100 dollars"
+ },
+ {
+  "args": [
+   131313
+  ],
+  "expected": "Thirteen hundred thirteen and 13/100 dollars"
+ },
+ {
+  "args": [
+   888888
+  ],
+  "expected": "Eighty-eight hundred eighty-eight and 88/100 dollars"
+ },
+ {
+  "args": [
+   560000
+  ],
+  "expected": "Fifty-six hundred and 00/100 dollars"
+ },
+ {
+  "args": [
+   199999
+  ],
+  "expected": "Nineteen hundred ninety-nine and 99/100 dollars"
+ },
+ {
+  "args": [
+   1234567
+  ],
+  "expected": "Twelve thousand three hundred forty-five and 67/100 dollars"
+ },
+ {
+  "args": [
+   910101
+  ],
+  "expected": "Ninety-one hundred one and 01/100 dollars"
+ },
+ {
+  "args": [
+   555505
+  ],
+  "expected": "Fifty-five hundred fifty-five and 05/100 dollars"
+ },
+ {
+  "args": [
+   123456789
+  ],
+  "expected": "One million two hundred thirty-four thousand five hundred sixty-seven and 89/100 dollars"
+ },
+ {
+  "args": [
+   117012
+  ],
+  "expected": "Eleven hundred seventy and 12/100 dollars"
+ },
+ {
+  "args": [
+   121000
+  ],
+  "expected": "Twelve hundred ten and 00/100 dollars"
+ },
+ {
+  "args": [
+   900000099
+  ],
+  "expected": "Nine million and 99/100 dollars"
+ },
+ {
+  "args": [
+   333300
+  ],
+  "expected": "Thirty-three hundred thirty-three and 00/100 dollars"
+ },
+ {
+  "args": [
+   0
+  ],
+  "expected": "Zero and 00/100 dollars"
+ },
+ {
+  "args": [
+   271111
+  ],
+  "expected": "Twenty-seven hundred eleven and 11/100 dollars"
+ }
+]

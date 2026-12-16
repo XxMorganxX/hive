@@ -1,0 +1,30 @@
+# Pre-registered fixed arm (tasks/pi-team-topologies.md §4, D14). Do not tune: a change is a new seed.
+schema = 1
+
+[roles.worker]
+description = "Implements one well-scoped subtask in the files it is given. Returns the files it changed, the test it ran and its output, and any open issue."
+tools = ["read", "bash", "edit", "write"]
+
+[roles.checker]
+description = "Runs the tests and reports failures verbatim. Never edits."
+tools = ["read", "bash", "grep"]
+
+[[edges]]
+from = "main"
+to = "worker"
+mode = "delegate"
+
+[[edges]]
+from = "main"
+to = "checker"
+mode = "delegate"
+
+[limits]
+max_depth = 1
+max_fanout = 3
+max_concurrent = 3
+max_agents_total = 8
+max_turns_per_child = 30
+child_timeout_s = 240
+max_result_chars = 20000
+read_wait_max_s = 120

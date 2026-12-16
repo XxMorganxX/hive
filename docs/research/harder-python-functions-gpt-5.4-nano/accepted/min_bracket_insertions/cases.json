@@ -1,0 +1,22 @@
+[
+  {"args": [""], "kwargs": {}, "expected": 0},
+  {"args": ["f(x) = [a, {b}]"], "kwargs": {}, "expected": 0},
+  {"args": ["no brackets"], "kwargs": {}, "expected": 0},
+  {"args": ["{1[ {+[+}[{(1]x)+}1]"], "kwargs": {}, "expected": 4},
+  {"args": ["} { ][(1}1))x[}1"], "kwargs": {}, "expected": 6},
+  {"args": ["[[{){]}( }x][x{}"], "kwargs": {}, "expected": 5},
+  {"args": ["){x]])(}+)+]x(1]( }["], "kwargs": {}, "expected": 10},
+  {"args": ["] ( [1)+{x{1}]x]1{1{x][+)+"], "kwargs": {}, "expected": 8},
+  {"args": ["[ {]+)x}x{1] {x["], "kwargs": {}, "expected": 5},
+  {"args": ["]{ [}+](}"], "kwargs": {}, "expected": 3},
+  {"args": ["]({])}+()1[+)("], "kwargs": {}, "expected": 5},
+  {"args": ["(1}x}+[)[ ]1} ](+)+{x)x"], "kwargs": {}, "expected": 5},
+  {"args": ["( [ { {}1)+] )+]{ "], "kwargs": {}, "expected": 4},
+  {"args": ["]1[x(x{[+]( {1] )+}1"], "kwargs": {}, "expected": 5},
+  {"args": ["{)+)[x[1}}x{1(x]]{]"], "kwargs": {}, "expected": 9},
+  {"args": ["([)1]1}+]+{1{)"], "kwargs": {}, "expected": 5},
+  {"args": ["[{))] (+}(+]1"], "kwargs": {}, "expected": 5},
+  {"args": ["{ ]+((x}[)x[x[[x)1"], "kwargs": {}, "expected": 7},
+  {"args": ["{+)[x){]+(]+[x)]+)1]x"], "kwargs": {}, "expected": 7},
+  {"args": ["{+([1) ){ ] )1"], "kwargs": {}, "expected": 4}
+]

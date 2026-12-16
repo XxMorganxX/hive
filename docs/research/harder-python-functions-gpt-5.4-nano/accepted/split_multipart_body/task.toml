@@ -1,0 +1,38 @@
+id = "split_multipart_body"
+split = "search"
+difficulty = "hard"
+theme = "parsing"
+function = "split_multipart_body"
+description = """
+`split_multipart_body(body: str, boundary: str) -> list[list]` splits a MIME multipart body into its parts, \
+returning each part's headers and content exactly. Use the rules below (do not use the `email` package, \
+whose rules differ).
+
+**Lines and delimiters.** Lines in `body` end with `CRLF` (`\\r\\n`). A **delimiter line** is a line that \
+starts at the very beginning of `body` or right after a `CRLF`, and consists of `--` + `boundary`, then \
+optionally `--` (which makes it the **close delimiter**), then zero or more spaces or tabs, and nothing else \
+before its `CRLF` (or the end of `body`). A line that merely starts with `--` + `boundary` and goes on with \
+other characters (such as `--` + `boundary` + `x`) is not a delimiter line, and neither is `--` + `boundary` \
+in the middle of a line. `boundary` is a non-empty string of letters, digits and `'()+_,-./:=?`.
+
+**Parts.** Everything before the first delimiter line is the preamble, and everything after the first \
+close delimiter line is the epilogue; both are ignored. Between them, each non-close delimiter line starts \
+a part. **The `CRLF` that comes right before a delimiter line belongs to the delimiter, not to the part \
+before it.** So a part's text runs from just after the `CRLF` that ends its delimiter line up to, but not \
+including, the `CRLF` that comes right before the next delimiter line. A part's text keeps everything else \
+exactly, including blank lines and trailing spaces. The body always contains a close delimiter line after \
+at least one part.
+
+**Inside a part.** If the part's text starts with `CRLF`, it has no headers and its content is the rest \
+after that `CRLF`. Otherwise its headers are the text before its first `\\r\\n\\r\\n` and its content is \
+everything after that `\\r\\n\\r\\n` (possibly empty). Every part is one of these two shapes.
+
+**Headers.** Split the header text on `CRLF` into lines. A line that starts with a space or tab continues \
+the previous header: append it to that header's value as it is (keeping its leading whitespace). Every \
+other line is `Name: value`, split at its first `:`. Names are stored in lowercase; values have spaces and \
+tabs stripped from both ends after the continuation lines are appended. If a name appears more than once \
+in one part, join its values in order with `", "`.
+
+**Result.** Return a list with one `[headers, content]` per part, in order: `headers` a dict from \
+lowercase name to value and `content` a `str`.
+"""

@@ -1,0 +1,163 @@
+[
+{
+"args": [
+"1:30 + 250ms"
+],
+"kwargs": {},
+"expected": 90250
+},
+{
+"args": [
+"2:05:09 - 1m30s45ms + 0:45"
+],
+"kwargs": {},
+"expected": 7463955
+},
+{
+"args": [
+"45:00 + 1h15ms"
+],
+"kwargs": {},
+"expected": 6300015
+},
+{
+"args": [
+"1h30m - 0:45 - 100ms"
+],
+"kwargs": {},
+"expected": 5354900
+},
+{
+"args": [
+"-0:30 + 2m10ms"
+],
+"kwargs": {},
+"expected": 90010
+},
+{
+"args": [
+"5ms + 5m + 5s - 0:05"
+],
+"kwargs": {},
+"expected": 300005
+},
+{
+"args": [
+"1m5ms - 0:00.5"
+],
+"kwargs": {},
+"expected": 59505
+},
+{
+"args": [
+"1.5h - 12:30 + 30ms"
+],
+"kwargs": {},
+"expected": 4650030
+},
+{
+"args": [
+"3d2h + 100:00 - 1ms"
+],
+"kwargs": {},
+"expected": 272399999
+},
+{
+"args": [
+"0:59.999+1ms"
+],
+"kwargs": {},
+"expected": 60000
+},
+{
+"args": [
+"10:00:00.25 - 9h59m59s250ms + 1:00"
+],
+"kwargs": {},
+"expected": 61000
+},
+{
+"args": [
+"250ms250ms + 1:01"
+],
+"kwargs": {},
+"expected": 61500
+},
+{
+"args": [
+"1.001s + 0:01.015 + 3ms"
+],
+"kwargs": {},
+"expected": 2019
+},
+{
+"args": [
+"  -1h + 75:00 - 900ms "
+],
+"kwargs": {},
+"expected": 899100
+},
+{
+"args": [
+"2.5m - 30s5ms + 0:00.075"
+],
+"kwargs": {},
+"expected": 120070
+},
+{
+"args": [
+"7:07 - 7ms - 7s"
+],
+"kwargs": {},
+"expected": 419993
+},
+{
+"args": [
+"0.25d + 0:01 - 1500ms"
+],
+"kwargs": {},
+"expected": 21599500
+},
+{
+"args": [
+"12m34s567ms + 1:23:45.6 - 0:10"
+],
+"kwargs": {},
+"expected": 5770167
+},
+{
+"args": [
+"90s - 1:30 + 9ms"
+],
+"kwargs": {},
+"expected": 9
+},
+{
+"args": [
+"4.35s+2.03s-0:06.38+2ms"
+],
+"kwargs": {},
+"expected": 2
+},
+{
+"args": [
+"001:00 + 0h1m12ms"
+],
+"kwargs": {},
+"expected": 120012
+},
+{
+"args": [
+"30:00:00 - 1d + 59:59"
+],
+"kwargs": {},
+"expected": 25199000
+},
+{
+"args": [
+"- 2:00 - 20ms20s"
+],
+"kwargs": {},
+"expected": -140020
+}
+]

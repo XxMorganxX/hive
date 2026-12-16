@@ -1,0 +1,37 @@
+id = "merge_with_directives"
+split = "search"
+difficulty = "medium"
+theme = "nested_data"
+function = "merge_with_directives"
+description = """
+`merge_with_directives(base: dict, override: dict) -> dict` merges a configuration override into a base \
+configuration, where a suffix on an override key says how to apply it. It returns a new dict and modifies \
+neither argument.
+
+Every key of `base` (at any depth) is made of letters, digits and `_`. A key of `override` is such a name, \
+optionally followed by one **directive** character:
+
+| override key | value | effect on the result's entry `name` |
+|---|---|---|
+| `name` | anything | if the value is a dict, the entry becomes the merge (by these same rules) of the current \
+value, or `{}` when the current value is missing or not a dict, with that dict; otherwise the value replaces \
+the entry |
+| `name=` | anything | the value replaces the entry exactly as given, even when both are dicts |
+| `name+` | a list | the entry becomes the current list (or `[]` if the entry is missing) followed by the value's items |
+| `name-` | a list | if the entry exists, every item of the current list that is equal (`==`) to any item of the \
+value is removed, all occurrences; if the entry is missing nothing happens |
+| `name~` | `None` | the entry is deleted if it exists |
+
+Directives are honoured at every depth: inside the dict value of a plain `name` key, including a dict that \
+creates a new entry, the keys are applied by these same rules. The value of a `name=` key is never looked \
+inside: keys in it that end in `=`, `+`, `-` or `~` are kept literally.
+
+**Order.** Within one override dict, the entries are not applied in the order they are listed. They are \
+applied in four rounds: first every `~` key, then every plain and `=` key, then every `+` key, then every `-` \
+key. Each round sees the result of the rounds before it. For example, with the base value `"ids": [4]`, the \
+override `{"ids-": [4], "ids+": [4, 5]}` gives `[5]`, and `{"ids+": [1], "ids~": None}` gives `[1]`.
+
+The input is always consistent: a name appears at most once among an override dict's plain and `=` keys, and \
+when a `+` or `-` round reaches an entry, the entry is missing or a list. Lists are never merged item by item \
+except as stated. Key order in the result does not matter.
+"""

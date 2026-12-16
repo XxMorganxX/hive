@@ -140,7 +140,9 @@ def test_context_holds_the_selection_rule(monkeypatch, fake_claude_bin, brief, t
 
 def test_context_holds_the_history_as_json(monkeypatch, fake_claude_bin, brief, tmp_path):
     _, workspace = run(monkeypatch, fake_claude_bin, brief, tmp_path, mode="noop")
-    assert json.loads((workspace / "context" / "history.json").read_text()) == HISTORY
+    assert json.loads((workspace / "context" / "history.json").read_text()) == [
+        {**row, "attempt_dir": None} for row in HISTORY
+    ]
 
 
 def test_context_holds_a_copy_of_the_incumbent_report(monkeypatch, fake_claude_bin, brief, tmp_path):
@@ -687,6 +689,15 @@ def test_prompt_describes_earlier_attempts_when_there_are_some(monkeypatch, fake
     assert "compare" in prompt.lower() and "parent" in prompt.lower()
 
 
+def test_prompt_says_only_attempts_in_the_workspace_can_be_cited(monkeypatch, fake_claude_bin, attempt_brief, tmp_path,
+                                                                record_path):  # fmt: skip
+    brief, _ = attempt_brief
+    run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    prompt = flag_value(recorded_argv(record_path), "-p")
+    assert "attempt_dir" in prompt
+    assert "only attempts" in prompt.lower() and "can be cited" in prompt.lower()
+
+
 def test_prompt_does_not_mention_attempts_when_there_are_none(monkeypatch, fake_claude_bin, brief, tmp_path, record_path):
     run(monkeypatch, fake_claude_bin, brief, tmp_path)
     assert "context/attempts" not in flag_value(recorded_argv(record_path), "-p")
@@ -753,3 +764,56 @@ def test_an_unknown_scope_in_a_brief_is_a_failed_proposal_that_costs_nothing(mon
     assert proposal.candidate_dir is None
     assert "no-such-scope" in proposal.error
     assert proposal.cost_usd == 0.0
+
+
+# --- the session record (tasks/research-oversight.md, 2026-12-08) ----------------------------
+
+
+def test_proposal_carries_the_sessions_id_turns_duration_and_token_usage(monkeypatch, fake_claude_bin, brief, tmp_path):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "claude-config"))
+    proposal, _ = run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    session = proposal.session
+    assert session.session_id == "0f6c2a8e-fake-4e1b-9a7d-000000000001"
+    assert session.num_turns == 7
+    assert session.duration_s == pytest.approx(12.345)
+    assert session.usage == {
+        "input_tokens": 1200, "output_tokens": 340, "cache_creation_input_tokens": 5000,
+        "cache_read_input_tokens": 80000, "num_turns": 7, "duration_ms": 12345, "duration_api_ms": 9000,
+        "total_cost_usd": 0.42,
+    }
+
+
+def test_proposal_points_at_the_headless_sessions_transcript(monkeypatch, fake_claude_bin, brief, tmp_path):
+    config_dir = tmp_path / "claude-config"
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(config_dir))
+    proposal, _ = run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    transcript = proposal.session.transcript
+    assert transcript is not None and transcript.is_file()
+    assert transcript.is_relative_to(config_dir / "projects")
+    assert transcript.name == "0f6c2a8e-fake-4e1b-9a7d-000000000001.jsonl"
+    assert proposal.session.transcript_missing_reason is None
+
+
+def test_a_missing_transcript_is_named_with_a_reason_not_an_error(monkeypatch, fake_claude_bin, brief, tmp_path):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "claude-config"))
+    monkeypatch.setenv("FAKE_CLAUDE_NO_TRANSCRIPT", "1")
+    proposal, _ = run(monkeypatch, fake_claude_bin, brief, tmp_path)
+    assert proposal.error is None
+    assert proposal.session.transcript is None
+    assert "0f6c2a8e-fake-4e1b-9a7d-000000000001" in proposal.session.transcript_missing_reason
+
+
+def test_a_failed_run_still_reports_its_session(monkeypatch, fake_claude_bin, brief, tmp_path):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "claude-config"))
+    proposal, _ = run(monkeypatch, fake_claude_bin, brief, tmp_path, mode="is_error")
+    assert proposal.error is not None
+    assert proposal.session.session_id == "0f6c2a8e-fake-4e1b-9a7d-000000000001"
+    assert proposal.session.usage["output_tokens"] == 340
+
+
+def test_output_that_is_not_a_result_object_has_no_session(monkeypatch, fake_claude_bin, brief, tmp_path):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "claude-config"))
+    proposal, _ = run(monkeypatch, fake_claude_bin, brief, tmp_path, mode="not_json")
+    assert proposal.session is not None
+    assert proposal.session.session_id is None
+    assert "no session id" in proposal.session.transcript_missing_reason

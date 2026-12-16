@@ -1,0 +1,34 @@
+id = "timesheet_by_day"
+split = "heldout"
+difficulty = "easy"
+theme = "dates_intervals"
+function = "timesheet_by_day"
+description = """
+`timesheet_by_day(sessions: list[list[str]]) -> list[str]` turns clock-in sessions into a per-day timesheet \
+with rounded hours and overtime.
+
+Each session is `[start, end]`, both written `"YYYY-MM-DD HH:MM"` (24-hour clock, no time zone, no \
+daylight-saving changes), with `start` earlier than `end`. A session covers the time from `start` up to but \
+not including `end`, and may run past midnight, into the next month or year, or over several days. Sessions \
+come in any order and may overlap or touch. The list may be empty.
+
+Work the timesheet out in this order:
+
+1. **Union.** Time covered by more than one session counts **once**: a minute is worked if at least one \
+session covers it.
+2. **Split by day.** Each worked minute belongs to the calendar day on which it occurs, so a session from \
+`22:00` to `02:00` the next morning gives 120 minutes to each of the two days. A day has worked time if at \
+least one minute of it is worked.
+3. **Round each day.** For each day with worked time, take that day's total worked minutes and round it to \
+a multiple of 15: with `r` the remainder of the total divided by 15, subtract `r` if `r` is 7 or less, and add \
+`15 - r` if `r` is 8 or more. Round the day's **total**, never single sessions. A day can round to 0 and is \
+still listed.
+4. **Overtime.** A day's overtime is how far its **rounded** total goes over 480 minutes (8 hours); a day \
+at or below 480 has none.
+
+Return one string per day with worked time, in date order: the date `"YYYY-MM-DD"`, one space, and the \
+rounded total written `H:MM` (hours without leading zeros, so `0:15`, `7:30` and `24:00`; minutes always two \
+digits). If the day has overtime, add one space, `+` and the overtime written the same way. For example, a \
+day with 517 worked minutes (rounded to 510) gives `"2025-01-02 8:30 +0:30"`, and a day with 4 worked \
+minutes gives `"2025-01-03 0:00"`. An empty list returns `[]`.
+"""

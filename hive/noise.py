@@ -258,6 +258,8 @@ def noise_record(reports: Sequence[EvalReport], *, config: ExperimentConfig, see
     return {
         "schema_version": RECORD_SCHEMA_VERSION,
         "experiment": config.name,
+        # [experiment] arm, so a reader pairs each noise record with its §7 arm without parsing names.
+        "arm": config.arm,
         "config_path": str(config.config_path),
         "seed_id": seed_id,
         "model": _model_key(config),

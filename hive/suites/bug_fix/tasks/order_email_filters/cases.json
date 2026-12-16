@@ -1,0 +1,205 @@
+[
+ {
+  "args": [
+   "<h1>Hi {{ customer | upper }}</h1><p>Order {{ order_id }}: {{ item | trim }}</p><p>Note: {{ note }}</p>",
+   {
+    "customer": "Mei Lin",
+    "order_id": 40211,
+    "item": "  Salt & Pepper Grinder ",
+    "note": "Ring the \"side\" bell <please>"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<h1>Hi MEI LIN</h1><p>Order 40211: Salt &amp; Pepper Grinder</p><p>Note: Ring the &quot;side&quot; bell &lt;please&gt;</p>"
+ },
+ {
+  "args": [
+   "<p>Dear {{ customer | trim }},</p><p>{{ promo | safe }}</p><p>Ships to {{ city | upper }}</p>",
+   {
+    "customer": " O'Neill ",
+    "promo": "<b>10% off</b> &mdash; code <i>SPRING</i>",
+    "city": "Cork"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>Dear O&#x27;Neill,</p><p><b>10% off</b> &mdash; code <i>SPRING</i></p><p>Ships to CORK</p>"
+ },
+ {
+  "args": [
+   "<p>{{ greeting | default:Hello }} {{ customer | lower }}</p><p>{{ gift_message | truncate:30 }}</p>",
+   {
+    "greeting": "",
+    "customer": "R&D Team <Berlin>",
+    "gift_message": "Happy birthday Sam"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>Hello r&amp;d team &lt;berlin&gt;</p><p>Happy birthday Sam</p>"
+ },
+ {
+  "args": [
+   "<p>Items: {{ count }}</p><p>{{ banner | safe }}</p><footer>{{ footer | safe }}</footer>",
+   {
+    "count": 3,
+    "banner": "<img src=\"sale.png\" alt=\"Sale &amp; more\">",
+    "footer": "&copy; 2026 Hollis &amp; Vane"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>Items: 3</p><p><img src=\"sale.png\" alt=\"Sale &amp; more\"></p><footer>&copy; 2026 Hollis &amp; Vane</footer>"
+ },
+ {
+  "args": [
+   "<h2>{{ shop | upper }}</h2><p>{{ note | trim | default:No note }}</p><p>{{ customer }}</p>",
+   {
+    "shop": "Hollis and Vane",
+    "note": "   ",
+    "customer": "Zoë <zoe@example.org>"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<h2>HOLLIS AND VANE</h2><p>No note</p><p>Zoë &lt;zoe@example.org&gt;</p>"
+ },
+ {
+  "args": [
+   "<h1>Hi {{ customer | upper }}</h1><p>{{ item | truncate:18 }}</p><p>{{ courier | default:Rapid & Co }}</p><footer>{{ footer | safe }}</footer>",
+   {
+    "customer": "Priya",
+    "item": "Fish & Chips Tray (Large)",
+    "footer": "&copy; 2026 Hollis &amp; Vane &middot; <a href=\"/u\">Unsubscribe</a>"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<h1>Hi PRIYA</h1><p>Fish &amp; Chips Tray...</p><p>Rapid &amp; Co</p><footer>&copy; 2026 Hollis &amp; Vane &middot; <a href=\"/u\">Unsubscribe</a></footer>"
+ },
+ {
+  "args": [
+   "<p>Gift note: {{ gift_message | trim | truncate:24 }}</p><p>{{ banner | safe }}</p>",
+   {
+    "gift_message": " \"To Mum\" <3 from all of us, with love ",
+    "banner": "<p>Free returns&nbsp;&ndash; 30 days</p>"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>Gift note: &quot;To Mum&quot; &lt;3 from all of...</p><p><p>Free returns&nbsp;&ndash; 30 days</p></p>"
+ },
+ {
+  "args": [
+   "<p>{{ nickname | default:Friends & Family }}</p><p>Order {{ order_id }}</p><footer>{{ footer | safe }}</footer>",
+   {
+    "nickname": "",
+    "order_id": "A-77",
+    "footer": "<small>Hollis &amp; Vane Ltd</small>"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>Friends &amp; Family</p><p>Order A-77</p><footer><small>Hollis &amp; Vane Ltd</small></footer>"
+ },
+ {
+  "args": [
+   "<h1>{{ customer | upper }}</h1><p>{{ note | truncate:12 }}</p><p>{{ promo | upper | safe }}</p>",
+   {
+    "customer": "Tom & Ines",
+    "note": "Leave at #4 & knock",
+    "promo": "<em>last chance</em> - 20% off"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<h1>TOM &amp; INES</h1><p>Leave at #4...</p><p><EM>LAST CHANCE</EM> - 20% OFF</p>"
+ },
+ {
+  "args": [
+   "<p>{{ item | lower | truncate:20 }}</p><p>{{ delivery | default:Standard (3&ndash;5 days) | safe }}</p>",
+   {
+    "item": "CAST-IRON PAN <28cm> & LID",
+    "delivery": ""
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>cast-iron pan &lt;28cm&gt;...</p><p>Standard (3&ndash;5 days)</p>"
+ },
+ {
+  "args": [
+   "<p>Hi {{ customer | trim | upper }}</p><p>{{ terms | safe }}</p><p>{{ address | truncate:22 }}</p>",
+   {
+    "customer": "  Dee's Deli ",
+    "terms": "Prices incl. VAT &amp; delivery",
+    "address": "Flat 2 > Block C, Mill & Co Yard"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>Hi DEE&#x27;S DELI</p><p>Prices incl. VAT &amp; delivery</p><p>Flat 2 &gt; Block C, Mill...</p>"
+ },
+ {
+  "args": [
+   "<p>{{ title | truncate:15 }}</p><p>{{ subtitle | upper }}</p><p>{{ store | default:Shop \"Main St\" }}</p><footer>{{ footer | safe }}</footer>",
+   {
+    "title": "<Sale> Boots & Bags",
+    "subtitle": "ends sunday",
+    "footer": "You're receiving this &ndash; <a href=\"/p\">preferences</a>"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>&lt;Sale&gt; Boots &amp;...</p><p>ENDS SUNDAY</p><p>Shop &quot;Main St&quot;</p><footer>You're receiving this &ndash; <a href=\"/p\">preferences</a></footer>"
+ },
+ {
+  "args": [
+   "<p>Dear {{ customer | default:Hollis & Vane customer }},</p><p>{{ note | trim | truncate:19 }}</p><p>{{ sig | safe }}</p>",
+   {
+    "note": " Gate code is 1#2 & \"3\" ",
+    "sig": "&mdash; The Hollis &amp; Vane team"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>Dear Hollis &amp; Vane customer,</p><p>Gate code is 1#2 &amp;...</p><p>&mdash; The Hollis &amp; Vane team</p>"
+ },
+ {
+  "args": [
+   "<h3>{{ product | upper | truncate:14 }}</h3><p>{{ price }}</p><p>{{ badge | safe }}</p>",
+   {
+    "product": "salt & vinegar crisps",
+    "price": "£2.50",
+    "badge": "<span class=\"b\">New &amp; improved</span>"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<h3>SALT &amp; VINEGAR...</h3><p>£2.50</p><p><span class=\"b\">New &amp; improved</span></p>"
+ },
+ {
+  "args": [
+   "<p>{{ comment | truncate:9 }}</p><p>{{ reply | default:Thanks & see you soon | upper }}</p><footer>{{ footer | safe }}</footer>",
+   {
+    "comment": "It's \"great\" <3",
+    "reply": "",
+    "footer": "Hollis &amp; Vane &middot; 12 Quay St"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>It&#x27;s &quot;gre...</p><p>THANKS &amp; SEE YOU SOON</p><footer>Hollis &amp; Vane &middot; 12 Quay St</footer>"
+ },
+ {
+  "args": [
+   "<li>{{ z | default:<none> }}</li><li>{{ a | truncate:10 }}</li><li>{{ b | truncate:10 }}</li><li>{{ c | upper }}</li><li>{{ d | safe }}</li>",
+   {
+    "a": "Soap & Co bar",
+    "b": "plain soap bar",
+    "c": "a<b",
+    "d": "Bath&nbsp;salts"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<li>&lt;none&gt;</li><li>Soap &amp; Co...</li><li>plain soap...</li><li>A&lt;B</li><li>Bath&nbsp;salts</li>"
+ },
+ {
+  "args": [
+   "<p>{{ customer | upper }}</p><p>{{ summary | truncate:25 }}</p><p>{{ legal | safe }}</p>",
+   {
+    "customer": "J. Smith & Sons",
+    "summary": "2 × Mug, 1 × Tea & Honey Set",
+    "legal": "Registered in England &amp; Wales"
+   }
+  ],
+  "kwargs": {},
+  "expected": "<p>J. SMITH &amp; SONS</p><p>2 × Mug, 1 × Tea &amp; Honey...</p><p>Registered in England &amp; Wales</p>"
+ }
+]

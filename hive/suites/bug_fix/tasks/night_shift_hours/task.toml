@@ -1,0 +1,16 @@
+id = "night_shift_hours"
+split = "search"
+difficulty = "hard"
+theme = "dates_times"
+entry = "shifts.py"
+function = "hours_by_day"
+symptom = """
+The payroll export files night work under the wrong days. A nurse who clocked in at 23:30 on a \
+Wednesday and out at 07:30 on Thursday should be paid 6.5 hours for Wednesday's business day and \
+1.5 hours for Thursday's, but the export shows 30 minutes on Wednesday and 7.5 hours on Thursday. \
+Weekend pay is off in the same way: night shifts around Friday and Sunday nights get the wrong number \
+of weekend minutes. Day shifts that start and end between 06:00 and midnight come out right.
+
+Payroll's business day runs from 06:00 to 06:00, as the code's docstrings describe. Make the export \
+follow them for every shift.
+"""

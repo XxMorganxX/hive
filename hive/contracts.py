@@ -61,6 +61,12 @@ class ModelSpec:
         return f"{self.provider}/{self.id}"
 
 
+# The request header naming which agent of a trial made a model call (a team's main, a worker,
+# a peer). Attribution only: the gateway records it on the call and never forwards it, and the
+# token, the call cap and the model lock don't depend on it (P12).
+AGENT_LABEL_HEADER = "x-hive-agent"
+
+
 @dataclass(frozen=True)
 class ModelEndpoint:
     """Where an agent must send every model request during one trial (the model gateway).
@@ -186,6 +192,49 @@ class LoadReport:
     runtime_errors: tuple[str, ...] = ()  # extension code that threw during the run, with its path when known
 
 
+# --- multi-agent runs ---------------------------------------------------------------------
+#
+# A run may be a team: an entry agent that starts helpers (delegates, peers). What the team did
+# is reported in one framework-neutral shape, so the Pi, Deep Agents and Strands adapters fill the
+# same fields and the controller rolls them up without knowing any framework (§7). Single-agent
+# runs report none. Model use per agent is not here: the gateway ledger, keyed by the label each
+# agent's calls carry (AGENT_LABEL_HEADER), is the one source of cost truth (P12).
+
+
+@dataclass(frozen=True)
+class TeamAgent:
+    """One agent of a team run, as the framework's own records show it."""
+
+    agent_id: str  # the AGENT_LABEL_HEADER value its model calls carried, e.g. "main", "worker-0"
+    role: str  # "main" for the entry agent
+    parent: str | None  # agent_id of the agent that started it; None for the entry agent
+    depth: int  # 0 for the entry agent, 1 for its helpers, ...
+    status: str  # how it ended, in the framework's words ("completed", "timeout", "turn_limit", ...)
+    wall_clock_s: float | None = None  # its own running time; None when unknown
+    # Of that, the time it sat waiting on helpers it delegated to (not working itself), so
+    # parallelism doesn't read nesting as concurrency. None when unknown.
+    blocked_s: float | None = None
+
+
+@dataclass(frozen=True)
+class TeamRecord:
+    """What a team run did. Token classes are an estimate from the agents' own sessions:
+    coordination (turns that only used team tools), work (any other tool), answer (text only)."""
+
+    shape: str  # derived from the team's structure, e.g. "manager-worker", "hierarchical", "peer"
+    agents: tuple[TeamAgent, ...]  # every agent that ran, the entry agent first
+    coordination_tokens: int = 0
+    work_tokens: int = 0
+    answer_tokens: int = 0
+    messages: int = 0  # messages passed between peers
+    refusals: tuple[str, ...] = ()  # team limits that refused a request (depth, fan-out, agent count, ...)
+    # What the controller's after-the-run team check reads (tasks/pi-team-topologies.md D13):
+    max_agents: int | None = None  # helpers the team may start per trial; None when it declares no cap
+    missing: tuple[str, ...] = ()  # agents the framework started whose trace is missing (P6)
+    unregistered: tuple[str, ...] = ()  # agent traces (trace-relative paths) no team agent accounts for
+    tampered: tuple[str, ...] = ()  # locked files an agent changed mid-run, which agents started later read
+
+
 @dataclass(frozen=True)
 class AgentResult:
     """What an agent run produced. `completed` means the run finished, not that it was correct."""
@@ -197,6 +246,7 @@ class AgentResult:
     error: str | None = None
     error_class: str | None = None  # one of AGENT_ERROR_CLASSES when status == "errored"
     load_report: LoadReport | None = None  # required when the candidate has extension files
+    team: TeamRecord | None = None  # set only by a multi-agent run
 
 
 @runtime_checkable
@@ -227,6 +277,16 @@ class AgentAdapter(Protocol):
     `name` is exactly the string candidates put in `agent = "..."`: the built-in short
     name for a built-in adapter, or the import path ("package.module:Class") for any
     other. The registry resolves that string, and the controller checks the two match.
+
+    Optional methods, each looked up with getattr so an adapter without one is unchanged:
+
+    - `describe_topology(candidate) -> dict | None`: the candidate's agents as JSON-safe data
+      (shape, roles, edges, limits). The loop records it in lineage.json and as `topology` in
+      each generation row, and never interprets it (P5).
+    - `scope_paths() -> Mapping[str, Sequence[str]]`: the paths each overseer scope owns. A scoped
+      child that changes anything else is `out_of_scope` (see `hive.loop.out_of_scope_paths`).
+    - `runtime_files() -> Sequence[Path]`: HIVE-owned code the adapter runs inside trials; its
+      sha256 goes into run_meta.json as part of the measuring instrument (P13).
     """
 
     name: str
@@ -354,11 +414,32 @@ class OverseerBrief:
 
 
 @dataclass(frozen=True)
+class OverseerSession:
+    """What an overseer's own model session reported, for the run record; never used to decide.
+
+    Every field is optional because what a session reports depends on the overseer. `usage`
+    holds whichever of these numbers the session gave: input_tokens, output_tokens,
+    cache_creation_input_tokens, cache_read_input_tokens, num_turns, duration_ms,
+    duration_api_ms, total_cost_usd. `transcript` is the session's transcript file, which
+    the loop copies into the run; when there is none, `transcript_missing_reason` says why.
+    """
+
+    session_id: str | None = None
+    duration_s: float | None = None
+    num_turns: int | None = None
+    usage: Mapping[str, Any] = field(default_factory=dict)
+    transcript: Path | None = None
+    transcript_missing_reason: str | None = None
+
+
+@dataclass(frozen=True)
 class Proposal:
     candidate_dir: Path | None  # None when the overseer produced nothing usable
     rationale: str
     cost_usd: float = 0.0
     error: str | None = None
+    # The session behind the proposal, when the overseer runs one (None: it does not, e.g. null).
+    session: OverseerSession | None = None
 
 
 @runtime_checkable

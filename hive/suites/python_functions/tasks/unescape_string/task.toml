@@ -1,5 +1,5 @@
 id = "unescape_string"
-split = "validation"
+split = "heldout"
 difficulty = "medium"
 theme = "escapes_patterns"
 function = "unescape_string"

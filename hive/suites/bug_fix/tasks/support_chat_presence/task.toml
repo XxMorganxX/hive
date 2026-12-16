@@ -1,6 +1,6 @@
 id = "support_chat_presence"
-split = "heldout"
-difficulty = "medium"
+split = "validation"
+difficulty = "hard"
 theme = "dates_times"
 entry = "presence.py"
 function = "presence_report"

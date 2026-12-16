@@ -1,0 +1,32 @@
+id = "rotate_matrix_rings"
+split = "validation"
+difficulty = "medium"
+theme = "graphs_grids"
+function = "rotate_matrix_rings"
+description = """
+`rotate_matrix_rings(matrix: list[list[int]], k: int) -> list[list[int]]` rotates every concentric ring of a \
+rectangular matrix by `k` steps along the ring, alternating the direction from ring to ring.
+
+**Matrix.** `matrix` is a list of rows, top row first; every row has the same number of integers. It need \
+not be square. With `R` rows and `C` columns, the result also has `R` rows and `C` columns. An empty matrix \
+(no rows) returns `[]`. `k` is an integer from 0 to 100.
+
+**Rings.** Ring 0 is the outer border of the matrix. Ring 1 is the border of what remains after removing \
+ring 0, and so on, until no cells remain. Ring `d` therefore spans rows `d` to `R - 1 - d` and columns `d` \
+to `C - 1 - d`. An inner ring can be a single row, a single column or a single cell.
+
+**Ring order.** List a ring's cells clockwise, starting at its top-left corner, without visiting any cell \
+twice: its top row from left to right; then its right column from the cell below the top row down to the \
+bottom row; then, if the ring has more than one row, its bottom row from right to left, starting next to the \
+right column; then, if the ring has more than one column, its left column from bottom to top, stopping below \
+the top row. So a ring that is a single row is listed left to right, and a single column top to bottom.
+
+**Rotation.** Number a ring's cells `0` to `n - 1` in ring order. Rings with an even index (0, 2, 4, ...) \
+turn **clockwise**: the value at position `i` moves to position `(i + k) % n`. Rings with an odd index (1, 3, \
+...) turn **counterclockwise**: the value at position `i` moves to position `(i - k) % n`. Every ring uses \
+the same `k`, taken modulo its own length.
+
+For example, `rotate_matrix_rings([[1, 2, 3], [4, 5, 6]], 1)` returns `[[4, 1, 2], [5, 6, 3]]`: the single \
+ring lists `1, 2, 3, 6, 5, 4`, and each value moves one place clockwise along it. Return a new list of lists; \
+do not modify `matrix`.
+"""

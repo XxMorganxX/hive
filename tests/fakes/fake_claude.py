@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -19,6 +20,10 @@ from pathlib import Path
 RATIONALE = "## Observed\nAnswers lacked the final marker.\n\n## Changed\nAppended a reminder.\n\n## Why it should transfer\nEvery task needs the marker.\n"
 RESULT_TEXT = "I appended a reminder to the system prompt."
 COST_USD = 0.42
+SESSION_ID = "0f6c2a8e-fake-4e1b-9a7d-000000000001"
+USAGE = {"input_tokens": 1200, "output_tokens": 340, "cache_creation_input_tokens": 5000,
+         "cache_read_input_tokens": 80000}
+TRANSCRIPT_LINES = ['{"type": "user", "message": "brief"}', '{"type": "assistant", "message": "done"}']
 
 
 def result_object(**overrides: object) -> dict[str, object]:
@@ -28,9 +33,28 @@ def result_object(**overrides: object) -> dict[str, object]:
         "is_error": False,
         "result": RESULT_TEXT,
         "total_cost_usd": COST_USD,
+        "session_id": SESSION_ID,
+        "num_turns": 7,
+        "duration_ms": 12345,
+        "duration_api_ms": 9000,
+        "usage": dict(USAGE),
     }
     result.update(overrides)
     return result
+
+
+def write_transcript(workspace: Path) -> None:
+    """Where Claude Code keeps a session: <config dir>/projects/<cwd with non-alphanumerics as '-'>/<id>.jsonl.
+
+    Only under $CLAUDE_CONFIG_DIR, so a test never writes into the real ~/.claude.
+    """
+    config_dir = os.environ.get("CLAUDE_CONFIG_DIR")
+    if not config_dir or os.environ.get("FAKE_CLAUDE_NO_TRANSCRIPT"):
+        return
+    slug = re.sub(r"[^a-zA-Z0-9]", "-", str(workspace))
+    project = Path(config_dir) / "projects" / slug
+    project.mkdir(parents=True, exist_ok=True)
+    (project / f"{SESSION_ID}.jsonl").write_text("\n".join(TRANSCRIPT_LINES) + "\n")
 
 
 def edit_candidate(workspace: Path) -> None:
@@ -56,6 +80,7 @@ def main() -> int:
 
     mode = os.environ.get("FAKE_CLAUDE_MODE", "edit")
     print("fake claude stderr line", file=sys.stderr)
+    write_transcript(workspace)
 
     if mode == "edit":
         edit_candidate(workspace)

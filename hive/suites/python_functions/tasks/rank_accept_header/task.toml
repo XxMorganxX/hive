@@ -1,0 +1,34 @@
+id = "rank_accept_header"
+split = "validation"
+difficulty = "easy"
+theme = "parsing"
+function = "rank_accept_header"
+description = """
+`rank_accept_header(header: str) -> list[list]` parses an HTTP `Accept` header and returns its media \
+ranges in order of preference, as a list of `[media_range, weight]` pairs.
+
+**Quoted strings.** A parameter value may be a quoted string: it starts with `"` and ends at the next `"` \
+that is not escaped; inside it, a backslash escapes the next character (so `\\"` is a quote and `\\\\` a \
+backslash). Commas, semicolons and `=` signs **inside a quoted string are part of the value**, never \
+separators. Every quoted string in the input is closed.
+
+**Elements.** Split the header on commas that are outside quoted strings. Strip spaces and tabs from each \
+element and skip empty elements. Split each element on semicolons outside quoted strings: the first part is \
+the media range (`type/subtype`, where either may be `*`), the rest are parameters `name=value`. Strip \
+spaces and tabs around each part, around the name and around the value. Lowercase the media range and the \
+parameter names; keep values' case.
+
+**Weight.** The first parameter whose name is `q` is the weight. It and **every parameter after it** are \
+removed from the media range (they are accept-extensions, not media-type parameters). The weight is written \
+`0` or `1`, optionally followed by `.` and one to three digits, and is returned as an integer number of \
+thousandths: `0.5` is 500, `0.25` is 250, `1` is 1000. Without a `q` parameter the weight is 1000. Drop every \
+element whose weight is 0.
+
+**Output media range.** The lowercased `type/subtype`, then for each kept parameter, in order, `;`, the \
+name, `=` and the value. A quoted value is written **unquoted and unescaped**: `charset="utf-8"` becomes \
+`charset=utf-8`, and a quoted `"a,b"` becomes `a,b`.
+
+**Order.** Sort by weight, highest first; among equal weights, by specificity, highest first: 3 for a \
+concrete `type/subtype` with at least one kept parameter, 2 for a concrete `type/subtype` with none, 1 for \
+`type/*`, 0 for `*/*`; among those ties, by the element's position in the header. An empty header returns `[]`.
+"""

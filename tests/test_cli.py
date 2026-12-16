@@ -113,6 +113,40 @@ def test_eval_of_an_invalid_candidate_is_a_user_error(tmp_path, capsys):
     assert "responses.toml" in one_error_line(capsys.readouterr().err)
 
 
+def test_eval_into_a_run_scores_the_candidate_on_another_suite_under_crosssuite(tmp_path, capsys):
+    assert main(["run", str(DRYRUN_EXACT), "--output-dir", str(tmp_path), "--run-id", "t"]) == 0
+    run_dir = tmp_path / "dryrun-exact-answer" / "t"
+    final = run_dir / "candidates" / json.loads((run_dir / "summary.json").read_text())["final_id"]
+    capsys.readouterr()
+    code = main(["eval", str(DRYRUN_PYTHON), "--candidate", str(final), "--suite", "exact_answer", "--split", "heldout",
+                 "--into", str(run_dir)])  # fmt: skip
+    assert code == 0
+    out_dir = run_dir / "crosssuite" / "exact_answer"
+    report = json.loads((out_dir / "report.json").read_text())
+    assert report["suite"] == "exact_answer"
+    assert report["split"] == "heldout"
+    assert report["candidate_id"] == final.name
+    assert json.loads((out_dir / "execution.json").read_text())["backend"] == "host"
+    assert (out_dir / "trials").is_dir()
+    assert str(out_dir / "report.json") in capsys.readouterr().out
+    assert not list((tmp_path / "dryrun-python-functions").glob("eval-*"))
+
+
+def test_eval_into_needs_suite_and_a_run_directory(tmp_path, capsys):
+    assert main(["eval", str(DRYRUN_EXACT), "--into", str(tmp_path)]) == 2
+    assert "--suite" in one_error_line(capsys.readouterr().err)
+    assert main(["eval", str(DRYRUN_EXACT), "--suite", "exact_answer", "--into", str(tmp_path / "nope")]) == 2
+    assert "run_meta.json" in one_error_line(capsys.readouterr().err)
+
+
+def test_eval_into_refuses_to_overwrite_an_earlier_crosssuite_report(tmp_path, capsys):
+    run_dir = tmp_path / "run"
+    (run_dir / "crosssuite" / "exact_answer").mkdir(parents=True)
+    (run_dir / "run_meta.json").write_text("{}")
+    assert main(["eval", str(DRYRUN_EXACT), "--suite", "exact_answer", "--into", str(run_dir)]) == 2
+    assert "already exists" in one_error_line(capsys.readouterr().err)
+
+
 # --- hive noise ------------------------------------------------------------------------------
 
 

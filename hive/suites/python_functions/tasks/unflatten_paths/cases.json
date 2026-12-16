@@ -1,0 +1,18 @@
+[
+  {"args": [{"srv\\.local.port": 8080, "srv\\.local.hosts[2]": "c", "srv\\.local.hosts[0]": "a", "srv.port": 1}], "kwargs": {}, "expected": {"srv.local": {"port": 8080, "hosts": ["a", null, "c"]}, "srv": {"port": 1}}},
+  {"args": [{"grid[1][2]": 5, "grid[0][0]": 1, "grid\\[0\\]": "literal", "grid2.10": true}], "kwargs": {}, "expected": {"grid": [[1], [null, null, 5]], "grid[0]": "literal", "grid2": {"10": true}}},
+  {"args": [{"a\\\\.b": 1, "a\\\\.c[1]": 2, "a\\.d": 3}], "kwargs": {}, "expected": {"a\\": {"b": 1, "c": [null, 2]}, "a.d": 3}},
+  {"args": [{"users[3].name": "d", "users[1].name": "b", "users[1].tags[1]": "x", "users[1].0": "zero", "users[1].e\\.mail": "b@x"}], "kwargs": {}, "expected": {"users": [null, {"name": "b", "tags": [null, "x"], "0": "zero", "e.mail": "b@x"}, null, {"name": "d"}]}},
+  {"args": [{"x\\.y\\.z": 0, "x.y.z": [1, 2], "x.y.w[0][1]": {"k\\.v": 1}}], "kwargs": {}, "expected": {"x.y.z": 0, "x": {"y": {"z": [1, 2], "w": [[null, {"k\\.v": 1}]]}}}},
+  {"args": [{"m[1][1][1]": 2, "m[0][0][0]": 1, "m\\[1\\].9": 3}], "kwargs": {}, "expected": {"m": [[[1]], [null, [null, 2]]], "m[1]": {"9": 3}}},
+  {"args": [{"path\\\\\\.dot": 1, "path\\\\.dot": 2, "path\\.dot\\\\": 3}], "kwargs": {}, "expected": {"path\\.dot": 1, "path\\": {"dot": 2}, "path.dot\\": 3}},
+  {"args": [{"cfg.retries": 3, "cfg.servers[1].addr": "10.0.0.2", "cfg.servers[1].tags\\[\\]": ["t"], "cfg.servers[0]": null}], "kwargs": {}, "expected": {"cfg": {"retries": 3, "servers": [null, {"addr": "10.0.0.2", "tags[]": ["t"]}]}}},
+  {"args": [{}], "kwargs": {}, "expected": {}},
+  {"args": [{"v[4]": null, "v[1]": 0, "w\\.x[0][2]": false}], "kwargs": {}, "expected": {"v": [null, 0, null, null, null], "w.x": [[null, null, false]]}},
+  {"args": [{"lang.en\\.US.title": "Hi", "lang.en\\.US.lines[2]": "c", "lang.en.lines[0]": "a", "lang.en\\.US.lines[1][0]": "b"}], "kwargs": {}, "expected": {"lang": {"en.US": {"title": "Hi", "lines": [null, ["b"], "c"]}, "en": {"lines": ["a"]}}}},
+  {"args": [{"t[2].a[1].b": 1, "t[0].a[0].b": 2, "t[2].a[0].\\.b": 3}], "kwargs": {}, "expected": {"t": [{"a": [{"b": 2}]}, null, {"a": [{".b": 3}, {"b": 1}]}]}},
+  {"args": [{"\\[x\\]": 1, "\\\\[0]": 2, "\\.\\.": 3}], "kwargs": {}, "expected": {"[x]": 1, "\\": [2], "..": 3}},
+  {"args": [{"q[10]": "ten", "q[3][0]": "three", "q\\\\[1]": "esc"}], "kwargs": {}, "expected": {"q": [null, null, null, ["three"], null, null, null, null, null, null, "ten"], "q\\": [null, "esc"]}},
+  {"args": [{"rows[1].cells[2]": 9, "rows[1].cells[0]": 7, "rows[0].\\.meta": "m", "rows[2]": {}}], "kwargs": {}, "expected": {"rows": [{".meta": "m"}, {"cells": [7, null, 9]}, {}]}},
+  {"args": [{"deep.a\\.b.c\\\\.d[1]": 1, "deep.a\\.b.c\\\\.e": 2, "deep.a.b": 3}], "kwargs": {}, "expected": {"deep": {"a.b": {"c\\": {"d": [null, 1], "e": 2}}, "a": {"b": 3}}}}
+]

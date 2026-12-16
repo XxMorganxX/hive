@@ -1,0 +1,4 @@
+{"type": "session", "version": 3, "id": "tester", "cwd": "/work"}
+{"type": "model_change", "id": "e1", "provider": "openai", "modelId": "gpt-5-nano"}
+{"type": "thinking_level_change", "id": "e2", "thinkingLevel": "low"}
+{"type": "message", "id": "e3", "parentId": "e2", "message": {"role": "assistant", "content": [{"type": "toolCall", "id": "t1", "name": "bash", "arguments": {}}], "api": "openai-responses", "provider": "openai", "model": "gpt-5-nano", "stopReason": "toolUse", "usage": {"input": 120, "output": 12, "cacheRead": 8, "cacheWrite": 0, "totalTokens": 140, "cost": {"input": 0.0005, "output": 0.0005, "cacheRead": 0, "cacheWrite": 0, "total": 0.001}}}}

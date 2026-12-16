@@ -1,0 +1,16 @@
+id = "calendar_event_export"
+split = "search"
+difficulty = "medium"
+theme = "output_encoding"
+entry = "ics.py"
+function = "export_event"
+symptom = """
+Calendar files we export for events with long descriptions are rejected by strict calendar validators. For \
+a workshop whose description runs to a few hundred characters of plain English, the validator reports \
+"line exceeds 75 octets" for the second and later lines of the description, and one client cut the text \
+short. Events in French, Greek or Japanese, or with emoji in the description, are rejected even more \
+often, sometimes on the first line. Short events are always accepted.
+
+Exported lines must be folded exactly as RFC 5545 section 3.1 requires and as the exporter's docstrings \
+describe, for every event.
+"""
