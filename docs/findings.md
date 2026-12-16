@@ -2,7 +2,7 @@
 
 A plain-language record of the experiments, written for the final report. It is updated as results come in. Detailed logs: [tasks/research-oversight.md](../tasks/research-oversight.md) (the runs, decisions and spend), [tasks/pi-team-topologies.md](../tasks/pi-team-topologies.md) (the team design) and [tasks/eval-sets-and-first-climb.md](../tasks/eval-sets-and-first-climb.md) (the problem sets). Raw results are under `experience/` (not in git).
 
-*Status: experiments complete for weeks 2–3 and 6–8 (2026-12-10). The trial model was retired before the last climb; see week 9 (2026-12-16). Total OpenAI spend $22.69: $18.37 through 2026-12-10 and $4.32 on 2026-12-16.*
+*Status: experiments complete for weeks 2–3 and 6–8 (2026-12-10). The trial model was retired before the last climb; see week 9 (2026-12-16). Total OpenAI spend $23.78: $18.37 through 2026-12-10 and $5.41 on 2026-12-16.*
 
 ## The question
 
@@ -138,7 +138,11 @@ At these scores the coach has no room to show a gain, and a climb would be a tes
 - Three kinds of trap still worked: a search where a resource refills along the way, so the obvious "best first" search is wrong; a rule about which part owns a line break or an indent that goes against habit; and matching several bracket types, where the usual stack method gives the wrong count.
 - Swapping in the 6 (or 8) would lower plain Pi from 93% only to about 84% (82%). Reaching the 70% top of the useful range needs about 16, and most of them would be variations on the same three traps, which would make the final exam less independent of the practice problems.
 
-We stopped there, within a $10 limit for this last step ($4.32 spent on 2026-12-16 in all). The 8 problems are kept for future work in `docs/research/harder-python-functions-gpt-5.4-nano/`, outside the problem set. So "write a function" never got a climb.
+We stopped there, within a $10 limit for this last step. The 8 problems are kept for future work in `docs/research/harder-python-functions-gpt-5.4-nano/`, outside the problem set.
+
+**A climb on the original "write a function" set can't keep anything.** Before climbing the unchanged set on `gpt-5.4-nano`, we measured its luck meter (3 runs, 3 tries per problem). Plain Pi scored 96%, 90% and 89% (mean 92%), so a change must gain about 10 points to count as real. That puts the bar at 102%, above a perfect score: even a setup that solved every problem every time would be thrown out. We didn't run the climb, because its outcome was fixed before it started. So "write a function" never got a climb, and on this model it can't get a meaningful one without harder problems.
+
+In all, 2026-12-16 cost $5.41 of OpenAI usage.
 
 **What this says:** the problem sets measured the old model well, but a benchmark built to sit in the middle of one small model's range doesn't carry over to the next one. A newer small model jumped 20–50 points on all three sets. Any re-run needs problem sets rebuilt for the model it will use.
 
