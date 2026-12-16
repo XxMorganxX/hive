@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import shlex
 import socket
 import subprocess
 import sys
@@ -78,8 +79,12 @@ class FakeDocker:
         self.directory = directory
         self.state_path = directory / "state.json"
         self.calls_path = directory / "calls.log"
+        # A shell launcher, not `#!{sys.executable}`: a shebang can't hold a path with a space,
+        # and the interpreter's path has one when the checkout does (e.g. "CS 4701").
+        program = directory / "fake_docker.py"
+        program.write_text(FAKE_DOCKER)
         script = directory / "docker"
-        script.write_text(f"#!{sys.executable}\n{FAKE_DOCKER}")
+        script.write_text(f'#!/bin/sh\nexec {shlex.quote(sys.executable)} {shlex.quote(str(program))} "$@"\n')
         script.chmod(0o755)
         self.state = {"containers": [], "networks": [], "fail_remove": []}
         self.save()
