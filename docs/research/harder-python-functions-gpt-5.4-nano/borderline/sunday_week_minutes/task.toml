@@ -1,0 +1,29 @@
+id = "sunday_week_minutes"
+split = "search"
+difficulty = "hard"
+theme = "dates_intervals"
+function = "sunday_week_minutes"
+description = """
+`sunday_week_minutes(sessions: list[list[str]]) -> list[list]` totals the minutes of work sessions per \
+week, using Sunday-to-Saturday weeks.
+
+**Sessions.** Each session is `[day, begin, finish]`. `day` is a valid Gregorian date written \
+`"YYYY-MM-DD"`, and `begin` and `finish` are different times written `"HH:MM"` (two-digit hours `00` to `23` \
+and minutes `00` to `59`). The session starts on `day` at `begin`. If `finish` is later than `begin` it ends \
+on the same day at `finish`; if `finish` is earlier than `begin`, it runs past midnight and ends on the \
+**next** day at `finish`. Its length in minutes is the time from its start to its end. Sessions come in any \
+order, may overlap, and the list may be empty; overlapping sessions are simply added together.
+
+**Weeks.** A week runs from Sunday 00:00 up to the next Sunday 00:00. A session that crosses that midnight \
+(Saturday night into Sunday) is split: its minutes before midnight count toward the earlier week and the rest \
+toward the later one.
+
+**Week labels.** Week 1 of a year `Y` is the week that contains January 1 of `Y`, even if that week starts \
+in December of `Y - 1`; the following weeks are weeks 2, 3, and so on, up to the week just before the week \
+that contains January 1 of `Y + 1`, which is already week 1 of `Y + 1`. A week's label is `"YYYY-Www"`: the four-digit year the week belongs to, `-W`, and the week number as two \
+digits.
+
+Return `[label, minutes]` pairs, one per week with at least one minute, sorted by label ascending, where \
+`minutes` is an `int`. For example, the session `["2044-01-02", "23:30", "01:00"]` (a Saturday night) \
+gives `[["2044-W01", 30], ["2044-W02", 60]]`.
+"""

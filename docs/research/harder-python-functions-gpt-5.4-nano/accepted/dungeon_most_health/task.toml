@@ -1,0 +1,28 @@
+id = "dungeon_most_health"
+split = "search"
+difficulty = "hard"
+theme = "rule_simulation"
+function = "dungeon_most_health"
+description = """
+`dungeon_most_health(dungeon: list[str], health: int, limit: int) -> list | None` guides a hero through a \
+dungeon so that they reach the exit with as much health as possible.
+
+**Dungeon.** `dungeon` is a list of equal-length rows; row 0 is the top. The characters are `S` the start \
+and `E` the exit (one of each), `#` wall, `.` floor, `~` spikes, and `+` a fountain. The hero starts on `S` \
+with `health` points (`1 <= health <= limit`).
+
+**Moves.** Each move goes one cell up, down, left or right (written `U`, `D`, `L`, `R`), stays inside the \
+dungeon and never enters `#`. Entering a cell changes health: entering `~` costs 3; entering `.`, `S` or `E` \
+costs 1; entering `+` first costs 1 and then adds 4, but health never goes above `limit` (so the result is \
+`min(limit, health - 1 + 4)`). A move is allowed only if the hero's health after it is at least 1 (a \
+fountain's healing counts, so a hero with 1 health may step onto `+`). Cells, fountains included, may be \
+entered any number of times. The walk ends the first time the hero enters `E`.
+
+**Choice.** Among all walks from `S` that reach `E`, pick the one that ranks first by:
+
+1. the **most health** on arrival at `E`;
+2. then the fewest moves;
+3. then the smallest string of move letters by ordinary Python string comparison.
+
+Return `[health, moves, letters]`, or `None` if `E` cannot be reached.
+"""

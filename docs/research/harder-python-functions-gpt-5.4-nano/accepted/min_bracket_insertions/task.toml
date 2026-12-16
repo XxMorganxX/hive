@@ -1,0 +1,22 @@
+id = "min_bracket_insertions"
+split = "search"
+difficulty = "hard"
+theme = "escapes_patterns"
+function = "min_bracket_insertions"
+description = """
+`min_bracket_insertions(text: str) -> int` returns the fewest bracket characters that must be inserted \
+into a line so that its brackets balance.
+
+`text` is a string of printable ASCII characters, possibly empty. Only the six characters `(`, `)`, `[`, \
+`]`, `{` and `}` are **brackets**; every other character is ignored (there are no quotes or escapes).
+
+**Balanced.** The pairs are `()`, `[]` and `{}`. A sequence of brackets is balanced when, reading left to \
+right, every closing bracket has an unmatched opening bracket before it and the most recent such one is of \
+the same kind (the two are then matched), and no opening bracket is left unmatched at the end. An empty \
+sequence is balanced. So `([]{})` is balanced, and `([)]` and `)(` are not.
+
+**Insertions.** An insertion puts one bracket character (any of the six) at any position in `text`: at the \
+start, at the end or between two characters. Nothing may be deleted or moved. Return the smallest number of \
+insertions after which the brackets of the text, read in order, are balanced; return `0` when they already \
+are. For example, `"a(b]c"` needs 2 (for instance `"a(b)[]c"`).
+"""

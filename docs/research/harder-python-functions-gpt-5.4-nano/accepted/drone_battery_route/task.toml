@@ -1,0 +1,28 @@
+id = "drone_battery_route"
+split = "search"
+difficulty = "hard"
+theme = "rule_simulation"
+function = "drone_battery_route"
+description = """
+`drone_battery_route(grid: list[str], capacity: int) -> list | None` plans a delivery drone's flight over a \
+grid where every move uses battery and charging pads refill it, so that it lands with as much charge as \
+possible.
+
+**Grid.** `grid` is a list of equal-length rows; row 0 is the top. `S` is the start, `G` the goal (one of \
+each), `#` a blocked cell, `C` a charging pad and `.` open sky. The drone may be on any cell that is not \
+`#`.
+
+**Flying.** The drone starts on `S` with `capacity` units of charge (`capacity` is at least 1). Each move \
+goes one cell up, down, left or right (written `U`, `D`, `L`, `R`), stays on the grid, never enters `#`, and \
+uses 1 unit: a move needs at least 1 unit, so with 0 units the drone cannot move. Whenever the drone \
+arrives on a `C` cell, its charge is set back to `capacity`. Cells may be visited any number of times. The \
+flight ends the first time the drone arrives on `G`.
+
+**Choice.** Among all flights from `S` that reach `G`, pick the one that ranks first by:
+
+1. the **most charge left** on arrival at `G`;
+2. then the fewest moves;
+3. then the smallest string of move letters by ordinary Python string comparison.
+
+Return `[charge, moves, letters]`, or `None` if `G` cannot be reached.
+"""

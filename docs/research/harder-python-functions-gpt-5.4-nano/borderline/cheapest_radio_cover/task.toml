@@ -1,0 +1,26 @@
+id = "cheapest_radio_cover"
+split = "search"
+difficulty = "hard"
+theme = "nested_data"
+function = "cheapest_radio_cover"
+description = """
+`cheapest_radio_cover(org: dict) -> list` decides who in a nested org chart gets a radio, so that everyone \
+can be reached by radio at the lowest total price.
+
+**Org chart.** `org` is a dict with exactly one key, the name of the head of the organisation. Every \
+person's name maps to a dict `{"cost": c, "reports": {...}}`, where `c` is the price in cents of giving that \
+person a radio (a positive `int`) and `reports` maps the names of the person's direct reports to dicts of the \
+same shape (an empty dict when they have none). Names are non-empty strings, unique across the chart.
+
+**Covers.** A set of people with radios **covers** the organisation when every person either has a radio, \
+or has a direct manager with a radio, or has at least one direct report with a radio. Its cost is the sum \
+of those people's `c`.
+
+**Choice.** Pick the covering set that ranks first by these rules, in order:
+
+1. the lowest cost;
+2. then the fewest people;
+3. then the smallest list of names sorted in ascending order, by ordinary Python list comparison.
+
+Return `[cost, names]`, with `cost` an `int` and `names` that set's names sorted ascending.
+"""

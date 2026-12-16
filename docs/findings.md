@@ -2,7 +2,7 @@
 
 A plain-language record of the experiments, written for the final report. It is updated as results come in. Detailed logs: [tasks/research-oversight.md](../tasks/research-oversight.md) (the runs, decisions and spend), [tasks/pi-team-topologies.md](../tasks/pi-team-topologies.md) (the team design) and [tasks/eval-sets-and-first-climb.md](../tasks/eval-sets-and-first-climb.md) (the problem sets). Raw results are under `experience/` (not in git).
 
-*Status: experiments complete for weeks 2–3 and 6–8 (2026-12-10). Total OpenAI spend $18.37 of the $20 budget.*
+*Status: experiments complete for weeks 2–3 and 6–8 (2026-12-10). The trial model was retired before the last climb; see week 9 (2026-12-16). Total OpenAI spend $22.69: $18.37 through 2026-12-10 and $4.32 on 2026-12-16.*
 
 ## The question
 
@@ -117,6 +117,30 @@ What this says:
 - **Why nothing wins, in one line:** this small model's main weakness is that it doesn't check its own work. Teams add more agents that also don't check. The coach's checklists and self-review turns push in the right direction, but by less than the luck margin of a 30-problem, 5-try test.
 
 We did not test whether a coached setup specializes to its own problem set (scoring it on the other set's final exam): both runs ended with plain Pi, so there was nothing to test.
+
+### Week 9: the model was retired, and its successor is too strong for the problem sets
+
+The "write a function" climb was the last run we planned. When we started it on 2026-12-16, every attempt failed: OpenAI had retired `gpt-5-nano` ("model has been deprecated"). Nothing was spent, and the results above were all measured before the retirement. None of them can be re-run as they stand.
+
+**The successor model solves almost everything.** The closest model still served is `gpt-5.4-nano`. We scored plain Pi on it with the same setup (reasoning effort "low"):
+
+| Problem set | `gpt-5-nano` (the results above) | `gpt-5.4-nano` |
+|---|---|---|
+| Write a function | about 72% | **about 93%** (all 50 problems) |
+| Fix a bug | about 68% | **90%** |
+| Answer from files | about 32% | **79%** |
+
+At these scores the coach has no room to show a gain, and a climb would be a test of nothing. The model also refuses the "minimal" reasoning level and the older `gpt-4.1-mini` refuses any reasoning setting, so turning the model down would have needed a change to how HIVE fixes the model. We didn't make it.
+
+**Writing harder problems mostly failed.** Two problem-writing agents tried to replace 20 always-solved "write a function" problems. Each new problem had to be fair: precisely specified, solved by an independent reviewer from its description alone, and checked against plain Pi before it was kept. About 90 problems were written and measured; **6 landed in the target range** (plain Pi solving 10–40% of the hidden checks), and 2 more landed near 55%.
+- The model now solves almost any precisely specified procedure: parsers, calendar rules, schedulers, text layout, encodings. Nearly all of the rest scored 65–100%.
+- Even when a problem has a tempting wrong first draft, the model falls for it in about one try in three, which leaves the problem near 50%.
+- Three kinds of trap still worked: a search where a resource refills along the way, so the obvious "best first" search is wrong; a rule about which part owns a line break or an indent that goes against habit; and matching several bracket types, where the usual stack method gives the wrong count.
+- Swapping in the 6 (or 8) would lower plain Pi from 93% only to about 84% (82%). Reaching the 70% top of the useful range needs about 16, and most of them would be variations on the same three traps, which would make the final exam less independent of the practice problems.
+
+We stopped there, within a $10 limit for this last step ($4.32 spent on 2026-12-16 in all). The 8 problems are kept for future work in `docs/research/harder-python-functions-gpt-5.4-nano/`, outside the problem set. So "write a function" never got a climb.
+
+**What this says:** the problem sets measured the old model well, but a benchmark built to sit in the middle of one small model's range doesn't carry over to the next one. A newer small model jumped 20–50 points on all three sets. Any re-run needs problem sets rebuilt for the model it will use.
 
 ## Things that went wrong, and what we learned
 
